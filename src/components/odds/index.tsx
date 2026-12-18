@@ -47,13 +47,17 @@ export function OddsInline({ odds, className }: { odds: GameOdds | undefined; cl
   if (!head || !text) return null
   const { ats, total } = odds.result
   return (
-    <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-1 tabular', className)}>
-      <span>
+    <div className={cn('text-xs text-ink-1 tabular', className)}>
+      <p className="whitespace-nowrap">
         <span className="text-ink-2">{head.kind === 'close' ? 'Close' : 'Line'}</span> {text}
-      </span>
-      {ats ? <AtsBadge ats={ats} /> : null}
-      {total ? <span className="text-ink-2">{TOTAL_WORD[total]}</span> : null}
-    </p>
+      </p>
+      {ats || total ? (
+        <p className="mt-1 flex items-center gap-x-2">
+          {ats ? <AtsBadge ats={ats} /> : null}
+          {total ? <span className="text-ink-2">{TOTAL_WORD[total]}</span> : null}
+        </p>
+      ) : null}
+    </div>
   )
 }
 
