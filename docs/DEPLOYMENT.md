@@ -1,19 +1,171 @@
 # Deployment
 
-Who Dey Tracker deploys as **one Cloudflare Worker** that serves both the built app (static assets from `dist/`) and the `/api/*` routes. Everything here is free. No card is needed.
+Who Dey Tracker has two deploy targets. Both serve the same built app (`dist/`) and the same API code (`worker/index.ts`, a Hono app). The app has **no secrets** and needs no API keys.
 
-## How it fits together
+- **Option A: Firebase Hosting + Cloud Functions (current).** Hosting serves `dist/` from Google's CDN; `/api/**` is rewritten to one Cloud Function (2nd gen, Node 22) named `api` that runs the Hono app.
+- **Option B: Cloudflare Workers (free fallback).** One Worker serves `dist/` as static assets and answers `/api/*`. No card needed.
+
+Before either, run the checks locally:
+
+```sh
+npm test
+npm run check
+npm run build
+```
+
+---
+
+## Option A: Firebase Hosting + Cloud Functions (current)
+
+### How it fits together
+
+| File | What it does |
+| --- | --- |
+| `firebase.json` | Hosting serves `dist/`. Rewrites: `/api/**` → function `api` in `us-central1`, everything else → `/index.html` (single-page app). Cache headers: `/assets/**` (hashed JS, CSS, fonts) 1 year immutable; `/icons/**` 1 day; `index.html`, app routes, `sw.js`, `workbox-*.js`, `registerSW.js`, `manifest.webmanifest` `no-cache`. Functions: source `functions/`, runtime `nodejs22`, `predeploy` empty (the npm scripts build first). |
+| `.firebaserc` | The Firebase **project id** (`default`). Set to `whodey-tracker`. It must match the Project ID column of `firebase projects:list`, which can differ from the display name (for example `whodey-tracker-1a2b3`). This is the one setting to change if it differs. |
+| `functions/src/index.ts` | The Cloud Function. Imports the Hono app from `../../worker/index.ts` (no copy of the API code) and exports `api = onRequest({ region: 'us-central1', memory: '256MiB', timeoutSeconds: 30, minInstances: 0, maxInstances: 2, concurrency: 80 }, …)`. `maxInstances: 2` caps how far it can scale (and cost); `minInstances: 0` means nothing runs (or bills) while idle. |
+| `vite.functions.config.ts` | `npm run build:functions` bundles the function and all of `worker/`, `src/lib/`, `fixtures/` and zod into `functions/lib/index.js` (ESM, Node 22). Only `firebase-functions`, `firebase-admin`, `@hono/node-server` and `hono` stay external; Cloud Build installs them from `functions/package.json`. |
+| `functions/smoke.mjs` | Local smoke test of the built bundle without the emulator: `npm run build:functions`, then `cd functions && node smoke.mjs` and open http://localhost:8787/api/health (set `PORT` to change the port). Not uploaded. |
+| `functions/package.json` | Runtime dependencies of the function, `"engines": {"node": "22"}`. `functions/node_modules` and `functions/lib` are git-ignored. |
+
+Hosting forwards the original path to the function, so the function sees `/api/season`, the same routes as the Worker (checked in the local emulator).
+
+Static files never invoke the function. The function's JSON responses carry `Cache-Control: public, max-age=…`, so the Hosting CDN caches them too: slow data (season, schedule, standings, news, injuries) for its route TTL, a game in progress for at most 10 s (`s-maxage=10`). Replay, `?sim=` fixtures and `/api/health` are `no-store`.
+
+### What you need
+
+| Item | Notes |
+| --- | --- |
+| Node.js 22 | Already installed (22.11 works for building, the emulators and `firebase deploy`). The function itself runs on Google's Node 22 runtime. |
+| Firebase project on the **Blaze** plan | Already done. Cloud Functions require Blaze (pay as you go), but this app stays inside the free allowance. |
+| Firebase CLI | Included as a dev dependency (`firebase-tools`), so `npx firebase …` works after `npm install`. A global install (`npm i -g firebase-tools`) also works; then drop the `npx`. |
+
+### Owner steps (first deploy)
+
+Run these in the project folder.
+
+1. **Install dependencies** (once, or after pulling changes):
+
+   ```sh
+   npm install
+   ```
+
+2. **Log in to Firebase** (opens a browser; approve with the Google account that owns the project):
+
+   ```sh
+   npx firebase login
+   ```
+
+3. **Check the project id:**
+
+   ```sh
+   npx firebase projects:list
+   ```
+
+   If the Project ID column says `whodey-tracker`, nothing to do. If it says something else, either edit `.firebaserc` and replace `whodey-tracker` with that id, or run `npx firebase use --add`, pick the project and give it the alias `default`.
+
+4. **Optional: try it locally first** (no login or Java needed):
+
+   ```sh
+   npm run emulate
+   ```
+
+   Open http://localhost:5000 (the app) and http://localhost:5000/api/health (the function through the Hosting rewrite). Stop with Ctrl+C. On localhost `?sim=` fixtures are allowed; on the deployed site they are not.
+
+5. **Deploy:**
+
+   ```sh
+   npm run deploy:firebase
+   ```
+
+   This runs `npm run build` (client into `dist/`), `npm run functions:install` (function dependencies), `npm run build:functions` (function bundle), then `firebase deploy --only hosting,functions`.
+
+   On the **first** deploy the CLI enables the Google Cloud APIs it needs (Cloud Functions, Cloud Build, Artifact Registry, Cloud Run, Eventarc and others) and this can take a few minutes. If it asks to set up an **Artifact Registry cleanup policy** for old function images, answer **yes** (or later run `npx firebase functions:artifacts:setpolicy`); it deletes old container images so storage stays in the free 0.5 GB.
+
+6. **Open the app.** When the deploy finishes, the CLI prints `Hosting URL: https://<project-id>.web.app`. The app is also at `https://<project-id>.firebaseapp.com`. The Firebase console shows the same under **Hosting**.
+
+Later deploys: just `npm run deploy:firebase`. To deploy only the static app (no function change): `npm run build && npx firebase deploy --only hosting`.
+
+### Settings (optional)
+
+The function reads two environment variables. Neither is a secret, so do not use Secret Manager (it is billed per secret).
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `UPSTREAM_USER_AGENT` | `Mozilla/5.0 (compatible; WhoDeyTracker/0.1)` | User-Agent sent to ESPN, nflverse and Bengals.com. The default is fine. |
+| `ALLOW_FIXTURES` | unset | `true` allows `?sim=` fixtures on the deployed site. Leave unset in production. |
+
+To change one, create `functions/.env` (deployed with the function; Firebase loads it as environment variables), for example:
+
+```sh
+UPSTREAM_USER_AGENT=Mozilla/5.0 (compatible; WhoDeyTracker/0.1)
+```
+
+then deploy again. `functions/.env.local` is used only by the emulator and is not uploaded.
+
+### Verify after deploying
+
+```sh
+curl -s https://<project-id>.web.app/api/health
+curl -si https://<project-id>.web.app/api/schedule | head -20
+```
+
+Expect `"ok": true` from health, and `200` with `x-data-source: espn` (or `nflverse`) and an `x-fetched-at` header from schedule. Then in a browser: open `/`, open `/schedule` directly (single-page fallback), check DevTools → Application (manifest valid, service worker active), and add it to a phone home screen. `?sim=…` returns `404 fixtures disabled` on the deployed site, which is expected.
+
+### Logs
+
+- **CLI:** `npx firebase functions:log --only api`
+- **Console:** Firebase console → your project → **Build → Functions** → `api` → **Logs** (or Google Cloud console → **Logging → Logs Explorer**, resource "Cloud Run Revision", service `api`).
+
+### Rollback
+
+- **Hosting:** Firebase console → **Hosting** → release history → pick an earlier release → **Rollback**.
+- **Function:** check out the earlier code and run `npm run deploy:firebase` again.
+
+The service worker uses `registerType: 'prompt'`, so installed users see an "Update available" prompt rather than a forced reload mid-game.
+
+### Costs and free tier
+
+Blaze has a monthly no-cost allowance. Usage below it is free; only usage above it is billed.
+
+| Item | No-cost allowance | This app (one person) |
+| --- | --- | --- |
+| Hosting storage | 10 GB | about 2 MB per release |
+| Hosting data transfer | 360 MB per day | a few MB per day |
+| Function invocations | 2 million per month | about 630 per live game watched (polling every 20 s for 3.5 h) plus a few hundred a day for slow data |
+| Function compute | 400,000 GB-seconds and 200,000 CPU-seconds per month | well under 1% (256 MiB, short requests) |
+| Function outbound data | 5 GB per month | well under 1 GB (ESPN JSON, cached) |
+| Artifact Registry (function images) | 0.5 GB storage | one image of about 100 to 200 MB with the cleanup policy |
+| Cloud Build (deploy builds) | 2,500 build-minutes per month | about 1 to 2 minutes per deploy |
+
+**Expected cost for one user: $0.** Artifact Registry storage or Cloud Build can occasionally add a few cents if old images pile up (the cleanup policy prevents this). `maxInstances: 2` limits how far a traffic spike can scale.
+
+**Set a $1 budget alert** so you hear about any charge early. A budget only sends email; it does not stop the services.
+
+1. Open https://console.cloud.google.com/billing and pick the billing account linked to the Firebase project (or in the Firebase console: gear icon → **Usage and billing** → **Details & settings** → **Create budget alert**, which opens the same page).
+2. **Billing → Budgets & alerts → Create budget.**
+3. Name `whodey-tracker`, Scope: Projects = your project, all services. **Next.**
+4. Budget type **Specified amount**, Target amount **$1**. **Next.**
+5. Keep the alert thresholds (50%, 90%, 100%), tick **Email alerts to billing admins and users**. **Finish.**
+
+---
+
+## Option B: Cloudflare Workers (free fallback)
+
+The same app deploys as **one Cloudflare Worker** that serves both the built app (static assets from `dist/`) and the `/api/*` routes. Free plan, no card. Kept working as a fallback; nothing in Option A changes it.
+
+### How it fits together
 
 - `npm run build` (Vite) builds the client into `dist/`: HTML, JS, CSS, fonts, icons, `manifest.webmanifest` and the service worker.
 - `wrangler deploy` bundles `worker/index.ts` on its own (with esbuild) and uploads it together with `dist/` as static assets.
-- The `@cloudflare/vite-plugin` is **intentionally not used** (it is listed in `devDependencies` but not loaded in `vite.config.ts`). It would require a newer Node than the repo's dev setup. In development, `/api/*` is served by the small `devApi()` plugin in `vite.config.ts` instead.
+- The `@cloudflare/vite-plugin` is **intentionally not used** (not installed). It would require a newer Node than the repo's dev setup. In development, `/api/*` is served by the small `devApi()` plugin in `vite.config.ts` instead.
 
-### `wrangler.jsonc` settings
+#### `wrangler.jsonc` settings
 
 | Setting | Value | What it does |
 | --- | --- | --- |
 | `main` | `worker/index.ts` | The Worker entry point (Hono app). |
-| `assets.directory` | **not set yet: must be `"./dist"`** | Folder uploaded as static assets. See "Before your first deploy". |
+| `assets.directory` | `"./dist"` | Folder uploaded as static assets (the Vite build output). |
 | `assets.run_worker_first` | `["/api/*"]` | Requests matching `/api/*` go to the Worker code. Everything else is served straight from static assets without running the Worker, which is free and does not count toward the daily request limit. |
 | `assets.not_found_handling` | `"single-page-application"` | Any path that is not a file (for example `/schedule` or `/game/401873129`) returns `index.html` with status 200, so the client-side router can handle it. |
 | `compatibility_flags` | `["nodejs_compat"]` | Node built-ins available to the Worker. |
@@ -22,40 +174,20 @@ Who Dey Tracker deploys as **one Cloudflare Worker** that serves both the built 
 
 The app has **no secrets** and needs no API keys.
 
-## Accounts you need
+### Accounts you need
 
 | Account | Required? | Cost | Notes |
 | --- | --- | --- | --- |
-| Cloudflare | Yes | Free plan, no card | Hosts the Worker. You create it yourself. |
+| Cloudflare | Yes (Option B only) | Free plan, no card | Hosts the Worker. You create it yourself. |
 | GitHub | Only for the recommended path | Free | A **public** repository is recommended (free Actions minutes, transparent source). |
 
 Users of the app need no accounts.
 
-## Before your first deploy (one-time checklist)
+### Before your first deploy
 
-1. **Add the assets directory.** `wrangler.jsonc` currently has no `assets.directory`. Add it so the block reads:
+`wrangler.jsonc` is ready (`assets.directory` is `./dist`), and `@rolldown/binding-win32-x64-msvc` is already under `optionalDependencies`, so Linux build machines skip it. Run the checks at the top of this page. The Firebase files (`firebase.json`, `.firebaserc`, `functions/`, `vite.functions.config.ts`) are ignored by wrangler.
 
-   ```jsonc
-   "assets": {
-     "directory": "./dist",
-     "not_found_handling": "single-page-application",
-     "run_worker_first": ["/api/*"]
-   },
-   ```
-
-   Without it, wrangler has no static files to upload and the app will not load.
-
-2. **Fix the Windows-only dependency for Linux builds.** `package.json` lists `@rolldown/binding-win32-x64-msvc` under `dependencies`. That package is marked `os: win32, cpu: x64`. On a Linux build machine (Cloudflare Workers Builds, GitHub Actions) npm is expected to refuse to install a non-optional dependency for another platform (`EBADPLATFORM`). Move it to `optionalDependencies` or remove it (Vite installs the right rolldown binding for each platform by itself), then run `npm install` to refresh `package-lock.json`. This does not affect local Windows deploys.
-
-3. **Run the checks locally:**
-
-   ```sh
-   npm test
-   npm run check
-   npm run build
-   ```
-
-## Path A (recommended): Cloudflare Workers Builds from GitHub
+### Path B1 (recommended for Cloudflare): Workers Builds from GitHub
 
 Cloudflare builds and deploys from your GitHub repository on every push to the main branch. You never run wrangler locally, so the local Node version does not matter. Free plan: 3,000 build minutes per month; a build here takes about 2 minutes.
 
@@ -71,11 +203,11 @@ Cloudflare builds and deploys from your GitHub repository on every push to the m
 
 The app is then live at `https://whodey-tracker.<your-subdomain>.workers.dev`.
 
-## Path B: deploy from your computer with wrangler
+### Path B2: deploy from your computer with wrangler
 
 Use this if you do not want GitHub involved.
 
-### 1. Upgrade Node to 22.19 or newer
+#### 1. Upgrade Node to 22.19 or newer
 
 The repo is developed on Node 22.11, which is fine for `npm run dev`, `npm run build` and `npm test`. But `wrangler deploy` refuses to run on 22.11 (wrangler 4.176 requires `>=22.19.0`).
 
@@ -92,7 +224,7 @@ The repo is developed on Node 22.11, which is fine for `npm run dev`, `npm run b
 
 After upgrading, run `npm install`, `npm test` and `npm run build` once to confirm nothing changed.
 
-### 2. Log in and deploy
+#### 2. Log in and deploy
 
 ```sh
 npx wrangler login     # opens a browser; you approve access to your Cloudflare account
@@ -101,13 +233,13 @@ npm run deploy         # vite build && wrangler deploy
 
 Wrangler prints the `*.workers.dev` URL when it finishes.
 
-## Custom domain (optional, not free)
+### Custom domain (optional, not free)
 
 Not required. A domain costs roughly $10 per year. If you have one on Cloudflare DNS: **Workers & Pages → whodey-tracker → Settings → Domains & Routes → Add → Custom domain**.
 
 A custom domain has one technical benefit: the Workers Cache API (`caches.default`) works there but does nothing on `*.workers.dev`. `worker/cache.ts` already mirrors cache entries to it when available, so on a custom domain a cold Worker instance in the same data centre can reuse another instance's cached response.
 
-## Verify after deploying
+### Verify after deploying
 
 Replace the host with your URL.
 
@@ -131,7 +263,7 @@ Then in a browser:
 4. In Chrome DevTools → Application, check that the manifest is valid and the service worker is active.
 5. On a phone, add the app to the home screen and open it in airplane mode; the last schedule should still show.
 
-## Rollback
+### Rollback
 
 - **Dashboard:** Workers & Pages → whodey-tracker → **Deployments** → pick an earlier version → **Rollback**.
 - **CLI** (Node 22.19+):
@@ -144,7 +276,7 @@ Then in a browser:
 
 Rollback changes the Worker code and the static assets together. The service worker uses `registerType: 'prompt'`, so installed users see an "Update available" prompt rather than a forced reload mid-game.
 
-## Costs and free-tier limits
+### Costs and free-tier limits
 
 | Item | Monthly cost | Free ceiling | When it would be hit |
 | --- | --- | --- | --- |

@@ -3,7 +3,9 @@
 The Worker (`worker/index.ts`, Hono) is the only thing that talks to upstream sources. It maps everything into the domain types in `src/lib/types.ts`, validates them with the zod schemas in `src/lib/schemas.ts`, and serves them under `/api/*`. The UI never sees an ESPN, nflverse or RSS field name.
 
 - **In dev:** `npm run dev`. The `devApi()` plugin in `vite.config.ts` loads `worker/index.ts` through Vite's SSR loader and answers `/api/*` in-process. Wrangler is not needed.
-- **At deploy:** wrangler bundles `worker/index.ts` on its own, separate from the Vite client build. The client never imports `worker/`, and the Worker imports only pure modules from `src/lib/`.
+- **At deploy (Firebase, current):** `npm run build:functions` bundles `functions/src/index.ts`, which imports the same `worker/index.ts` Hono app, into `functions/lib/index.js` (Vite SSR build, `vite.functions.config.ts`). It runs as one Cloud Function (2nd gen, Node 22) named `api`; Firebase Hosting rewrites `/api/**` to it and forwards the original path, so the routes are the same `/api/...` paths. Env comes from `process.env` (`UPSTREAM_USER_AGENT`, `ALLOW_FIXTURES`).
+- **At deploy (Cloudflare, fallback):** wrangler bundles `worker/index.ts` on its own, separate from the Vite client build.
+- In every case the client never imports `worker/`, and `worker/` imports only pure modules from `src/lib/`. `worker/` must stay runnable on both Workers and Node: no unguarded `caches`, `ExecutionContext`, `executionCtx` or `waitUntil`.
 
 ## Routes
 
@@ -31,7 +33,8 @@ Successful responses carry these headers:
   - 10 s timeout.
   - Up to 2 retries with exponential backoff on 429/5xx.
   - Per-host circuit breaker: after 3 consecutive 403s, that host is not called for 15 min.
-- **Cache** (`worker/cache.ts`): isolate-memory map with expiry, coalescing of concurrent identical requests, and stale fallback. It is also mirrored to `caches.default` when running on Workers.
+- **Cache** (`worker/cache.ts`): isolate-memory map with expiry, coalescing of concurrent identical requests, and stale fallback. It is also mirrored to `caches.default` when running on Workers. On Cloud Functions the map lives per function instance (up to 2 instances, 80 concurrent requests each) and is lost on a cold start; the Firebase Hosting CDN sits in front instead (see HTTP caching below).
+- **HTTP caching** (`ok()` in `worker/index.ts`): successful responses carry `Cache-Control: public, max-age=<route TTL>` (stale fallbacks `max-age=30`), so browsers and the Firebase Hosting CDN can reuse them. An in-progress game (`/api/live/:id` with `state: "in"`) gets `public, max-age=0, s-maxage=10`: browsers always revalidate, the CDN serves one copy for at most 10 s. Replay, `?sim=` fixtures, `/api/health` and errors are `no-store`.
 
 ## Schedule fallback (nflverse)
 `worker/adapters/nflverse.ts` parses `games.csv` and keeps that season's CIN rows. It maps `game_type` REG/WC/DIV/CON/SB to reg/post (post weeks 1–4).
@@ -48,7 +51,7 @@ What the fallback cannot provide:
 The Week 18 placeholder kickoff counts as `timeValid: false` while the game is more than 6 days away. The bye week is the missing regular-season week.
 
 ## Fixtures and `?sim=`
-Any route accepts `?sim=<name>`, **but only when fixtures are allowed**: the request host is `localhost`, `127.0.0.1`, `[::1]` or `*.local`, or the Worker env var `ALLOW_FIXTURES` is exactly `"true"`. Otherwise the Worker answers `404 { error: "fixtures disabled" }`. `ALLOW_FIXTURES` is deliberately **not** set in `wrangler.jsonc`; a preview deployment may set it (for example `wrangler deploy --var ALLOW_FIXTURES:true` on a preview environment). The dev middleware in `vite.config.ts` always passes `ALLOW_FIXTURES: "true"`.
+Any route accepts `?sim=<name>`, **but only when fixtures are allowed**: the request host is `localhost`, `127.0.0.1`, `[::1]` or `*.local`, or the env var `ALLOW_FIXTURES` is exactly `"true"` (Worker var, or Cloud Function env such as `functions/.env`). Otherwise the Worker answers `404 { error: "fixtures disabled" }`. `ALLOW_FIXTURES` is deliberately **not** set in `wrangler.jsonc`; a preview deployment may set it (for example `wrangler deploy --var ALLOW_FIXTURES:true` on a preview environment). The dev middleware in `vite.config.ts` always passes `ALLOW_FIXTURES: "true"`.
 
 In the UI, fixture mode shows a persistent "TEST DATA: fixture <name>. Not real game data." banner and a "Test data" chip in the live scoreboard, and fixture-mode queries are never persisted to the IndexedDB cache.
 

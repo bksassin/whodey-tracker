@@ -37,7 +37,7 @@ npm run dev
 
 Open http://localhost:5173.
 
-`npm run dev` runs Vite and also answers `/api/*` in the same process: the `devApi()` plugin in `vite.config.ts` loads `worker/index.ts` (the real Worker code) through Vite. You do not need wrangler or a Cloudflare account to develop.
+`npm run dev` runs Vite and also answers `/api/*` in the same process: the `devApi()` plugin in `vite.config.ts` loads `worker/index.ts` (the real API code) through Vite. You do not need wrangler, Firebase or any account to develop. To try the production layout locally (Hosting + Cloud Function), run `npm run emulate` and open http://localhost:5000.
 
 ### Test fixtures (`?sim=`)
 
@@ -68,7 +68,12 @@ Fixture dates are shifted so the fixture's day is always "today". Add `&simShift
 | `npm run check` | TypeScript type check (`tsc --noEmit`). |
 | `npm test` | Unit tests once (Vitest). |
 | `npm run test:watch` | Unit tests in watch mode. |
-| `npm run deploy` | `vite build && wrangler deploy`. Needs Node 22.19 or newer and a Cloudflare login. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). |
+| `npm run build:functions` | Bundles the Firebase Cloud Function (`functions/src/index.ts` plus `worker/`) into `functions/lib/index.js` with `vite.functions.config.ts`. |
+| `npm run check:functions` | Type check of the Cloud Function entry (`functions/tsconfig.json`). Needs `npm run functions:install` once. |
+| `npm run functions:install` | Installs the Cloud Function runtime dependencies in `functions/`. |
+| `npm run emulate` | Builds everything and starts the Firebase Hosting + Functions emulators (http://localhost:5000). No Java or Firebase login needed. |
+| `npm run deploy:firebase` | Builds everything and runs `firebase deploy --only hosting,functions` (current deploy target). Needs `firebase login`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). |
+| `npm run deploy` | `vite build && wrangler deploy` (Cloudflare fallback). Needs Node 22.19 or newer and a Cloudflare login. |
 | `npm run snapshot` | Points to `scripts/snapshot.mjs`, which does not exist. This was part of an earlier plan and is not used. |
 | `node scripts/make-fixtures.mjs` | Regenerates `fixtures/` from the captured samples in `docs/research/samples/`. |
 
@@ -86,18 +91,22 @@ whodey-tracker/
 │  │                     where-to-watch rules, time zones, .ics, ZIP lookup
 │  ├─ data/              Hand-curated JSON tables (markets, affiliates, streaming, radio, key dates)
 │  └─ store/             Zustand settings store (persisted to localStorage)
-├─ worker/               Cloudflare Worker (Hono): /api/* routes
+├─ worker/               The API (Hono): /api/* routes. Runs as a Cloudflare Worker or a Firebase Cloud Function
 │  ├─ upstream/          Fetch clients (ESPN, nflverse, Bengals.com RSS) with retry and circuit breaker
 │  ├─ adapters/          Map upstream shapes to the app's domain types
 │  ├─ services.ts        Route data producers: fetch, adapt, validate, cache
 │  ├─ cache.ts           In-memory cache with stale fallback
 │  └─ fixtures.ts        ?sim= support
+├─ functions/            Firebase Cloud Function wrapper (src/index.ts imports worker/; lib/ is build output)
 ├─ fixtures/             TEST DATA served only for ?sim=<name>
 ├─ scripts/              make-fixtures.mjs
 ├─ public/icons/         Original app icons (no team marks)
 ├─ docs/                 Research report, data layer, deployment, data sources, limitations, maintenance
 ├─ vite.config.ts        Vite, PWA (Workbox) config, dev API plugin
-└─ wrangler.jsonc        Worker config: entry point, static assets, env vars
+├─ vite.functions.config.ts  Vite SSR build of the Cloud Function
+├─ firebase.json         Firebase Hosting (dist/, /api/** rewrite, cache headers) and Functions config
+├─ .firebaserc           Firebase project id
+└─ wrangler.jsonc        Cloudflare Worker config (fallback deploy target)
 ```
 
 ## Architecture
@@ -113,10 +122,10 @@ whodey-tracker/
                  └───────────────┬───────────────────┬────────┘
                                  │ same origin       │ ZIP only (Settings)
                                  ▼                   ▼
-        ┌──────────────── Cloudflare Worker ───┐   api.zippopotam.us
-        │ Static assets (dist/) ── free, no    │
-        │   Worker invocation                  │
-        │ /api/* ── Hono (run_worker_first)    │
+        ┌── Firebase Hosting + Cloud Function ─┐   api.zippopotam.us
+        │ Static assets (dist/) ── Hosting CDN │
+        │   (no function call)                 │
+        │ /api/** rewrite ── Hono on Node 22   │
         │   in-memory cache, TTL per route,    │
         │   request coalescing, stale fallback │
         │   zod validation of every response   │
@@ -141,7 +150,9 @@ For UI states that cannot be produced live, use the `?sim=` fixtures above. Ther
 
 ## Deployment
 
-The app deploys for free to Cloudflare Workers (one Worker serves the static app and `/api/*`). Two paths are documented: Cloudflare Workers Builds from GitHub (recommended) and local `wrangler deploy` (needs Node 22.19+). Read [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) first: `wrangler.jsonc` needs one line added before the first deploy.
+Current target: **Firebase Hosting + one Cloud Function (2nd gen)**. Hosting serves `dist/`; `/api/**` is rewritten to the `api` function, which runs the same Hono code as `worker/`. After `firebase login`, `npm run deploy:firebase` builds and deploys both. It needs the Blaze plan, but one person's use stays inside the free tier (expect $0; set a $1 budget alert).
+
+Fallback: the same app still deploys to **Cloudflare Workers** for free (`npm run deploy`, Node 22.19+). Both paths are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Data sources, attribution and legal posture
 

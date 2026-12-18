@@ -1,7 +1,8 @@
 // Isolate-memory cache with TTL, in-flight coalescing and stale fallback.
 // Optionally mirrors entries into the Workers Cache API (`caches.default`) when it exists,
-// so a cold isolate in the same colo can still answer quickly. Under Node (vite dev) only
-// the in-memory map is used.
+// so a cold isolate in the same colo can still answer quickly. Under Node (vite dev, Firebase
+// Cloud Functions) `caches` is undefined and only the in-memory map is used (per instance,
+// lost on cold start).
 
 export interface CacheResult<T> {
   value: T

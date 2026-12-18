@@ -1,6 +1,8 @@
 // Who Dey Tracker API Worker (Hono). Serves /api/* from ESPN (unofficial) with nflverse and
-// Bengals.com RSS; static assets are served by Workers Assets (wrangler.jsonc).
-// Also loaded in dev by the Vite `devApi()` middleware (vite.config.ts) — keep it Node-safe.
+// Bengals.com RSS. Runs in three places, so keep it free of Workers-only APIs (or guard them):
+//   - Cloudflare Worker (wrangler.jsonc; static assets via Workers Assets)
+//   - Firebase Cloud Function on Node 22 (functions/src/index.ts, behind Hosting `/api/**` rewrite)
+//   - Vite dev server, via the `devApi()` middleware (vite.config.ts)
 import { Hono, type Context } from 'hono'
 import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
@@ -12,6 +14,9 @@ import { liveGameSchema } from '../src/lib/schemas'
 import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
 
 export const VERSION = '0.1.0'
+
+/** In-progress game: browsers never reuse it, shared caches (Firebase CDN) for at most 10 s. */
+export const LIVE_IN_PROGRESS_CACHE = 'public, max-age=0, s-maxage=10'
 
 type Env = UpstreamEnv & {
   /** "true" enables ?sim= fixtures on a deployed Worker (preview only; never set in wrangler.jsonc). */
@@ -36,9 +41,14 @@ function errorResponse(err: unknown): Response {
   return json({ error: 'internal error', status: 500 }, 500, { 'cache-control': 'no-store' })
 }
 
-function ok<T>(r: CacheResult<Sourced<T>>, ttl: number): Response {
+/**
+ * Success response. `public` + `max-age` lets browsers and shared caches (Firebase Hosting CDN,
+ * which only caches function responses marked public) reuse it for the TTL. `cacheControl`
+ * overrides that, e.g. for an in-progress game: browsers always revalidate, the CDN holds 10 s.
+ */
+function ok<T>(r: CacheResult<Sourced<T>>, ttl: number, cacheControl?: string): Response {
   const headers: Record<string, string> = {
-    'cache-control': `public, max-age=${r.stale ? 30 : ttl}`,
+    'cache-control': r.stale ? 'public, max-age=30' : (cacheControl ?? `public, max-age=${ttl}`),
     'x-data-source': r.value.source,
     'x-fetched-at': new Date(r.fetchedAt).toISOString(),
   }
@@ -115,7 +125,10 @@ app.get('/api/live/:eventId', async (c) => {
       })
     }, errorResponse)
   }
-  return getLive(c.env ?? {}, id).then((r) => ok(r, TTL.live(r.value.data)), errorResponse)
+  return getLive(c.env ?? {}, id).then(
+    (r) => ok(r, TTL.live(r.value.data), r.value.data.state === 'in' ? LIVE_IN_PROGRESS_CACHE : undefined),
+    errorResponse,
+  )
 })
 
 app.get('/api/news', async (c) => sim(c, 'news') ?? getNews(c.env ?? {}).then((r) => ok(r, TTL.news), errorResponse))
