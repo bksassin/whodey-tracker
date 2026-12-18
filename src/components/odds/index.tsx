@@ -1,6 +1,7 @@
 // Betting lines shown as INFORMATION ONLY (ESPN core odds, DraftKings). No sportsbook links,
 // no calls to action. Everything here renders nothing when Settings > "Show betting lines" is off.
 import type { ReactNode } from 'react'
+import { ArrowDown, ArrowUp, Minus } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { useGameOdds, useSeason } from '@/hooks/queries'
@@ -18,7 +19,7 @@ import {
   signedLine,
   spreadText,
 } from '@/lib/odds'
-import type { AtsResult, Game, GameOdds, OddsResponse } from '@/lib/types'
+import type { AtsResult, Game, GameOdds, OddsResponse, TotalResult } from '@/lib/types'
 import { BENGALS } from '@/lib/teams'
 import { useSettings } from '@/store/settings'
 
@@ -32,6 +33,26 @@ function AtsBadge({ ats }: { ats: AtsResult }) {
   )
 }
 
+/**
+ * Over/under result as a neutral chip: an arrow for the direction and the points actually
+ * scored, e.g. "▲ Over 53". Neither outcome is good or bad for the Bengals, so no win/loss colours.
+ */
+function TotalBadge({ total, points, line }: { total: TotalResult; points: number | null; line: number | null }) {
+  const Icon = total === 'over' ? ArrowUp : total === 'under' ? ArrowDown : Minus
+  const tone = total === 'over' ? 'text-stripe' : total === 'under' ? 'text-ink-1' : 'text-tie'
+  const label = `${TOTAL_WORD[total]}${points != null ? ` ${points}` : ''}`
+  const title = line != null && points != null ? `${points} points scored against a total of ${line}: ${TOTAL_WORD[total]}` : `Total: ${TOTAL_WORD[total]}`
+  return (
+    <span
+      className="inline-flex h-5 items-center gap-0.5 rounded-full border border-line bg-bg-2 px-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-0 tabular"
+      title={title}
+    >
+      <Icon aria-hidden="true" className={cn('size-3', tone)} strokeWidth={2.5} />
+      {label}
+    </span>
+  )
+}
+
 /** Index a season response by game id (empty when the setting is off or nothing loaded). */
 export function useOddsIndex(data: OddsResponse | undefined): Map<string, GameOdds> {
   const show = useSettings((s) => s.showOdds)
@@ -40,7 +61,7 @@ export function useOddsIndex(data: OddsResponse | undefined): Map<string, GameOd
 }
 
 /** Compact schedule-row line: "Line CIN -3.5 · O/U 55.5" or "Close KC -1.5 · O/U 49.5 [Covered] Over". */
-export function OddsInline({ odds, className }: { odds: GameOdds | undefined; className?: string }) {
+export function OddsInline({ odds, points = null, className }: { odds: GameOdds | undefined; points?: number | null; className?: string }) {
   if (!odds) return null
   const head = headlineLine(odds)
   const text = lineSummary(head?.line)
@@ -54,7 +75,7 @@ export function OddsInline({ odds, className }: { odds: GameOdds | undefined; cl
       {ats || total ? (
         <p className="mt-1 flex items-center gap-x-2">
           {ats ? <AtsBadge ats={ats} /> : null}
-          {total ? <span className="text-ink-2">{TOTAL_WORD[total]}</span> : null}
+          {total ? <TotalBadge total={total} points={points} line={head.line.total} /> : null}
         </p>
       ) : null}
     </div>
@@ -160,7 +181,7 @@ export function OddsCard({ game }: { game: Game }) {
             <span>
               {sum} points vs {settle.total}
             </span>
-            <span className="font-semibold text-ink-0">{TOTAL_WORD[total]}</span>
+            <TotalBadge total={total} points={sum} line={settle.total} />
           </Row>
         ) : null}
       </dl>

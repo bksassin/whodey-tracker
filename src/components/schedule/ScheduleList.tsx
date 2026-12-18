@@ -79,7 +79,7 @@ function MobileGameRow({
             <GameStatus game={g} now={now} />
             <NetworkChips broadcasts={g.broadcasts} />
           </div>
-          <OddsInline odds={odds} className="mt-1.5" />
+          <OddsInline odds={odds} points={g.homeScore != null && g.awayScore != null ? g.homeScore + g.awayScore : null} className="mt-1.5" />
           {g.venue ? <p className="mt-1 truncate text-xs text-ink-2">{g.venue.name}</p> : null}
         </div>
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" />

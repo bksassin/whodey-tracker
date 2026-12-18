@@ -106,7 +106,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, od
                       </span>
                     ) : null}
                     <GameStatus game={g} now={now} />
-                    <OddsInline odds={odds?.get(g.id)} />
+                    <OddsInline odds={odds?.get(g.id)} points={g.homeScore != null && g.awayScore != null ? g.homeScore + g.awayScore : null} />
                   </div>
                 </td>
                 <td className="px-2.5 py-2">
