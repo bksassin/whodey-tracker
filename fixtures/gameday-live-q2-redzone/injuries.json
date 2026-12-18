@@ -1,0 +1,34 @@
+[
+ {
+  "name": "Samaje Perine",
+  "position": "RB",
+  "status": "Questionable",
+  "statusCode": "Q",
+  "detail": "Hip",
+  "date": "2026-12-17T21:18:00.000Z"
+ },
+ {
+  "name": "Joe Burrow",
+  "position": "QB",
+  "status": "Questionable",
+  "statusCode": "Q",
+  "detail": "Ribs",
+  "date": "2026-12-17T21:13:00.000Z"
+ },
+ {
+  "name": "Oren Burks",
+  "position": "LB",
+  "status": "Injured Reserve",
+  "statusCode": "IR",
+  "detail": "Groin",
+  "date": "2026-12-17T00:17:00.000Z"
+ },
+ {
+  "name": "B.J. Hill",
+  "position": "DT",
+  "status": "Questionable",
+  "statusCode": "Q",
+  "detail": "Illness",
+  "date": "2026-12-16T20:54:00.000Z"
+ }
+]

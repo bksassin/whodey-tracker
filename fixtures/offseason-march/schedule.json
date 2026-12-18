@@ -1,0 +1,889 @@
+{
+ "season": 2025,
+ "byeWeek": 10,
+ "record": {
+  "wins": 9,
+  "losses": 4,
+  "ties": 0,
+  "summary": "9-4",
+  "streak": null,
+  "playoffSeed": null,
+  "divisionRecord": null,
+  "standingSummary": null
+ },
+ "games": [
+  {
+   "id": "401772829",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 1,
+   "weekLabel": "Week 1",
+   "date": "2025-09-07T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 16,
+   "awayScore": 17,
+   "venue": {
+    "name": "Huntington Bank Field",
+    "city": "Cleveland",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772725",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 2,
+   "weekLabel": "Week 2",
+   "date": "2025-09-14T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "homeScore": 31,
+   "awayScore": 27,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772731",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 3,
+   "weekLabel": "Week 3",
+   "date": "2025-09-21T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "location": "Minnesota",
+    "displayName": "Minnesota Vikings"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 48,
+   "awayScore": 10,
+   "venue": {
+    "name": "U.S. Bank Stadium",
+    "city": "Minneapolis",
+    "state": "MN",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "location": "Minnesota",
+    "displayName": "Minnesota Vikings"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772716",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 4,
+   "weekLabel": "Week 4",
+   "date": "2025-09-30T00:15:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Broncos",
+    "location": "Denver",
+    "displayName": "Denver Broncos"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 28,
+   "awayScore": 3,
+   "venue": {
+    "name": "Empower Field at Mile High",
+    "city": "Denver",
+    "state": "CO",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "ABC",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Broncos",
+    "location": "Denver",
+    "displayName": "Denver Broncos"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772854",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 5,
+   "weekLabel": "Week 5",
+   "date": "2025-10-05T20:25:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "homeScore": 24,
+   "awayScore": 37,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772752",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 6,
+   "weekLabel": "Week 6",
+   "date": "2025-10-12T20:25:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "location": "Green Bay",
+    "displayName": "Green Bay Packers"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 27,
+   "awayScore": 18,
+   "venue": {
+    "name": "Lambeau Field",
+    "city": "Green Bay",
+    "state": "WI",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "location": "Green Bay",
+    "displayName": "Green Bay Packers"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772941",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 7,
+   "weekLabel": "Week 7",
+   "date": "2025-10-17T00:15:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "homeScore": 33,
+   "awayScore": 31,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Prime Video",
+     "kind": "streaming"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772758",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 8,
+   "weekLabel": "Week 8",
+   "date": "2025-10-26T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "20",
+    "abbr": "NYJ",
+    "name": "Jets",
+    "location": "New York",
+    "displayName": "New York Jets"
+   },
+   "homeScore": 38,
+   "awayScore": 39,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "20",
+    "abbr": "NYJ",
+    "name": "Jets",
+    "location": "New York",
+    "displayName": "New York Jets"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772765",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 9,
+   "weekLabel": "Week 9",
+   "date": "2025-11-02T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "homeScore": 42,
+   "awayScore": 47,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772774",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 11,
+   "weekLabel": "Week 11",
+   "date": "2025-11-16T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 34,
+   "awayScore": 12,
+   "venue": {
+    "name": "Acrisure Stadium",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772781",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 12,
+   "weekLabel": "Week 12",
+   "date": "2025-11-23T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "17",
+    "abbr": "NE",
+    "name": "Patriots",
+    "location": "New England",
+    "displayName": "New England Patriots"
+   },
+   "homeScore": 20,
+   "awayScore": 26,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "17",
+    "abbr": "NE",
+    "name": "Patriots",
+    "location": "New England",
+    "displayName": "New England Patriots"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772930",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 13,
+   "weekLabel": "Week 13",
+   "date": "2025-11-28T01:20:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 14,
+   "awayScore": 32,
+   "venue": {
+    "name": "M&T Bank Stadium",
+    "city": "Baltimore",
+    "state": "MD",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "NBC",
+     "kind": "tv"
+    },
+    {
+     "network": "Peacock",
+     "kind": "streaming"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772902",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 14,
+   "weekLabel": "Week 14",
+   "date": "2025-12-07T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "location": "Buffalo",
+    "displayName": "Buffalo Bills"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 39,
+   "awayScore": 34,
+   "venue": {
+    "name": "Highmark Stadium (Old)",
+    "city": "Orchard Park",
+    "state": "NY",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "location": "Buffalo",
+    "displayName": "Buffalo Bills"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772796",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 15,
+   "weekLabel": "Week 15",
+   "date": "2025-12-14T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "homeScore": 0,
+   "awayScore": 24,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401772934",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 16,
+   "weekLabel": "Week 16",
+   "date": "2025-12-21T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 21,
+   "awayScore": 45,
+   "venue": {
+    "name": "Hard Rock Stadium",
+    "city": "Miami Gardens",
+    "state": "FL",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772954",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 17,
+   "weekLabel": "Week 17",
+   "date": "2025-12-28T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "22",
+    "abbr": "ARI",
+    "name": "Cardinals",
+    "location": "Arizona",
+    "displayName": "Arizona Cardinals"
+   },
+   "homeScore": 37,
+   "awayScore": 14,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "22",
+    "abbr": "ARI",
+    "name": "Cardinals",
+    "location": "Arizona",
+    "displayName": "Arizona Cardinals"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401772964",
+   "season": 2025,
+   "seasonType": "reg",
+   "week": 18,
+   "weekLabel": "Week 18",
+   "date": "2026-01-04T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "homeScore": 18,
+   "awayScore": 20,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "result": "L",
+   "overtime": false
+  }
+ ],
+ "source": "fixture",
+ "fetchedAt": "2026-03-15T14:00:00.000Z"
+}

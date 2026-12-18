@@ -1,9 +1,59 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { QueryClient } from '@tanstack/react-query'
+import { PersistQueryClientProvider, type PersistedClient, type Persister } from '@tanstack/react-query-persist-client'
+import { RouterProvider } from '@tanstack/react-router'
+import { del, get, set } from 'idb-keyval'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/big-shoulders-display'
 import './app.css'
+import { router } from './router'
+import { simFixture } from './lib/api'
+import { UpdatePrompt } from './components/layout/UpdatePrompt'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      staleTime: 60_000,
+      refetchOnWindowFocus: true,
+      gcTime: 7 * 24 * 60 * 60 * 1000, // keep long enough for the persisted cache to be useful
+    },
+  },
+})
+
+/** Minimal IndexedDB persister (idb-keyval). Avoids an extra dependency. */
+function idbPersister(key = 'cg.query-cache.v1'): Persister {
+  return {
+    persistClient: async (client: PersistedClient) => {
+      await set(key, client)
+    },
+    restoreClient: async () => (await get<PersistedClient>(key)) ?? undefined,
+    removeClient: async () => {
+      await del(key)
+    },
+  }
+}
+
+// Fixture (?sim=) data must never be shown as real data later: a different buster
+// invalidates the persisted cache whenever the mode changes.
+const sim = simFixture()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <h1 className="font-display text-4xl text-stripe">Cincy Gameday</h1>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister: idbPersister(),
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        buster: sim ? `sim:${sim}` : 'live:v1',
+        dehydrateOptions: {
+          shouldDehydrateQuery: (q) => q.state.status === 'success' && q.queryKey[0] !== 'live',
+        },
+      }}
+    >
+      <RouterProvider router={router} />
+      <UpdatePrompt />
+    </PersistQueryClientProvider>
   </StrictMode>,
 )

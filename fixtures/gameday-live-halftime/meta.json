@@ -1,0 +1,7 @@
+{
+  "name": "gameday-live-halftime",
+  "description": "KC @ CIN (Dec 13) at halftime (real first-half plays; KC 6, CIN 13). Status simulated; box score is full-game.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-13T19:45:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

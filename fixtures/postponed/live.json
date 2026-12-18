@@ -1,0 +1,201 @@
+{
+ "gameId": "401873129",
+ "state": "pre",
+ "status": "postponed",
+ "statusDetail": "Postponed",
+ "period": 0,
+ "clock": "15:00",
+ "home": {
+  "id": "29",
+  "abbr": "CAR",
+  "name": "Panthers",
+  "location": "Carolina",
+  "displayName": "Carolina Panthers"
+ },
+ "away": {
+  "id": "4",
+  "abbr": "CIN",
+  "name": "Bengals",
+  "location": "Cincinnati",
+  "displayName": "Cincinnati Bengals"
+ },
+ "homeScore": 0,
+ "awayScore": 0,
+ "homeLinescores": [],
+ "awayLinescores": [],
+ "homeRecord": "7-6",
+ "awayRecord": "9-4",
+ "situation": null,
+ "scoringPlays": [],
+ "drives": [],
+ "teamStats": [
+  {
+   "name": "totalPointsPerGame",
+   "label": "Points Per Game",
+   "home": "27.8",
+   "away": "27.5"
+  },
+  {
+   "name": "yardsPerGame",
+   "label": "Total Yards",
+   "home": "390.7",
+   "away": "376.4"
+  },
+  {
+   "name": "passingYardsPerGame",
+   "label": "Yards Passing",
+   "home": "274.5",
+   "away": "290.9"
+  },
+  {
+   "name": "rushingYardsPerGame",
+   "label": "Yards Rushing",
+   "home": "116.2",
+   "away": "85.5"
+  },
+  {
+   "name": "totalPointsPerGameAllowed",
+   "label": "Points Allowed Per Game",
+   "home": "27.2",
+   "away": "20.8"
+  },
+  {
+   "name": "yardsPerGameAllowed",
+   "label": "Yards Allowed",
+   "home": "376.2",
+   "away": "363.1"
+  },
+  {
+   "name": "passingYardsPerGameAllowed",
+   "label": "Pass Yards Allowed",
+   "home": "251.5",
+   "away": "239.5"
+  },
+  {
+   "name": "rushingYardsPerGameAllowed",
+   "label": "Rush Yards Allowed",
+   "home": "124.8",
+   "away": "123.6"
+  }
+ ],
+ "playerStats": [],
+ "leaders": [
+  {
+   "category": "passingYards",
+   "label": "Passing Yards",
+   "teamId": "29",
+   "name": "Bryce Young",
+   "shortName": "B. Young",
+   "position": "QB",
+   "jersey": "9",
+   "value": "293/465, 3,522 YDS, 26 TD, 7 INT"
+  },
+  {
+   "category": "rushingYards",
+   "label": "Rushing Yards",
+   "teamId": "29",
+   "name": "Chuba Hubbard",
+   "shortName": "C. Hubbard",
+   "position": "RB",
+   "jersey": "30",
+   "value": "255 CAR, 1,254 YDS, 15 TD"
+  },
+  {
+   "category": "receivingYards",
+   "label": "Receiving Yards",
+   "teamId": "29",
+   "name": "Tetairoa McMillan",
+   "shortName": "T. McMillan",
+   "position": "WR",
+   "jersey": "4",
+   "value": "71 REC, 973 YDS, 6 TD"
+  },
+  {
+   "category": "sacks",
+   "label": "Sacks",
+   "teamId": "29",
+   "name": "Princely Umanmielen",
+   "shortName": "P. Umanmielen",
+   "position": "LB",
+   "jersey": "3",
+   "value": "6.5"
+  },
+  {
+   "category": "totalTackles",
+   "label": "Tackles",
+   "teamId": "29",
+   "name": "Devin Lloyd",
+   "shortName": "D. Lloyd",
+   "position": "LB",
+   "jersey": "55",
+   "value": "84"
+  },
+  {
+   "category": "passingYards",
+   "label": "Passing Yards",
+   "teamId": "4",
+   "name": "Joe Burrow",
+   "shortName": "J. Burrow",
+   "position": "QB",
+   "jersey": "9",
+   "value": "337/476, 3,759 YDS, 30 TD, 7 INT"
+  },
+  {
+   "category": "rushingYards",
+   "label": "Rushing Yards",
+   "teamId": "4",
+   "name": "Chase Brown",
+   "shortName": "C. Brown",
+   "position": "RB",
+   "jersey": "30",
+   "value": "152 CAR, 580 YDS, 2 TD"
+  },
+  {
+   "category": "receivingYards",
+   "label": "Receiving Yards",
+   "teamId": "4",
+   "name": "Ja'Marr Chase",
+   "shortName": "J. Chase",
+   "position": "WR",
+   "jersey": "1",
+   "value": "89 REC, 1,176 YDS, 7 TD"
+  },
+  {
+   "category": "sacks",
+   "label": "Sacks",
+   "teamId": "4",
+   "name": "Boye Mafe",
+   "shortName": "B. Mafe",
+   "position": "DE",
+   "jersey": "53",
+   "value": "13.5"
+  },
+  {
+   "category": "totalTackles",
+   "label": "Tackles",
+   "teamId": "4",
+   "name": "Barrett Carter",
+   "shortName": "B. Carter",
+   "position": "LB",
+   "jersey": "49",
+   "value": "102"
+  }
+ ],
+ "winProbabilityHome": null,
+ "venue": {
+  "name": "Bank of America Stadium",
+  "city": "Charlotte",
+  "state": "NC",
+  "country": "USA"
+ },
+ "broadcasts": [
+  {
+   "network": "Fox",
+   "kind": "tv"
+  }
+ ],
+ "attendance": null,
+ "overtime": false,
+ "lastUpdatedUpstream": null,
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

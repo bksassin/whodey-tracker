@@ -1,0 +1,54 @@
+{
+  "season": 2026,
+  "source": "docs/research/broadcast-and-local-markets.md section 6 (FCC LMS facility.dat cross-checked with Wikipedia, Dec 2026). Entries with verify:true are subchannel/low-power or disputed rows.",
+  "markets": {
+    "cincinnati": {
+      "CBS": { "callSign": "WKRC-TV", "channel": "12" },
+      "FOX": { "callSign": "WXIX-TV", "channel": "19" },
+      "NBC": { "callSign": "WLWT", "channel": "5" },
+      "ABC": { "callSign": "WCPO-TV", "channel": "9" }
+    },
+    "dayton": {
+      "CBS": { "callSign": "WHIO-TV", "channel": "7" },
+      "FOX": { "callSign": "WKEF", "channel": "22.2", "verify": true },
+      "NBC": { "callSign": "WDTN", "channel": "2" },
+      "ABC": { "callSign": "WKEF", "channel": "22.1" }
+    },
+    "columbus": {
+      "CBS": { "callSign": "WBNS-TV", "channel": "10" },
+      "FOX": { "callSign": "WSYX", "channel": "6.3", "verify": true },
+      "NBC": { "callSign": "WCMH-TV", "channel": "4" },
+      "ABC": { "callSign": "WSYX", "channel": "6" }
+    },
+    "lexington": {
+      "CBS": { "callSign": "WKYT-TV", "channel": "27" },
+      "FOX": { "callSign": "WDKY-TV", "channel": "56" },
+      "NBC": { "callSign": "WLEX-TV", "channel": "18" },
+      "ABC": { "callSign": "WTVQ-DT", "channel": "36" }
+    },
+    "louisville": {
+      "CBS": { "callSign": "WLKY", "channel": "32" },
+      "FOX": { "callSign": "WDRB", "channel": "41" },
+      "NBC": { "callSign": "WAVE", "channel": "3" },
+      "ABC": { "callSign": "WHAS-TV", "channel": "11" }
+    },
+    "charleston-huntington": {
+      "CBS": { "callSign": "WOWK-TV", "channel": "13" },
+      "FOX": { "callSign": "WCHS-TV", "channel": "8.2", "verify": true },
+      "NBC": { "callSign": "WSAZ-TV", "channel": "3" },
+      "ABC": { "callSign": "WCHS-TV", "channel": "8" }
+    },
+    "indianapolis": {
+      "CBS": { "callSign": "WTTV", "channel": "4" },
+      "FOX": { "callSign": "WXIN", "channel": "59" },
+      "NBC": { "callSign": "WTHR", "channel": "13" },
+      "ABC": { "callSign": "WRTV", "channel": "6" }
+    },
+    "lima": {
+      "CBS": { "callSign": "WOHL-CD", "channel": "35.x", "verify": true },
+      "FOX": { "callSign": "WLIO", "channel": "35.2", "verify": true },
+      "NBC": { "callSign": "WLIO", "channel": "35" },
+      "ABC": { "callSign": "WOHL-CD", "channel": null, "verify": true }
+    }
+  }
+}

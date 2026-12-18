@@ -1,0 +1,7 @@
+{
+  "name": "gameday-live-q2-redzone",
+  "description": "KC @ CIN (Dec 13) truncated after a real Q2 play: CIN ball, 1st & Goal at KC 1, 10:56 Q2, 3-3. Status/situation simulated; drives, plays, scoring and win probability truncated from the real game; box score and leaders are full-game totals.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-13T18:58:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

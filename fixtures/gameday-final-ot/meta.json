@@ -1,0 +1,7 @@
+{
+  "name": "gameday-final-ot",
+  "description": "KC @ CIN (Dec 13) final, RELABELLED \"Final/OT\" to exercise the overtime UI (real plays are regulation only; real result 30-20).",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-13T21:30:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

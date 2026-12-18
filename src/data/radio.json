@@ -1,0 +1,16 @@
+{
+  "season": 2026,
+  "source": "https://www.bengals.com/news/bengals-and-iheartmedia-cincinnati-announce-radio-broadcast-agreement-through-2028 ; https://www.bengals.com/audio",
+  "flagships": [
+    { "label": "700 WLW", "callSign": "WLW", "frequency": "700 AM" },
+    { "label": "ESPN 1530 (WCKY)", "callSign": "WCKY", "frequency": "1530 AM" },
+    { "label": "102.7 WEBN", "callSign": "WEBN", "frequency": "102.7 FM" }
+  ],
+  "affiliatesUrl": "https://www.bengals.com/audio",
+  "streaming": {
+    "inMarketMobile": "Bengals app / Bengals mobile web (in-market only)",
+    "desktopNationwide": "Bengals.com on desktop (nationwide)",
+    "nflPlusAudio": "NFL+ live game audio (nationwide)"
+  },
+  "siriusxm": "SiriusXM carries both team radio feeds; channel numbers change every week, so check the SiriusXM schedule for the game."
+}

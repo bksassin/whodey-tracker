@@ -1,0 +1,457 @@
+{
+ "season": 2026,
+ "division": [
+  {
+   "team": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "6-3",
+   "streak": "W1",
+   "playoffSeed": 4,
+   "pointsFor": 357,
+   "pointsAgainst": 271,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "5-4",
+   "streak": "W2",
+   "playoffSeed": 6,
+   "pointsFor": 255,
+   "pointsAgainst": 259,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "5-4",
+   "streak": "L1",
+   "playoffSeed": 7,
+   "pointsFor": 263,
+   "pointsAgainst": 243,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "0-2",
+   "conferenceRecord": "2-6",
+   "streak": "L8",
+   "playoffSeed": 12,
+   "pointsFor": 297,
+   "pointsAgainst": 353,
+   "clincher": null
+  }
+ ],
+ "conference": [
+  {
+   "team": {
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "location": "Buffalo",
+    "displayName": "Buffalo Bills"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 11,
+   "losses": 2,
+   "ties": 0,
+   "winPct": 0.84615386,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "7-2",
+   "streak": "W1",
+   "playoffSeed": 1,
+   "pointsFor": 390,
+   "pointsAgainst": 281,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Broncos",
+    "location": "Denver",
+    "displayName": "Denver Broncos"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "6-2",
+   "streak": "W2",
+   "playoffSeed": 2,
+   "pointsFor": 306,
+   "pointsAgainst": 269,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "8-2",
+   "streak": "W1",
+   "playoffSeed": 3,
+   "pointsFor": 360,
+   "pointsAgainst": 223,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "6-3",
+   "streak": "W1",
+   "playoffSeed": 4,
+   "pointsFor": 357,
+   "pointsAgainst": 271,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "12",
+    "abbr": "KC",
+    "name": "Chiefs",
+    "location": "Kansas City",
+    "displayName": "Kansas City Chiefs"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "6-3",
+   "streak": "L1",
+   "playoffSeed": 5,
+   "pointsFor": 318,
+   "pointsAgainst": 216,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "5-4",
+   "streak": "W2",
+   "playoffSeed": 6,
+   "pointsFor": 255,
+   "pointsAgainst": 259,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "5-4",
+   "streak": "L1",
+   "playoffSeed": 7,
+   "pointsFor": 263,
+   "pointsAgainst": 243,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "17",
+    "abbr": "NE",
+    "name": "Patriots",
+    "location": "New England",
+    "displayName": "New England Patriots"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "4-0",
+   "conferenceRecord": "7-1",
+   "streak": "L1",
+   "playoffSeed": 8,
+   "pointsFor": 291,
+   "pointsAgainst": 286,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "34",
+    "abbr": "HOU",
+    "name": "Texans",
+    "location": "Houston",
+    "displayName": "Houston Texans"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "5-5",
+   "streak": "L2",
+   "playoffSeed": 9,
+   "pointsFor": 314,
+   "pointsAgainst": 280,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "13",
+    "abbr": "LV",
+    "name": "Raiders",
+    "location": "Las Vegas",
+    "displayName": "Las Vegas Raiders"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "4-5",
+   "streak": "L1",
+   "playoffSeed": 10,
+   "pointsFor": 309,
+   "pointsAgainst": 381,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "20",
+    "abbr": "NYJ",
+    "name": "Jets",
+    "location": "New York",
+    "displayName": "New York Jets"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "4-6",
+   "streak": "L1",
+   "playoffSeed": 11,
+   "pointsFor": 266,
+   "pointsAgainst": 314,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "0-2",
+   "conferenceRecord": "2-6",
+   "streak": "L8",
+   "playoffSeed": 12,
+   "pointsFor": 297,
+   "pointsAgainst": 353,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "11",
+    "abbr": "IND",
+    "name": "Colts",
+    "location": "Indianapolis",
+    "displayName": "Indianapolis Colts"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "2-6",
+   "streak": "W1",
+   "playoffSeed": 13,
+   "pointsFor": 268,
+   "pointsAgainst": 331,
+   "clincher": null
+  },
+  {
+   "team": {
+    "id": "10",
+    "abbr": "TEN",
+    "name": "Titans",
+    "location": "Tennessee",
+    "displayName": "Tennessee Titans"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 2,
+   "losses": 11,
+   "ties": 0,
+   "winPct": 0.15384616,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "1-7",
+   "streak": "L1",
+   "playoffSeed": 14,
+   "pointsFor": 268,
+   "pointsAgainst": 378,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   }
+  },
+  {
+   "team": {
+    "id": "24",
+    "abbr": "LAC",
+    "name": "Chargers",
+    "location": "Los Angeles",
+    "displayName": "Los Angeles Chargers"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 2,
+   "losses": 12,
+   "ties": 0,
+   "winPct": 0.14285715,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "2-7",
+   "streak": "L1",
+   "playoffSeed": 15,
+   "pointsFor": 252,
+   "pointsAgainst": 370,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   }
+  },
+  {
+   "team": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 1,
+   "losses": 12,
+   "ties": 0,
+   "winPct": 0.07692308,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "1-8",
+   "streak": "L7",
+   "playoffSeed": 16,
+   "pointsFor": 202,
+   "pointsAgainst": 343,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   }
+  }
+ ],
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

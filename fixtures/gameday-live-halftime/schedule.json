@@ -1,0 +1,1032 @@
+{
+ "season": 2026,
+ "byeWeek": 6,
+ "record": {
+  "wins": 8,
+  "losses": 4,
+  "ties": 0,
+  "summary": "8-4",
+  "streak": null,
+  "playoffSeed": null,
+  "divisionRecord": "2-2",
+  "standingSummary": null
+ },
+ "games": [
+  {
+   "id": "401873272",
+   "season": 2026,
+   "seasonType": "pre",
+   "week": 2,
+   "weekLabel": "Preseason Week 1",
+   "date": "2026-08-13T23:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "homeScore": 16,
+   "awayScore": 14,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Bengals Preseason TV Network",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873289",
+   "season": 2026,
+   "seasonType": "pre",
+   "week": 3,
+   "weekLabel": "Preseason Week 2",
+   "date": "2026-08-22T23:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "homeScore": 27,
+   "awayScore": 9,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Bengals Preseason TV Network",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873301",
+   "season": 2026,
+   "seasonType": "pre",
+   "week": 4,
+   "weekLabel": "Preseason Week 3",
+   "date": "2026-08-29T00:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "21",
+    "abbr": "PHI",
+    "name": "Eagles",
+    "location": "Philadelphia",
+    "displayName": "Philadelphia Eagles"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 13,
+   "awayScore": 30,
+   "venue": {
+    "name": "Lincoln Financial Field",
+    "city": "Philadelphia",
+    "state": "PA",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "21",
+    "abbr": "PHI",
+    "name": "Eagles",
+    "location": "Philadelphia",
+    "displayName": "Philadelphia Eagles"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401872925",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 1,
+   "weekLabel": "Week 1",
+   "date": "2026-09-13T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "27",
+    "abbr": "TB",
+    "name": "Buccaneers",
+    "location": "Tampa Bay",
+    "displayName": "Tampa Bay Buccaneers"
+   },
+   "homeScore": 33,
+   "awayScore": 27,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "27",
+    "abbr": "TB",
+    "name": "Buccaneers",
+    "location": "Tampa Bay",
+    "displayName": "Tampa Bay Buccaneers"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401872934",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 2,
+   "weekLabel": "Week 2",
+   "date": "2026-09-20T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "34",
+    "abbr": "HOU",
+    "name": "Texans",
+    "location": "Houston",
+    "displayName": "Houston Texans"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 6,
+   "awayScore": 20,
+   "venue": {
+    "name": "Reliant Stadium",
+    "city": "Houston",
+    "state": "TX",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "34",
+    "abbr": "HOU",
+    "name": "Texans",
+    "location": "Houston",
+    "displayName": "Houston Texans"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401872950",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 3,
+   "weekLabel": "Week 3",
+   "date": "2026-09-27T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 30,
+   "awayScore": 27,
+   "venue": {
+    "name": "Acrisure Stadium",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401872969",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 4,
+   "weekLabel": "Week 4",
+   "date": "2026-10-04T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "homeScore": 17,
+   "awayScore": 22,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401872982",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 5,
+   "weekLabel": "Week 5",
+   "date": "2026-10-11T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 24,
+   "awayScore": 31,
+   "venue": {
+    "name": "Hard Rock Stadium",
+    "city": "Miami Gardens",
+    "state": "FL",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873012",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 7,
+   "weekLabel": "Week 7",
+   "date": "2026-10-25T17:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 13,
+   "awayScore": 35,
+   "venue": {
+    "name": "M&T Bank Stadium",
+    "city": "Baltimore",
+    "state": "MD",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873031",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 8,
+   "weekLabel": "Week 8",
+   "date": "2026-11-01T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final/OT",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "10",
+    "abbr": "TEN",
+    "name": "Titans",
+    "location": "Tennessee",
+    "displayName": "Tennessee Titans"
+   },
+   "homeScore": 43,
+   "awayScore": 36,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "10",
+    "abbr": "TEN",
+    "name": "Titans",
+    "location": "Tennessee",
+    "displayName": "Tennessee Titans"
+   },
+   "result": "W",
+   "overtime": true
+  },
+  {
+   "id": "401873038",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 9,
+   "weekLabel": "Week 9",
+   "date": "2026-11-08T14:30:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "1",
+    "abbr": "ATL",
+    "name": "Falcons",
+    "location": "Atlanta",
+    "displayName": "Atlanta Falcons"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 17,
+   "awayScore": 34,
+   "venue": {
+    "name": "Santiago Bernabéu",
+    "city": "Madrid",
+    "country": "Spain"
+   },
+   "neutralSite": true,
+   "broadcasts": [
+    {
+     "network": "NFL Net",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "1",
+    "abbr": "ATL",
+    "name": "Falcons",
+    "location": "Atlanta",
+    "displayName": "Atlanta Falcons"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873064",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 10,
+   "weekLabel": "Week 10",
+   "date": "2026-11-16T01:20:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "homeScore": 38,
+   "awayScore": 18,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "NBC",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873078",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 11,
+   "weekLabel": "Week 11",
+   "date": "2026-11-24T01:15:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "28",
+    "abbr": "WSH",
+    "name": "Commanders",
+    "location": "Washington",
+    "displayName": "Washington Commanders"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 22,
+   "awayScore": 20,
+   "venue": {
+    "name": "Northwest Stadium",
+    "city": "Landover",
+    "state": "MD",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "ESPN",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "28",
+    "abbr": "WSH",
+    "name": "Commanders",
+    "location": "Washington",
+    "displayName": "Washington Commanders"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401873087",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 12,
+   "weekLabel": "Week 12",
+   "date": "2026-11-29T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "18",
+    "abbr": "NO",
+    "name": "Saints",
+    "location": "New Orleans",
+    "displayName": "New Orleans Saints"
+   },
+   "homeScore": 19,
+   "awayScore": 9,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "18",
+    "abbr": "NO",
+    "name": "Saints",
+    "location": "New Orleans",
+    "displayName": "New Orleans Saints"
+   },
+   "result": "W",
+   "overtime": false
+  },
+  {
+   "id": "401873097",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 13,
+   "weekLabel": "Week 13",
+   "date": "2026-12-06T18:00:00.000Z",
+   "timeValid": true,
+   "state": "post",
+   "status": "final",
+   "statusDetail": "Final",
+   "home": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": 27,
+   "awayScore": 10,
+   "venue": {
+    "name": "Huntington Bank Field",
+    "city": "Cleveland",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "CBS",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "result": "L",
+   "overtime": false
+  },
+  {
+   "id": "401873119",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 14,
+   "weekLabel": "Week 14",
+   "date": "2026-12-13T18:00:00.000Z",
+   "timeValid": true,
+   "state": "in",
+   "status": "halftime",
+   "statusDetail": "Halftime",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "12",
+    "abbr": "KC",
+    "name": "Chiefs",
+    "location": "Kansas City",
+    "displayName": "Kansas City Chiefs"
+   },
+   "homeScore": 13,
+   "awayScore": 6,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "12",
+    "abbr": "KC",
+    "name": "Chiefs",
+    "location": "Kansas City",
+    "displayName": "Kansas City Chiefs"
+   },
+   "result": null,
+   "overtime": false
+  },
+  {
+   "id": "401873129",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 15,
+   "weekLabel": "Week 15",
+   "date": "2026-12-20T18:00:00.000Z",
+   "timeValid": true,
+   "state": "pre",
+   "status": "scheduled",
+   "statusDetail": "Sun, December 20th at 1:00 PM EST",
+   "home": {
+    "id": "29",
+    "abbr": "CAR",
+    "name": "Panthers",
+    "location": "Carolina",
+    "displayName": "Carolina Panthers"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "venue": {
+    "name": "Bank of America Stadium",
+    "city": "Charlotte",
+    "state": "NC",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Fox",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "29",
+    "abbr": "CAR",
+    "name": "Panthers",
+    "location": "Carolina",
+    "displayName": "Carolina Panthers"
+   },
+   "result": null,
+   "overtime": false
+  },
+  {
+   "id": "401873145",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 16,
+   "weekLabel": "Week 16",
+   "date": "2026-12-26T21:30:00.000Z",
+   "timeValid": true,
+   "state": "pre",
+   "status": "scheduled",
+   "statusDetail": "Sat, December 26th at 4:30 PM EST",
+   "home": {
+    "id": "11",
+    "abbr": "IND",
+    "name": "Colts",
+    "location": "Indianapolis",
+    "displayName": "Indianapolis Colts"
+   },
+   "away": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "venue": {
+    "name": "Lucas Oil Stadium",
+    "city": "Indianapolis",
+    "state": "IN",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "NFL Net",
+     "kind": "tv"
+    }
+   ],
+   "isHome": false,
+   "opponent": {
+    "id": "11",
+    "abbr": "IND",
+    "name": "Colts",
+    "location": "Indianapolis",
+    "displayName": "Indianapolis Colts"
+   },
+   "result": null,
+   "overtime": false
+  },
+  {
+   "id": "401873156",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 17,
+   "weekLabel": "Week 17",
+   "date": "2027-01-01T01:15:00.000Z",
+   "timeValid": true,
+   "state": "pre",
+   "status": "scheduled",
+   "statusDetail": "Thu, December 31st at 8:15 PM EST",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [
+    {
+     "network": "Prime Video",
+     "kind": "streaming"
+    }
+   ],
+   "isHome": true,
+   "opponent": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "result": null,
+   "overtime": false
+  },
+  {
+   "id": "401873174",
+   "season": 2026,
+   "seasonType": "reg",
+   "week": 18,
+   "weekLabel": "Week 18",
+   "date": "2027-01-10T05:00:00.000Z",
+   "timeValid": false,
+   "state": "pre",
+   "status": "scheduled",
+   "statusDetail": "1/10 - TBD",
+   "home": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "away": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "venue": {
+    "name": "Paycor Stadium",
+    "city": "Cincinnati",
+    "state": "OH",
+    "country": "USA"
+   },
+   "neutralSite": false,
+   "broadcasts": [],
+   "isHome": true,
+   "opponent": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "result": null,
+   "overtime": false
+  }
+ ],
+ "source": "fixture",
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

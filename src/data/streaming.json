@@ -1,0 +1,90 @@
+{
+  "season": 2026,
+  "source": "docs/research/broadcast-and-local-markets.md section 1 (network to streaming-platform mapping). Re-check every May.",
+  "networks": {
+    "CBS": {
+      "aliases": ["CBS", "CBS Sports"],
+      "national": false,
+      "streaming": ["Paramount+"],
+      "inMarketOnly": true,
+      "notes": "Paramount+ streams your local CBS feed only."
+    },
+    "FOX": {
+      "aliases": ["FOX", "Fox", "FOX Sports", "Fox Sports"],
+      "national": false,
+      "streaming": ["FOX One", "FOX Sports app (TV provider login)"],
+      "inMarketOnly": true,
+      "notes": "FOX One carries select games; both stream your local FOX feed only."
+    },
+    "NBC": {
+      "aliases": ["NBC", "NBC Sports"],
+      "national": true,
+      "streaming": ["Peacock"],
+      "inMarketOnly": false,
+      "notes": "Peacock simulcasts all NBC NFL games."
+    },
+    "ABC": {
+      "aliases": ["ABC", "ESPN/ABC", "ABC/ESPN", "ESPN / ABC"],
+      "national": true,
+      "streaming": ["ESPN Unlimited", "ESPN app (TV provider login)", "ABC app (TV provider login)"],
+      "inMarketOnly": false
+    },
+    "ESPN": {
+      "aliases": ["ESPN", "ESPN2", "ESPN+"],
+      "national": true,
+      "streaming": ["ESPN Unlimited"],
+      "inMarketOnly": false,
+      "notes": "ESPN Select does not include MNF."
+    },
+    "NFL Network": {
+      "aliases": ["NFL Network", "NFL Net", "NFLN", "NFL NETWORK"],
+      "national": true,
+      "streaming": ["ESPN Unlimited", "NFL+ (mobile)"],
+      "inMarketOnly": false
+    },
+    "Prime Video": {
+      "aliases": ["Prime Video", "Amazon Prime Video", "Amazon Prime", "Amazon"],
+      "national": true,
+      "streaming": ["Prime Video", "Twitch", "NFL+ (mobile)"],
+      "inMarketOnly": false,
+      "notes": "Also airs free over the air in both teams' home markets."
+    },
+    "Netflix": {
+      "aliases": ["Netflix"],
+      "national": true,
+      "streaming": ["Netflix"],
+      "inMarketOnly": false,
+      "notes": "Also airs free over the air in both teams' home markets."
+    },
+    "Peacock": {
+      "aliases": ["Peacock"],
+      "national": true,
+      "streaming": ["Peacock"],
+      "inMarketOnly": false
+    },
+    "Bengals Preseason TV Network": {
+      "aliases": ["Bengals Preseason TV Network", "Bengals Preseason Network", "Bengals TV Network"],
+      "national": false,
+      "streaming": [],
+      "inMarketOnly": true,
+      "notes": "Club-produced preseason telecasts; out-of-market on NFL+."
+    }
+  },
+  "inMarketExtras": ["NFL+ (mobile)"],
+  "outOfMarket": ["NFL Sunday Ticket (YouTube / YouTube TV)"],
+  "homeMarketOta": {
+    "Prime Video": "WCPO 9 (ABC) in Cincinnati",
+    "ESPN": "WLWT 5 (NBC) in Cincinnati"
+  },
+  "preseasonNetwork": {
+    "source": "https://www.bengals.com/news/fox19-preseason-broadcasting-announcement-2026-iheart-press-release",
+    "stations": {
+      "cincinnati": { "callSign": "WXIX-TV (FOX19)", "channel": "19" },
+      "dayton": { "callSign": "WKEF", "channel": "22" },
+      "columbus": { "callSign": "WSYX", "channel": "6" },
+      "lima": { "callSign": "WLIO", "channel": "35" },
+      "lexington": { "callSign": "WLEX-TV", "channel": "18" },
+      "louisville": { "callSign": "WDRB", "channel": "41" }
+    }
+  }
+}

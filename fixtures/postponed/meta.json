@@ -1,0 +1,7 @@
+{
+  "name": "postponed",
+  "description": "CIN @ CAR marked Postponed (simulated status) on its scheduled day. Postponed games must not trigger Game Day.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-20T15:00:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

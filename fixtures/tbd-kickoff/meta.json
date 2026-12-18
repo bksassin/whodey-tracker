@@ -1,0 +1,7 @@
+{
+  "name": "tbd-kickoff",
+  "description": "Tuesday of Week 15 with CIN @ CAR kickoff simulated as not yet set (timeValid false, midnight-ET placeholder date) — mirrors the real Week 18 TBD shape.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-15T17:00:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

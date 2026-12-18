@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-18",
+  "source": "docs/research/existing-apps-and-fan-needs.md section 4.2. Unannounced rows carry no date and must render as 'Not announced'; never infer from prior years.",
+  "dates": [
+    { "id": "week-18-2026", "label": "Week 18", "announced": true, "start": "2027-01-09", "end": "2027-01-10", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "wild-card", "label": "Wild Card Weekend", "announced": true, "start": "2027-01-16", "end": "2027-01-18", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "divisional", "label": "Divisional Round", "announced": true, "start": "2027-01-23", "end": "2027-01-24", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "conference-championships", "label": "Conference Championships", "announced": true, "date": "2027-01-31", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "senior-bowl-2027", "label": "Senior Bowl", "announced": true, "date": "2027-01-30", "location": "Hancock Whitney Stadium, Mobile, AL", "notes": "1:30 p.m. CT", "sourceUrl": "https://www.seniorbowl.com/gamecentral/" },
+    { "id": "super-bowl-lxi", "label": "Super Bowl LXI", "announced": true, "date": "2027-02-14", "location": "SoFi Stadium, Inglewood, CA", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "tag-window-2027", "label": "Franchise/transition tag window", "announced": true, "start": "2027-02-17", "end": "2027-03-03", "notes": "Deadline 4 p.m. ET", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "combine-2027", "label": "Scouting Combine", "announced": true, "start": "2027-03-01", "end": "2027-03-08", "location": "Indianapolis", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "negotiation-window-2027", "label": "Free-agent negotiation window", "announced": true, "start": "2027-03-09", "end": "2027-03-11", "notes": "Noon ET Mar 9 to 3:59:59 p.m. ET Mar 11", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "league-year-2027", "label": "New league year / free agency / trading opens", "announced": true, "date": "2027-03-11", "notes": "4 p.m. ET", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "annual-meeting-2027", "label": "Annual League Meeting", "announced": true, "start": "2027-03-21", "end": "2027-03-24", "location": "Phoenix", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "offseason-new-hc-2027", "label": "Offseason programs begin (new head coach)", "announced": true, "date": "2027-04-05", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "offseason-returning-hc-2027", "label": "Offseason programs begin (returning head coach)", "announced": true, "date": "2027-04-19", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "draft-2027", "label": "NFL Draft", "announced": true, "start": "2027-04-29", "end": "2027-05-01", "location": "Washington, D.C. (National Mall)", "sourceUrl": "https://www.nfl.com/news/nfl-announces-dates-for-2027-draft-in-washington-d-c" },
+    { "id": "rookie-development-2027", "label": "Rookie development programs", "announced": true, "date": "2027-05-17", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "spring-meeting-2027", "label": "Spring League Meeting", "announced": true, "start": "2027-05-25", "end": "2027-05-26", "location": "Las Colinas, TX", "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates" },
+    { "id": "pro-bowl-games-2027", "label": "Pro Bowl Games", "announced": false },
+    { "id": "schedule-release-2027", "label": "2027 schedule release", "announced": false },
+    { "id": "otas-minicamp-2027", "label": "Bengals OTAs / mandatory minicamp", "announced": false },
+    { "id": "training-camp-2027", "label": "Bengals training camp", "announced": false },
+    { "id": "hof-game-2027", "label": "Hall of Fame Game", "announced": false },
+    { "id": "preseason-2027", "label": "Preseason weekends", "announced": false },
+    { "id": "roster-cutdown-2027", "label": "Roster cutdown to 53", "announced": false },
+    { "id": "trade-deadline-2027", "label": "Trade deadline", "announced": false },
+    { "id": "draft-2028-host", "label": "2028 Draft host", "announced": false }
+  ]
+}

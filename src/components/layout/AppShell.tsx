@@ -1,0 +1,176 @@
+import { useState, type ReactNode } from 'react'
+import { Link } from '@tanstack/react-router'
+import { MapPin } from 'lucide-react'
+import { APP_NAME } from '@/lib/config'
+import { cn } from '@/lib/cn'
+import { useResolvedTimeZone, useSettings } from '@/store/settings'
+import { Chip } from '@/components/ui/Chip'
+import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
+import { RightRailContext } from './RightRail'
+import { OfflineBanner } from './OfflineBanner'
+import { UnofficialFooter } from './UnofficialFooter'
+
+export interface AppShellProps {
+  children: ReactNode
+  /** Red dot on Game Center while a Bengals game is live. */
+  liveDot?: boolean
+  /** Default right-rail content (desktop xl+). Pages can add more with <RightRail>. */
+  rightRail?: ReactNode
+}
+
+function tzShort(tz: string): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date())
+    return parts.find((p) => p.type === 'timeZoneName')?.value ?? tz
+  } catch {
+    return tz
+  }
+}
+
+function Wordmark() {
+  return (
+    <Link to="/" className="group inline-flex min-h-11 items-center gap-2 rounded-lg" aria-label={`${APP_NAME} home`}>
+      <span aria-hidden="true" className="relative inline-flex size-8 items-center justify-center overflow-hidden rounded-lg bg-bg-2 ring-1 ring-line">
+        <span className="absolute inset-y-[-4px] left-[9px] w-[7px] -skew-x-[24deg] bg-stripe" />
+      </span>
+      <span className="font-display text-[22px] leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0 sm:text-2xl">
+        {APP_NAME.split(' ')[0]} <span className="text-stripe">{APP_NAME.split(' ').slice(1).join(' ')}</span>
+      </span>
+    </Link>
+  )
+}
+
+function MarketPill() {
+  const label = useSettings((s) => s.marketLabel)
+  const tz = useResolvedTimeZone()
+  return (
+    <Link
+      to="/settings"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-chip border border-line bg-bg-1 px-3 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0"
+      aria-label={`Broadcast location: ${label ?? 'not set'}; time zone ${tz}. Open settings`}
+    >
+      <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
+      <span className="hidden max-w-[12rem] truncate sm:inline">{label ?? 'Set location'}</span>
+      <span aria-hidden="true" className="hidden text-ink-2 sm:inline">·</span>
+      <span className="shrink-0 tabular">{tzShort(tz)}</span>
+    </Link>
+  )
+}
+
+function LiveDot({ className }: { className?: string }) {
+  return (
+    <span className={cn('absolute size-2 rounded-full bg-live ring-2 ring-bg-1 animate-live-pulse', className)}>
+      <span className="sr-only">(live game)</span>
+    </span>
+  )
+}
+
+function TabLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
+  const { Icon } = item
+  return (
+    <Link
+      to={item.to}
+      activeOptions={{ exact: item.to === '/' }}
+      className="group relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-ink-2 aria-[current=page]:text-ink-0"
+    >
+      <span className="relative">
+        <Icon aria-hidden="true" className="size-[22px] group-aria-[current=page]:text-stripe" strokeWidth={2} />
+        {item.live && liveDot ? <LiveDot className="-top-0.5 -right-1" /> : null}
+      </span>
+      <span>{item.short ?? item.label}</span>
+    </Link>
+  )
+}
+
+function RailLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
+  const { Icon } = item
+  return (
+    <Link
+      to={item.to}
+      activeOptions={{ exact: item.to === '/' }}
+      className={cn(
+        'group relative flex min-h-11 items-center gap-3 rounded-card px-3 text-sm font-medium text-ink-1 hover:bg-bg-1 hover:text-ink-0',
+        'aria-[current=page]:bg-bg-1 aria-[current=page]:text-ink-0 aria-[current=page]:ring-1 aria-[current=page]:ring-line',
+      )}
+    >
+      <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-stripe opacity-0 group-aria-[current=page]:opacity-100" />
+      <Icon aria-hidden="true" className="size-5 group-aria-[current=page]:text-stripe" />
+      <span>{item.label}</span>
+      {item.live && liveDot ? (
+        <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-live">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-live animate-live-pulse" /> LIVE
+        </span>
+      ) : null}
+    </Link>
+  )
+}
+
+export function AppShell({ children, liveDot = false, rightRail }: AppShellProps) {
+  const [railEl, setRailEl] = useState<HTMLElement | null>(null)
+  return (
+    <RightRailContext.Provider value={railEl}>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-stripe focus:px-4 focus:py-3 focus:font-semibold focus:text-bg-0"
+      >
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 px-4 pl-safe pr-safe lg:px-6">
+          <Wordmark />
+          <Chip variant="unofficial" className="hidden min-[360px]:inline-flex" title="Independent fan app. Not affiliated with the team or the league.">
+            Unofficial
+          </Chip>
+          <div className="ml-auto">
+            <MarketPill />
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-[1360px] lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-6 xl:grid-cols-[240px_minmax(0,760px)_320px]">
+        <nav aria-label="Primary" className="hidden lg:block">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-1 py-4">
+            {PRIMARY_NAV.map((item) => (
+              <RailLink key={item.to} item={item} liveDot={liveDot} />
+            ))}
+            <div className="my-2 h-px bg-line" />
+            <RailLink item={SETTINGS_NAV} liveDot={false} />
+          </div>
+        </nav>
+
+        <main id="main" tabIndex={-1} className="min-w-0 px-4 pt-4 pb-tabbar outline-none lg:px-0 lg:pb-10">
+          <OfflineBanner className="mb-4" />
+          {children}
+          <UnofficialFooter className="mt-10 lg:hidden" />
+        </main>
+
+        <aside aria-label="Sidebar" className="hidden xl:block">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-4 py-4">
+            {rightRail}
+            <div ref={setRailEl} className="flex flex-col gap-4 empty:hidden" />
+            <UnofficialFooter compact />
+          </div>
+        </aside>
+      </div>
+
+      {/* Footer below main for lg (no right rail) */}
+      <div className="mx-auto hidden max-w-[1360px] px-6 pb-10 lg:block xl:hidden">
+        <div className="lg:ml-[264px]">
+          <UnofficialFooter />
+        </div>
+      </div>
+
+      <nav
+        aria-label="Primary"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-1/95 pb-safe backdrop-blur-md lg:hidden"
+      >
+        <div className="mx-auto flex h-14 max-w-xl items-stretch pl-safe pr-safe">
+          {PRIMARY_NAV.map((item) => (
+            <TabLink key={item.to} item={item} liveDot={liveDot} />
+          ))}
+        </div>
+      </nav>
+    </RightRailContext.Provider>
+  )
+}

@@ -1,0 +1,248 @@
+// "Where to watch" classifier. Pure function over the game, the user's market and hardcoded
+// tables (src/data/*.json). Rules follow the "Where to Watch classification design" table in
+// docs/research/broadcast-and-local-markets.md, evaluated in order. Never claims more than the
+// research supports: non-home CBS/FOX carriage is always "unconfirmed" with an official lookup link.
+import type { Broadcast, Game } from './types'
+import streamingData from '../data/streaming.json'
+import radioData from '../data/radio.json'
+import {
+  AFFILIATES,
+  HOME_MARKETS,
+  MARKETS,
+  type AffiliateNetwork,
+  type Market,
+  type MarketAffiliates,
+} from './markets'
+
+export const OFFICIAL_LOOKUP_URL = 'https://www.nfl.com/ways-to-watch/' as const
+
+export type WatchKind = 'national' | 'confirmed_local' | 'regional_unconfirmed' | 'out_of_market' | 'unknown'
+export type MarketConfidence = 'exact' | 'approximate' | 'user' | null
+
+export interface WatchStation {
+  callSign: string
+  channel: string | null // null only for unverified low-power rows (Lima ABC)
+  market: string
+  verify?: boolean
+}
+
+export interface WatchInfo {
+  kind: WatchKind
+  network: string | null
+  station: WatchStation | null
+  streaming: string[]
+  inMarketStreaming: string[]
+  radio: string[]
+  officialLookupUrl: typeof OFFICIAL_LOOKUP_URL
+  notes: string[]
+  tableSeason: 2026
+}
+
+export interface WatchSettings {
+  marketId: string | null
+  marketConfidence: MarketConfidence
+}
+
+export interface NetworkDef {
+  aliases: string[]
+  national: boolean
+  streaming: string[]
+  inMarketOnly: boolean
+  notes?: string
+}
+
+export interface StreamingTable {
+  season: number
+  networks: Record<string, NetworkDef>
+  inMarketExtras: string[]
+  outOfMarket: string[]
+  homeMarketOta: Record<string, string>
+  preseasonNetwork: { stations: Record<string, { callSign: string; channel: string }> }
+}
+
+export interface RadioTable {
+  flagships: { label: string }[]
+  streaming: { inMarketMobile: string; desktopNationwide: string; nflPlusAudio: string }
+  siriusxm: string
+}
+
+export interface WatchTables {
+  streaming: StreamingTable
+  affiliates: Readonly<Record<string, MarketAffiliates>>
+  homeMarkets: readonly string[]
+  markets: readonly Market[]
+  radio: RadioTable
+}
+
+export const defaultTables: WatchTables = {
+  streaming: streamingData as StreamingTable,
+  affiliates: AFFILIATES,
+  homeMarkets: HOME_MARKETS,
+  markets: MARKETS,
+  radio: radioData as RadioTable,
+}
+
+const PRESEASON_NETWORK = 'Bengals Preseason TV Network'
+const REGIONAL = new Set(['CBS', 'FOX'])
+// Priority when several broadcasts are listed: national over-the-air first, then national
+// cable/streaming, then regional CBS/FOX, then the club's preseason network.
+const PRIORITY = ['NBC', 'ABC', 'ESPN', 'NFL Network', 'Prime Video', 'Netflix', 'Peacock', 'CBS', 'FOX', PRESEASON_NETWORK]
+
+/** Map an ESPN/nflverse network string ("Fox", "NFL Net", "ESPN/ABC") to our canonical key. */
+export function canonicalNetwork(raw: string, tables: WatchTables = defaultTables): string | null {
+  const needle = raw.trim().toLowerCase()
+  for (const [key, def] of Object.entries(tables.streaming.networks)) {
+    if (key.toLowerCase() === needle || def.aliases.some((a) => a.toLowerCase() === needle)) return key
+  }
+  return null
+}
+
+/** Pick the single network that decides where the game is watchable. */
+export function primaryNetwork(broadcasts: Broadcast[], tables: WatchTables = defaultTables): string | null {
+  let best: { key: string; score: number } | null = null
+  for (const b of broadcasts) {
+    if (b.kind === 'radio') continue
+    const key = canonicalNetwork(b.network, tables)
+    if (!key) continue
+    const idx = PRIORITY.indexOf(key)
+    const score = (idx < 0 ? PRIORITY.length : idx) * 2 + (b.kind === 'tv' ? 0 : 1)
+    if (!best || score < best.score) best = { key, score }
+  }
+  return best?.key ?? null
+}
+
+const link506 = (game: Game) => `https://www.506sports.com/nfl.php?yr=${game.season}&wk=${game.week}`
+
+export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchTables = defaultTables): WatchInfo {
+  const { marketId, marketConfidence } = settings
+  const market = marketId ? tables.markets.find((m) => m.id === marketId) : undefined
+  const isHome = !!marketId && tables.homeMarkets.includes(marketId)
+  const affiliates = marketId ? tables.affiliates[marketId] : undefined
+  const seasonNote = `Streaming table: ${tables.streaming.season} season`
+  const pickNote = 'Pick your TV market to see your local station.'
+  const lookupNote = 'Check NFL.com Ways to Watch with your ZIP for the official listing.'
+
+  const info: WatchInfo = {
+    kind: 'unknown',
+    network: null,
+    station: null,
+    streaming: [],
+    inMarketStreaming: [],
+    radio: tables.radio.flagships.map((f) => f.label),
+    officialLookupUrl: OFFICIAL_LOOKUP_URL,
+    notes: [],
+    tableSeason: 2026,
+  }
+  const done = (patch: Partial<WatchInfo>): WatchInfo => {
+    const out = { ...info, ...patch }
+    out.notes = [...(patch.notes ?? []), seasonNote]
+    return out
+  }
+  const stationFrom = (net: AffiliateNetwork): WatchStation | null => {
+    const a = affiliates?.[net]
+    if (!a || !market) return null
+    return { callSign: a.callSign, channel: a.channel, market: market.name, ...(a.verify ? { verify: true } : {}) }
+  }
+  const verifyNote = (s: WatchStation | null) =>
+    s?.verify ? [`${s.callSign}${s.channel ? ' ' + s.channel : ''} is a subchannel or low-power listing; confirm locally.`] : []
+
+  const tvBroadcasts = game.broadcasts.filter((b) => b.kind !== 'radio')
+  const network = primaryNetwork(tvBroadcasts, tables)
+  const def = network ? tables.streaming.networks[network] : undefined
+
+  // --- Preseason: club-produced network unless a national network has the game.
+  if (game.seasonType === 'pre' && !(network && network !== PRESEASON_NETWORK)) {
+    const pre = marketId ? tables.streaming.preseasonNetwork.stations[marketId] : undefined
+    if (pre && market) {
+      return done({
+        kind: 'confirmed_local',
+        network: PRESEASON_NETWORK,
+        station: { callSign: pre.callSign, channel: pre.channel, market: market.name },
+        notes: ['Preseason games air on the Bengals Preseason TV Network.'],
+      })
+    }
+    const outside = !!marketId && (marketConfidence === 'exact' || marketConfidence === 'user')
+    return done({
+      kind: outside ? 'out_of_market' : 'unknown',
+      network: PRESEASON_NETWORK,
+      streaming: outside ? ['NFL+'] : [],
+      notes: [
+        ...(marketId ? [] : [pickNote]),
+        'Bengals Preseason TV Network stations only; out-of-market on NFL+.',
+      ],
+    })
+  }
+
+  // --- Nothing listed yet.
+  if (tvBroadcasts.length === 0) {
+    return done({ kind: 'unknown', notes: ['Network not announced yet.', lookupNote] })
+  }
+  if (!network || !def) {
+    return done({
+      kind: 'unknown',
+      network: tvBroadcasts[0]?.network ?? null,
+      notes: [`Unrecognized network listing; ${lookupNote}`],
+    })
+  }
+
+  // --- National: primetime/cable/streaming networks, any preseason national telecast, and all
+  // playoff games (CBS/FOX playoff games are national).
+  if (def.national || game.seasonType === 'pre' || game.seasonType === 'post') {
+    const notes: string[] = []
+    const station = network === 'NBC' || network === 'ABC' || REGIONAL.has(network) ? stationFrom(network as AffiliateNetwork) : null
+    notes.push(...verifyNote(station))
+    if (!marketId) notes.push('National broadcast: available in every market.')
+    if (isHome && ['Prime Video', 'ESPN', 'NFL Network', 'Netflix'].includes(network)) {
+      const usual = tables.streaming.homeMarketOta[network]
+      notes.push(
+        `${network} games also air free over the air in the Bengals' home markets; the station is announced per game.` +
+          (usual ? ` ${network} games have typically aired on ${usual}; confirm per game.` : ''),
+      )
+    }
+    return done({ kind: 'national', network, station, streaming: [...def.streaming], notes })
+  }
+
+  // --- Regional CBS/FOX (regular season).
+  const inMarket = [...def.streaming, ...tables.streaming.inMarketExtras]
+  if (!marketId) {
+    return done({ kind: 'unknown', network, notes: [pickNote, lookupNote] })
+  }
+  const station = stationFrom(network as AffiliateNetwork)
+  if (isHome) {
+    return done({
+      kind: 'confirmed_local',
+      network,
+      station,
+      inMarketStreaming: inMarket,
+      notes: [...verifyNote(station), 'Bengals home market: local carriage is guaranteed.'],
+    })
+  }
+  const regionalNotes = [
+    `${network} decides midweek which game each local station carries.`,
+    lookupNote,
+    ...(game.seasonType === 'reg' ? [`506sports coverage map: ${link506(game)}`] : []),
+  ]
+  if (market?.footprint) {
+    return done({
+      kind: 'regional_unconfirmed',
+      network,
+      station,
+      inMarketStreaming: inMarket,
+      notes: [...verifyNote(station), ...regionalNotes],
+    })
+  }
+  if (marketConfidence === 'exact' || marketConfidence === 'user') {
+    return done({
+      kind: 'out_of_market',
+      network,
+      streaming: [...tables.streaming.outOfMarket],
+      notes: [
+        'Likely not on local TV in your market.',
+        'Out-of-market Sunday games: NFL Sunday Ticket (YouTube / YouTube TV).',
+        `Radio: ${tables.radio.streaming.nflPlusAudio}; ${tables.radio.streaming.desktopNationwide}.`,
+        ...regionalNotes,
+      ],
+    })
+  }
+  return done({ kind: 'regional_unconfirmed', network, notes: ['Your market is approximate.', ...regionalNotes] })
+}

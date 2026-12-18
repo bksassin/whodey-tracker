@@ -1,0 +1,24 @@
+// ESPN (undocumented, unofficial) endpoints. Shapes verified in docs/research/espn-api.md.
+import { fetchJson, type UpstreamEnv } from './http'
+
+const SITE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl'
+const SITE_V2 = 'https://site.api.espn.com/apis/v2/sports/football/nfl'
+const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl'
+
+export const espn = {
+  scoreboard: (env: UpstreamEnv) => fetchJson(`${SITE}/scoreboard`, env),
+  /** seasontype 1 = pre, 2 = reg, 3 = post */
+  teamSchedule: (env: UpstreamEnv, season: number, seasontype: 1 | 2 | 3) =>
+    fetchJson(`${SITE}/teams/cin/schedule?season=${season}&seasontype=${seasontype}`, env),
+  team: (env: UpstreamEnv) => fetchJson(`${SITE}/teams/cin`, env),
+  summary: (env: UpstreamEnv, eventId: string) => fetchJson(`${SITE}/summary?event=${encodeURIComponent(eventId)}`, env),
+  /** group 8 = AFC (children = 4 divisions) */
+  standingsAfc: (env: UpstreamEnv) => fetchJson(`${SITE_V2}/standings?group=8`, env),
+  news: (env: UpstreamEnv) => fetchJson(`${SITE}/news?team=4&limit=20`, env),
+  injuries: (env: UpstreamEnv) => fetchJson(`${SITE}/injuries?team=4`, env),
+  /** Tiny live resource: down, distance, yardLine, isRedZone, home/awayTimeouts, lastPlay.$ref */
+  coreSituation: (env: UpstreamEnv, eventId: string) => {
+    const id = encodeURIComponent(eventId)
+    return fetchJson(`${CORE}/events/${id}/competitions/${id}/situation`, env)
+  },
+}

@@ -1,0 +1,7 @@
+{
+  "name": "gameday-pregame",
+  "description": "Sunday Dec 20, 10:00 AM ET, three hours before CIN @ CAR kickoff. Real pregame summary.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-20T15:00:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}

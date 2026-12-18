@@ -1,0 +1,7 @@
+{
+  "name": "regular-week",
+  "description": "Tuesday of Week 15 (2026). Real ESPN samples: Bengals 9-4, next game CIN @ CAR Sun 1:00 PM ET.",
+  "label": "TEST FIXTURE",
+  "now": "2026-12-15T17:00:00.000Z",
+  "generatedFrom": "docs/research/samples (real ESPN/Bengals.com captures, Dec 2026)"
+}
