@@ -242,6 +242,10 @@ export function replayLiveGame(final: LiveGame, n: number, opts: { speed: number
     situation,
     scoringPlays,
     drives: outDrives,
+    // No spoilers: box score and leaders are final-game values, so hide them until the replay ends.
+    teamStats: [],
+    playerStats: [],
+    leaders: [],
     winProbabilityHome: null,
     overtime: period > 4,
     attendance: final.attendance,
