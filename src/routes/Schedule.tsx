@@ -168,7 +168,7 @@ export default function Schedule() {
               <CalendarDays aria-hidden="true" className="size-4" />
               Download season calendar (.ics)
             </Button>
-            <p className="min-w-0 flex-1 text-xs text-ink-2">
+            <p className="basis-full text-xs text-ink-2 sm:basis-0 sm:flex-1">
               One file with all {allGames.length} {season} games. Times can change (flex scheduling); re-download for updates. A
               subscribe-able calendar link (webcal) is coming later.
             </p>

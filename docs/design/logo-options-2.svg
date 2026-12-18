@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Arial, Helvetica, sans-serif">
+  <rect width="760" height="330" fill="#1E1E22"/>
+  <defs>
+    <!-- Original geometric tiger head, 128x128 design space. Drawn from scratch; not based on any team logo. -->
+    <g id="tiger">
+      <!-- ears -->
+      <path d="M22,44 L38,14 L58,36 Z" fill="#FB4F14"/>
+      <path d="M106,44 L90,14 L70,36 Z" fill="#FB4F14"/>
+      <path d="M30,42 L39,25 L50,38 Z" fill="#0B0B0C"/>
+      <path d="M98,42 L89,25 L78,38 Z" fill="#0B0B0C"/>
+      <!-- head -->
+      <path d="M64,20 L104,38 L112,76 L94,110 L64,122 L34,110 L16,76 L24,38 Z" fill="#FB4F14"/>
+      <!-- forehead stripes -->
+      <path d="M64,30 L70,52 L64,60 L58,52 Z" fill="#0B0B0C"/>
+      <path d="M46,34 L56,54 L50,62 L40,50 Z" fill="#0B0B0C"/>
+      <path d="M82,34 L72,54 L78,62 L88,50 Z" fill="#0B0B0C"/>
+      <!-- cheek stripes -->
+      <path d="M18,78 L36,84 L30,96 L20,92 Z" fill="#0B0B0C"/>
+      <path d="M110,78 L92,84 L98,96 L108,92 Z" fill="#0B0B0C"/>
+      <path d="M26,100 L42,96 L46,106 L36,112 Z" fill="#0B0B0C"/>
+      <path d="M102,100 L86,96 L82,106 L92,112 Z" fill="#0B0B0C"/>
+      <!-- eyes: black mask + white eye + slit -->
+      <path d="M34,64 L56,60 L58,74 L40,78 Z" fill="#0B0B0C"/>
+      <path d="M94,64 L72,60 L70,74 L88,78 Z" fill="#0B0B0C"/>
+      <path d="M40,66 L54,63 L55,72 L42,74 Z" fill="#F5F5F4"/>
+      <path d="M88,66 L74,63 L73,72 L86,74 Z" fill="#F5F5F4"/>
+      <rect x="47" y="64" width="3" height="9" fill="#0B0B0C"/>
+      <rect x="78" y="64" width="3" height="9" fill="#0B0B0C"/>
+      <!-- muzzle -->
+      <path d="M46,84 L82,84 L88,100 L64,114 L40,100 Z" fill="#F5F5F4"/>
+      <path d="M58,86 L70,86 L64,94 Z" fill="#0B0B0C"/>
+      <path d="M64,94 L64,102" stroke="#0B0B0C" stroke-width="3"/>
+      <path d="M52,104 Q64,112 76,104" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Striped WD: letters as stroked paths, clipped stripes over them -->
+    <g id="wd">
+      <g fill="none" stroke="#FB4F14" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18,40 L30,90 L44,58 L58,90 L70,40"/>
+        <path d="M84,40 V90 M84,40 H96 C112,40 120,51 120,65 C120,79 112,90 96,90 H84"/>
+      </g>
+    </g>
+    <clipPath id="clipWD"><use href="#wd"/></clipPath>
+  </defs>
+
+  <!-- Option D: tiger head on dark tile -->
+  <g transform="translate(60,36)">
+    <rect width="128" height="128" rx="28" fill="#0B0B0C"/>
+    <use href="#tiger"/>
+  </g>
+  <text x="124" y="200" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">D  Original tiger head</text>
+  <text x="124" y="221" fill="#A8A8AD" font-size="12" text-anchor="middle">Team colors, stripes on a tiger: generic, ours.</text>
+
+  <!-- Option E: tiger head, orange tile -->
+  <g transform="translate(316,36)">
+    <rect width="128" height="128" rx="28" fill="#FB4F14"/>
+    <g transform="translate(0,0)">
+      <path d="M22,44 L38,14 L58,36 Z" fill="#0B0B0C"/><path d="M106,44 L90,14 L70,36 Z" fill="#0B0B0C"/>
+      <path d="M64,20 L104,38 L112,76 L94,110 L64,122 L34,110 L16,76 L24,38 Z" fill="#0B0B0C"/>
+      <path d="M64,30 L70,52 L64,60 L58,52 Z" fill="#FB4F14"/><path d="M46,34 L56,54 L50,62 L40,50 Z" fill="#FB4F14"/><path d="M82,34 L72,54 L78,62 L88,50 Z" fill="#FB4F14"/>
+      <path d="M18,78 L36,84 L30,96 L20,92 Z" fill="#FB4F14"/><path d="M110,78 L92,84 L98,96 L108,92 Z" fill="#FB4F14"/>
+      <path d="M26,100 L42,96 L46,106 L36,112 Z" fill="#FB4F14"/><path d="M102,100 L86,96 L82,106 L92,112 Z" fill="#FB4F14"/>
+      <path d="M40,66 L54,63 L55,72 L42,74 Z" fill="#F5F5F4"/><path d="M88,66 L74,63 L73,72 L86,74 Z" fill="#F5F5F4"/>
+      <rect x="47" y="64" width="3" height="9" fill="#0B0B0C"/><rect x="78" y="64" width="3" height="9" fill="#0B0B0C"/>
+      <path d="M46,84 L82,84 L88,100 L64,114 L40,100 Z" fill="#F5F5F4"/><path d="M58,86 L70,86 L64,94 Z" fill="#0B0B0C"/>
+      <path d="M64,94 L64,102" stroke="#0B0B0C" stroke-width="3"/><path d="M52,104 Q64,112 76,104" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <text x="380" y="200" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">E  Tiger head, inverted</text>
+  <text x="380" y="221" fill="#A8A8AD" font-size="12" text-anchor="middle">Same mark, black-on-orange tile.</text>
+
+  <!-- Option F: striped WD monogram -->
+  <g transform="translate(572,36)">
+    <rect width="128" height="128" rx="28" fill="#0B0B0C"/>
+    <use href="#wd"/>
+    <g clip-path="url(#clipWD)" fill="#0B0B0C">
+      <path d="M28,30 L40,30 L22,100 L10,100 Z"/>
+      <path d="M58,30 L68,30 L48,100 L38,100 Z"/>
+      <path d="M92,30 L102,30 L80,100 L70,100 Z"/>
+      <path d="M122,30 L132,30 L110,100 L100,100 Z"/>
+    </g>
+  </g>
+  <text x="636" y="200" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">F  Striped WD</text>
+  <text x="636" y="221" fill="#A8A8AD" font-size="12" text-anchor="middle">Orange letters, black stripes. Moderate risk.</text>
+
+  <!-- header mocks -->
+  <g transform="translate(60,260)">
+    <rect width="300" height="40" rx="8" fill="#141416"/>
+    <g transform="translate(6,4) scale(0.25)"><use href="#tiger"/></g>
+    <text x="44" y="26" fill="#F5F5F4" font-size="16" font-weight="900" letter-spacing="-0.5">WHO <tspan fill="#FB4F14">DEY</tspan> TRACKER</text>
+  </g>
+  <g transform="translate(400,260)">
+    <rect width="300" height="40" rx="8" fill="#141416"/>
+    <g transform="translate(6,4) scale(0.25)"><use href="#wd"/><g clip-path="url(#clipWD)" fill="#141416"><path d="M28,30 L40,30 L22,100 L10,100 Z"/><path d="M58,30 L68,30 L48,100 L38,100 Z"/><path d="M92,30 L102,30 L80,100 L70,100 Z"/><path d="M122,30 L132,30 L110,100 L100,100 Z"/></g></g>
+    <text x="44" y="26" fill="#F5F5F4" font-size="16" font-weight="900" letter-spacing="-0.5">WHO <tspan fill="#FB4F14">DEY</tspan> TRACKER</text>
+  </g>
+</svg>

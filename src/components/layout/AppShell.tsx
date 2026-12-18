@@ -5,6 +5,7 @@ import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Chip } from '@/components/ui/Chip'
+import { Logo } from '@/components/ui/Logo'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
 import { OfflineBanner } from './OfflineBanner'
@@ -27,14 +28,26 @@ function tzShort(tz: string): string {
   }
 }
 
-function Wordmark() {
+function Wordmark({ logoSize = 28, className }: { logoSize?: number; className?: string }) {
+  const [first, ...rest] = APP_NAME.split(' ')
+  const last = rest.pop() ?? ''
+  const middle = rest.join(' ')
   return (
-    <Link to="/" className="group inline-flex min-h-11 items-center gap-2 rounded-lg" aria-label={`${APP_NAME} home`}>
-      <span aria-hidden="true" className="relative inline-flex size-8 items-center justify-center overflow-hidden rounded-lg bg-bg-2 ring-1 ring-line">
-        <span className="absolute inset-y-[-4px] left-[9px] w-[7px] -skew-x-[24deg] bg-stripe" />
-      </span>
-      <span className="font-display text-[22px] leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0 sm:text-2xl">
-        {APP_NAME.split(' ')[0]} <span className="text-stripe">{APP_NAME.split(' ').slice(1).join(' ')}</span>
+    <Link
+      to="/"
+      className={cn('group inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg', className)}
+      aria-label={`${APP_NAME} home`}
+    >
+      <Logo size={logoSize} variant="tile" />
+      <span
+        aria-hidden="true"
+        className="font-display text-[20px] leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0 min-[400px]:text-[22px] sm:text-2xl"
+      >
+        {first}{' '}
+        <span className="text-stripe">
+          {middle}
+          <span className="hidden min-[360px]:inline"> {last}</span>
+        </span>
       </span>
     </Link>
   )
@@ -42,17 +55,21 @@ function Wordmark() {
 
 function MarketPill() {
   const label = useSettings((s) => s.marketLabel)
+  const zip = useSettings((s) => s.zip)
   const tz = useResolvedTimeZone()
+  const tzLabel = tzShort(tz)
   return (
     <Link
       to="/settings"
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-chip border border-line bg-bg-1 px-3 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-chip border border-line bg-bg-1 px-2.5 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0 sm:gap-1.5 sm:px-3"
       aria-label={`Broadcast location: ${label ?? 'not set'}; time zone ${tz}. Open settings`}
     >
       <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
-      <span className="hidden max-w-[12rem] truncate sm:inline">{label ?? 'Set location'}</span>
+      {/* Mobile: compact short label (ZIP or time-zone abbreviation). */}
+      <span aria-hidden="true" className="max-w-[5.5rem] truncate tabular sm:hidden">{zip ?? tzLabel}</span>
+      <span aria-hidden="true" className="hidden max-w-[12rem] truncate sm:inline">{label ?? 'Set location'}</span>
       <span aria-hidden="true" className="hidden text-ink-2 sm:inline">·</span>
-      <span className="shrink-0 tabular">{tzShort(tz)}</span>
+      <span aria-hidden="true" className="hidden shrink-0 tabular sm:inline">{tzLabel}</span>
     </Link>
   )
 }
@@ -71,13 +88,18 @@ function TabLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
     <Link
       to={item.to}
       activeOptions={{ exact: item.to === '/' }}
-      className="group relative flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-ink-2 aria-[current=page]:text-ink-0"
+      aria-label={item.live && liveDot ? `${item.label} (live game)` : item.label}
+      className="group relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 outline-none select-none focus-visible:bg-bg-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
     >
+      <span
+        aria-hidden="true"
+        className="absolute top-0 left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-b-full bg-stripe opacity-0 group-aria-[current=page]:opacity-100"
+      />
       <span className="relative">
-        <Icon aria-hidden="true" className="size-[22px] group-aria-[current=page]:text-stripe" strokeWidth={2} />
+        <Icon aria-hidden="true" className="size-[22px]" strokeWidth={2} />
         {item.live && liveDot ? <LiveDot className="-top-0.5 -right-1" /> : null}
       </span>
-      <span>{item.short ?? item.label}</span>
+      <span aria-hidden="true">{item.short ?? item.label}</span>
     </Link>
   )
 }
@@ -117,12 +139,14 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       </a>
 
       <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 px-4 pl-safe pr-safe lg:px-6">
-          <Wordmark />
-          <Chip variant="unofficial" className="hidden min-[360px]:inline-flex" title="Independent fan app. Not affiliated with the team or the league.">
-            Unofficial
-          </Chip>
-          <div className="ml-auto">
+        <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6">
+          <Wordmark className="lg:hidden" />
+          <span className="hidden md:inline-flex">
+            <Chip variant="unofficial" title="Independent fan app. Not affiliated with the team or the league.">
+              Unofficial
+            </Chip>
+          </span>
+          <div className="ml-auto shrink-0">
             <MarketPill />
           </div>
         </div>
@@ -131,6 +155,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <div className="mx-auto max-w-[1360px] lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-6 xl:grid-cols-[240px_minmax(0,760px)_320px]">
         <nav aria-label="Primary" className="hidden lg:block">
           <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-1 py-4">
+            <Wordmark logoSize={32} className="mb-3 px-3 [&>span]:text-[22px]" />
             {PRIMARY_NAV.map((item) => (
               <RailLink key={item.to} item={item} liveDot={liveDot} />
             ))}
@@ -163,7 +188,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
 
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg-1/95 pb-safe backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg-1/95 pb-safe backdrop-blur-md [transform:translateZ(0)] lg:hidden"
       >
         <div className="mx-auto flex h-14 max-w-xl items-stretch pl-safe pr-safe">
           {PRIMARY_NAV.map((item) => (
