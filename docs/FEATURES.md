@@ -114,8 +114,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Show betting lines toggle | Done | Default on. Off hides every line, badge, record and card, and stops the `/api/odds` request. |
 | Show sponsor slot toggle | Done | Default on. Hides the house sponsor card everywhere. No ads are served either way. |
 | No accounts; everything stored locally | Done | |
-| Test data picker (fixtures) | Done | Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |
-| Replay a finished game as if live | Done | Same card, any host. Pick a finished game of the current season and a speed (2/5/15/30 s per play); opens Game Center in REPLAY mode. Real ESPN plays, time-shifted, labelled "REPLAY" in a banner (Pause/Resume, Slower/Faster, Exit replay) and on the scoreboard. See DATA-LAYER.md "Replay". |
+| Test data picker (fixtures) | Done | Local development hosts only (localhost, 127.0.0.1, *.local); hidden on the deployed site since 2026-12-18. Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |
+| Replay a finished game as if live | Done | Same card, so visible only on a local dev host since 2026-12-18 (the `?replay=` URL still works anywhere). Pick a finished game of the current season and a speed (2/5/15/30 s per play); opens Game Center in REPLAY mode. Real ESPN plays, time-shifted, labelled "REPLAY" in a banner (Pause/Resume, Slower/Faster, Exit replay) and on the scoreboard. See DATA-LAYER.md "Replay". |
 
 ## Offseason
 
@@ -136,7 +136,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Data sources list | Partial | Lists Open-Meteo (not used) and "US Census / FCC" for ZIP lookup (actually Zippopotam.us). Needs correcting in `src/lib/config.ts`. |
 | How data freshness works | Done | |
 | Fixture links (dev builds only) | Done | |
-| Developer shortcuts: replay a finished game, test fixtures | Done | Link to the Settings "Test data & replay" card (fixtures row only on a local host). |
+| Developer shortcuts: replay a finished game, test fixtures | Done | Whole section shown only on a local dev host since 2026-12-18. |
 
 ## Not started (deferred)
 

@@ -72,14 +72,16 @@ export default function More() {
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
       </Card>
 
-      <Section title="Developer">
-        <Card padded={false} as="nav" aria-label="Developer" className="divide-y divide-line overflow-hidden">
-          <NavRow to="/settings" hash="test-data" label="Replay a finished game" Icon={History} />
-          {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
-            <NavRow to="/settings" hash="test-data" label="Test fixtures" Icon={FlaskConical} />
-          ) : null}
-        </Card>
-      </Section>
+      {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
+        <Section title="Developer">
+          <Card padded={false} as="nav" aria-label="Developer" className="divide-y divide-line overflow-hidden">
+            <NavRow to="/settings" hash="test-data" label="Replay a finished game" Icon={History} />
+            {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
+              <NavRow to="/settings" hash="test-data" label="Test fixtures" Icon={FlaskConical} />
+            ) : null}
+          </Card>
+        </Section>
+      ) : null}
 
       <Section title="About" className="scroll-mt-24">
         <div id="about" className="scroll-mt-24" />
