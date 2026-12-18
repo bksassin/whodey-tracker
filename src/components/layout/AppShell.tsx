@@ -4,6 +4,7 @@ import { MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
+import { AdSlot, ConsentBanner } from '@/ads'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Chip } from '@/components/ui/Chip'
 import { StatusBanner } from '@/components/ui/StatusBanner'
@@ -180,6 +181,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
             ))}
             <div className="my-2 h-px bg-line" />
             <RailLink item={SETTINGS_NAV} liveDot={false} />
+            <AdSlot placement="rail-bottom" className="mt-4" />
           </div>
         </nav>
 
@@ -187,6 +189,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
           <SimBanner />
           <OfflineBanner className="mb-4" />
           {children}
+          <AdSlot placement="mobile-bottom" className="mt-10 lg:hidden" />
           <UnofficialFooter className="mt-10 lg:hidden" />
         </main>
 
@@ -194,6 +197,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
           <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-4 py-4">
             {rightRail}
             <div ref={setRailEl} className="flex flex-col gap-4 empty:hidden" />
+            <AdSlot placement="rail-right" />
             <UnofficialFooter compact />
           </div>
         </aside>
@@ -216,6 +220,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
           ))}
         </div>
       </nav>
+      <ConsentBanner />
     </RightRailContext.Provider>
   )
 }

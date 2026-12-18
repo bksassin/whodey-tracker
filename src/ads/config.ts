@@ -1,0 +1,107 @@
+/**
+ * Ad slot scaffold: configuration. This is the only file most apps need to edit.
+ *
+ * Default provider is 'house': a static sponsor/support card. No third-party script loads
+ * and no ads are served unless `provider` is set to 'adsense' AND a client id is filled in.
+ */
+
+export type AdProvider = 'none' | 'house' | 'adsense'
+export type PlacementId = 'rail-bottom' | 'rail-right' | 'mobile-bottom'
+export type AdSize = readonly [width: number, height: number]
+
+export interface PlacementConfig {
+  enabled: boolean
+  /** Reserved box size. `min-height` comes from here so nothing shifts when an ad fills. */
+  sizes: { mobile?: AdSize; desktop?: AdSize }
+  /** Small muted label above the slot, also the aria-label. Use 'Advertisement' for real ads. */
+  label: string
+}
+
+export interface AdsConfig {
+  provider: AdProvider
+  placements: Record<PlacementId, PlacementConfig>
+  house: { title: string; body: string; href: string; cta: string }
+  adsense: { client: string | null; slots: Record<PlacementId, string | null> }
+  /** Hide every slot when the user turned on reduced data mode. */
+  respectReducedData: boolean
+  /** Real networks only: show nothing and load nothing until the user answers the consent sheet. */
+  requireConsent: boolean
+}
+
+export const ADS_CONFIG: AdsConfig = {
+  provider: 'house',
+  placements: {
+    'rail-bottom': { enabled: true, sizes: { desktop: [240, 200] }, label: 'Sponsor slot' },
+    'rail-right': { enabled: true, sizes: { desktop: [300, 250] }, label: 'Sponsor slot' },
+    'mobile-bottom': { enabled: true, sizes: { mobile: [320, 100] }, label: 'Sponsor slot' },
+  },
+  house: {
+    title: 'Your message here',
+    body: 'This space is reserved for a future sponsor or support link. No ads are served.',
+    href: '/more',
+    cta: 'Learn more',
+  },
+  adsense: {
+    client: null, // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'; never commit a real id to a fork that should stay ad-free
+    slots: { 'rail-bottom': null, 'rail-right': null, 'mobile-bottom': null },
+  },
+  respectReducedData: true,
+  requireConsent: true,
+}
+
+const PROVIDERS: readonly AdProvider[] = ['none', 'house', 'adsense']
+export const ADS_OFF_SESSION_KEY = 'cg.ads-off'
+
+function isProvider(v: unknown): v is AdProvider {
+  return typeof v === 'string' && (PROVIDERS as readonly string[]).includes(v)
+}
+
+/** Provider precedence: `?ads=off` (session) > VITE_ADS_PROVIDER > config default. Pure, for tests. */
+export function resolveProvider(opts: { configured: AdProvider; env?: string | null; adsOff?: boolean }): AdProvider {
+  if (opts.adsOff) return 'none'
+  if (isProvider(opts.env)) return opts.env
+  return opts.configured
+}
+
+/**
+ * `?ads=off` hides all slots for the rest of the browser session (handy for screenshots);
+ * `?ads=on` clears it. Pure: returns the new session flag.
+ */
+export function resolveAdsOff(search: string, sessionFlag: boolean): boolean {
+  const v = new URLSearchParams(search).get('ads')
+  if (v === 'off') return true
+  if (v === 'on') return false
+  return sessionFlag
+}
+
+/** Reads and persists the `?ads=` switch for this tab's session. */
+export function adsOffThisSession(): boolean {
+  if (typeof window === 'undefined') return false
+  let flag = false
+  try {
+    flag = sessionStorage.getItem(ADS_OFF_SESSION_KEY) === '1'
+  } catch {
+    /* storage unavailable */
+  }
+  const next = resolveAdsOff(window.location.search, flag)
+  try {
+    if (next) sessionStorage.setItem(ADS_OFF_SESSION_KEY, '1')
+    else sessionStorage.removeItem(ADS_OFF_SESSION_KEY)
+  } catch {
+    /* storage unavailable */
+  }
+  return next
+}
+
+/** The provider in effect right now (call at render time; cheap). */
+export function activeProvider(): AdProvider {
+  return resolveProvider({
+    configured: ADS_CONFIG.provider,
+    env: import.meta.env.VITE_ADS_PROVIDER as string | undefined,
+    adsOff: adsOffThisSession(),
+  })
+}
+
+export function isRealNetwork(p: AdProvider): boolean {
+  return p === 'adsense'
+}

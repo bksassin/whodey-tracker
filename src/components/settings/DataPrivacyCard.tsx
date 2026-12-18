@@ -15,6 +15,7 @@ export const QUERY_CACHE_IDB_KEY = 'cg.query-cache.v1'
 export function DataPrivacyCard() {
   const id = useId()
   const reducedData = useSettings((s) => s.reducedData)
+  const showSponsorSlot = useSettings((s) => s.showSponsorSlot)
   const set = useSettings((s) => s.set)
   const reset = useSettings((s) => s.reset)
   const [confirming, setConfirming] = useState(false)
@@ -51,6 +52,14 @@ export function DataPrivacyCard() {
           description="Checks for live updates half as often (every 30-40 s instead of 15-20 s during a game). Saves battery and mobile data."
           checked={reducedData}
           onChange={(v) => set({ reducedData: v })}
+        />
+      </div>
+      <div className="mt-3">
+        <Toggle
+          label="Show sponsor slot"
+          description="No ads are served. This reserves space for a future sponsor or support link."
+          checked={showSponsorSlot}
+          onChange={(v) => set({ showSponsorSlot: v })}
         />
       </div>
 

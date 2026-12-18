@@ -14,6 +14,8 @@ export interface SettingsState {
   zip: string | null
   onboardingDone: boolean
   reducedData: boolean
+  /** Show the reserved sponsor slot (src/ads). No ads are served either way. */
+  showSponsorSlot: boolean
 }
 
 export interface SettingsActions {
@@ -31,6 +33,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   zip: null,
   onboardingDone: false,
   reducedData: false,
+  showSponsorSlot: true,
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(

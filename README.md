@@ -3,7 +3,7 @@
 An independent, unofficial, free fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.
 
 - **Unofficial.** Not affiliated with, endorsed by or sponsored by the Cincinnati Bengals or the NFL.
-- **Free.** No ads, no betting content, no paid features.
+- **Free.** No ads, no betting content, no paid features. `src/ads` is a dormant ad slot scaffold that defaults to a static house "Sponsor slot" card; no ad network script is loaded and no ads are served.
 - **No accounts.** Settings and cached data live only in your browser (localStorage and IndexedDB). There is no user database.
 - **Installable.** It is a Progressive Web App (PWA): add it to your home screen and the last-loaded schedule opens offline.
 

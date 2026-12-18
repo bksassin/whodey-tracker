@@ -16,6 +16,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
 | In-app install button / iOS install instructions | Deferred | Users install from the browser menu. |
 | Persistent "Unofficial" chip and footer notice | Done | Header chip and `UnofficialFooter.tsx`. |
+| Sponsor / ad slot scaffold (house card, no ads served) | Done | `src/ads/`. Left rail under Settings (desktop), bottom of right rail (xl), end of page above the footer (phone). Hidden by `?ads=off`, Reduced data mode, or Settings > "Show sponsor slot". See `src/ads/README.md`. |
 
 ## Home dashboard (`/`)
 
@@ -103,7 +104,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Pick market from a list | Done | Treated as certain. |
 | Time zone (auto or chosen) and Eastern toggle | Done | |
 | Clear all saved data | Done | Settings, cached data, reload. |
-| Reduced data mode | Partial | Toggle is saved but not read by the polling code; no effect yet. |
+| Reduced data mode | Partial | Toggle is saved but not read by the polling code; it does hide the sponsor slot. |
+| Show sponsor slot toggle | Done | Default on. Hides the house sponsor card everywhere. No ads are served either way. |
 | No accounts; everything stored locally | Done | |
 
 ## Offseason
