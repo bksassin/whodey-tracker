@@ -25,7 +25,7 @@ import {
 import { WatchCard } from '@/components/watch/WatchCard'
 import { useSeason } from '@/hooks/queries'
 import { useScheduleFor } from '@/hooks/useDashboard'
-import { useLiveFor } from '@/hooks/useLiveFor'
+import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
 import { isKickoffTBD, nextGame } from '@/lib/season'
 import { clockLabel } from '@/lib/time'
 import { cn } from '@/lib/cn'
@@ -161,7 +161,9 @@ export default function GameDetails() {
       </nav>
 
       <div className="mt-4 space-y-4">
-        {q.isError ? (
+        {q.rateLimited ? (
+          <StatusBanner variant="stale">{RATE_LIMIT_TEXT}</StatusBanner>
+        ) : q.isError ? (
           <StatusBanner variant="error" action={{ label: 'Retry', onClick: q.refetch }}>
             {live ? 'Update failed. Showing the last good data.' : "Couldn't load game details."}
           </StatusBanner>

@@ -7,6 +7,7 @@ import streamingData from '../data/streaming.json'
 import radioData from '../data/radio.json'
 import {
   AFFILIATES,
+  haversineKm,
   HOME_MARKETS,
   MARKETS,
   type AffiliateNetwork,
@@ -111,6 +112,22 @@ export function primaryNetwork(broadcasts: Broadcast[], tables: WatchTables = de
   return best?.key ?? null
 }
 
+/** Rough Bengals CBS/FOX reach: ~250 miles from Cincinnati (see isOutsideFootprint). */
+export const FOOTPRINT_RADIUS_KM = 402
+
+/**
+ * A market is clearly outside the Bengals' broadcast footprint when it is not a home market, has
+ * no curated affiliates, is not flagged footprint, and its principal city is more than ~250 miles
+ * from Cincinnati. Used to give ZIP/location-based (approximate) markets out-of-market guidance.
+ */
+export function isOutsideFootprint(marketId: string, tables: WatchTables = defaultTables): boolean {
+  const market = tables.markets.find((m) => m.id === marketId)
+  if (!market || market.footprint || tables.homeMarkets.includes(marketId) || tables.affiliates[marketId]) return false
+  const cin = tables.markets.find((m) => m.id === 'cincinnati')
+  if (!cin) return false
+  return haversineKm(cin.lat, cin.lon, market.lat, market.lon) > FOOTPRINT_RADIUS_KM
+}
+
 const link506 = (game: Game) => `https://www.506sports.com/nfl.php?yr=${game.season}&wk=${game.week}`
 
 export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchTables = defaultTables): WatchInfo {
@@ -119,7 +136,12 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
   const isHome = !!marketId && tables.homeMarkets.includes(marketId)
   const affiliates = marketId ? tables.affiliates[marketId] : undefined
   const seasonNote = `Streaming table: ${tables.streaming.season} season`
-  const pickNote = 'Pick your TV market to see your local station.'
+  // 'Other market' (not in our list) is a deliberate user choice: do not ask them to pick again.
+  const otherMarket = !marketId && marketConfidence === 'user'
+  const pickNote = otherMarket ? "Your market isn't in our list yet." : 'Pick your TV market to see your local station.'
+  // ZIP / device-location markets are approximate; still out of market when clearly far away.
+  const farApproximate = !!marketId && marketConfidence === 'approximate' && isOutsideFootprint(marketId, tables)
+  const outsideConfident = !!marketId && (marketConfidence === 'exact' || marketConfidence === 'user')
   const lookupNote = 'Check NFL.com Ways to Watch with your ZIP for the official listing.'
 
   const info: WatchInfo = {
@@ -161,13 +183,14 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
         notes: ['Preseason games air on the Bengals Preseason TV Network.'],
       })
     }
-    const outside = !!marketId && (marketConfidence === 'exact' || marketConfidence === 'user')
+    const outside = outsideConfident || farApproximate
     return done({
       kind: outside ? 'out_of_market' : 'unknown',
       network: PRESEASON_NETWORK,
       streaming: outside ? ['NFL+'] : [],
       notes: [
         ...(marketId ? [] : [pickNote]),
+        ...(farApproximate ? ['Based on the nearest market to your ZIP.'] : []),
         'Bengals Preseason TV Network stations only; out-of-market on NFL+.',
       ],
     })
@@ -231,13 +254,14 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
       notes: [...verifyNote(station), ...regionalNotes],
     })
   }
-  if (marketConfidence === 'exact' || marketConfidence === 'user') {
+  if (outsideConfident || farApproximate) {
     return done({
       kind: 'out_of_market',
       network,
       streaming: [...tables.streaming.outOfMarket],
       notes: [
         'Likely not on local TV in your market.',
+        ...(farApproximate ? ['Based on the nearest market to your ZIP.'] : []),
         'Out-of-market Sunday games: NFL Sunday Ticket (YouTube / YouTube TV).',
         `Radio: ${tables.radio.streaming.nflPlusAudio}; ${tables.radio.streaming.desktopNationwide}.`,
         ...regionalNotes,

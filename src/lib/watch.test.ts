@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Broadcast, Game, TeamRef } from './types'
-import { canonicalNetwork, primaryNetwork, resolveWatch } from './watch'
+import { canonicalNetwork, isOutsideFootprint, primaryNetwork, resolveWatch } from './watch'
 
 const CIN: TeamRef = { id: '4', abbr: 'CIN', name: 'Bengals', location: 'Cincinnati', displayName: 'Cincinnati Bengals' }
 const OPP: TeamRef = { id: '33', abbr: 'BAL', name: 'Ravens', location: 'Baltimore', displayName: 'Baltimore Ravens' }
@@ -93,10 +93,34 @@ describe('resolveWatch', () => {
     expect(w.notes.join(' ')).toMatch(/NFL\+/)
   })
 
-  it('FOX in Denver (approximate) stays regional_unconfirmed without a station', () => {
+  it('FOX in Denver (approximate, far outside the footprint) is out of market with a ZIP note', () => {
     const w = resolveWatch(game([tv('Fox')]), { marketId: 'denver', marketConfidence: 'approximate' })
-    expect(w.kind).toBe('regional_unconfirmed')
+    expect(w.kind).toBe('out_of_market')
     expect(w.station).toBeNull()
+    expect(w.notes.join(' ')).toMatch(/Based on the nearest market to your ZIP/)
+    expect(w.notes.join(' ')).toMatch(/Sunday Ticket/)
+  })
+
+  it('FOX in Cleveland (approximate, within ~250 mi of Cincinnati) stays regional_unconfirmed', () => {
+    const w = resolveWatch(game([tv('Fox')]), { marketId: 'cleveland', marketConfidence: 'approximate' })
+    expect(w.kind).toBe('regional_unconfirmed')
+    expect(w.notes.join(' ')).toMatch(/approximate/)
+  })
+
+  it('isOutsideFootprint: affiliate / home / nearby markets are inside, far ones outside', () => {
+    expect(isOutsideFootprint('columbus')).toBe(false)
+    expect(isOutsideFootprint('cincinnati')).toBe(false)
+    expect(isOutsideFootprint('detroit')).toBe(false)
+    expect(isOutsideFootprint('seattle')).toBe(true)
+    expect(isOutsideFootprint('new-york')).toBe(true)
+  })
+
+  it('"Other market" (no id, user) is unknown with a not-in-list note, not a pick prompt', () => {
+    const w = resolveWatch(game([tv('Fox')]), { marketId: null, marketConfidence: 'user' })
+    expect(w.kind).toBe('unknown')
+    expect(w.notes.join(' ')).toMatch(/isn't in our list yet/)
+    expect(w.notes.join(' ')).not.toMatch(/Pick your TV market/)
+    expect(w.officialLookupUrl).toMatch(/nfl\.com/)
   })
 
   it('FOX with no market is unknown', () => {

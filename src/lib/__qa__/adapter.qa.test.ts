@@ -1,5 +1,5 @@
 // QA: ESPN live adapter robustness against shapes not yet observed live (first real live game:
-// Sun 2026-12-20 1:00 PM ET). "BUG:" tests use it.fails. See docs/QA-REPORT.md.
+// Sun 2026-12-20 1:00 PM ET). Former "BUG:" tests were flipped to plain `it` in the fix pass. See docs/QA-REPORT.md.
 import { describe, it, expect } from 'vitest'
 import { liveGameFromSummary, situationFrom } from '../../../worker/adapters/espn'
 import { cached, clearCache } from '../../../worker/cache'
@@ -32,7 +32,7 @@ describe('liveGameFromSummary', () => {
   })
   // schedule events carry {value, displayValue}; the schedule adapter handles it via score(),
   // but the live adapter uses num() directly and silently reports 0.
-  it.fails('BUG: object scores {value, displayValue} are read (not silently 0)', () => {
+  it('object scores {value, displayValue} are read (not silently 0) [fixed m6]', () => {
     const l = liveGameFromSummary(summary({}, { score: { value: 7, displayValue: '7' } }, { score: { value: 10, displayValue: '10' } }), null, '')
     expect([l.homeScore, l.awayScore]).toEqual([7, 10])
   })

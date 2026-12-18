@@ -25,6 +25,7 @@ import {
 } from '@/components/home'
 import { LineScore, Leaders, ScoringPlays, TeamStats } from '@/components/live'
 import { useDashboard, type Dashboard } from '@/hooks/useDashboard'
+import { RATE_LIMIT_TEXT } from '@/hooks/useLiveFor'
 import { dayKey, fmtAgo, MS } from '@/lib/time'
 import type { Game } from '@/lib/types'
 
@@ -127,7 +128,9 @@ function Live({ d }: { d: Dashboard }) {
   const live = d.live
   return (
     <div className="space-y-4">
-      {d.liveQuery.isError && live ? (
+      {d.liveQuery.rateLimited ? (
+        <StatusBanner variant="stale">{RATE_LIMIT_TEXT}</StatusBanner>
+      ) : d.liveQuery.isError && live ? (
         <StatusBanner variant="error" action={{ label: 'Retry', onClick: d.liveQuery.refetch }}>
           Live update failed. Showing the last good data.
         </StatusBanner>

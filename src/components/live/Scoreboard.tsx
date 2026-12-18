@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Chip } from '@/components/ui/Chip'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
+import { simFixture } from '@/lib/api'
 import { clockLabel } from '@/lib/time'
 import type { LiveGame, TeamRef } from '@/lib/types'
 
@@ -74,8 +75,21 @@ export interface ScoreboardProps {
   className?: string
 }
 
+const UNKNOWN_TEAM: TeamRef = { id: '', abbr: 'TBD', name: 'TBD', location: '', displayName: 'TBD' }
+
+/**
+ * Defensive copy: responses are schema-validated in api.ts, but a missing team ref must never
+ * crash the live views (QA M2). Returns the same object when nothing is missing.
+ */
+export function withTeams(live: LiveGame): LiveGame {
+  if (live.home?.abbr && live.away?.abbr) return live
+  return { ...live, home: live.home?.abbr ? live.home : UNKNOWN_TEAM, away: live.away?.abbr ? live.away : UNKNOWN_TEAM }
+}
+
 /** Away on the left, home on the right (same as the field graphic). */
-export function Scoreboard({ live, className }: ScoreboardProps) {
+export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
+  const live = withTeams(rawLive)
+  const sim = simFixture()
   const s = live.situation
   const isIn = live.state === 'in'
   const pid = isIn ? s?.possessionTeamId : null
@@ -98,6 +112,11 @@ export function Scoreboard({ live, className }: ScoreboardProps) {
         <div className="flex items-center gap-2">
           {isIn ? <Chip variant="live" /> : live.state === 'post' ? <Chip variant="final">{live.overtime ? 'Final/OT' : 'Final'}</Chip> : null}
           {live.state !== 'post' ? <span className="font-display text-lg font-bold tabular uppercase">{label}</span> : null}
+          {sim ? (
+            <Chip variant="info" className="border-tie/60 text-tie" title={`Fixture ${sim}: not real game data`}>
+              Test data
+            </Chip>
+          ) : null}
         </div>
         {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe">Red zone</Chip> : null}
       </div>

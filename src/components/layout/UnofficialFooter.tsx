@@ -10,16 +10,16 @@ export function UnofficialFooter({ compact, className }: { compact?: boolean; cl
       {compact ? (
         <p className="mt-2">
           Data: {DATA_ATTRIBUTION.map((a) => a.name).join(', ')}.{' '}
-          <Link to="/more" hash="about" className="underline underline-offset-4 hover:text-ink-0">
+          <Link to="/more" hash="about" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink-0">
             Sources &amp; licenses
           </Link>
         </p>
       ) : (
-        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+        <ul className="mt-2 flex flex-wrap items-center gap-x-3">
           <li>Data:</li>
           {DATA_ATTRIBUTION.map((a) => (
             <li key={a.name}>
-              <ExternalLink href={a.url} showIcon={false} className="text-ink-2">
+              <ExternalLink href={a.url} showIcon={false} className="min-h-11 text-ink-2">
                 {a.name}
               </ExternalLink>
               {a.license ? <span> ({a.license})</span> : null}
@@ -29,7 +29,7 @@ export function UnofficialFooter({ compact, className }: { compact?: boolean; cl
       )}
       <p className="mt-2">
         {APP_NAME} · free and ad-free ·{' '}
-        <Link to="/more" hash="about" className="underline underline-offset-4 hover:text-ink-0">
+        <Link to="/more" hash="about" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink-0">
           About
         </Link>
       </p>

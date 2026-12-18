@@ -27,7 +27,11 @@ function devApi(): Plugin {
             if (typeof v === 'string') headers.set(k, v)
             else if (Array.isArray(v)) headers.set(k, v.join(', '))
           }
-          const env = { UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)' }
+          const env = {
+            UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)',
+            // ?sim= fixtures are always allowed in dev (the production Worker gates them).
+            ALLOW_FIXTURES: 'true',
+          }
           const response = await mod.default.fetch(new Request(url, { method: req.method, headers }), env)
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
@@ -73,12 +77,21 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Precache only the latin font subsets; other scripts still load on demand via unicode-range.
+        globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
         runtimeCaching: [
           {
-            // Slow data: serve cached copy instantly, refresh in background.
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/live/'),
+            // Core data: network first so fresh data shows on first paint when online (and the
+            // refetch after a final is not answered from cache); cached copy after 4 s or offline.
+            urlPattern: ({ url }) => /^\/api\/(schedule|standings|season)(\/|$)/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'api-core', networkTimeoutSeconds: 4, expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 * 7 } },
+          },
+          {
+            // Slow, low-stakes data: serve cached copy instantly, refresh in background.
+            urlPattern: ({ url }) => /^\/api\/(news|injuries)(\/|$)/.test(url.pathname),
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'api-slow', expiration: { maxEntries: 64, maxAgeSeconds: 60 * 60 * 24 * 7 } },
+            options: { cacheName: 'api-slow', expiration: { maxEntries: 16, maxAgeSeconds: 60 * 60 * 24 * 7 } },
           },
           {
             // Live data: always network; fall back to last copy only if offline.

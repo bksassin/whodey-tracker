@@ -47,7 +47,11 @@ What the fallback cannot provide:
 The Week 18 placeholder kickoff counts as `timeValid: false` while the game is more than 6 days away. The bye week is the missing regular-season week.
 
 ## Fixtures and `?sim=`
-Any route accepts `?sim=<name>`. The Worker then returns `fixtures/<name>/<route>.json` instead of calling upstream:
+Any route accepts `?sim=<name>`, **but only when fixtures are allowed**: the request host is `localhost`, `127.0.0.1`, `[::1]` or `*.local`, or the Worker env var `ALLOW_FIXTURES` is exactly `"true"`. Otherwise the Worker answers `404 { error: "fixtures disabled" }`. `ALLOW_FIXTURES` is deliberately **not** set in `wrangler.jsonc`; a preview deployment may set it (for example `wrangler deploy --var ALLOW_FIXTURES:true` on a preview environment). The dev middleware in `vite.config.ts` always passes `ALLOW_FIXTURES: "true"`.
+
+In the UI, fixture mode shows a persistent "TEST DATA: fixture <name>. Not real game data." banner and a "Test data" chip in the live scoreboard, and fixture-mode queries are never persisted to the IndexedDB cache.
+
+When allowed, the Worker returns `fixtures/<name>/<route>.json` instead of calling upstream:
 - Headers: `x-data-source: fixture:<name>`, `x-fixture: TEST FIXTURE`, `x-fixture-now`, and `no-store`.
 - An unknown fixture returns 404 with the list of valid names.
 - Every ISO timestamp is shifted by whole days so the fixture's anchor day becomes today's Eastern date. `x-fixture-now` is the shifted moment the fixture represents. Add `&simShift=0` to get the fixture exactly as recorded.
@@ -65,13 +69,20 @@ The fixtures are **TEST DATA ONLY**. `node scripts/make-fixtures.mjs` regenerate
 | `offseason-march` | Mar 15, 2026, with the real 2025 regular season (all final) and `currentType: 'off'`. |
 | `tbd-kickoff` | CIN @ CAR with `timeValid: false` and a midnight-ET placeholder date. |
 
+## Client fetch layer (`src/lib/api.ts`)
+- Every request has a 10 s timeout combined with TanStack's cancellation signal. A timeout throws `ApiRequestError("timeout", status 0)`, so retries and the next poll still run.
+- Every response is validated with the same schemas (`src/lib/schemas.ts`, written with `zod/mini` to keep the client cost to about 7 KB gz). A shape mismatch throws `ApiRequestError("bad response shape")`, so the query goes to its error state and keeps the last good data.
+- Live polling (`useLiveFor`): Reduced data mode doubles every interval. After a 429 from `/api/live`, polling pauses for 60 s and the banner reads "Rate limited — retrying in 60 s".
+- The service worker uses NetworkFirst (4 s timeout) for `/api/schedule`, `/api/standings` and `/api/season`, StaleWhileRevalidate for `/api/news` and `/api/injuries`, and NetworkFirst (8 s) for `/api/live`. Only latin and latin-ext font subsets are precached.
+
 ## Client-side engines (pure, in `src/lib/`)
 - **`season.ts`:**
   - `resolveDashboardMode()` returns regular, gameday (pregame/live/postgame) or offseason, plus `playoffPending`.
   - Also `nextGame`, `lastCompletedGame`, `isKickoffTBD` and `flexLabel` (`'Time TBD'` / `'Flex window'`).
   - `liveIntervalMs`: 20 s, 15 s in the red zone, 60 s at halftime/end of period/delay, otherwise `false`.
   - Games with TBD kickoffs are dated by their Eastern calendar day.
-- **`watch.ts` and `markets.ts`:** the where-to-watch rules. The static tables live in `src/data/*.json` and are tagged with season 2026.
+  - `followGame()` picks the game the live tracker follows. A last-known live state of `in` keeps a game followed past local midnight. A game the schedule still lists as not final, with kickoff in the last 6 h, is also followed. On game day the schedule refetches every 5 min.
+- **`watch.ts` and `markets.ts`:** the where-to-watch rules. A ZIP or location (approximate) market counts as out of market when it has no affiliates, is not a home or footprint market, and is more than about 250 miles from Cincinnati (`isOutsideFootprint`). The static tables live in `src/data/*.json` and are tagged with season 2026.
 
 ## Unverified
 - Live-only ESPN fields were never observed during research, because no game was live: `header.competitions[0].situation`, `drives.current`, and `status.period`/`displayClock` on the summary header. They are read defensively, and missing fields become `null`.

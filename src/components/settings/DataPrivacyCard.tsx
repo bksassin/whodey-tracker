@@ -48,7 +48,7 @@ export function DataPrivacyCard() {
       <div className="mt-3">
         <Toggle
           label="Reduced data mode"
-          description="Checks for live updates less often. Saves battery and mobile data."
+          description="Checks for live updates half as often (every 30-40 s instead of 15-20 s during a game). Saves battery and mobile data."
           checked={reducedData}
           onChange={(v) => set({ reducedData: v })}
         />

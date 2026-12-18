@@ -1,11 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { MapPin } from 'lucide-react'
+import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Chip } from '@/components/ui/Chip'
 import { Logo } from '@/components/ui/Logo'
+import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
 import { OfflineBanner } from './OfflineBanner'
@@ -89,7 +91,7 @@ function TabLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
       to={item.to}
       activeOptions={{ exact: item.to === '/' }}
       aria-label={item.live && liveDot ? `${item.label} (live game)` : item.label}
-      className="group relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 outline-none select-none focus-visible:bg-bg-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
+      className="group relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 select-none focus-visible:bg-bg-2 focus-visible:-outline-offset-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
     >
       <span
         aria-hidden="true"
@@ -124,6 +126,17 @@ function RailLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
         </span>
       ) : null}
     </Link>
+  )
+}
+
+/** Fixture mode (?sim=) must never look like real data (QA M5). */
+function SimBanner() {
+  const sim = simFixture()
+  if (!sim) return null
+  return (
+    <StatusBanner variant="info" className="mb-4 border-tie/60">
+      <strong className="font-semibold text-tie">TEST DATA:</strong> fixture <code className="break-all">{sim}</code>. Not real game data.
+    </StatusBanner>
   )
 }
 
@@ -165,6 +178,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
         </nav>
 
         <main id="main" tabIndex={-1} className="min-w-0 px-4 pt-4 pb-tabbar outline-none lg:px-0 lg:pb-10">
+          <SimBanner />
           <OfflineBanner className="mb-4" />
           {children}
           <UnofficialFooter className="mt-10 lg:hidden" />

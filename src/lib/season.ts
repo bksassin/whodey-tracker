@@ -168,3 +168,38 @@ export function resolveDashboardMode(input: {
   else if (!upcoming) reason = 'No upcoming game listed yet'
   return { mode: 'regular', phase: null, game: upcoming, ...base, playoffPending, reason }
 }
+
+/** How long after kickoff a game the schedule still calls "pre" is worth following live. */
+const FOLLOW_WINDOW_MS = 6 * 3_600_000
+
+/**
+ * Which game the live tracker should follow (QA M3). Unlike resolveDashboardMode without live
+ * data, this keeps following a game past local midnight:
+ *  1. the live feed (last known copy) says the game is in progress -> follow it regardless of date;
+ *  2. otherwise the game-day game from the schedule;
+ *  3. otherwise a game the (possibly stale) schedule still lists as not final whose kickoff was in
+ *     the last 6 h, so polling continues until the live feed reports its real state.
+ */
+export function followGame(input: {
+  now: number
+  tz: string
+  schedule: Schedule | null
+  season: SeasonInfo | null
+  live?: LiveGame | null
+}): Game | null {
+  const { now, tz, schedule, season, live } = input
+  const games = schedule?.games ?? []
+  if (live && live.state === 'in') {
+    const g = games.find((x) => x.id === live.gameId && !isDead(x))
+    if (g) return g
+  }
+  const pre = resolveDashboardMode({ now, tz, schedule, season })
+  if (pre.mode === 'gameday' && pre.game) return pre.game
+  return (
+    games.find((g) => {
+      if (g.state === 'post' || isDead(g) || !g.timeValid) return false
+      const t = Date.parse(g.date)
+      return t <= now && now - t <= FOLLOW_WINDOW_MS
+    }) ?? null
+  )
+}

@@ -49,7 +49,8 @@ export function WatchCard({ game, compact }: WatchCardProps) {
   const marketLabel = useSettings((s) => s.marketLabel)
   const w = resolveWatch(game, { marketId, marketConfidence })
   const hasTv = game.broadcasts.some((b) => b.kind !== 'radio')
-  const badge = kindBadge(w, !!marketId, hasTv)
+  const otherMarket = !marketId && marketConfidence === 'user'
+  const badge = kindBadge(w, !!marketId || otherMarket, hasTv)
   const notes = w.notes.filter((n) => !n.startsWith('Streaming table:') && !/506sports/.test(n) && !/NFL\.com Ways to Watch/.test(n))
   const link506 = game.seasonType === 'reg' ? `https://www.506sports.com/nfl.php?yr=${game.season}&wk=${game.week}` : null
   const station = w.station
@@ -140,7 +141,7 @@ export function WatchCard({ game, compact }: WatchCardProps) {
         ) : null}
         {!marketId ? (
           <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline">
-            Set your TV market
+            {otherMarket ? 'Change TV market' : 'Set your TV market'}
           </Link>
         ) : null}
       </div>

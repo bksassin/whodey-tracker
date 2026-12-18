@@ -8,7 +8,7 @@
   --color-line: #2A2A2F;
   --color-ink-0: #F5F5F4;
   --color-ink-1: #A8A8AD;
-  --color-ink-2: #6F6F76;
+  --color-ink-2: #8A8A93; /* >= 4.5:1 on bg-0 (5.8), bg-1 (5.4) and bg-2 (4.9) */
   --color-stripe: #FB4F14;
   --color-stripe-deep: #C23A05;
   --color-stripe-glow: rgba(251, 79, 20, 0.25);
@@ -71,10 +71,12 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
+  /* Solid 2 px stripe outline: 5.8:1 on bg-0, 5.5:1 on bg-1 cards, 4.9:1 on bg-2 (WCAG 1.4.11 >= 3:1).
+     The glow is decorative; utilities that set box-shadow may replace it, the outline stays. */
   :focus-visible {
-    outline: 3px solid var(--color-stripe-glow);
+    outline: 2px solid var(--color-stripe);
     outline-offset: 2px;
-    box-shadow: 0 0 0 1px var(--color-stripe);
+    box-shadow: 0 0 0 4px var(--color-stripe-glow);
     border-radius: 6px;
   }
   ::selection {

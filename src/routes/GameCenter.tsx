@@ -9,10 +9,11 @@ import { GameDayPregameHero, NextUpCard } from '@/components/home'
 import { FullGame } from '@/components/live/FullGame'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { useDashboard } from '@/hooks/useDashboard'
-import { useLiveFor, type LiveFor } from '@/hooks/useLiveFor'
+import { RATE_LIMIT_TEXT, useLiveFor, type LiveFor } from '@/hooks/useLiveFor'
 
 function ErrorLine({ q }: { q: LiveFor }) {
   if (!q.isError) return null
+  if (q.rateLimited) return <StatusBanner variant="stale">{RATE_LIMIT_TEXT}</StatusBanner>
   return (
     <StatusBanner variant="error" action={{ label: 'Retry', onClick: q.refetch }}>
       {q.live ? 'Update failed. Showing the last good data.' : "Couldn't load game data."}

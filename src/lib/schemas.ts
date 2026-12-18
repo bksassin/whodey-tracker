@@ -1,12 +1,12 @@
-// Zod schemas for the NORMALIZED domain types in ./types.
+// Zod (zod/mini: tree-shakes to a few KB in the client bundle) schemas for the NORMALIZED domain types in ./types.
 // The Worker validates every response against these before returning, so the
 // client contract is enforced at the seam. Upstream (ESPN/nflverse/RSS) shapes are
 // NOT modelled here: adapters read upstream JSON defensively and produce these.
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import type * as T from './types'
 
-const nint = z.number().int().nullable()
-const nstr = z.string().nullable()
+const nint = z.nullable(z.int())
+const nstr = z.nullable(z.string())
 
 export const seasonTypeSchema = z.enum(['pre', 'reg', 'post'])
 export const gameStateSchema = z.enum(['pre', 'in', 'post'])
@@ -33,10 +33,10 @@ export const teamRefSchema = z.object({
 
 export const venueSchema = z.object({
   name: z.string(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  country: z.string().optional(),
-  indoor: z.boolean().optional(),
+  city: z.optional(z.string()),
+  state: z.optional(z.string()),
+  country: z.optional(z.string()),
+  indoor: z.optional(z.boolean()),
 })
 
 export const broadcastSchema = z.object({
@@ -46,9 +46,9 @@ export const broadcastSchema = z.object({
 
 export const gameSchema = z.object({
   id: z.string(),
-  season: z.number().int(),
+  season: z.int(),
   seasonType: seasonTypeSchema,
-  week: z.number().int(),
+  week: z.int(),
   weekLabel: z.string(),
   date: z.string(),
   timeValid: z.boolean(),
@@ -59,19 +59,19 @@ export const gameSchema = z.object({
   away: teamRefSchema,
   homeScore: nint,
   awayScore: nint,
-  venue: venueSchema.nullable(),
+  venue: z.nullable(venueSchema),
   neutralSite: z.boolean(),
   broadcasts: z.array(broadcastSchema),
   isHome: z.boolean(),
   opponent: teamRefSchema,
-  result: z.enum(['W', 'L', 'T']).nullable(),
+  result: z.nullable(z.enum(['W', 'L', 'T'])),
   overtime: z.boolean(),
 })
 
 export const recordSummarySchema = z.object({
-  wins: z.number().int(),
-  losses: z.number().int(),
-  ties: z.number().int(),
+  wins: z.int(),
+  losses: z.int(),
+  ties: z.int(),
   summary: z.string(),
   streak: nstr,
   playoffSeed: nint,
@@ -80,16 +80,16 @@ export const recordSummarySchema = z.object({
 })
 
 export const scheduleSchema = z.object({
-  season: z.number().int(),
+  season: z.int(),
   byeWeek: nint,
-  record: recordSummarySchema.nullable(),
+  record: z.nullable(recordSummarySchema),
   games: z.array(gameSchema),
   source: z.enum(['espn', 'nflverse', 'fixture']),
   fetchedAt: z.string(),
 })
 
 export const seasonInfoSchema = z.object({
-  year: z.number().int(),
+  year: z.int(),
   currentType: z.enum(['pre', 'reg', 'post', 'off']),
   currentWeek: nint,
   phases: z.array(z.object({ type: z.enum(['pre', 'reg', 'post', 'off']), start: z.string(), end: z.string() })),
@@ -100,21 +100,21 @@ export const standingRowSchema = z.object({
   team: teamRefSchema,
   conference: z.enum(['AFC', 'NFC']),
   division: z.enum(['East', 'North', 'South', 'West']),
-  wins: z.number().int(),
-  losses: z.number().int(),
-  ties: z.number().int(),
+  wins: z.int(),
+  losses: z.int(),
+  ties: z.int(),
   winPct: z.number(),
   divisionRecord: nstr,
   conferenceRecord: nstr,
   streak: nstr,
   playoffSeed: nint,
-  pointsFor: z.number().nullable(),
-  pointsAgainst: z.number().nullable(),
-  clincher: z.object({ code: z.string(), description: z.string() }).nullable(),
+  pointsFor: z.nullable(z.number()),
+  pointsAgainst: z.nullable(z.number()),
+  clincher: z.nullable(z.object({ code: z.string(), description: z.string() })),
 })
 
 export const standingsSchema = z.object({
-  season: z.number().int(),
+  season: z.int(),
   division: z.array(standingRowSchema),
   conference: z.array(standingRowSchema),
   fetchedAt: z.string(),
@@ -122,7 +122,7 @@ export const standingsSchema = z.object({
 
 export const scoringPlaySchema = z.object({
   id: z.string(),
-  period: z.number().int(),
+  period: z.int(),
   clock: z.string(),
   teamId: z.string(),
   text: z.string(),
@@ -133,7 +133,7 @@ export const scoringPlaySchema = z.object({
 
 export const playSchema = z.object({
   id: z.string(),
-  period: z.number().int(),
+  period: z.int(),
   clock: z.string(),
   text: z.string(),
   type: z.string(),
@@ -205,7 +205,7 @@ export const liveGameSchema = z.object({
   state: gameStateSchema,
   status: gameStatusSchema,
   statusDetail: z.string(),
-  period: z.number().int(),
+  period: z.int(),
   clock: z.string(),
   home: teamRefSchema,
   away: teamRefSchema,
@@ -215,16 +215,16 @@ export const liveGameSchema = z.object({
   awayLinescores: z.array(z.number()),
   homeRecord: nstr,
   awayRecord: nstr,
-  situation: situationSchema.nullable(),
+  situation: z.nullable(situationSchema),
   scoringPlays: z.array(scoringPlaySchema),
   drives: z.array(driveSchema),
   teamStats: z.array(statLineSchema),
   playerStats: z.array(playerStatCategorySchema),
   leaders: z.array(leaderSchema),
-  winProbabilityHome: z.number().nullable(),
-  venue: venueSchema.nullable(),
+  winProbabilityHome: z.nullable(z.number()),
+  venue: z.nullable(venueSchema),
   broadcasts: z.array(broadcastSchema),
-  attendance: z.number().nullable(),
+  attendance: z.nullable(z.number()),
   overtime: z.boolean(),
   lastUpdatedUpstream: nstr,
   fetchedAt: z.string(),

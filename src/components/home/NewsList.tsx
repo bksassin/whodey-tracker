@@ -27,7 +27,7 @@ export function NewsList({ limit = 6, className }: { limit?: number; className?:
         <ul className="mt-1 divide-y divide-line">
           {items.map((n) => (
             <li key={n.id} className="px-4 py-3 sm:px-5">
-              <ExternalLink href={n.url} className="text-sm leading-snug font-semibold no-underline hover:underline">
+              <ExternalLink href={n.url} className="min-h-11 text-sm leading-snug font-semibold no-underline hover:underline">
                 {n.title}
               </ExternalLink>
               <p className="mt-1 text-xs text-ink-2">

@@ -5,6 +5,38 @@
 - **Scope:** I only reported. No application source was changed. The only files added are this report and `src/lib/__qa__/*.test.ts`.
 - **Caveat:** Another agent was editing the code while QA ran. `Logo.tsx`, `AppShell.tsx`, `app.css` and `config.ts` hot-reloaded, and `dist/` was rebuilt at 01:36. Findings describe the code as observed between 01:00 and 01:40 ET. Re-check the items marked (*) against the current code.
 
+## Fix pass (2026-12-18)
+
+A development pass after QA. All BUG tests in `src/lib/__qa__/` were flipped to plain `it` and now assert the correct behaviour.
+
+**Verification:**
+- `tsc --noEmit` is clean.
+- `vitest run`: 14 files, 130 tests, all passing, 0 expected-fail.
+- `vite build`: main chunk 119.55 → 127.89 KB gz (+8.3 KB). About 7 KB of that is `zod/mini` validation. The initial Home load is now about 148 KB gz, under the 200 KB budget. The precache dropped from 47 entries / 931 KiB to 39 entries / 863 KiB.
+- Browser checks were run on :5173, listed per item below.
+
+| Issue | Status | What changed / how verified |
+|---|---|---|
+| M1 hung request | **Fixed** | `api.ts`: 10 s timeout combined with the caller's signal (`AbortSignal.any`, with a manual fallback). A timeout throws `ApiRequestError('timeout', 0)`. **Browser:** fetch was patched to hang once on `/api/live` (q2 fixture). The request hung at t=16 s, timed out, was retried at t=27 s, and the next poll ran at t=42 s. Polling continued. Unit test in `src/lib/api.test.ts`. |
+| M2 error boundary / validation | **Fixed** | The root route has an `errorComponent` (`ErrorCard` inside `AppShell`: Reload, Try again, Go home, plus the unofficial notice). Route content is wrapped in `RouteErrorBoundary`, keyed by path. `getJson` `safeParse`s every response and throws "bad response shape" on a mismatch. `schemas.ts` now uses `zod/mini`: same schemas, the type checks still hold, and the cost is about 7 KB gz instead of 25 KB with classic zod. `Scoreboard` and `LiveHero` fill in missing team refs (`withTeams`). **Browser:** `/api/live` returning `{"foo":1}` showed "Update failed. Showing the last good data." with the scoreboard kept. An uncached game showed "Couldn't load game details". No white screen. Not done: the crash card itself was not rendered in the browser (validation now stops this trigger). It is covered by type checks only. |
+| M3 midnight drop-out | **Fixed** | Added `followGame()` in `season.ts`. A last-known live state of `in` keeps the game followed whatever the date. As a fallback, a not-final game with kickoff in the last 6 h is followed. `useDashboard` uses it and refetches the schedule every 5 min while in Game Day mode (it already refetched on final). New tests: OT at 00:45 ET, a delayed game 4 h later, and next morning → null. |
+| M4 ZIP out-of-market | **Fixed** | Added `isOutsideFootprint()`: not a home market, no affiliates, not footprint, and more than ~250 mi (402 km) from Cincinnati. Approximate markets that pass it become `out_of_market`, with the note "Based on the nearest market to your ZIP." Approximate markets within 250 mi (Cleveland, Detroit, Nashville, Knoxville) stay regional_unconfirmed. **Browser:** ZIP 98101 → "LIKELY OUT OF MARKET", Sunday Ticket, ZIP note. |
+| M5 fixtures | **Fixed** | `AppShell` shows the banner "TEST DATA: fixture <name>. Not real game data." (`StatusBanner` info, `role=status`). The live scoreboard shows a "Test data" chip. The Worker serves `?sim=` only for localhost, 127.0.0.1, [::1] and *.local, or when `ALLOW_FIXTURES === 'true'`. Otherwise it returns `404 {error:'fixtures disabled'}`; tested in `worker/fixtures-gate.test.ts`. The dev middleware passes `ALLOW_FIXTURES: 'true'`. Nothing is set in `wrangler.jsonc`. The persister skips any query whose key ends in a non-empty sim name. **Browser:** the banner and chip show with `?sim=` and are absent without it. |
+| M6 focus ring | **Fixed** | A 2 px solid `#FB4F14` outline with 2 px offset, plus a 4 px glow. Contrast: 5.8:1 on bg-0, 5.5:1 on bg-1 and 4.9:1 on bg-2. The mobile tab links no longer use `outline-none`. **Browser:** Tab through the header (wordmark, location pill) shows a clear orange ring. |
+| M7 Node version | **Skipped** | Needs a toolchain upgrade on the machine (Node ≥ 22.19); not a code change. |
+| m1 "Other market" | **Fixed** | Kind `unknown` with "Your market isn't in our list yet." and the official lookup links. The badge reads "Check official listing" and the link reads "Change TV market". **Browser** verified. |
+| m2 header at 320 px | **Already fixed** by the AppShell rework. At 320x700, `scrollWidth` is 320 and the header is 320. |
+| m3 `ink-2` contrast | **Fixed** | `#6F6F76` → `#8A8A93`: 5.75:1 on bg-0, 5.38:1 on bg-1, 4.86:1 on bg-2. |
+| m4 tap targets | **Fixed** | Footer links and news links are now at least 44 px. Measured at 320 px: all footer links 44 px, news links 44–58 px. |
+| m5 SW stale data | **Fixed** | schedule, standings and season use NetworkFirst with a 4 s timeout (cache `api-core`). news and injuries stay StaleWhileRevalidate. live is unchanged. |
+| m6 object scores | **Fixed** | The live adapter uses `score()`, which accepts a string or `{value, displayValue}`. The QA test was flipped. |
+| m13 font precache | **Fixed** | `globIgnores` excludes the cyrillic, greek and vietnamese woff2 files. Only latin and latin-ext are precached (4 files). |
+| reducedData setting | **Fixed** | `pollIntervalFor` doubles the interval. The staleness threshold scales with it. The Settings help text explains this. Unit tests added. |
+| unused `useLiveGame` | **Removed** from `src/hooks/queries.ts`. |
+| 429 circuit breaker | **Fixed** | After a 429 on live, polling and focus refetch pause for 60 s. Home, Game Center and Game show the stale banner "Rate limited — retrying in 60 s". Unit-tested; not exercised in the browser. |
+| m7, m8, m9, m10, m11, m12, m14, m15, m16, m18, m19, c1–c9 | **Skipped** | Not in this pass's scope, or they need a product or design decision. m17 (logo) is owned by another task. |
+
+
 ## 1. Summary
 
 | # | Test | Result | Notes |

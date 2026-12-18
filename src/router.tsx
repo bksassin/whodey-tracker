@@ -8,6 +8,7 @@ import {
   useLocation,
 } from '@tanstack/react-router'
 import { AppShell } from '@/components/layout/AppShell'
+import { ErrorCard, RouteErrorBoundary } from '@/components/layout/ErrorFallback'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
 
@@ -39,11 +40,22 @@ function RootLayout() {
   const liveDot = useLiveDot()
   return (
     <AppShell liveDot={liveDot}>
-      <Suspense fallback={<PageFallback />}>
-        <div key={pathname} className="animate-route-fade">
-          <Outlet />
-        </div>
-      </Suspense>
+      <RouteErrorBoundary key={pathname}>
+        <Suspense fallback={<PageFallback />}>
+          <div className="animate-route-fade">
+            <Outlet />
+          </div>
+        </Suspense>
+      </RouteErrorBoundary>
+    </AppShell>
+  )
+}
+
+/** Root errorComponent: anything the route boundary misses still renders inside the shell. */
+function RootError({ reset }: { error: unknown; reset: () => void }) {
+  return (
+    <AppShell>
+      <ErrorCard onReset={reset} />
     </AppShell>
   )
 }
@@ -68,6 +80,7 @@ const rootRoute = createRootRoute({
   validateSearch: (s: Record<string, unknown>): RootSearch => ({ sim: str(s.sim) }),
   search: { middlewares: [retainSearchParams(['sim'])] },
   component: RootLayout,
+  errorComponent: RootError,
   notFoundComponent: page(NotFound),
 })
 

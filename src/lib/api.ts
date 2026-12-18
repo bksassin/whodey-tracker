@@ -1,6 +1,11 @@
 // Client-side API contract. The Worker (worker/) implements these routes and returns
 // exactly the domain types in ./types. Keep this file tiny: it is the seam between UI and data.
+// Every response is validated with the shared zod schemas so a version-skewed or proxied
+// response becomes a query error (last good data is kept) instead of a render crash.
+/** Structural: works with the zod/mini schemas without importing zod's types here. */
+type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
 import type { InjuryItem, LiveGame, NewsItem, Schedule, SeasonInfo, Standings } from './types'
+import { injuryListSchema, liveGameSchema, newsListSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
 
 export class ApiRequestError extends Error {
   constructor(
@@ -13,10 +18,43 @@ export class ApiRequestError extends Error {
   }
 }
 
-async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(path, { signal, headers: { accept: 'application/json' } })
-  if (!res.ok) throw new ApiRequestError(`${res.status} ${res.statusText}`, res.status, path)
-  return (await res.json()) as T
+/** Per-request timeout: a hung request must never stall polling (QA M1). */
+export const REQUEST_TIMEOUT_MS = 10_000
+
+/** Combine the caller's signal (TanStack cancellation) with our timeout signal. */
+function combineSignals(a: AbortSignal | undefined, b: AbortSignal): AbortSignal {
+  if (!a) return b
+  if (typeof AbortSignal.any === 'function') return AbortSignal.any([a, b])
+  const ctl = new AbortController()
+  const abort = (s: AbortSignal) => () => ctl.abort(s.reason)
+  if (a.aborted) ctl.abort(a.reason)
+  else if (b.aborted) ctl.abort(b.reason)
+  else {
+    a.addEventListener('abort', abort(a), { once: true })
+    b.addEventListener('abort', abort(b), { once: true })
+  }
+  return ctl.signal
+}
+
+async function getJson<T>(path: string, schema: Schema<T>, signal?: AbortSignal): Promise<T> {
+  const timeout = new AbortController()
+  const timer = setTimeout(() => timeout.abort(new DOMException('timeout', 'TimeoutError')), REQUEST_TIMEOUT_MS)
+  let res: Response
+  let body: unknown
+  try {
+    res = await fetch(path, { signal: combineSignals(signal, timeout.signal), headers: { accept: 'application/json' } })
+    if (!res.ok) throw new ApiRequestError(`${res.status} ${res.statusText}`, res.status, path)
+    body = await res.json()
+  } catch (err) {
+    // Our timeout fired (and the caller did not cancel): report it as a retryable request error.
+    if (timeout.signal.aborted && !signal?.aborted) throw new ApiRequestError('timeout', 0, path)
+    throw err
+  } finally {
+    clearTimeout(timer)
+  }
+  const parsed = schema.safeParse(body)
+  if (!parsed.success) throw new ApiRequestError('bad response shape', res.status, path)
+  return parsed.data
 }
 
 /** Simulation mode: `?sim=<fixture>` loads labelled fixtures instead of live data (dev/QA only). */
@@ -31,10 +69,12 @@ function withSim(path: string): string {
 }
 
 export const api = {
-  season: (signal?: AbortSignal) => getJson<SeasonInfo>(withSim('/api/season'), signal),
-  schedule: (season: number, signal?: AbortSignal) => getJson<Schedule>(withSim(`/api/schedule?season=${season}`), signal),
-  standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), signal),
-  live: (gameId: string, signal?: AbortSignal) => getJson<LiveGame>(withSim(`/api/live/${encodeURIComponent(gameId)}`), signal),
-  news: (signal?: AbortSignal) => getJson<NewsItem[]>(withSim('/api/news'), signal),
-  injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), signal),
+  season: (signal?: AbortSignal) => getJson<SeasonInfo>(withSim('/api/season'), seasonInfoSchema, signal),
+  schedule: (season: number, signal?: AbortSignal) =>
+    getJson<Schedule>(withSim(`/api/schedule?season=${season}`), scheduleSchema, signal),
+  standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), standingsSchema, signal),
+  live: (gameId: string, signal?: AbortSignal) =>
+    getJson<LiveGame>(withSim(`/api/live/${encodeURIComponent(gameId)}`), liveGameSchema, signal),
+  news: (signal?: AbortSignal) => getJson<NewsItem[]>(withSim('/api/news'), newsListSchema, signal),
+  injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
 }

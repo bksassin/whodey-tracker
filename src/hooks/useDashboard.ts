@@ -1,23 +1,28 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query'
 import { api } from '@/lib/api'
 import { qk, useSeason } from '@/hooks/queries'
-import { resolveDashboardMode, type DashboardState } from '@/lib/season'
+import { followGame, resolveDashboardMode, type DashboardState } from '@/lib/season'
 import { MS } from '@/lib/time'
 import type { LiveGame, Schedule, SeasonInfo } from '@/lib/types'
 import { useResolvedTimeZone } from '@/store/settings'
 import { useLiveFor, useNow, useOnline, type LiveFor } from './useLiveFor'
 
 /** Schedule query that can wait for the season year (same cache key as useSchedule). */
-export function useScheduleFor(season: number | undefined, enabled = true) {
+export function useScheduleFor(season: number | undefined, enabled = true, refetchInterval: number | false = false) {
   return useQuery({
     queryKey: qk.schedule(season ?? 0),
     queryFn: ({ signal }) => api.schedule(season!, signal),
     enabled: enabled && !!season,
     staleTime: 15 * MS.minute,
     placeholderData: keepPreviousData,
+    refetchInterval,
+    refetchIntervalInBackground: false,
   })
 }
+
+/** Schedule refresh cadence on game day, so game statuses (pre/in/final) stay current. */
+const GAMEDAY_SCHEDULE_REFRESH_MS = 5 * MS.minute
 
 export interface DashboardError {
   label: string
@@ -54,7 +59,9 @@ export function useDashboard(): Dashboard {
   const qc = useQueryClient()
   const seasonQ = useSeason()
   const year = seasonQ.data?.year
-  const scheduleQ = useScheduleFor(year)
+  // Set from the previous render's mode (the mode itself depends on the schedule).
+  const [onGameDay, setOnGameDay] = useState(false)
+  const scheduleQ = useScheduleFor(year, true, onGameDay ? GAMEDAY_SCHEDULE_REFRESH_MS : false)
   const isOff = seasonQ.data?.currentType === 'off'
   // In the offseason ESPN may already point at the coming season; fall back a year when the
   // current schedule has no completed regular season.
@@ -62,12 +69,20 @@ export function useDashboard(): Dashboard {
   const prevQ = useScheduleFor(year ? year - 1 : undefined, needPrev)
   const previousSchedule = isOff ? (needPrev ? prevQ.data : scheduleQ.data) : undefined
 
-  // Pass 1 without live data picks which game (if any) to follow.
-  const pre = useMemo(
-    () => (scheduleQ.data ? resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null }) : null),
-    [now, tz, scheduleQ.data, seasonQ.data],
+  // Pass 1 picks which game (if any) to follow. It uses the last known live copy of the game we
+  // were following, so a game still 'in' keeps being followed past local midnight (QA M3).
+  const lastFollowId = useRef<string | null>(null)
+  const cachedLive = lastFollowId.current ? qc.getQueryData<LiveGame>(qk.live(lastFollowId.current)) : undefined
+  const cachedLiveState = cachedLive?.state
+  const follow = useMemo(
+    () =>
+      scheduleQ.data
+        ? followGame({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live: cachedLive ?? null })
+        : null,
+    // cachedLive identity changes every poll; only its state matters for the choice.
+    [now, tz, scheduleQ.data, seasonQ.data, cachedLive?.gameId, cachedLiveState],
   )
-  const follow = pre?.mode === 'gameday' ? pre.game : null
+  lastFollowId.current = follow?.id ?? null
   const liveQuery = useLiveFor(follow?.id, follow)
   const live = liveQuery.live && follow && liveQuery.live.gameId === follow.id ? liveQuery.live : undefined
 
@@ -75,6 +90,9 @@ export function useDashboard(): Dashboard {
     () => (scheduleQ.data ? resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live }) : null),
     [now, tz, scheduleQ.data, seasonQ.data, live],
   )
+
+  const isGameDay = state?.mode === 'gameday'
+  useEffect(() => setOnGameDay(isGameDay), [isGameDay])
 
   // When the followed game goes final, refresh standings and the schedule record.
   const prevState = useRef<string | undefined>(undefined)

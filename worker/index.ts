@@ -11,7 +11,10 @@ import type { CacheResult } from './cache'
 
 export const VERSION = '0.1.0'
 
-type Env = UpstreamEnv
+type Env = UpstreamEnv & {
+  /** "true" enables ?sim= fixtures on a deployed Worker (preview only; never set in wrangler.jsonc). */
+  ALLOW_FIXTURES?: string
+}
 type C = Context<{ Bindings: Env }>
 
 const app = new Hono<{ Bindings: Env }>()
@@ -41,10 +44,18 @@ function ok<T>(r: CacheResult<Sourced<T>>, ttl: number): Response {
   return json(r.value.data, 200, headers)
 }
 
+/** Fixtures are served only when explicitly allowed, or to a local/dev host. */
+export function fixturesAllowed(env: { ALLOW_FIXTURES?: string } | undefined, url: string): boolean {
+  if (env?.ALLOW_FIXTURES === 'true') return true
+  const host = new URL(url).hostname
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host.endsWith('.local')
+}
+
 /** `?sim=<fixture>` short-circuit. Returns null when no sim param is present. */
 function sim(c: C, route: FixtureRoute): Response | null {
   const name = c.req.query('sim')
   if (!name) return null
+  if (!fixturesAllowed(c.env, c.req.url)) return json({ error: 'fixtures disabled', status: 404 }, 404, { 'cache-control': 'no-store' })
   const hit = loadFixture(name, route, c.req.query('simShift') !== '0')
   if (!hit) return json({ error: `unknown fixture '${name}' for ${route}`, status: 404, fixtures: fixtureNames() }, 404)
   return json(hit.body, 200, {

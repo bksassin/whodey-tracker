@@ -480,8 +480,8 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
     clock: str(st?.displayClock) ?? (state === 'pre' ? '15:00' : '0:00'),
     home,
     away,
-    homeScore: num(homeC.score) ?? 0,
-    awayScore: num(awayC.score) ?? 0,
+    homeScore: score(homeC.score) ?? 0, // string ("30") or {value, displayValue}
+    awayScore: score(awayC.score) ?? 0,
     homeLinescores,
     awayLinescores,
     homeRecord: record(homeC),

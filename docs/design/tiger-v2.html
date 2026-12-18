@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tiger drafts v2</title>
+<style>body{margin:0;background:#1E1E22;color:#ddd;font-family:Inter,Arial,sans-serif;padding:16px}.g{display:flex;gap:24px;flex-wrap:wrap}.c{display:flex;flex-direction:column;gap:8px;align-items:center}.row{display:flex;gap:12px;align-items:flex-end}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<!-- A2: front-facing tiger in helmet -->
+<symbol id="A" viewBox="0 0 256 256">
+  <g stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34,196 L34,130 C34,70 76,26 128,26 C180,26 222,70 222,130 L222,196 C222,206 214,212 206,212 L50,212 C42,212 34,206 34,196 Z" fill="#FB4F14"/>
+    <path d="M119,28 L137,28 L137,104 L119,104 Z" fill="#0B0B0C" stroke="none"/>
+    <!-- cheek fur (white ruff) -->
+    <path d="M58,120 L44,150 L58,166 L40,182 L62,196 L52,224 L92,214 L128,250 L164,214 L204,224 L194,196 L216,182 L198,166 L212,150 L198,120 Z" fill="#F5F5F4"/>
+    <!-- face -->
+    <path d="M66,112 C74,98 182,98 190,112 L192,176 C192,214 166,238 128,238 C90,238 64,214 64,176 Z" fill="#FB4F14"/>
+    <!-- stripes -->
+    <path d="M66,150 L100,160 L70,178 Z M190,150 L156,160 L186,178 Z M70,192 L100,186 L80,212 Z M186,192 L156,186 L176,212 Z M90,112 L104,128 L84,134 Z M166,112 L152,128 L172,134 Z" fill="#0B0B0C" stroke="none"/>
+    <!-- brows + eyes -->
+    <path d="M76,132 L126,146 L124,160 L74,150 Z M180,132 L130,146 L132,160 L182,150 Z" fill="#0B0B0C" stroke="none"/>
+    <path d="M84,154 L124,162 L120,180 L88,174 Z M172,154 L132,162 L136,180 L168,174 Z" fill="#F5F5F4"/>
+    <circle cx="110" cy="169" r="6" fill="#0B0B0C" stroke="none"/><circle cx="146" cy="169" r="6" fill="#0B0B0C" stroke="none"/>
+    <!-- muzzle -->
+    <path d="M98,182 C98,172 158,172 158,182 L158,206 C158,222 144,232 128,232 C112,232 98,222 98,206 Z" fill="#F5F5F4"/>
+    <path d="M114,180 L142,180 L128,194 Z" fill="#0B0B0C" stroke="none"/>
+    <path d="M128,194 L128,204 M110,204 Q128,218 146,204" fill="none"/>
+    <path d="M112,206 L118,222 L124,207 Z M132,207 L138,222 L144,206 Z" fill="#F5F5F4" stroke-width="3"/>
+    <circle cx="104" cy="196" r="2" fill="#0B0B0C" stroke="none"/><circle cx="152" cy="196" r="2" fill="#0B0B0C" stroke="none"/>
+    <!-- facemask (lower) -->
+    <path d="M40,206 C84,200 172,200 216,206 M46,230 C86,224 170,224 210,230 M128,202 L128,230" fill="none" stroke="#0B0B0C" stroke-width="13"/>
+    <path d="M40,206 C84,200 172,200 216,206 M46,230 C86,224 170,224 210,230 M128,202 L128,230" fill="none" stroke="#E8E8EA" stroke-width="6"/>
+  </g>
+</symbol>
+<!-- B2: profile, shell + opening construction -->
+<symbol id="B" viewBox="0 0 256 256">
+  <g stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- neck fur -->
+    <path d="M70,186 L48,236 L110,228 L146,236 L160,208 Z" fill="#FB4F14"/>
+    <path d="M62,206 L84,200 L72,224 Z" fill="#0B0B0C" stroke="none"/>
+    <!-- helmet shell -->
+    <path d="M40,150 C40,78 86,34 150,34 C206,34 242,80 242,132 L242,150 L236,198 C234,206 226,210 218,210 L160,212 C106,216 56,200 40,172 Z" fill="#FB4F14"/>
+    <clipPath id="cb"><path d="M40,150 C40,78 86,34 150,34 C206,34 242,80 242,132 L242,150 L236,198 C234,206 226,210 218,210 L160,212 C106,216 56,200 40,172 Z"/></clipPath>
+    <g clip-path="url(#cb)"><path d="M148,20 L172,20 L104,230 L80,230 Z" fill="#0B0B0C" stroke="none"/></g>
+    <circle cx="140" cy="152" r="10" fill="#0B0B0C" stroke="none"/>
+    <!-- face in the opening -->
+    <path d="M160,108 C186,94 220,98 236,118 L254,146 L248,160 L240,164 L252,184 L228,190 L224,206 L188,212 L162,206 L154,176 Z" fill="#FB4F14"/>
+    <path d="M166,150 L196,160 L172,184 Z M164,118 L190,126 L170,140 Z" fill="#0B0B0C" stroke="none"/>
+    <!-- eye -->
+    <path d="M196,118 L238,132 L236,146 L200,138 Z" fill="#0B0B0C" stroke="none"/>
+    <path d="M204,134 L234,142 L232,152 L206,146 Z" fill="#F5F5F4"/>
+    <circle cx="222" cy="144" r="4.5" fill="#0B0B0C" stroke="none"/>
+    <!-- nose, mouth -->
+    <path d="M254,146 L248,160 L240,164 L236,154 Z" fill="#0B0B0C" stroke="none"/>
+    <path d="M240,164 L252,184 L228,190 L202,192 L206,172 Z" fill="#F5F5F4"/>
+    <path d="M240,170 L250,182 L230,186 L210,186 L212,178 Z" fill="#0B0B0C" stroke="none"/>
+    <path d="M226,186 L230,202 L238,186 Z M212,186 L214,198 L220,186 Z" fill="#F5F5F4" stroke-width="3"/>
+    <!-- facemask -->
+    <path d="M228,152 L256,160 L256,192 L232,196 M230,174 L256,176" fill="none" stroke="#0B0B0C" stroke-width="13"/>
+    <path d="M228,152 L256,160 L256,192 L232,196 M230,174 L256,176" fill="none" stroke="#E8E8EA" stroke-width="6"/>
+  </g>
+</symbol>
+<!-- C2: badge, fierce -->
+<symbol id="C" viewBox="0 0 256 256">
+  <circle cx="128" cy="128" r="118" fill="#FB4F14" stroke="#0B0B0C" stroke-width="10"/>
+  <path d="M44,134 C44,70 84,34 128,34 C172,34 212,70 212,134 L212,144 L44,144 Z" fill="#0B0B0C"/>
+  <path d="M120,36 L136,36 L136,118 L120,118 Z" fill="#FB4F14"/>
+  <!-- cheek ruff -->
+  <path d="M60,150 L40,176 L58,186 L44,210 L84,206 L128,236 L172,206 L212,210 L198,186 L216,176 L196,150 Z" fill="#F5F5F4"/>
+  <path d="M68,146 C80,140 176,140 188,146 L190,184 C190,212 164,230 128,230 C92,230 66,212 66,184 Z" fill="#FB4F14"/>
+  <!-- brows and eyes -->
+  <path d="M74,156 L124,170 L122,184 L72,172 Z M182,156 L132,170 L134,184 L184,172 Z" fill="#0B0B0C"/>
+  <path d="M82,176 L122,184 L118,200 L86,194 Z M174,176 L134,184 L138,200 L170,194 Z" fill="#F5F5F4"/>
+  <path d="M104,182 L118,186 L116,198 L102,194 Z M152,182 L138,186 L140,198 L154,194 Z" fill="#0B0B0C"/>
+  <!-- stripes -->
+  <path d="M68,160 L96,170 L70,186 Z M188,160 L160,170 L186,186 Z M72,196 L98,194 L82,214 Z M184,196 L158,194 L174,214 Z" fill="#0B0B0C"/>
+  <!-- muzzle -->
+  <path d="M104,200 C104,194 152,194 152,200 L152,214 C152,226 140,232 128,232 C116,232 104,226 104,214 Z" fill="#F5F5F4" stroke="#0B0B0C" stroke-width="5"/>
+  <path d="M116,200 L140,200 L128,210 Z" fill="#0B0B0C"/>
+  <path d="M114,216 L120,228 L124,217 Z M132,217 L136,228 L142,216 Z" fill="#F5F5F4" stroke="#0B0B0C" stroke-width="3"/>
+  <path d="M112,216 Q128,226 144,216" fill="none" stroke="#0B0B0C" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<div class="g">
+  <div class="c"><svg width="256" height="256"><use href="#A"/></svg><div class="row"><svg width="64" height="64"><use href="#A"/></svg><svg width="32" height="32"><use href="#A"/></svg><svg width="16" height="16"><use href="#A"/></svg></div>A front</div>
+  <div class="c"><svg width="256" height="256"><use href="#B"/></svg><div class="row"><svg width="64" height="64"><use href="#B"/></svg><svg width="32" height="32"><use href="#B"/></svg><svg width="16" height="16"><use href="#B"/></svg></div>B profile</div>
+  <div class="c"><svg width="256" height="256"><use href="#C"/></svg><div class="row"><svg width="64" height="64"><use href="#C"/></svg><svg width="32" height="32"><use href="#C"/></svg><svg width="16" height="16"><use href="#C"/></svg></div>C badge</div>
+</div></body></html>

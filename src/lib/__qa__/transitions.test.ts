@@ -1,9 +1,8 @@
 // QA (independent review, 2026-12-18): dashboard mode transitions driven by the real fixtures.
-// Tests named "BUG:" use it.fails — they document a defect found in QA and will start FAILING
-// once the defect is fixed (then flip them to plain `it`). See docs/QA-REPORT.md.
+// Former "BUG:" tests (it.fails) were flipped to plain `it` in the fix pass. See docs/QA-REPORT.md.
 import { describe, it, expect } from 'vitest'
 import type { Game, LiveGame, Schedule, SeasonInfo } from '../types'
-import { resolveDashboardMode } from '../season'
+import { followGame, resolveDashboardMode } from '../season'
 import pregameSchedule from '../../../fixtures/gameday-pregame/schedule.json'
 import pregameSeason from '../../../fixtures/gameday-pregame/season.json'
 import q2Live from '../../../fixtures/gameday-live-q2-redzone/live.json'
@@ -74,13 +73,26 @@ describe('late games crossing midnight (Week 17 BAL, Thu 8:15 PM ET = 2027-01-01
     expect(s.mode).toBe('gameday')
     expect(s.phase).toBe('live')
   })
-  // useDashboard pass 1 resolves WITHOUT live data to decide which game to follow. The schedule
-  // query has no refetchInterval, so during a game it can still say state 'pre'. After local
-  // midnight the game is no longer "today" and pass 1 returns 'regular' -> follow = null ->
-  // live polling stops and the hero drops out of Game Day mid-overtime.
-  it.fails('BUG: pass-1 (schedule only, still "pre") at 00:30 ET keeps following the game', () => {
-    const s = resolveDashboardMode({ now: at('2027-01-01T05:30:00Z'), tz: ET, schedule: sched, season })
-    expect(s.mode).toBe('gameday')
+  // useDashboard pass 1 (followGame) decides which game to follow. The schedule copy can still say
+  // state 'pre' during the game; after local midnight the game is no longer "today" (fixed M3).
+  it('pass-1 (schedule only, still "pre") at 00:30 ET keeps following the game', () => {
+    expect(resolveDashboardMode({ now: at('2027-01-01T05:30:00Z'), tz: ET, schedule: sched, season }).mode).toBe('regular')
+    expect(followGame({ now: at('2027-01-01T05:30:00Z'), tz: ET, schedule: sched, season })?.id).toBe(BAL_ID)
+  })
+  it('overtime past local midnight: cached live "in" keeps the game followed and game day live', () => {
+    const now = at('2027-01-01T05:45:00Z') // 12:45 AM ET Fri, OT still going
+    const live = liveFor(q2Live, { gameId: BAL_ID, state: 'in', status: 'in_progress', period: 5, overtime: true })
+    const g = followGame({ now, tz: ET, schedule: sched, season, live })
+    expect(g?.id).toBe(BAL_ID)
+    const s = resolveDashboardMode({ now, tz: ET, schedule: sched, season, live })
+    expect([s.mode, s.phase, s.game?.id]).toEqual(['gameday', 'live', BAL_ID])
+  })
+  it('even long after the 6 h window, a live "in" feed keeps the game followed', () => {
+    const live = liveFor(q2Live, { gameId: BAL_ID, state: 'in', status: 'delayed' })
+    expect(followGame({ now: at('2027-01-01T09:00:00Z'), tz: ET, schedule: sched, season, live })?.id).toBe(BAL_ID)
+  })
+  it('the next morning with no live data, nothing is followed', () => {
+    expect(followGame({ now: at('2027-01-01T14:00:00Z'), tz: ET, schedule: sched, season })).toBeNull()
   })
   it('London viewer: same game kicks off 01:15 GMT Jan 1 -> game day is Jan 1 there', () => {
     const s = resolveDashboardMode({ now: at('2026-12-31T23:30:00Z'), tz: 'Europe/London', schedule: sched, season })
@@ -104,7 +116,7 @@ describe('season-level transitions', () => {
   })
   it('offseason -> regular when a preseason game is 20 days away', () => {
     const base = offSchedule as unknown as Schedule
-    const pre: Game = { ...base.games[0], id: 'pre1', seasonType: 'pre', week: 1, weekLabel: 'Preseason Week 1', date: '2026-08-13T23:00:00.000Z', state: 'pre', status: 'scheduled', homeScore: null, awayScore: null, result: null }
+    const pre: Game = { ...base.games[0]!, id: 'pre1', seasonType: 'pre', week: 1, weekLabel: 'Preseason Week 1', date: '2026-08-13T23:00:00.000Z', state: 'pre', status: 'scheduled', homeScore: null, awayScore: null, result: null }
     const s = resolveDashboardMode({
       now: at('2026-07-24T23:00:00Z'),
       tz: ET,
@@ -116,7 +128,7 @@ describe('season-level transitions', () => {
   })
   it('still offseason when the preseason game is 22 days away', () => {
     const base = offSchedule as unknown as Schedule
-    const pre: Game = { ...base.games[0], id: 'pre1', seasonType: 'pre', week: 1, date: '2026-08-13T23:00:00.000Z', state: 'pre', status: 'scheduled', homeScore: null, awayScore: null, result: null }
+    const pre: Game = { ...base.games[0]!, id: 'pre1', seasonType: 'pre', week: 1, date: '2026-08-13T23:00:00.000Z', state: 'pre', status: 'scheduled', homeScore: null, awayScore: null, result: null }
     const s = resolveDashboardMode({ now: at('2026-07-22T23:00:00Z'), tz: ET, schedule: { ...base, games: [...base.games, pre] }, season: { ...(offSeason as unknown as SeasonInfo), currentType: 'off' } })
     expect(s.mode).toBe('offseason')
   })

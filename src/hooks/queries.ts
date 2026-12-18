@@ -30,23 +30,7 @@ export function useStandings() {
   return useQuery({ queryKey: qk.standings(), queryFn: ({ signal }) => api.standings(signal), staleTime: 15 * MS.minute })
 }
 
-/**
- * Live game polling. `intervalMs` is decided by the caller from game state
- * (e.g. 20 s in progress, 15 s red zone, 60 s halftime, false when not live).
- * refetchIntervalInBackground stays false so hidden tabs stop polling.
- */
-export function useLiveGame(gameId: string | null, intervalMs: number | false) {
-  return useQuery({
-    queryKey: qk.live(gameId ?? 'none'),
-    queryFn: ({ signal }) => api.live(gameId!, signal),
-    enabled: !!gameId,
-    staleTime: 10 * MS.second,
-    refetchInterval: intervalMs,
-    refetchIntervalInBackground: false,
-    refetchOnWindowFocus: true,
-    retry: (count, err) => count < 2 && !(err instanceof Error && 'status' in err && (err as { status: number }).status === 429),
-  })
-}
+// Live game polling lives in useLiveFor (src/hooks/useLiveFor.ts).
 
 export function useNews() {
   return useQuery({ queryKey: qk.news(), queryFn: ({ signal }) => api.news(signal), staleTime: 15 * MS.minute })

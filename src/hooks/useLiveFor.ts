@@ -1,11 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { api } from '@/lib/api'
+import { useQuery, type Query } from '@tanstack/react-query'
+import { api, ApiRequestError } from '@/lib/api'
 import { qk } from '@/hooks/queries'
 import { liveIntervalMs } from '@/lib/season'
 import { MS } from '@/lib/time'
 import type { Game, LiveGame } from '@/lib/types'
 import type { FreshnessStatus } from '@/components/ui/FreshnessIndicator'
+import { useSettings } from '@/store/settings'
 
 /** Re-render every `ms` and return the current time. */
 export function useNow(ms: number): number {
@@ -37,16 +38,34 @@ export function useOnline(): boolean {
  * Polling cadence for a game's live feed. While in progress it follows liveIntervalMs
  * (20 s, 15 s red zone, 60 s breaks). Before kickoff it checks once a minute from 30 min
  * before kickoff so the page flips to live on its own. Otherwise no polling.
+ * Reduced data mode (Settings) doubles every interval.
  */
-export function pollIntervalFor(live: LiveGame | undefined, game: Game | null | undefined, now = Date.now()): number | false {
+export function pollIntervalFor(
+  live: LiveGame | undefined,
+  game: Game | null | undefined,
+  now = Date.now(),
+  opts: { reducedData?: boolean } = {},
+): number | false {
+  const k = opts.reducedData ? 2 : 1
   const live_ = liveIntervalMs(live)
-  if (live_) return live_
+  if (live_) return live_ * k
   const state = live?.state ?? game?.state
   if (state === 'pre' && game && game.timeValid && game.status === 'scheduled') {
     const t = Date.parse(game.date)
-    if (now >= t - 30 * MS.minute && now <= t + 6 * MS.hour) return 60_000
+    if (now >= t - 30 * MS.minute && now <= t + 6 * MS.hour) return 60_000 * k
   }
   return false
+}
+
+/** Client-side circuit breaker: after a 429 from /api/live, pause polling for this long. */
+export const RATE_LIMIT_PAUSE_MS = 60_000
+export const RATE_LIMIT_TEXT = 'Rate limited — retrying in 60 s'
+
+const is429 = (err: unknown) => err instanceof ApiRequestError && err.status === 429
+
+/** True while the last fetch for this query was rate limited less than 60 s ago. */
+export function isRateLimited(state: { error: unknown; errorUpdatedAt: number; status: string }, now = Date.now()): boolean {
+  return state.status === 'error' && is429(state.error) && now - state.errorUpdatedAt < RATE_LIMIT_PAUSE_MS
 }
 
 export interface LiveFor {
@@ -61,6 +80,8 @@ export interface LiveFor {
   intervalMs: number | false
   /** 90 while polling; Infinity for finished/not-started games (no staleness). */
   staleAfterSec: number
+  /** Got a 429: polling paused for 60 s. */
+  rateLimited: boolean
 }
 
 /**
@@ -69,22 +90,28 @@ export interface LiveFor {
  */
 export function useLiveFor(gameId: string | null | undefined, game?: Game | null, opts: { enabled?: boolean } = {}): LiveFor {
   const enabled = (opts.enabled ?? true) && !!gameId
+  const reducedData = useSettings((s) => s.reducedData)
   const q = useQuery({
     queryKey: qk.live(gameId ?? 'none'),
     queryFn: ({ signal }) => api.live(gameId!, signal),
     enabled,
     staleTime: 10 * MS.second,
-    refetchInterval: (query) => pollIntervalFor(query.state.data, game),
+    refetchInterval: (query: Query<LiveGame, Error, LiveGame, readonly unknown[]>) => {
+      const ms = pollIntervalFor(query.state.data, game, Date.now(), { reducedData })
+      // 429: wait out the pause instead of polling at the normal cadence.
+      return ms && isRateLimited(query.state) ? Math.max(ms, RATE_LIMIT_PAUSE_MS) : ms
+    },
     refetchIntervalInBackground: false,
-    refetchOnWindowFocus: true,
-    retry: (count, err) => count < 2 && !(err instanceof Error && 'status' in err && (err as { status: number }).status === 429),
+    refetchOnWindowFocus: (query) => !isRateLimited(query.state),
+    retry: (count, err) => count < 2 && !is429(err),
   })
   const online = useOnline()
   const now = useNow(5_000)
   const fetchedAt = q.dataUpdatedAt ? new Date(q.dataUpdatedAt).toISOString() : null
   const age = q.dataUpdatedAt ? (now - q.dataUpdatedAt) / 1000 : Infinity
-  const intervalMs = pollIntervalFor(q.data, game, now)
-  const staleAfterSec = intervalMs ? 90 : Infinity
+  const intervalMs = pollIntervalFor(q.data, game, now, { reducedData })
+  const rateLimited = isRateLimited({ error: q.error, errorUpdatedAt: q.errorUpdatedAt, status: q.status }, now)
+  const staleAfterSec = intervalMs ? Math.max(90, (intervalMs / 1000) * 1.5) : Infinity
   const freshness: FreshnessStatus = !online ? 'offline' : q.isError ? 'error' : age < staleAfterSec ? 'live' : 'stale'
   return {
     live: q.data,
@@ -96,5 +123,6 @@ export function useLiveFor(gameId: string | null | undefined, game?: Game | null
     freshness,
     intervalMs,
     staleAfterSec,
+    rateLimited,
   }
 }

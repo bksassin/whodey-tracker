@@ -3,14 +3,14 @@ import { ChevronRight } from 'lucide-react'
 import { FreshnessIndicator, type FreshnessStatus } from '@/components/ui/FreshnessIndicator'
 import { Card } from '@/components/ui/Card'
 import { StripeTexture } from '@/components/ui/StripeTexture'
-import { Scoreboard } from '@/components/live/Scoreboard'
+import { Scoreboard, withTeams } from '@/components/live/Scoreboard'
 import { FieldPanel } from '@/components/live/FieldPanel'
 import { SituationLine } from '@/components/live/SituationLine'
 import { LastPlay } from '@/components/live/LastPlay'
 import type { LiveGame } from '@/lib/types'
 
 export function LiveHero({
-  live,
+  live: rawLive,
   fetchedAt,
   freshness,
   showLink = true,
@@ -22,6 +22,7 @@ export function LiveHero({
   showLink?: boolean
   staleAfterSec?: number
 }) {
+  const live = withTeams(rawLive)
   return (
     <Card variant="hero" aria-label="Live game">
       <StripeTexture seed={5} opacity={0.04} />

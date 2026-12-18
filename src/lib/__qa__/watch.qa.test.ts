@@ -1,4 +1,4 @@
-// QA: "Where to watch" classifier edge cases. "BUG:" tests use it.fails (see transitions.test.ts header).
+// QA: "Where to watch" classifier edge cases. Former "BUG:" tests (M4, m1) were flipped to plain `it` in the fix pass.
 import { describe, it, expect } from 'vitest'
 import type { Broadcast, Game, Schedule } from '../types'
 import { resolveWatch } from '../watch'
@@ -36,17 +36,17 @@ describe('resolveWatch edge cases', () => {
     const w = resolveWatch(g({ broadcasts: fox }), { marketId: 'columbus', marketConfidence: 'approximate' })
     expect(w.kind).toBe('regional_unconfirmed')
   })
-  // Every ZIP lookup is stored as 'approximate' (useMarketActions.fromZip), and resolveWatch only
-  // returns out_of_market for 'exact' | 'user'. So a downtown-Seattle ZIP never gets the Sunday
-  // Ticket / out-of-market guidance.
-  it.fails('BUG: Seattle via ZIP (approximate, 0 km from market centre) -> out_of_market', () => {
+  // ZIP lookups are stored as 'approximate'; markets clearly outside the footprint still get
+  // out-of-market guidance (fixed M4).
+  it('Seattle via ZIP (approximate, 0 km from market centre) -> out_of_market', () => {
     const w = resolveWatch(g({ broadcasts: fox }), { marketId: 'seattle', marketConfidence: 'approximate' })
     expect(w.kind).toBe('out_of_market')
   })
-  // Choosing "Not listed / other market" stores marketId null + confidence 'user', but the card
-  // still says "Pick your TV market to see your local station."
-  it.fails('BUG: "Other market" chosen -> does not ask the user to pick a market again', () => {
+  // "Not listed / other market" stores marketId null + confidence 'user' (fixed m1).
+  it('"Other market" chosen -> does not ask the user to pick a market again', () => {
     const w = resolveWatch(g({ broadcasts: fox }), { marketId: null, marketConfidence: 'user' })
+    expect(w.kind).toBe('unknown')
     expect(w.notes.join(' ')).not.toMatch(/Pick your TV market/)
+    expect(w.notes.join(' ')).toMatch(/isn't in our list yet/)
   })
 })
