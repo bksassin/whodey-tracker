@@ -14,8 +14,8 @@ export const DATA_ATTRIBUTION: Attribution[] = [
   { name: 'ESPN', use: 'Schedules, scores, live game data, standings, news', url: 'https://www.espn.com/nfl/' },
   { name: 'nflverse', use: 'Historical schedules and results', license: 'CC-BY 4.0', url: 'https://github.com/nflverse/nflverse-data' },
   { name: 'Bengals.com RSS', use: 'Team news headlines (linked, not republished)', url: 'https://www.bengals.com/' },
-  { name: 'Open-Meteo', use: 'Game-day weather', license: 'CC BY 4.0', url: 'https://open-meteo.com/' },
-  { name: 'US Census / FCC', use: 'ZIP to county and TV market lookup', url: 'https://www.census.gov/' },
+  { name: 'Zippopotam.us / GeoNames', use: 'ZIP code to nearest TV market lookup', license: 'ODbL / CC BY', url: 'https://www.zippopotam.us/' },
+  { name: 'FCC and Wikipedia', use: 'Curated local station table (verified by hand)', license: 'Public domain / CC BY-SA', url: 'https://www.fcc.gov/media/engineering/dtvmaps' },
 ]
 
 export const LINKS = {

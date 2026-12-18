@@ -1,0 +1,84 @@
+# Data sources
+
+Every upstream call for game data goes through the Worker (`worker/`). The browser calls only its own origin (`/api/*`), plus one third-party service: the ZIP lookup in Settings. Route-level details (response headers, adapters, fixtures) are in [DATA-LAYER.md](DATA-LAYER.md). The licensing research is in [PHASE1-RESEARCH-REPORT.md](PHASE1-RESEARCH-REPORT.md) sections 3 and 5.
+
+## Sources in use
+
+| Source | What we get | Endpoint(s) | Server cache TTL | Licence / terms | What we display | What we never display |
+| --- | --- | --- | --- | --- | --- | --- |
+| ESPN site API (undocumented) | Season calendar, team schedule (pre/reg/post), team record, AFC standings, game summary (live and final), news list, injuries | `site.api.espn.com/apis/site/v2/sports/football/nfl/` `scoreboard`, `teams/cin/schedule?season=&seasontype=1\|2\|3`, `teams/cin`, `summary?event=`, `news?team=4&limit=20`, `injuries?team=4`; `site.api.espn.com/apis/v2/sports/football/nfl/standings?group=8` | Season 1 h; schedule 15 min; standings 10 min; live 15 s in progress, 60 s pre-game, 1 h final; news 15 min; injuries 1 h | Not licensed. Disney Terms of Use grant a personal, non-commercial licence and prohibit automated extraction. Gray area, accepted by the owner (report section 5.1). | Facts: scores, clock, down and distance, field position, timeouts, play descriptions, drives, box-score numbers, leaders, win probability, standings, kickoff times, TV networks, injury status and body part, news headline and link | ESPN logos and branding, team logos, player headshots, article text, injury comments (RotoWire text is dropped), odds, ticket links |
+| ESPN core API (undocumented) | Live down, distance, ball position, red zone, timeouts | `sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{id}/competitions/{id}/situation` | Shares the live TTL | Same as ESPN above | Same facts | Same |
+| nflverse `games.csv` | Schedule and results (fallback only) | `raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv` | Same as schedule (15 min) | CC BY 4.0. Attribution required. | Dates, opponents, scores when ESPN's schedule fails | n/a |
+| Bengals.com RSS | Club news headlines | `www.bengals.com/rss/news` | 15 min (merged with ESPN news) | NFL Terms treat RSS as voluntarily provided modular content. Headline and link only. | Headline, short summary, time, link to the article | Article body, images |
+| Zippopotam.us (GeoNames data) | ZIP code to latitude, longitude, city, state | `api.zippopotam.us/us/{zip}`, called **from the browser**, only when the user enters a ZIP | Not cached by the app | GeoNames data CC BY 4.0; API under ODbL. Attribution shown in Settings. | Nothing directly; used to pick the nearest TV market | The ZIP is not sent anywhere else |
+| Curated tables (`src/data/*.json`) | TV markets, local affiliates, network-to-streaming map, radio, home markets, NFL key dates | Bundled with the app | n/a (change on deploy) | Built from public-domain FCC LMS data, cross-checked with Wikipedia (CC BY-SA, facts only), club and league announcements | Station call signs and channels, streaming services, radio stations, key dates | n/a |
+
+### Listed but not used yet
+
+- **Open-Meteo** appears in `src/lib/config.ts` (`DATA_ATTRIBUTION` and `LINKS`) and on the More page as the "Game-day weather" source, but **no code calls it**. Game-day weather is not implemented in the MVP.
+- **"US Census / FCC"** also appears in `DATA_ATTRIBUTION` as the "ZIP to county and TV market lookup". The app does not call Census or FCC services. ZIP lookup uses Zippopotam.us (above); FCC data was used offline to build the affiliate table.
+
+Both entries should be corrected in `src/lib/config.ts` so the More page matches what the app does.
+
+### Not used, by decision
+
+Google News and Bing News RSS (terms limit to personal feed readers), Pro-Football-Reference (forbids tools built on its data), NFL.com and `api.nfl.com` (token-gated; terms ban systematic retrieval), 506sports maps (all rights reserved; linked to only), theScore, Sofascore, Yahoo, CBS, FOX and the paid live-data providers. See `docs/research/live-pbp-providers.md` and `docs/research/live-pbp-public-endpoints.md`.
+
+## Attribution and notices in the app
+
+- The More page lists data sources (from `DATA_ATTRIBUTION`) and shows the unofficial notice.
+- Settings → Data & privacy names GeoNames via Zippopotam.us with its licence.
+- A persistent "Unofficial" chip and footer say the app is not affiliated with the Bengals or the NFL.
+- No team or league logos, marks or photos are used. Team identity is shown with abbreviations and original graphics.
+
+## Freshness model
+
+| Data | Server TTL (Worker) | Client | Notes |
+| --- | --- | --- | --- |
+| Live game, in progress | 15 s | Polls every 20 s; 15 s in the red zone; 60 s at halftime, end of quarter or delay | Polling stops when the tab is hidden and resumes on focus. |
+| Live game, pre-game | 60 s | Polls once a minute from 30 min before a confirmed kickoff until 6 h after it, so the page flips to live by itself | Not polled earlier. |
+| Live game, final | 1 h | Not polled | |
+| Schedule | 15 min | Refetched after 15 min | Persisted to IndexedDB for offline use. |
+| Standings | 10 min | Refetched after 15 min | |
+| News | 15 min | Refetched after 15 min | |
+| Injuries | 1 h | Refetched after 1 h | |
+| Season calendar | 1 h | Refetched after 1 h | |
+
+The client persists all successful queries except live data to IndexedDB for up to 7 days. The service worker also caches `/api/*` responses: slow data stale-while-revalidate (up to 7 days), live data network-first with an 8 s timeout and the last copy used only if the network fails.
+
+Freshness shown to the user: live views show "Updated … ago". It turns amber after 90 s without new data and red if the source cannot be reached. A "Showing saved data from …" banner appears when the dashboard is running on cached data.
+
+## Polling policy
+
+- **One poller per Worker instance, not per user.** Users poll the Worker. The Worker calls ESPN at most once per TTL per cache key, and concurrent identical requests share one upstream call (in-flight coalescing).
+- **Game-aware.** Live endpoints are only polled when the client has a game that is in progress or about to start. Nothing polls in the offseason.
+- **Core situation only when needed.** The extra core `situation` call is made only while the game is in progress and only if the summary lacks a situation.
+- **Note on multiple instances.** Cloudflare may run several Worker instances at once. Each has its own memory cache. The shared Workers Cache API mirror in `worker/cache.ts` only works on a custom domain, not on `*.workers.dev`, so on `workers.dev` each instance fetches upstream separately.
+
+## Upstream request rules (`worker/upstream/http.ts`)
+
+- **Headers:** only `User-Agent`, `Accept` and `Accept-Encoding: gzip`. ESPN returns 403 to requests that look like CORS preflights, and blocks some User-Agents (`node-fetch`, `wget`, `Java`, `Scrapy`, and any UA containing a URL in parentheses).
+- **User-Agent:** `env.UPSTREAM_USER_AGENT`, default `Mozilla/5.0 (compatible; WhoDeyTracker/0.1)`. Honest, no URL, no impersonation of a specific browser.
+- **Timeout:** 10 s per attempt.
+- **Retries:** up to 2 retries on 429, 5xx, timeouts and network errors, with exponential backoff (about 250 ms, then 500 ms, plus jitter). Other 4xx responses are not retried.
+- **Circuit breaker:** per host. After 3 consecutive 403 responses, that host is not called for 15 minutes; requests fail fast with a 503 "circuit open" error. Any non-403 response resets the count. State is per Worker instance and visible at `/api/health`.
+
+## Validation
+
+Every response the Worker produces is checked against the zod schemas in `src/lib/schemas.ts` before it is cached or returned. A mismatch logs `[contract] <route> failed validation` with the zod error and is treated as an upstream failure (502 "upstream shape changed"). This means ESPN shape drift fails loudly instead of showing wrong data.
+
+## Failure modes and stale serving
+
+| Situation | What the Worker does | What the user sees |
+| --- | --- | --- |
+| ESPN schedule fails or returns an empty schedule | Falls back to nflverse `games.csv` (`x-data-source: nflverse`) | The schedule, without TV networks or preseason games |
+| Any upstream failure, timeout, open circuit or failed validation, with a cached copy younger than 6 h | Serves the cached copy with `x-stale: 1` and `max-age=30` | Normal data; the freshness indicator shows its age |
+| Same, with no usable cached copy | Returns `502 { error, status }` with `no-store` | The client's own saved copy (IndexedDB or service worker) with an error or "saved data" banner and a Retry button; if nothing was ever loaded, an error message |
+| News: one of Bengals.com RSS or ESPN fails | Serves the other (`x-data-source` names the one that worked) | Fewer headlines |
+| Core situation fails while live | Continues with the summary alone | Some live fields (down and distance, timeouts) may be blank |
+| Worker daily limit reached (429) | Cloudflare rejects `/api/*` before the Worker runs | Saved data with an error banner until the next UTC day |
+| User offline | n/a | Offline banner; cached schedule, standings and news still open |
+
+## Test data
+
+`?sim=<name>` returns labelled fixtures from `fixtures/` instead of calling any upstream. Responses carry `x-fixture: TEST FIXTURE` and `no-store`, and the client uses a separate persisted cache for each fixture so test data never appears as real data later. Fixtures are generated from real captured responses by `scripts/make-fixtures.mjs`; some states (live red zone, halftime, overtime, postponed, TBD) are simulated by editing those captures. They are **test data only**.

@@ -360,3 +360,9 @@ Everything marked Full or Partial can be delivered with zero recurring cost. The
 ## Awaiting your approval
 
 Please confirm the five decisions in section 0 (ESPN acceptance, proxy-first, public name, the two free accounts, scope confirmations) and any changes to the MVP list. Phase 2 (design system and layouts) starts on your go-ahead.
+
+---
+
+## Post-research update (2026-12-18)
+
+After this report, a second survey looked for other live play-by-play sources, free or paid (`docs/research/live-pbp-providers.md` and `docs/research/live-pbp-public-endpoints.md`). No free source is both live and licensed for a published app. Consumer-app feeds that are reachable without a key (theScore, 365Scores, LiveScore) either forbid automated use or carry scores only. NFL.com and Next Gen Stats need a token. Sleeper and nflverse are clean but not live. Paid options start at about $6–40 per month (Highlightly, balldontlie GOAT, RealtimeSportsAPI, Tank01), and the official feed (Sportradar) is quote-only. The owner chose to build the MVP free-only: ESPN's undocumented endpoints behind the Cloudflare Worker proxy (server-side cache, game-aware polling, honest User-Agent, facts only), with nflverse as the schedule fallback. No paid provider was registered for or bought. The current state of the build is in `README.md` and `docs/FEATURES.md`.

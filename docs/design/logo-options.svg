@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Arial, Helvetica, sans-serif">
+  <rect width="720" height="300" fill="#1E1E22"/>
+  <defs>
+    <!-- Original heavy condensed B letterform (geometry drawn by hand, not a font) -->
+    <path id="B" fill-rule="evenodd" d="M14,8 H36 C47,8 54,14 54,22 C54,27.5 51,31.5 46,33 C52.5,34.5 57,39 57,45 C57,53 49.5,58 38,58 H14 Z M26,18 H35 C39.5,18 42,20 42,23.5 C42,27 39.5,29 35,29 H26 Z M26,38 H37 C41.5,38 44.5,40.5 44.5,44.5 C44.5,48.5 41.5,50 37,50 H26 Z"/>
+    <!-- Single tapered diagonal band: our motif, not a stripe pattern -->
+    <path id="band" d="M44,4 L58,4 L28,62 L14,62 Z"/>
+    <clipPath id="clipB"><use href="#B"/></clipPath>
+  </defs>
+
+  <!-- Option A: cream B, orange band across tile -->
+  <g transform="translate(60,40)">
+    <rect width="128" height="128" rx="28" fill="#0B0B0C"/>
+    <g transform="translate(32,32) scale(1)">
+      <use href="#band" fill="#FB4F14"/>
+      <use href="#B" fill="#F5F5F4"/>
+    </g>
+  </g>
+  <text x="124" y="205" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">A  Band B (cream)</text>
+  <text x="124" y="226" fill="#A8A8AD" font-size="12" text-anchor="middle">Lowest risk. Ties to the icon we have.</text>
+
+  <!-- Option B: orange B with one dark band cut through the letter -->
+  <g transform="translate(296,40)">
+    <rect width="128" height="128" rx="28" fill="#0B0B0C"/>
+    <g transform="translate(32,32)">
+      <use href="#B" fill="#FB4F14"/>
+      <g clip-path="url(#clipB)"><path d="M42,4 L56,4 L26,62 L12,62 Z" fill="#0B0B0C"/></g>
+    </g>
+  </g>
+  <text x="360" y="205" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">B  Orange B, one cut</text>
+  <text x="360" y="226" fill="#A8A8AD" font-size="12" text-anchor="middle">Orange + black. One cut, not a stripe pattern.</text>
+
+  <!-- Option C: WD monogram refined -->
+  <g transform="translate(532,40)">
+    <rect width="128" height="128" rx="28" fill="#0B0B0C"/>
+    <path d="M86,10 L100,10 L52,118 L38,118 Z" fill="#FB4F14"/>
+    <g fill="none" stroke="#F5F5F4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22,42 L33,86 L43,58 L53,86 L64,42"/>
+      <path d="M74,42 V86 M74,42 H84 C97,42 104,51 104,64 C104,77 97,86 84,86 H74"/>
+    </g>
+  </g>
+  <text x="596" y="205" fill="#F5F5F4" font-size="16" text-anchor="middle" font-weight="bold">C  WD monogram</text>
+  <text x="596" y="226" fill="#A8A8AD" font-size="12" text-anchor="middle">Current direction, refined.</text>
+
+  <!-- Header mock for A and B at corner size -->
+  <g transform="translate(60,250)">
+    <rect width="300" height="36" rx="8" fill="#141416"/>
+    <g transform="translate(8,6) scale(0.375)"><g transform="translate(0,0)"><use href="#band" fill="#FB4F14"/><use href="#B" fill="#F5F5F4"/></g></g>
+    <text x="40" y="24" fill="#F5F5F4" font-size="15" font-weight="900" letter-spacing="-0.5">WHO <tspan fill="#FB4F14">DEY</tspan> TRACKER</text>
+  </g>
+  <g transform="translate(380,250)">
+    <rect width="300" height="36" rx="8" fill="#141416"/>
+    <g transform="translate(8,6) scale(0.375)"><use href="#B" fill="#FB4F14"/><g clip-path="url(#clipB)"><path d="M42,4 L56,4 L26,62 L12,62 Z" fill="#141416"/></g></g>
+    <text x="40" y="24" fill="#F5F5F4" font-size="15" font-weight="900" letter-spacing="-0.5">WHO <tspan fill="#FB4F14">DEY</tspan> TRACKER</text>
+  </g>
+</svg>

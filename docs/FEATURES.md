@@ -1,0 +1,139 @@
+# Features
+
+Checklist of what the MVP actually contains, derived from the routes and components in `src/` (not from the plan). The list follows the core features in the brief and the MVP list in [PHASE1-RESEARCH-REPORT.md](PHASE1-RESEARCH-REPORT.md) section 13.
+
+Legend: **Done** = implemented and reachable in the app. **Partial** = some of it is implemented. **Deferred** = not implemented.
+
+Status as of 2026-12-18. Live-game items are implemented but have only been exercised with `?sim=` fixtures; the first real live check is Sunday 2026-12-20 (see [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md)).
+
+## App shell and PWA
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Bottom tabs (phone) and left rail (desktop): Home, Schedule, Game Center, Standings, More | Done | `src/components/layout/AppShell.tsx`, `nav.ts`. Game Center tab shows a live dot during a game. |
+| Installable PWA (manifest, icons, service worker) | Done | `vite-plugin-pwa` in `vite.config.ts`; original icons in `public/icons/`. |
+| Offline shell and offline data | Done | App shell precached; slow data cached by the service worker and persisted to IndexedDB for 7 days; offline banner. |
+| Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
+| In-app install button / iOS install instructions | Deferred | Users install from the browser menu. |
+| Persistent "Unofficial" chip and footer notice | Done | Header chip and `UnofficialFooter.tsx`. |
+
+## Home dashboard (`/`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Automatic mode switching: Regular Season, Game Day, Offseason | Done | `resolveDashboardMode()` in `src/lib/season.ts`. |
+| Game Day sub-phases: pre-game, live, post-game | Done | Driven by live status, not by scheduled time alone. |
+| Next game: opponent, home/away, date, kickoff in your time zone, countdown | Done | Countdown hidden when kickoff is TBD. |
+| Current record and division standing | Done | `RecordStrip`, `MiniStandings`. |
+| Most recent result | Done | `LastResultCard`. |
+| Where to Watch card on the dashboard | Done | Regular season and pre-game. |
+| Pre-game: both teams' records, venue, where to watch, injury report | Done | `GameDayPregameHero`, `WatchCard`, `InjuryList`. |
+| Pre-game: inactives | Deferred | Not available from the sources used. |
+| Pre-game: recent matchup history | Deferred | |
+| Live hero: score, clock, situation, freshness | Done | `LiveHero`. |
+| Post-game: final, record, leaders, scoring summary, line score, updated standings, next game | Done | `PostGameHero` and live components. |
+| Playoff pending ("matchup TBD") state | Done | `PlayoffPendingHero`. |
+| News headlines | Done | Bengals.com RSS and ESPN; headline, source, time, link. |
+| Postponed / canceled banner | Done | For games within 10 days. Says a new date is not announced yet; it does not detect the rescheduled date. |
+| Onboarding prompt to set location | Done | `OnboardingPrompt`. |
+
+## Game Center (`/game-center`) and game details (`/game/:id`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Live score, quarter, clock, LIVE indicator | Done | |
+| Possession, down and distance, ball position | Done | `SituationLine`. |
+| Original field graphic | Done | `FieldPanel`, `FieldGraphic`; red zone highlighted. |
+| Timeouts remaining | Done | From the core `situation` resource when the summary lacks it. |
+| Last play | Done | |
+| Scoring plays | Done | |
+| Drives and play-by-play | Done | `DriveList` on the Plays tab. |
+| Line score (quarter scores) | Done | |
+| Leaders, team stats, player stats (box score) | Done | Summary and Box score tabs. |
+| Win probability | Done | Shown only while a game is in progress. No chart. |
+| "Updated … ago" freshness and stale/error indicators | Done | Amber after 90 s, red on error. |
+| Adaptive polling, pause when hidden | Done | 20 s, 15 s red zone, 60 s breaks; 1/min from 30 min before kickoff. |
+| Venue, kickoff, TV networks for upcoming games | Done | Game info card. |
+| No game today: last game's box score and next game | Done | Game Center. |
+| Game pages for the current and previous season | Done | |
+
+## Schedule (`/schedule`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Preseason, regular season, postseason | Done | Segmented control. |
+| Season switcher | Done | Current season and the two before it. |
+| Bye week row | Done | |
+| Status chips: final (W/L, OT), live, TBD time, flex window, postponed, canceled | Done | |
+| Times in your time zone, optional Eastern alongside | Done | |
+| Add one game to calendar (.ics) | Done | Per-game button. |
+| Download whole season (.ics) | Done | One file; does not update itself. |
+| Subscribe to season calendar (webcal) | Deferred | The page says it is coming later. |
+| Jump to next game | Done | Scrolls to the next game on load. |
+
+## Standings (`/standings`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| AFC North: W-L-T, pct, division record, streak, seed, Bengals highlighted | Done | |
+| Full AFC by seed with playoff cut line | Done | |
+| Playoff picture | Done | Seeds and clinch markers from ESPN. |
+| Clincher legend | Done | Only the codes that appear. |
+| Playoff scenarios ("Bengals clinch if…") | Deferred | |
+
+## Where to watch
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| National network per game | Done | From ESPN broadcasts. |
+| Five classes: National, Confirmed local, Regional not confirmed, Likely out of market, Unknown | Done | `src/lib/watch.ts`. |
+| Local station and channel for 8 footprint markets | Done | `src/data/affiliates.json`; "verify" rows flagged. |
+| Streaming services per network (2026 table) | Done | Needs yearly refresh. |
+| Radio (flagships, streaming rules) | Done | |
+| Links to the official lookup and 506sports map | Done | |
+| Exact Nielsen market from ZIP | Deferred | Not feasible with free data; nearest-market heuristic plus picker instead. |
+| Weekly regional coverage overrides | Deferred | |
+
+## Settings (`/settings`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| ZIP code to TV market | Done | Via Zippopotam.us; marked approximate. |
+| Device location to TV market | Done | One-shot, coarse; marked approximate. |
+| Pick market from a list | Done | Treated as certain. |
+| Time zone (auto or chosen) and Eastern toggle | Done | |
+| Clear all saved data | Done | Settings, cached data, reload. |
+| Reduced data mode | Partial | Toggle is saved but not read by the polling code; no effect yet. |
+| No accounts; everything stored locally | Done | |
+
+## Offseason
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Previous season record and results | Done | `OffseasonHero`, `PrevSeasonResults`. |
+| Countdown to next game, or "not announced" | Done | |
+| NFL key-dates timeline with announced / not announced | Done | Curated `key-dates.json`. |
+| Draft info and Bengals picks | Deferred | |
+| Roster changes, trades, signings | Deferred | |
+| Training camp dates | Partial | Only as a key-dates row (currently "Not announced"). |
+
+## More (`/more`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| About, unofficial notice, no-logos statement | Done | |
+| Data sources list | Partial | Lists Open-Meteo (not used) and "US Census / FCC" for ZIP lookup (actually Zippopotam.us). Needs correcting in `src/lib/config.ts`. |
+| How data freshness works | Done | |
+| Fixture links (dev builds only) | Done | |
+
+## Not started (deferred)
+
+| Feature | Notes |
+| --- | --- |
+| Push notifications and game reminders | Planned with Web Push (VAPID) later. iOS requires Home Screen install. |
+| Game-day weather | Open-Meteo planned; not implemented. |
+| Player profiles and season stats | nflverse planned. |
+| Current roster, depth chart | |
+| Historical opponent matchups | |
+| Historical season records beyond the last three seasons | Schedule switcher shows three seasons. |
+| Browser end-to-end and accessibility test suites | Unit tests only. |
