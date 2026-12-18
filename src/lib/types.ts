@@ -145,6 +145,21 @@ export interface Play {
   isTurnover: boolean
   homeScore: number
   awayScore: number
+  /** State after the snap (ESPN play.end). Optional: absent on older fixtures. Down is 1-4 or null. */
+  endDown?: number | null
+  endDistance?: number | null
+  endYardsToEndzone?: number | null
+  endPossessionTeamId?: string | null
+}
+
+/** Present only on a REPLAY response (/api/live/:id?replayStart=...): a finished game time-shifted play by play. */
+export interface ReplayInfo {
+  /** Plays shown so far (0..total). */
+  index: number
+  total: number
+  /** Seconds per play. */
+  speed: number
+  paused: boolean
 }
 
 export interface Drive {
@@ -227,6 +242,8 @@ export interface LiveGame {
   overtime: boolean
   lastUpdatedUpstream: string | null
   fetchedAt: string
+  /** Set only when this is a replay of a finished game (not real-time data). */
+  replay?: ReplayInfo
 }
 
 export interface NewsItem {

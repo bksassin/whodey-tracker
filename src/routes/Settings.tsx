@@ -2,6 +2,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { LocationCard } from '@/components/settings/LocationCard'
 import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
 import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
+import { TestDataCard } from '@/components/settings/TestDataCard'
 
 export default function Settings() {
   return (
@@ -11,6 +12,7 @@ export default function Settings() {
         <LocationCard />
         <TimeZoneCard />
         <DataPrivacyCard />
+        <TestDataCard />
       </div>
     </div>
   )

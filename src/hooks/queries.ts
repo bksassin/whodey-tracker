@@ -1,14 +1,16 @@
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { api, simFixture } from '@/lib/api'
 import { MS } from '@/lib/time'
+import { replayTag, type ReplayState } from '@/lib/replay'
 
 const sim = () => simFixture() ?? ''
 // Query keys include the active fixture name so switching ?sim= never shows another fixture's cached data.
+// Live keys also carry the replay setting (src/lib/replay.ts) when it targets that game.
 export const qk = {
   season: () => ['season', sim()] as const,
   schedule: (season: number) => ['schedule', season, sim()] as const,
   standings: () => ['standings', sim()] as const,
-  live: (gameId: string) => ['live', gameId, sim()] as const,
+  live: (gameId: string, replay?: ReplayState | null) => ['live', gameId, sim(), replayTag(replay, gameId)] as const,
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
 }

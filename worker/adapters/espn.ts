@@ -247,6 +247,19 @@ function playFrom(p: Raw, driveTeamId: string | null): Play {
     isTurnover: bool(p?.isTurnover) ?? false,
     homeScore: num(p?.homeScore) ?? 0,
     awayScore: num(p?.awayScore) ?? 0,
+    ...playEndFrom(p?.end),
+  }
+}
+
+/** Field state after the snap (verified on finals: play.end.{down,distance,yardsToEndzone,team.id}). */
+function playEndFrom(end: Raw): Pick<Play, 'endDown' | 'endDistance' | 'endYardsToEndzone' | 'endPossessionTeamId'> {
+  if (!end || typeof end !== 'object') return {}
+  const down = int(end.down)
+  return {
+    endDown: down !== null && down >= 1 && down <= 4 ? down : null,
+    endDistance: int(end.distance),
+    endYardsToEndzone: int(end.yardsToEndzone),
+    endPossessionTeamId: str(end.team?.id),
   }
 }
 

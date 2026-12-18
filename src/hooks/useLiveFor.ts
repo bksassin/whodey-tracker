@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { useQuery, type Query } from '@tanstack/react-query'
+import { keepPreviousData, useQuery, type Query } from '@tanstack/react-query'
 import { api, ApiRequestError } from '@/lib/api'
 import { qk } from '@/hooks/queries'
 import { liveIntervalMs } from '@/lib/season'
@@ -7,6 +7,10 @@ import { MS } from '@/lib/time'
 import type { Game, LiveGame } from '@/lib/types'
 import type { FreshnessStatus } from '@/components/ui/FreshnessIndicator'
 import { useSettings } from '@/store/settings'
+import { useReplay } from './useReplay'
+
+/** REPLAY responses: one poll per replayed play (at least every 2 s) while in progress; none when paused. */
+export const REPLAY_MIN_POLL_MS = 2_000
 
 /** Re-render every `ms` and return the current time. */
 export function useNow(ms: number): number {
@@ -46,6 +50,9 @@ export function pollIntervalFor(
   now = Date.now(),
   opts: { reducedData?: boolean } = {},
 ): number | false {
+  if (live?.replay) {
+    return live.replay.paused || live.state !== 'in' ? false : Math.max(REPLAY_MIN_POLL_MS, live.replay.speed * 1000)
+  }
   const k = opts.reducedData ? 2 : 1
   const live_ = liveIntervalMs(live)
   if (live_) return live_ * k
@@ -91,10 +98,14 @@ export interface LiveFor {
 export function useLiveFor(gameId: string | null | undefined, game?: Game | null, opts: { enabled?: boolean } = {}): LiveFor {
   const enabled = (opts.enabled ?? true) && !!gameId
   const reducedData = useSettings((s) => s.reducedData)
+  const replay = useReplay()
+  const isReplay = !!gameId && replay?.gameId === gameId
   const q = useQuery({
-    queryKey: qk.live(gameId ?? 'none'),
-    queryFn: ({ signal }) => api.live(gameId!, signal),
+    queryKey: qk.live(gameId ?? 'none', replay),
+    queryFn: ({ signal }) => api.live(gameId!, signal, replay),
     enabled,
+    // Changing replay speed / pause makes a new key: keep showing the game meanwhile.
+    placeholderData: isReplay ? keepPreviousData : undefined,
     staleTime: 10 * MS.second,
     refetchInterval: (query: Query<LiveGame, Error, LiveGame, readonly unknown[]>) => {
       const ms = pollIntervalFor(query.state.data, game, Date.now(), { reducedData })

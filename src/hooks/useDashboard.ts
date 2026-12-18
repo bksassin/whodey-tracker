@@ -7,6 +7,7 @@ import { MS } from '@/lib/time'
 import type { LiveGame, Schedule, SeasonInfo } from '@/lib/types'
 import { useResolvedTimeZone } from '@/store/settings'
 import { useLiveFor, useNow, useOnline, type LiveFor } from './useLiveFor'
+import { useReplay } from './useReplay'
 
 /** Schedule query that can wait for the season year (same cache key as useSchedule). */
 export function useScheduleFor(season: number | undefined, enabled = true, refetchInterval: number | false = false) {
@@ -57,6 +58,7 @@ export function useDashboard(): Dashboard {
   const now = useNow(60_000)
   const online = useOnline()
   const qc = useQueryClient()
+  const replay = useReplay()
   const seasonQ = useSeason()
   const year = seasonQ.data?.year
   // Set from the previous render's mode (the mode itself depends on the schedule).
@@ -72,24 +74,40 @@ export function useDashboard(): Dashboard {
   // Pass 1 picks which game (if any) to follow. It uses the last known live copy of the game we
   // were following, so a game still 'in' keeps being followed past local midnight (QA M3).
   const lastFollowId = useRef<string | null>(null)
-  const cachedLive = lastFollowId.current ? qc.getQueryData<LiveGame>(qk.live(lastFollowId.current)) : undefined
+  const cachedLive = lastFollowId.current ? qc.getQueryData<LiveGame>(qk.live(lastFollowId.current, replay)) : undefined
   const cachedLiveState = cachedLive?.state
+  // REPLAY mode follows the replayed game (it must be in this season's schedule) regardless of date.
+  const replayGame = replay ? (scheduleQ.data?.games.find((g) => g.id === replay.gameId) ?? null) : null
   const follow = useMemo(
     () =>
-      scheduleQ.data
+      replayGame ??
+      (scheduleQ.data
         ? followGame({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live: cachedLive ?? null })
-        : null,
+        : null),
     // cachedLive identity changes every poll; only its state matters for the choice.
-    [now, tz, scheduleQ.data, seasonQ.data, cachedLive?.gameId, cachedLiveState],
+    [replayGame, now, tz, scheduleQ.data, seasonQ.data, cachedLive?.gameId, cachedLiveState],
   )
   lastFollowId.current = follow?.id ?? null
   const liveQuery = useLiveFor(follow?.id, follow)
   const live = liveQuery.live && follow && liveQuery.live.gameId === follow.id ? liveQuery.live : undefined
 
-  const state = useMemo(
-    () => (scheduleQ.data ? resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live }) : null),
-    [now, tz, scheduleQ.data, seasonQ.data, live],
-  )
+  const state = useMemo((): DashboardState | null => {
+    if (!scheduleQ.data) return null
+    const base = resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live })
+    if (!replayGame) return base
+    // REPLAY: always game day, live until the replay reaches the real final.
+    const g = live
+      ? { ...replayGame, state: live.state, status: live.status, homeScore: live.homeScore, awayScore: live.awayScore }
+      : { ...replayGame, state: 'in' as const, status: 'in_progress' as const }
+    return {
+      ...base,
+      mode: 'gameday',
+      phase: g.state === 'post' ? 'postgame' : 'live',
+      game: g,
+      playoffPending: false,
+      reason: 'Replay of a finished game',
+    }
+  }, [now, tz, scheduleQ.data, seasonQ.data, live, replayGame])
 
   const isGameDay = state?.mode === 'gameday'
   useEffect(() => setOnGameDay(isGameDay), [isGameDay])
@@ -98,7 +116,7 @@ export function useDashboard(): Dashboard {
   const prevState = useRef<string | undefined>(undefined)
   useEffect(() => {
     const s = live?.state
-    if (prevState.current === 'in' && s === 'post') {
+    if (prevState.current === 'in' && s === 'post' && !live?.replay) {
       void qc.invalidateQueries({ queryKey: ['standings'] })
       void qc.invalidateQueries({ queryKey: ['schedule'] })
     }
@@ -134,14 +152,15 @@ export function useDashboard(): Dashboard {
 export function useLiveDot(): boolean {
   const seasonQ = useSeason()
   const scheduleQ = useScheduleFor(seasonQ.data?.year)
+  const replay = useReplay()
   const candidate = scheduleQ.data?.games.find((g) => g.state === 'in') ?? null
   const now = Date.now()
   const today =
     scheduleQ.data?.games.find((g) => g.state !== 'post' && Math.abs(Date.parse(g.date) - now) < 8 * MS.hour) ?? null
-  const id = candidate?.id ?? today?.id ?? null
+  const id = replay?.gameId ?? candidate?.id ?? today?.id ?? null
   const liveQ = useQuery({
-    queryKey: qk.live(id ?? 'none'),
-    queryFn: ({ signal }) => api.live(id!, signal),
+    queryKey: qk.live(id ?? 'none', replay),
+    queryFn: ({ signal }) => api.live(id!, signal, replay),
     enabled: false,
   })
   if (liveQ.data && liveQ.data.gameId === id) return liveQ.data.state === 'in'

@@ -13,6 +13,7 @@ The Worker (`worker/index.ts`, Hono) is the only thing that talks to upstream so
 | `GET /api/schedule?season=YYYY` | ESPN team schedule for seasontype 1, 2 and 3, merged and sorted. `record` combines the schedule's `recordSummary`/`standingSummary` with the team endpoint's record items. | 15 min | Falls back to nflverse `games.csv` if ESPN fails (`source: 'nflverse'`). |
 | `GET /api/standings` | ESPN `standings?group=8` | 10 min | `division` is the AFC North in ESPN order. `conference` is all 16 AFC teams by seed, then win %. |
 | `GET /api/live/:eventId` | ESPN `summary?event=`. Also core `/competitions/{id}/situation`, but only when the game is live and the summary has no situation. | 15 s live, 60 s pre, 1 h post | Drives are most recent first, and so are the plays inside each drive. `situation` is null unless `state === 'in'`. |
+| `GET /api/live/:eventId?replayStart=<ms>&replaySpeed=<s>` (or `?replayAt=<n>`) | The same cached summary as `/api/live/:eventId` (cache and circuit breaker included), replayed. | no-store | REPLAY of a **finished** game (409 otherwise). See "Replay" below. Headers `x-data-source: espn+replay`, `x-replay: REPLAY`. |
 | `GET /api/news` | Bengals.com RSS plus ESPN `news?team=4&limit=20` | 15 min | Deduped by URL, newest first, at most 30. Headline, link and summary only; no images. |
 | `GET /api/injuries` | ESPN `injuries?team=4` | 1 h | Status and body part only. RotoWire comments are dropped, and so are "Active" (returned) entries. |
 | `GET /api/health` | — | no-store | Version, cache stats, circuit-breaker state, fixture names. |
@@ -68,6 +69,19 @@ The fixtures are **TEST DATA ONLY**. `node scripts/make-fixtures.mjs` regenerate
 | `postponed` | CIN @ CAR marked Postponed on its scheduled day. |
 | `offseason-march` | Mar 15, 2026, with the real 2025 regular season (all final) and `currentType: 'off'`. |
 | `tbd-kickoff` | CIN @ CAR with `timeValid: false` and a midnight-ET placeholder date. |
+
+**In the app:** Settings > "Test data & replay" lists the fixtures (name and `meta.json` description) with an Open button (`/?sim=<name>`, full page load) and "Exit test data". The list is shown only when `location.hostname` passes the same local-host rule as the Worker.
+
+## Replay (real finished games, time-shifted)
+`worker/replay.ts`. Lets the owner watch the live tracker work end to end outside game day, with real data.
+
+- **Request:** `/api/live/:id?replayStart=<ms epoch>&replaySpeed=<s per play>` gives play index `n = clamp(floor((now - replayStart) / replaySpeed), 0, total)`. `replayAt=<n>` sets the index explicitly (used while paused and by tests). Speed is clamped to 0.5-600 s, default 5.
+- **Source:** `getLive()` (cached service path, so the breaker and TTLs apply). A game that is not `post` returns `409 replay needs a finished game`.
+- **Ordering:** drives and plays are reversed out of the domain's most-recent-first order into one chronological list. If that list is not ordered by period then game clock, it is stably re-sorted.
+- **Game at play n:** `state: 'in'` (`halftime` after "End of Half", `end_period` after "End Period"), period/clock and score from the last shown play, drives cut to the shown plays (a partly shown drive has no result and reads "k plays"; the latest is `current`), scoring plays filtered by shown play id, linescores rebuilt from per-play score changes, `winProbabilityHome: null`, `statusDetail` like "2nd 7:41 · REPLAY". Team stats, player stats and leaders stay the final totals. At `n = total` the real final is returned (`state: 'post'`) with `replay` set.
+- **Situation before the next snap:** 1) the shown play's real ESPN `end` state, exposed as optional `Play.endDown/endDistance/endYardsToEndzone/endPossessionTeamId` (down must be 1-4); 2) else the next play's start `downDistanceText` ("1st & 10 at KC 16", "1st & Goal at KC 1", "at 50") plus its `teamId`: own-side yard line Y gives yardsToEndzone 100 - Y, the opponent's side gives Y; 3) else possession only (a kickoff is next). `yardLine` follows the home-goal-line convention, `isRedZone` is yardsToEndzone <= 20, timeouts are null.
+- **`replay` field:** `{ index, total, speed, paused }` on `LiveGame` (optional in types and schema). Its presence is what labels the data as a replay.
+- **Client:** URL params `replay=<gameId>&replayStart=<ms>&replaySpeed=<s>` (`replayAt=<n>` instead of `replayStart` while paused), parsed in `src/lib/replay.ts`, retained across navigation like `sim` (`src/router.tsx`), and read with `useReplay()`. They are appended to `/api/live/<gameId>` only for the replayed game and are part of that game's live query key; live queries are never persisted, and keys tagged `replay:` are excluded explicitly too. `useDashboard` follows the replayed game (it must be in the current season's schedule) and resolves to Game Day (live, then postgame at the end) regardless of the date. Polling is one request per replayed play, `max(2 s, replaySpeed)`, while `in`; none while paused or ended. The banner (`ReplayBanner.tsx`) shows "REPLAY: <away> @ <home>, <date> · play n of total · s/play" with Pause/Resume, Slower/Faster (the current index is kept by recomputing `replayStart`) and Exit replay (strips the params). Start one from Settings > "Test data & replay".
 
 ## Client fetch layer (`src/lib/api.ts`)
 - Every request has a 10 s timeout combined with TanStack's cancellation signal. A timeout throws `ApiRequestError("timeout", status 0)`, so retries and the next poll still run.

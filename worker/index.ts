@@ -8,6 +8,8 @@ import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
 import { getInjuries, getLive, getNews, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import type { CacheResult } from './cache'
+import { liveGameSchema } from '../src/lib/schemas'
+import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
 
 export const VERSION = '0.1.0'
 
@@ -90,6 +92,29 @@ app.get('/api/live/:eventId', async (c) => {
   if (s) return s
   const id = c.req.param('eventId') ?? ''
   if (!/^\d{6,12}$/.test(id)) return json({ error: 'bad event id', status: 400 }, 400)
+  const rp = replayParamsFrom({ replayStart: c.req.query('replayStart'), replaySpeed: c.req.query('replaySpeed'), replayAt: c.req.query('replayAt') })
+  if (rp) {
+    // REPLAY: the real final (same cached service path, breaker included), time-shifted play by play.
+    return getLive(c.env ?? {}, id).then((r) => {
+      const final = r.value.data
+      if (final.state !== 'post') return json({ error: 'replay needs a finished game', status: 409 }, 409, { 'cache-control': 'no-store' })
+      const total = final.drives.reduce((n, d) => n + d.plays.length, 0)
+      const now = Date.now()
+      const body = replayLiveGame(final, replayIndex(total, rp, now), {
+        speed: rp.speed,
+        paused: rp.at !== null,
+        fetchedAt: new Date(now).toISOString(),
+      })
+      const v = liveGameSchema.safeParse(body)
+      if (!v.success) return json({ error: 'replay build failed', status: 500 }, 500, { 'cache-control': 'no-store' })
+      return json(v.data, 200, {
+        'cache-control': 'no-store',
+        'x-data-source': `${r.value.source}+replay`,
+        'x-replay': 'REPLAY',
+        'x-fetched-at': new Date(r.fetchedAt).toISOString(),
+      })
+    }, errorResponse)
+  }
   return getLive(c.env ?? {}, id).then((r) => ok(r, TTL.live(r.value.data)), errorResponse)
 })
 

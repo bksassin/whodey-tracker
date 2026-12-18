@@ -117,6 +117,11 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
               Test data
             </Chip>
           ) : null}
+          {live.replay ? (
+            <Chip variant="info" className="border-tie/60 text-tie" title="Replay of a finished game, not live">
+              Replay
+            </Chip>
+          ) : null}
         </div>
         {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe">Red zone</Chip> : null}
       </div>

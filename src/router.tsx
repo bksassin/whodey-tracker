@@ -11,6 +11,7 @@ import { AppShell } from '@/components/layout/AppShell'
 import { ErrorCard, RouteErrorBoundary } from '@/components/layout/ErrorFallback'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
+import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
 
 const Home = lazy(() => import('./routes/Home'))
 const Schedule = lazy(() => import('./routes/Schedule'))
@@ -64,7 +65,7 @@ function RootError({ reset }: { error: unknown; reset: () => void }) {
 const str = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : undefined)
 const oneOf = <T extends string>(v: unknown, allowed: readonly T[]) => (allowed.includes(v as T) ? (v as T) : undefined)
 
-export interface RootSearch {
+export interface RootSearch extends ReplaySearch {
   /** Dev/QA fixture name; retained across navigation. */
   sim?: string
 }
@@ -77,8 +78,9 @@ export interface GameSearch {
 }
 
 const rootRoute = createRootRoute({
-  validateSearch: (s: Record<string, unknown>): RootSearch => ({ sim: str(s.sim) }),
-  search: { middlewares: [retainSearchParams(['sim'])] },
+  validateSearch: (s: Record<string, unknown>): RootSearch => ({ sim: str(s.sim), ...parseReplaySearch(s) }),
+  // Fixture and replay (src/lib/replay.ts) params stick while you navigate.
+  search: { middlewares: [retainSearchParams(['sim', 'replay', 'replayStart', 'replaySpeed', 'replayAt'])] },
   component: RootLayout,
   errorComponent: RootError,
   notFoundComponent: page(NotFound),

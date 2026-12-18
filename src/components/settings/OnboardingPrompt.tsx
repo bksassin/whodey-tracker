@@ -3,19 +3,21 @@ import { List } from 'lucide-react'
 import { Button, Sheet } from '@/components/ui'
 import { simFixture } from '@/lib/api'
 import { useSettings } from '@/store/settings'
+import { useReplay } from '@/hooks/useReplay'
 import { MarketList } from './MarketList'
 import { UseLocationButton } from './UseLocationButton'
 import { ZipForm } from './ZipForm'
 
 /**
  * First-launch "Where do you watch?" sheet. Mounted at the top of Home.
- * Never blocks: any outcome (set, skip, close) marks onboarding done. Hidden with ?sim= fixtures.
+ * Never blocks: any outcome (set, skip, close) marks onboarding done. Hidden with ?sim= fixtures and in replay mode.
  */
 export default function OnboardingPrompt() {
   const done = useSettings((s) => s.onboardingDone)
   const set = useSettings((s) => s.set)
   const [picking, setPicking] = useState(false)
-  if (done || simFixture()) return null
+  const replay = useReplay()
+  if (done || simFixture() || replay) return null
 
   const finish = () => {
     set({ onboardingDone: true })

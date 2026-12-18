@@ -10,6 +10,7 @@ import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
 import { OfflineBanner } from './OfflineBanner'
+import { ReplayBanner } from './ReplayBanner'
 import { UnofficialFooter } from './UnofficialFooter'
 
 export interface AppShellProps {
@@ -181,6 +182,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
 
         <main id="main" tabIndex={-1} className="min-w-0 px-4 pt-4 pb-tabbar outline-none lg:px-0 lg:pb-10">
           <SimBanner />
+          <ReplayBanner />
           <OfflineBanner className="mb-4" />
           {children}
           <AdSlot placement="mobile-bottom" className="mt-10 lg:hidden" />

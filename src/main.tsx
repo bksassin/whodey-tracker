@@ -48,10 +48,12 @@ createRoot(document.getElementById('root')!).render(
         maxAge: 7 * 24 * 60 * 60 * 1000,
         buster: sim ? `sim:${sim}` : 'live:v1',
         dehydrateOptions: {
-          // Never persist live data, nor anything fetched in fixture mode (key ends with the sim name).
+          // Never persist live data (which includes every REPLAY response), nor anything fetched in
+          // fixture mode (key ends with the sim name), nor anything tagged with a replay setting.
           shouldDehydrateQuery: (q) => {
             const last = q.queryKey[q.queryKey.length - 1]
-            return q.state.status === 'success' && q.queryKey[0] !== 'live' && !(typeof last === 'string' && last.length > 0)
+            const replayTagged = q.queryKey.some((k) => typeof k === 'string' && k.startsWith('replay:'))
+            return q.state.status === 'success' && q.queryKey[0] !== 'live' && !replayTagged && !(typeof last === 'string' && last.length > 0)
           },
         },
       }}

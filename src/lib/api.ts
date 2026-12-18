@@ -5,6 +5,7 @@
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
 import type { InjuryItem, LiveGame, NewsItem, Schedule, SeasonInfo, Standings } from './types'
+import { replayQuery, type ReplayState } from './replay'
 import { injuryListSchema, liveGameSchema, newsListSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
 
 export class ApiRequestError extends Error {
@@ -73,8 +74,12 @@ export const api = {
   schedule: (season: number, signal?: AbortSignal) =>
     getJson<Schedule>(withSim(`/api/schedule?season=${season}`), scheduleSchema, signal),
   standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), standingsSchema, signal),
-  live: (gameId: string, signal?: AbortSignal) =>
-    getJson<LiveGame>(withSim(`/api/live/${encodeURIComponent(gameId)}`), liveGameSchema, signal),
+  /** `replay` applies only when it targets this game (REPLAY mode, src/lib/replay.ts). */
+  live: (gameId: string, signal?: AbortSignal, replay?: ReplayState | null) => {
+    const path = `/api/live/${encodeURIComponent(gameId)}`
+    const rq = replay && replay.gameId === gameId ? `?${replayQuery(replay)}` : ''
+    return getJson<LiveGame>(withSim(path + rq), liveGameSchema, signal)
+  },
   news: (signal?: AbortSignal) => getJson<NewsItem[]>(withSim('/api/news'), newsListSchema, signal),
   injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
 }

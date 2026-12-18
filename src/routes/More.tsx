@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { ChevronRight, FlaskConical, Info, Settings as SettingsIcon } from 'lucide-react'
+import { ChevronRight, FlaskConical, History, Info, Settings as SettingsIcon } from 'lucide-react'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { simFixture } from '@/lib/api'
 import { Card } from '@/components/ui/Card'
@@ -7,6 +7,7 @@ import { Chip } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Section } from '@/components/layout/Section'
+import { isFixtureHost } from '@/components/settings/TestDataCard'
 
 export const SIM_FIXTURES = [
   'regular-week',
@@ -70,6 +71,15 @@ export default function More() {
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
       </Card>
+
+      <Section title="Developer">
+        <Card padded={false} as="nav" aria-label="Developer" className="divide-y divide-line overflow-hidden">
+          <NavRow to="/settings" hash="test-data" label="Replay a finished game" Icon={History} />
+          {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
+            <NavRow to="/settings" hash="test-data" label="Test fixtures" Icon={FlaskConical} />
+          ) : null}
+        </Card>
+      </Section>
 
       <Section title="About" className="scroll-mt-24">
         <div id="about" className="scroll-mt-24" />

@@ -159,7 +159,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 30,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 67,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731194427",
@@ -172,7 +176,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 30,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 67,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -197,7 +205,11 @@
      "scoringPlay": true,
      "isTurnover": true,
      "homeScore": 30,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -222,7 +234,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 95,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731194316",
@@ -235,7 +251,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 4,
+     "endDistance": 8,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194294",
@@ -248,7 +268,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 4,
+     "endDistance": 3,
+     "endYardsToEndzone": 48,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194258",
@@ -261,7 +285,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 6,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194253",
@@ -274,7 +302,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194247",
@@ -287,7 +319,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194236",
@@ -300,7 +336,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194205",
@@ -313,7 +353,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194174",
@@ -326,7 +370,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 11,
+     "endYardsToEndzone": 60,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194160",
@@ -339,7 +387,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 6,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194145",
@@ -352,7 +404,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 6,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194131",
@@ -365,7 +421,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 6,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194116",
@@ -378,7 +438,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 6,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194101",
@@ -391,7 +455,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 59,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194086",
@@ -404,7 +472,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 59,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194064",
@@ -417,7 +489,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 1,
+     "endYardsToEndzone": 71,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194035",
@@ -430,7 +506,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 77,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -455,7 +535,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 80,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731194007",
@@ -468,7 +552,11 @@
      "scoringPlay": false,
      "isTurnover": true,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 80,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193984",
@@ -481,7 +569,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 4,
+     "endYardsToEndzone": 4,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193955",
@@ -494,7 +586,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 4,
+     "endYardsToEndzone": 4,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193930",
@@ -507,7 +603,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 2,
+     "endYardsToEndzone": 2,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193908",
@@ -520,7 +620,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 14,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193883",
@@ -533,7 +637,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 4,
+     "endDistance": 1,
+     "endYardsToEndzone": 17,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193855",
@@ -546,7 +654,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 10,
+     "endYardsToEndzone": 26,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193833",
@@ -559,7 +671,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 26,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193799",
@@ -572,7 +688,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 26,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193788",
@@ -585,7 +705,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 9,
+     "endYardsToEndzone": 37,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193776",
@@ -598,7 +722,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 9,
+     "endYardsToEndzone": 37,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193754",
@@ -611,7 +739,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 9,
+     "endYardsToEndzone": 37,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193724",
@@ -624,7 +756,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193686",
@@ -637,7 +773,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 21,
+     "endYardsToEndzone": 63,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193602",
@@ -650,7 +790,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 11,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193573",
@@ -663,7 +807,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 52,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193548",
@@ -676,7 +824,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 7,
+     "endYardsToEndzone": 67,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193524",
@@ -689,7 +841,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 15,
+     "endYardsToEndzone": 75,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193494",
@@ -702,7 +858,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 70,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193478",
@@ -715,7 +875,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 69,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193461",
@@ -728,7 +892,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 70,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -753,7 +921,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193441",
@@ -766,7 +938,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 23,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193421",
@@ -779,7 +955,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 4,
+     "endDistance": 16,
+     "endYardsToEndzone": 30,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193398",
@@ -792,7 +972,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 3,
+     "endDistance": 9,
+     "endYardsToEndzone": 23,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193376",
@@ -805,7 +989,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 9,
+     "endYardsToEndzone": 23,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193342",
@@ -818,7 +1006,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 24,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193317",
@@ -831,7 +1023,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193294",
@@ -844,7 +1040,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 50,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193260",
@@ -857,7 +1057,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 50,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193235",
@@ -870,7 +1074,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 3,
+     "endYardsToEndzone": 55,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193213",
@@ -883,7 +1091,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 62,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193193",
@@ -896,7 +1108,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 64,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193171",
@@ -909,7 +1125,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 64,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731193141",
@@ -922,7 +1142,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 73,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -947,7 +1171,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193100",
@@ -960,7 +1188,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 20
+     "awayScore": 20,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193077",
@@ -973,7 +1205,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 3,
+     "endDistance": 8,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193055",
@@ -986,7 +1222,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193030",
@@ -999,7 +1239,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 40,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731193007",
@@ -1012,7 +1256,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 3,
+     "endDistance": 7,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192985",
@@ -1025,7 +1273,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192943",
@@ -1038,7 +1290,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 54,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -1063,7 +1319,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192905",
@@ -1076,7 +1336,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 20,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192883",
@@ -1089,7 +1353,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 1,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192858",
@@ -1102,7 +1370,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 1,
+     "endYardsToEndzone": 1,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192835",
@@ -1115,7 +1387,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 3,
+     "endDistance": 7,
+     "endYardsToEndzone": 15,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192813",
@@ -1128,7 +1404,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 15,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192788",
@@ -1141,7 +1421,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 18,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192766",
@@ -1154,7 +1438,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 5,
+     "endYardsToEndzone": 24,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192744",
@@ -1167,7 +1455,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 29,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192719",
@@ -1180,7 +1472,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192685",
@@ -1193,7 +1489,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 47,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192644",
@@ -1206,7 +1506,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 3,
+     "endDistance": 5,
+     "endYardsToEndzone": 52,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192608",
@@ -1219,7 +1523,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 22,
+     "endYardsToEndzone": 69,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192586",
@@ -1232,7 +1540,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 54,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192561",
@@ -1245,7 +1557,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 57,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192536",
@@ -1258,7 +1574,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 2,
+     "endDistance": 9,
+     "endYardsToEndzone": 74,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192506",
@@ -1271,7 +1591,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 75,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -1296,7 +1620,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192465",
@@ -1309,7 +1637,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 13
+     "awayScore": 13,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192443",
@@ -1322,7 +1654,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 2,
+     "endDistance": 6,
+     "endYardsToEndzone": 21,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192421",
@@ -1335,7 +1671,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 25,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192396",
@@ -1348,7 +1688,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 27,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192371",
@@ -1361,7 +1705,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 36,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192346",
@@ -1374,7 +1722,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 49,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192326",
@@ -1387,7 +1739,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 3,
+     "endDistance": 13,
+     "endYardsToEndzone": 71,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192304",
@@ -1400,7 +1756,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 2,
+     "endDistance": 9,
+     "endYardsToEndzone": 67,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192281",
@@ -1413,7 +1773,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 68,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -1438,7 +1802,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 11,
+     "endYardsToEndzone": 66,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192239",
@@ -1451,7 +1819,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 2,
+     "endDistance": 11,
+     "endYardsToEndzone": 66,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731192222",
@@ -1464,7 +1836,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 65,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -1489,7 +1865,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 6
+     "awayScore": 6,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192179",
@@ -1502,7 +1882,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 10,
+     "endYardsToEndzone": 14,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192149",
@@ -1515,7 +1899,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 14,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192134",
@@ -1528,7 +1916,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 14,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192119",
@@ -1541,7 +1933,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 14,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192097",
@@ -1554,7 +1950,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 2,
+     "endYardsToEndzone": 33,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192063",
@@ -1567,7 +1967,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 41,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192031",
@@ -1580,7 +1984,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 3,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192020",
@@ -1593,7 +2001,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 57,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731192009",
@@ -1606,7 +2018,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 58,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191984",
@@ -1619,7 +2035,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 1,
+     "endYardsToEndzone": 63,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191962",
@@ -1632,7 +2052,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 70,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191939",
@@ -1645,7 +2069,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 72,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -1670,7 +2098,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 13,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191897",
@@ -1683,7 +2115,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 2,
+     "endYardsToEndzone": 27,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191882",
@@ -1696,7 +2132,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 3,
+     "endYardsToEndzone": 28,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191859",
@@ -1709,7 +2149,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 10,
+     "endYardsToEndzone": 35,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191837",
@@ -1722,7 +2166,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 35,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191803",
@@ -1735,7 +2183,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 35,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191778",
@@ -1748,7 +2200,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 68,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191749",
@@ -1761,7 +2217,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 77,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -1786,7 +2246,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 89,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191729",
@@ -1799,7 +2263,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 90,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191706",
@@ -1812,7 +2280,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 12,
+     "endYardsToEndzone": 45,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191681",
@@ -1825,7 +2297,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 12,
+     "endYardsToEndzone": 45,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191659",
@@ -1838,7 +2314,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 40,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191618",
@@ -1851,7 +2331,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 43,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -1876,7 +2360,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191591",
@@ -1889,7 +2377,11 @@
      "scoringPlay": false,
      "isTurnover": true,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 53,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191557",
@@ -1902,7 +2394,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 37,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191535",
@@ -1915,7 +2411,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 42,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191501",
@@ -1928,7 +2428,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 61,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191471",
@@ -1941,7 +2445,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 65,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -1966,7 +2474,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 62,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191444",
@@ -1979,7 +2491,11 @@
      "scoringPlay": false,
      "isTurnover": true,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 65,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191420",
@@ -1992,7 +2508,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 5,
+     "endYardsToEndzone": 70,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191398",
@@ -2005,7 +2525,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 75,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191376",
@@ -2018,7 +2542,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 1,
+     "endYardsToEndzone": 77,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191354",
@@ -2031,7 +2559,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 6,
+     "endYardsToEndzone": 82,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "4018731191313",
@@ -2044,7 +2576,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 86,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -2069,7 +2605,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191268",
@@ -2082,7 +2622,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 10,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191256",
@@ -2095,7 +2639,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 1,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191244",
@@ -2108,7 +2656,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 1,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191210",
@@ -2121,7 +2673,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 1,
+     "endYardsToEndzone": 1,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191180",
@@ -2134,7 +2690,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 16,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191155",
@@ -2147,7 +2707,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 37,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191133",
@@ -2160,7 +2724,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 4,
+     "endYardsToEndzone": 41,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191108",
@@ -2173,7 +2741,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 5,
+     "endYardsToEndzone": 42,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191086",
@@ -2186,7 +2758,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 47,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191064",
@@ -2199,7 +2775,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 50,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191044",
@@ -2212,7 +2792,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 59,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "4018731191017",
@@ -2225,7 +2809,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 59,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119995",
@@ -2238,7 +2826,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 5,
+     "endYardsToEndzone": 70,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -2263,7 +2855,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 75,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119952",
@@ -2276,7 +2872,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 6,
+     "endYardsToEndzone": 73,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119930",
@@ -2289,7 +2889,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 6,
+     "endYardsToEndzone": 73,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119907",
@@ -2302,7 +2906,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 77,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119862",
@@ -2315,7 +2923,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 77,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -2340,7 +2952,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 96,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119839",
@@ -2353,7 +2969,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 96,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119809",
@@ -2366,7 +2986,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 1,
+     "endYardsToEndzone": 4,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119774",
@@ -2379,7 +3003,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 4,
+     "endDistance": 5,
+     "endYardsToEndzone": 8,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119750",
@@ -2392,7 +3020,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 5,
+     "endYardsToEndzone": 8,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119727",
@@ -2405,7 +3037,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 10,
+     "endYardsToEndzone": 13,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119704",
@@ -2418,7 +3054,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 13,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119679",
@@ -2431,7 +3071,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 13,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119649",
@@ -2444,7 +3088,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 7,
+     "endYardsToEndzone": 23,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119624",
@@ -2457,7 +3105,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 26,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119602",
@@ -2470,7 +3122,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 3,
+     "endDistance": 7,
+     "endYardsToEndzone": 48,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119579",
@@ -2483,7 +3139,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119549",
@@ -2496,7 +3156,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 51,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119526",
@@ -2509,7 +3173,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 68,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false
@@ -2534,7 +3202,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 3
+     "awayScore": 3,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119478",
@@ -2547,7 +3219,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 4,
+     "endDistance": 8,
+     "endYardsToEndzone": 23,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119453",
@@ -2560,7 +3236,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 3,
+     "endDistance": 8,
+     "endYardsToEndzone": 23,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119430",
@@ -2573,7 +3253,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 2,
+     "endDistance": 10,
+     "endYardsToEndzone": 25,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119405",
@@ -2586,7 +3270,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 25,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119380",
@@ -2599,7 +3287,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 3,
+     "endDistance": 5,
+     "endYardsToEndzone": 42,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119355",
@@ -2612,7 +3304,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 2,
+     "endDistance": 8,
+     "endYardsToEndzone": 45,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119333",
@@ -2625,7 +3321,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 47,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119311",
@@ -2638,7 +3338,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 2,
+     "endDistance": 1,
+     "endYardsToEndzone": 54,
+     "endPossessionTeamId": "12"
     },
     {
      "id": "401873119281",
@@ -2651,7 +3355,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 63,
+     "endPossessionTeamId": "12"
     }
    ],
    "current": false
@@ -2676,7 +3384,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": null,
+     "endDistance": 0,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119261",
@@ -2689,7 +3401,11 @@
      "scoringPlay": true,
      "isTurnover": false,
      "homeScore": 3,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": null,
+     "endDistance": 10,
+     "endYardsToEndzone": 0,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119239",
@@ -2702,7 +3418,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 4,
+     "endDistance": 5,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119215",
@@ -2715,7 +3435,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 3,
+     "endDistance": 10,
+     "endYardsToEndzone": 43,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119193",
@@ -2728,7 +3452,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 3,
+     "endDistance": 5,
+     "endYardsToEndzone": 38,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119158",
@@ -2741,7 +3469,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 2,
+     "endDistance": 15,
+     "endYardsToEndzone": 48,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119134",
@@ -2754,7 +3486,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 15,
+     "endYardsToEndzone": 48,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "401873119109",
@@ -2767,7 +3503,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 43,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "40187311987",
@@ -2780,7 +3520,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 3,
+     "endDistance": 8,
+     "endYardsToEndzone": 63,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "40187311962",
@@ -2793,7 +3537,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 2,
+     "endDistance": 6,
+     "endYardsToEndzone": 61,
+     "endPossessionTeamId": "4"
     },
     {
      "id": "40187311939",
@@ -2806,7 +3554,11 @@
      "scoringPlay": false,
      "isTurnover": false,
      "homeScore": 0,
-     "awayScore": 0
+     "awayScore": 0,
+     "endDown": 1,
+     "endDistance": 10,
+     "endYardsToEndzone": 65,
+     "endPossessionTeamId": "4"
     }
    ],
    "current": false

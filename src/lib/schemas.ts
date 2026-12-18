@@ -143,6 +143,10 @@ export const playSchema = z.object({
   isTurnover: z.boolean(),
   homeScore: z.number(),
   awayScore: z.number(),
+  endDown: z.optional(nint),
+  endDistance: z.optional(nint),
+  endYardsToEndzone: z.optional(nint),
+  endPossessionTeamId: z.optional(nstr),
 })
 
 export const driveSchema = z.object({
@@ -228,6 +232,9 @@ export const liveGameSchema = z.object({
   overtime: z.boolean(),
   lastUpdatedUpstream: nstr,
   fetchedAt: z.string(),
+  replay: z.optional(
+    z.object({ index: z.int(), total: z.int(), speed: z.number(), paused: z.boolean() }),
+  ),
 })
 
 export const newsItemSchema = z.object({
