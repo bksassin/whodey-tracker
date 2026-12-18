@@ -18,6 +18,7 @@ export function DataPrivacyCard() {
   const reducedData = useSettings((s) => s.reducedData)
   const showSponsorSlot = useSettings((s) => s.showSponsorSlot)
   const showOdds = useSettings((s) => s.showOdds)
+  const showNewsImages = useSettings((s) => s.showNewsImages)
   const set = useSettings((s) => s.set)
   const reset = useSettings((s) => s.reset)
   const [confirming, setConfirming] = useState(false)
@@ -66,6 +67,14 @@ export function DataPrivacyCard() {
       </div>
       <div className="mt-3">
         <Toggle label="Show betting lines" description={ODDS_DISCLAIMER} checked={showOdds} onChange={(v) => set({ showOdds: v })} />
+      </div>
+      <div className="mt-3">
+        <Toggle
+          label="Show article images"
+          description="Thumbnails come straight from Bengals.com and ESPN when you load the news; nothing is stored here. Off automatically in Reduced data mode."
+          checked={showNewsImages}
+          onChange={(v) => set({ showNewsImages: v })}
+        />
       </div>
 
       <div className="mt-4 border-t border-line pt-3">

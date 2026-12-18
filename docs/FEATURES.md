@@ -36,6 +36,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Post-game: final, record, leaders, scoring summary, line score, updated standings, next game | Done | `PostGameHero` and live components. |
 | Playoff pending ("matchup TBD") state | Done | `PlayoffPendingHero`. |
 | News headlines | Done | Bengals.com RSS and ESPN; headline, source, time, link. |
+| News thumbnails from both feeds (hotlinked, lazy, 16:9, "Show article images" toggle, off in Reduced data) | Done | Owner decision 2026-12-18. |
 | Postponed / canceled banner | Done | For games within 10 days. Says a new date is not announced yet; it does not detect the rescheduled date. |
 | Onboarding prompt to set location | Done | `OnboardingPrompt`. |
 

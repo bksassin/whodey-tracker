@@ -253,6 +253,15 @@ export interface NewsItem {
   url: string
   source: 'bengals.com' | 'espn'
   publishedAt: string
+  /** Feed-provided thumbnail, hotlinked from the publisher (never proxied or stored). Optional for older fixtures. */
+  image?: NewsImage | null
+}
+
+export interface NewsImage {
+  url: string
+  width: number | null
+  height: number | null
+  credit: string | null
 }
 
 export interface InjuryItem {

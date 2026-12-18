@@ -1,11 +1,21 @@
 // Bengals.com RSS → NewsItem[]. DOM-free: a small regex parser is enough for this flat feed.
-// We keep title, link, pubDate, short description (HTML stripped) and guid. No images, no body.
-import type { NewsItem } from '../../src/lib/types'
+// We keep title, link, pubDate, short description (HTML stripped), guid and the enclosure thumbnail. No body.
+import type { NewsImage, NewsItem } from '../../src/lib/types'
 
 function tag(block: string, name: string): string | null {
   const m = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i').exec(block)
   if (!m) return null
   return unwrapCdata(m[1]!).trim()
+}
+
+/** <enclosure url="…" type="image/…"> or <media:content url="…">: the feed's own thumbnail. */
+function imageOf(block: string): NewsImage | null {
+  const enc = /<enclosure\s[^>]*url="([^"]+)"[^>]*>/i.exec(block)
+  const encType = enc ? /type="([^"]+)"/i.exec(enc[0])?.[1] : null
+  const media = /<media:(?:content|thumbnail)\s[^>]*url="([^"]+)"/i.exec(block)
+  const url = enc && (!encType || encType.startsWith('image/')) ? enc[1] : media?.[1]
+  if (!url || !/^https:\/\//.test(url)) return null
+  return { url: decodeEntities(url), width: null, height: null, credit: 'Bengals.com' }
 }
 
 function unwrapCdata(s: string): string {
@@ -50,6 +60,7 @@ export function newsFromRss(xml: string): NewsItem[] {
       url: decodeEntities(link),
       source: 'bengals.com',
       publishedAt: new Date(t).toISOString(),
+      image: imageOf(it),
     })
   }
   return out

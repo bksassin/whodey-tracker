@@ -18,6 +18,7 @@ export interface SettingsState {
   showSponsorSlot: boolean
   /** Show betting lines (information only, via ESPN/DraftKings). */
   showOdds: boolean
+  showNewsImages: boolean
 }
 
 export interface SettingsActions {
@@ -37,6 +38,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   reducedData: false,
   showSponsorSlot: true,
   showOdds: true,
+  showNewsImages: true,
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(

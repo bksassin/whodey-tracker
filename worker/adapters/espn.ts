@@ -7,7 +7,7 @@ import type {
   Game,
   Leader,
   LiveGame,
-  NewsItem,
+  NewsItem, NewsImage,
   InjuryItem,
   Play,
   PlayerStatCategory,
@@ -517,7 +517,20 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
 
 // ---------------------------------------------------------------- news / injuries
 
-/** ESPN news: headline, description, published, web link only (no images, no body). */
+/** ESPN news: headline, description, published, web link and the feed thumbnail (hotlinked; no body text). */
+function newsImageFromEspn(a: Raw): NewsImage | null {
+  const imgs = arr(a?.images).filter((i) => typeof i?.url === 'string' && /^https:\/\//.test(i.url))
+  if (!imgs.length) return null
+  const landscape = imgs.find((i) => typeof i?.width === 'number' && typeof i?.height === 'number' && i.width > i.height)
+  const i = landscape ?? imgs[0]
+  return {
+    url: i.url as string,
+    width: typeof i?.width === 'number' ? i.width : null,
+    height: typeof i?.height === 'number' ? i.height : null,
+    credit: str(i?.credit) ?? str(i?.caption),
+  }
+}
+
 export function newsFromEspn(raw: Raw): NewsItem[] {
   const out: NewsItem[] = []
   for (const a of arr(raw?.articles)) {
@@ -525,7 +538,7 @@ export function newsFromEspn(raw: Raw): NewsItem[] {
     const title = str(a?.headline)
     const publishedAt = iso(a?.published) ?? iso(a?.lastModified)
     if (!url || !title || !publishedAt) continue
-    out.push({ id: `espn-${str(a?.id) ?? url}`, title, summary: str(a?.description), url, source: 'espn', publishedAt })
+    out.push({ id: `espn-${str(a?.id) ?? url}`, title, summary: str(a?.description), url, source: 'espn', publishedAt, image: newsImageFromEspn(a) })
   }
   return out
 }
