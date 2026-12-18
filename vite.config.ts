@@ -56,7 +56,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
-        name: 'Who Dey Tracker (unofficial Bengals companion)',
+        name: 'Who Dey Tracker',
         short_name: 'Who Dey Tracker',
         description:
           'Independent, unofficial fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.',

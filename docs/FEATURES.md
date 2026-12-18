@@ -15,7 +15,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Offline shell and offline data | Done | App shell precached; slow data cached by the service worker and persisted to IndexedDB for 7 days; offline banner. |
 | Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
 | In-app install button / iOS install instructions | Deferred | Users install from the browser menu. |
-| Persistent "Unofficial" chip and footer notice | Done | Header chip and `UnofficialFooter.tsx`. |
+| Unofficial notice in the footer and About | Done | `UnofficialFooter.tsx` on every page; the header chip was removed on 2026-12-18 by owner decision. |
 | Sponsor / ad slot scaffold (house card, no ads served) | Done | `src/ads/`. Left rail under Settings (desktop), bottom of right rail (xl), end of page above the footer (phone). Hidden by `?ads=off`, Reduced data mode, or Settings > "Show sponsor slot". See `src/ads/README.md`. |
 
 ## Home dashboard (`/`)

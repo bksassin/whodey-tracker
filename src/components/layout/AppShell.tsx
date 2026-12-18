@@ -6,7 +6,6 @@ import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { AdSlot, ConsentBanner } from '@/ads'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
-import { Chip } from '@/components/ui/Chip'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
@@ -161,11 +160,6 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6">
           <Wordmark className="lg:hidden" />
-          <span className="hidden md:inline-flex">
-            <Chip variant="unofficial" title="Independent fan app. Not affiliated with the team or the league.">
-              Unofficial
-            </Chip>
-          </span>
           <div className="ml-auto shrink-0">
             <MarketPill />
           </div>

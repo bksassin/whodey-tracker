@@ -325,7 +325,7 @@ From my production build at 01:2x.
 | `<img>` / headshot / logo URLs | None in `src`. The adapter only reads news `links.web.href`. |
 | "Cincy" | 0 hits |
 | Odds or betting | 0 hits |
-| Unofficial notice | In the footer on every page, plus the header chip |
+| Unofficial notice | In the footer on every page and on the About page (header chip removed 2026-12-18) |
 | Attribution | On /more and in the footer |
 | `<title>` and manifest | "Who Dey Tracker" |
 

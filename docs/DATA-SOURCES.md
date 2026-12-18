@@ -28,7 +28,7 @@ Google News and Bing News RSS (terms limit to personal feed readers), Pro-Footba
 
 - The More page lists data sources (from `DATA_ATTRIBUTION`) and shows the unofficial notice.
 - Settings → Data & privacy names GeoNames via Zippopotam.us with its licence.
-- A persistent "Unofficial" chip and footer say the app is not affiliated with the Bengals or the NFL.
+- The footer on every page and the About section say the app is not affiliated with the Bengals or the NFL.
 - No team or league logos, marks or photos are used. Team identity is shown with abbreviations and original graphics.
 
 ## Freshness model
