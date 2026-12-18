@@ -81,7 +81,7 @@ export function useDashboard(): Dashboard {
   useEffect(() => {
     const s = live?.state
     if (prevState.current === 'in' && s === 'post') {
-      void qc.invalidateQueries({ queryKey: qk.standings })
+      void qc.invalidateQueries({ queryKey: ['standings'] })
       void qc.invalidateQueries({ queryKey: ['schedule'] })
     }
     prevState.current = s
