@@ -1,146 +1,208 @@
-import { useState } from 'react'
-import { Tv } from 'lucide-react'
-import { Card } from '@/components/ui/Card'
-import { Chip } from '@/components/ui/Chip'
-import { Countdown } from '@/components/ui/Countdown'
-import { StatList, StatRow } from '@/components/ui/StatRow'
-import { StripeTexture } from '@/components/ui/StripeTexture'
-import { TeamMark } from '@/components/ui/TeamMark'
-import { FieldGraphic } from '@/components/ui/FieldGraphic'
-import { FreshnessIndicator } from '@/components/ui/FreshnessIndicator'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
-import { Button } from '@/components/ui/Button'
-import { StatusBanner } from '@/components/ui/StatusBanner'
+import { Link } from '@tanstack/react-router'
+import { CalendarDays, ListOrdered, Settings as SettingsIcon } from 'lucide-react'
+import OnboardingPrompt from '@/components/settings/OnboardingPrompt'
+import { WatchCard } from '@/components/watch/WatchCard'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
-import { Sheet } from '@/components/ui/Sheet'
-import { PageHeader } from '@/components/layout/PageHeader'
-import { Section } from '@/components/layout/Section'
+import { StatusBanner } from '@/components/ui/StatusBanner'
+import { buttonStyles } from '@/components/ui/Button'
 import { RightRail } from '@/components/layout/RightRail'
-import { fmtDateLong, fmtTimeWithZone } from '@/lib/time'
-import { useResolvedTimeZone } from '@/store/settings'
+import {
+  GameDayPregameHero,
+  InjuryList,
+  KeyDatesTimeline,
+  LastResultCard,
+  LiveHero,
+  MiniStandings,
+  NewsList,
+  NextUpCard,
+  OffseasonHero,
+  PlayoffPendingHero,
+  PostGameHero,
+  PrevSeasonResults,
+  RecordStrip,
+  RegularSeasonHero,
+  GameDayHeroFallback,
+} from '@/components/home'
+import { LineScore, Leaders, ScoringPlays, TeamStats } from '@/components/live'
+import { useDashboard, type Dashboard } from '@/hooks/useDashboard'
+import { dayKey, fmtAgo, MS } from '@/lib/time'
+import type { Game } from '@/lib/types'
 
-const DEMO_KICKOFF = '2026-12-20T18:00:00Z'
+function QuickLinks() {
+  const cls = buttonStyles('secondary', 'md', true)
+  return (
+    <nav aria-label="Quick links" className="grid grid-cols-3 gap-2">
+      <Link to="/schedule" className={cls}>
+        <CalendarDays aria-hidden="true" className="size-4" /> Schedule
+      </Link>
+      <Link to="/standings" className={cls}>
+        <ListOrdered aria-hidden="true" className="size-4" /> Standings
+      </Link>
+      <Link to="/settings" className={cls}>
+        <SettingsIcon aria-hidden="true" className="size-4" /> Settings
+      </Link>
+    </nav>
+  )
+}
 
-/** Design preview: a tour of the primitives. Replaced by the real dashboard next milestone. */
+/** Standings + news: main column below xl, right rail at xl+. */
+function SideContent({ news = true, standings = true }: { news?: boolean; standings?: boolean }) {
+  return (
+    <>
+      <div className="space-y-4 xl:hidden">
+        {standings ? <MiniStandings /> : null}
+        {news ? <NewsList /> : null}
+      </div>
+      <RightRail>
+        {standings ? <MiniStandings /> : null}
+        {news ? <NewsList limit={8} /> : null}
+      </RightRail>
+    </>
+  )
+}
+
+function Banners({ d }: { d: Dashboard }) {
+  const out = []
+  const hasData = !!d.schedule
+  if (!hasData) {
+    for (const e of d.errors) {
+      out.push(
+        <StatusBanner key={e.label} variant="error" action={{ label: 'Retry', onClick: e.retry }}>
+          Couldn't load the {e.label}. Check your connection and try again.
+        </StatusBanner>,
+      )
+    }
+  } else if (d.isStale && d.fetchedAt) {
+    out.push(
+      <StatusBanner key="stale" variant="stale" action={d.errors[0] ? { label: 'Retry', onClick: d.errors[0].retry } : undefined}>
+        Showing saved data from {fmtAgo(d.fetchedAt)}.
+      </StatusBanner>,
+    )
+  }
+  // Postponed / canceled games within the last or next 10 days.
+  const near = (d.schedule?.games ?? []).filter(
+    (g) => (g.status === 'postponed' || g.status === 'canceled') && Math.abs(Date.parse(g.date) - d.now) < 10 * MS.day,
+  )
+  for (const g of near) {
+    out.push(
+      <StatusBanner key={g.id} variant="info">
+        {g.weekLabel} {g.isHome ? 'vs' : 'at'} {g.opponent.displayName} is <strong>{g.status === 'postponed' ? 'postponed' : 'canceled'}</strong>.
+        {g.status === 'postponed' ? ' A new date has not been announced here yet.' : ''}
+      </StatusBanner>,
+    )
+  }
+  return out.length ? <div className="mb-4 space-y-2">{out}</div> : null
+}
+
+function Regular({ d }: { d: Dashboard }) {
+  const s = d.state!
+  const game: Game | null = s.game
+  return (
+    <div className="space-y-4">
+      {s.playoffPending ? <PlayoffPendingHero record={d.schedule?.record ?? null} /> : <RegularSeasonHero game={game} reason={s.reason} />}
+      {game && !s.playoffPending ? <WatchCard game={game} /> : null}
+      {d.schedule ? <RecordStrip schedule={d.schedule} /> : null}
+      {s.lastGame ? <LastResultCard game={s.lastGame} /> : null}
+      <SideContent />
+      <QuickLinks />
+    </div>
+  )
+}
+
+function Pregame({ d }: { d: Dashboard }) {
+  const game = d.state!.game!
+  return (
+    <div className="space-y-4">
+      <GameDayPregameHero game={game} live={d.live} record={d.schedule?.record ?? null} />
+      <WatchCard game={game} />
+      <InjuryList />
+      <SideContent />
+      <QuickLinks />
+    </div>
+  )
+}
+
+function Live({ d }: { d: Dashboard }) {
+  const game = d.state!.game!
+  const live = d.live
+  return (
+    <div className="space-y-4">
+      {d.liveQuery.isError && live ? (
+        <StatusBanner variant="error" action={{ label: 'Retry', onClick: d.liveQuery.refetch }}>
+          Live update failed. Showing the last good data.
+        </StatusBanner>
+      ) : null}
+      {live ? (
+        <LiveHero live={live} fetchedAt={d.liveQuery.fetchedAt} freshness={d.liveQuery.freshness} staleAfterSec={d.liveQuery.staleAfterSec} />
+      ) : d.liveQuery.isLoading ? (
+        <SkeletonBlock shape="hero" label="Loading live game" />
+      ) : (
+        <GameDayHeroFallback game={game} onRetry={d.liveQuery.refetch} />
+      )}
+      {live ? <ScoringPlays live={live} /> : null}
+      {live ? <TeamStats live={live} compact /> : null}
+      <SideContent news={false} />
+    </div>
+  )
+}
+
+function Postgame({ d }: { d: Dashboard }) {
+  const s = d.state!
+  const game = s.game!
+  const live = d.live
+  return (
+    <div className="space-y-4">
+      <PostGameHero game={game} live={live} record={d.schedule?.record ?? null} />
+      {live ? <LineScore live={live} /> : d.liveQuery.isLoading ? <SkeletonBlock shape="table" count={2} label="Loading box score" /> : null}
+      {live ? <Leaders live={live} /> : null}
+      {live ? <ScoringPlays live={live} title="Scoring summary" /> : null}
+      <SideContent news={false} />
+      {s.nextGame ? <NextUpCard game={s.nextGame} /> : null}
+      <NewsList />
+    </div>
+  )
+}
+
+function Offseason({ d }: { d: Dashboard }) {
+  const s = d.state!
+  return (
+    <div className="space-y-4">
+      <OffseasonHero previous={d.previousSchedule} next={s.game} />
+      <KeyDatesTimeline today={dayKey(new Date(d.now), d.tz)} />
+      <div className="xl:hidden">
+        <NewsList />
+      </div>
+      <RightRail>
+        <NewsList limit={8} />
+      </RightRail>
+      {d.previousSchedule ? <PrevSeasonResults schedule={d.previousSchedule} /> : null}
+      <QuickLinks />
+    </div>
+  )
+}
+
 export default function Home() {
-  const tz = useResolvedTimeZone()
-  const [phase, setPhase] = useState<'pre' | 'reg' | 'post'>('reg')
-  const [sheet, setSheet] = useState(false)
-  const [fetchedAt] = useState(() => new Date(Date.now() - 12_000).toISOString())
+  const d = useDashboard()
+  const s = d.state
+  let body
+  if (!s) {
+    body = d.isLoading ? (
+      <div className="space-y-4">
+        <SkeletonBlock shape="hero" label="Loading dashboard" />
+        <SkeletonBlock shape="row" count={3} label="Loading dashboard" />
+      </div>
+    ) : null
+  } else if (s.mode === 'offseason') body = <Offseason d={d} />
+  else if (s.mode === 'gameday' && s.game) {
+    body = s.phase === 'live' ? <Live d={d} /> : s.phase === 'postgame' ? <Postgame d={d} /> : <Pregame d={d} />
+  } else body = <Regular d={d} />
 
   return (
     <>
-      <PageHeader eyebrow="Design preview" title="Gameday" description="A tour of the design system. Data is illustrative." />
-
-      <Card variant="hero" aria-label="Next game (demo)">
-        <StripeTexture seed={11} />
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">Next game</p>
-          <Chip variant="info">Week 16</Chip>
-        </div>
-        <div className="mt-4 flex items-center gap-3">
-          <TeamMark abbr="CIN" size="lg" />
-          <span className="font-display text-xl font-bold text-ink-2">VS</span>
-          <TeamMark abbr="PIT" size="lg" />
-          <div className="ml-1 min-w-0">
-            <p className="font-display text-3xl leading-none font-black uppercase tracking-tight">Pittsburgh</p>
-            <p className="mt-1 text-sm text-ink-1">Home · {fmtDateLong(DEMO_KICKOFF, tz)}</p>
-          </div>
-        </div>
-        <Countdown to={DEMO_KICKOFF} className="mt-6" />
-        <p className="mt-3 flex items-center gap-2 text-sm text-ink-1">
-          <Tv aria-hidden="true" className="size-4 text-ink-2" />
-          <span className="tabular">{fmtTimeWithZone(DEMO_KICKOFF, tz)}</span> · CBS
-        </p>
-      </Card>
-
-      <Section title="Live field">
-        <Card>
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Chip variant="live" />
-              <span className="font-display text-lg font-bold tabular">Q2 4:12</span>
-            </div>
-            <span className="font-display text-lg font-bold tabular">
-              CIN <span className="text-stripe">17</span> · PIT 10
-            </span>
-          </div>
-          <FieldGraphic ballOn={72} possessionDir="right" homeAbbr="PIT" awayAbbr="CIN" possessionAbbr="CIN" redZone firstDownAt={82} />
-          <p className="mt-3 text-sm text-ink-0">
-            <span className="font-semibold">2nd &amp; 10</span> <span className="text-ink-1">at PIT 28</span>
-          </p>
-          <FreshnessIndicator fetchedAt={fetchedAt} status="live" className="mt-2" />
-        </Card>
-      </Section>
-
-      <Section title="Record">
-        <Card>
-          <StatList>
-            <StatRow label="Record" value="9-5" accent size="lg" />
-            <StatRow label="AFC North" value="2nd" />
-            <StatRow label="Streak" value="W2" />
-            <StatRow label="Points per game" value="27.4" sub="5th" />
-          </StatList>
-        </Card>
-      </Section>
-
-      <Section title="Status chips">
-        <div className="flex flex-wrap gap-2">
-          <Chip variant="live" />
-          <Chip variant="final" />
-          <Chip variant="tbd">Time TBD</Chip>
-          <Chip variant="postponed" />
-          <Chip variant="canceled" />
-          <Chip variant="win" />
-          <Chip variant="loss" />
-          <Chip variant="tie" />
-          <Chip variant="info">CBS</Chip>
-          <Chip variant="unofficial" />
-        </div>
-      </Section>
-
-      <Section title="Controls">
-        <SegmentedControl
-          label="Season phase"
-          value={phase}
-          onChange={setPhase}
-          options={[
-            { value: 'pre', label: 'Pre' },
-            { value: 'reg', label: 'Reg' },
-            { value: 'post', label: 'Post' },
-          ]}
-        />
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => setSheet(true)}>Open sheet</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="ghost">Ghost</Button>
-        </div>
-        <div className="mt-4 space-y-2">
-          <StatusBanner variant="stale">Live data is delayed. Retrying…</StatusBanner>
-          <StatusBanner variant="error" action={{ label: 'Retry', onClick: () => undefined }}>
-            Couldn't reach the score source.
-          </StatusBanner>
-          <StatusBanner variant="info">Kickoff time not announced yet.</StatusBanner>
-        </div>
-      </Section>
-
-      <Section title="Loading">
-        <SkeletonBlock shape="row" count={2} />
-      </Section>
-
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Where to watch" description="Demo sheet: bottom sheet on mobile, dialog on desktop.">
-        <p className="text-sm text-ink-1">Press Esc, tap outside, or use the close button.</p>
-        <Button className="mt-4" block onClick={() => setSheet(false)}>
-          Done
-        </Button>
-      </Sheet>
-
-      <RightRail>
-        <Card>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">Right rail</p>
-          <p className="mt-1 text-sm text-ink-1">Standings and news live here on wide screens.</p>
-        </Card>
-      </RightRail>
+      <OnboardingPrompt />
+      <h1 className="sr-only">Home{s ? ` · ${s.reason}` : ''}</h1>
+      <Banners d={d} />
+      {body}
     </>
   )
 }

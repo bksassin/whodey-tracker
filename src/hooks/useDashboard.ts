@@ -1,0 +1,131 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query'
+import { api } from '@/lib/api'
+import { qk, useSeason } from '@/hooks/queries'
+import { resolveDashboardMode, type DashboardState } from '@/lib/season'
+import { MS } from '@/lib/time'
+import type { LiveGame, Schedule, SeasonInfo } from '@/lib/types'
+import { useResolvedTimeZone } from '@/store/settings'
+import { useLiveFor, useNow, useOnline, type LiveFor } from './useLiveFor'
+
+/** Schedule query that can wait for the season year (same cache key as useSchedule). */
+export function useScheduleFor(season: number | undefined, enabled = true) {
+  return useQuery({
+    queryKey: qk.schedule(season ?? 0),
+    queryFn: ({ signal }) => api.schedule(season!, signal),
+    enabled: enabled && !!season,
+    staleTime: 15 * MS.minute,
+    placeholderData: keepPreviousData,
+  })
+}
+
+export interface DashboardError {
+  label: string
+  error: unknown
+  retry: () => void
+}
+
+export interface Dashboard {
+  state: DashboardState | null
+  schedule: Schedule | undefined
+  /** Previous (completed) season's schedule, loaded only in the offseason. */
+  previousSchedule: Schedule | undefined
+  season: SeasonInfo | undefined
+  live: LiveGame | undefined
+  liveQuery: LiveFor
+  tz: string
+  now: number
+  isLoading: boolean
+  errors: DashboardError[]
+  fetchedAt: string | null
+  /** True when showing cached data because a refresh failed or the device is offline. */
+  isStale: boolean
+}
+
+const regDone = (s: Schedule | undefined) => {
+  const reg = s?.games.filter((g) => g.seasonType === 'reg') ?? []
+  return reg.length > 0 && reg.every((g) => g.state === 'post' || g.status === 'postponed' || g.status === 'canceled')
+}
+
+export function useDashboard(): Dashboard {
+  const tz = useResolvedTimeZone()
+  const now = useNow(60_000)
+  const online = useOnline()
+  const qc = useQueryClient()
+  const seasonQ = useSeason()
+  const year = seasonQ.data?.year
+  const scheduleQ = useScheduleFor(year)
+  const isOff = seasonQ.data?.currentType === 'off'
+  // In the offseason ESPN may already point at the coming season; fall back a year when the
+  // current schedule has no completed regular season.
+  const needPrev = isOff && !!scheduleQ.data && !regDone(scheduleQ.data)
+  const prevQ = useScheduleFor(year ? year - 1 : undefined, needPrev)
+  const previousSchedule = isOff ? (needPrev ? prevQ.data : scheduleQ.data) : undefined
+
+  // Pass 1 without live data picks which game (if any) to follow.
+  const pre = useMemo(
+    () => (scheduleQ.data ? resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null }) : null),
+    [now, tz, scheduleQ.data, seasonQ.data],
+  )
+  const follow = pre?.mode === 'gameday' ? pre.game : null
+  const liveQuery = useLiveFor(follow?.id, follow)
+  const live = liveQuery.live && follow && liveQuery.live.gameId === follow.id ? liveQuery.live : undefined
+
+  const state = useMemo(
+    () => (scheduleQ.data ? resolveDashboardMode({ now, tz, schedule: scheduleQ.data, season: seasonQ.data ?? null, live }) : null),
+    [now, tz, scheduleQ.data, seasonQ.data, live],
+  )
+
+  // When the followed game goes final, refresh standings and the schedule record.
+  const prevState = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    const s = live?.state
+    if (prevState.current === 'in' && s === 'post') {
+      void qc.invalidateQueries({ queryKey: qk.standings })
+      void qc.invalidateQueries({ queryKey: ['schedule'] })
+    }
+    prevState.current = s
+  }, [live?.state, qc])
+
+  const errors: DashboardError[] = []
+  if (seasonQ.isError) errors.push({ label: 'season', error: seasonQ.error, retry: () => void seasonQ.refetch() })
+  if (scheduleQ.isError) errors.push({ label: 'schedule', error: scheduleQ.error, retry: () => void scheduleQ.refetch() })
+  if (needPrev && prevQ.isError) errors.push({ label: 'last season', error: prevQ.error, retry: () => void prevQ.refetch() })
+
+  const hasData = !!scheduleQ.data
+  return {
+    state,
+    schedule: scheduleQ.data,
+    previousSchedule,
+    season: seasonQ.data,
+    live,
+    liveQuery,
+    tz,
+    now,
+    isLoading: seasonQ.isPending || (!!year && scheduleQ.isPending),
+    errors,
+    fetchedAt: scheduleQ.data?.fetchedAt ?? null,
+    isStale: hasData && (!online || scheduleQ.isError || seasonQ.isError),
+  }
+}
+
+/**
+ * Cheap "is a Bengals game live" check for the nav dot. Reads the cached season, schedule and
+ * live data without starting any polling of its own.
+ */
+export function useLiveDot(): boolean {
+  const seasonQ = useSeason()
+  const scheduleQ = useScheduleFor(seasonQ.data?.year)
+  const candidate = scheduleQ.data?.games.find((g) => g.state === 'in') ?? null
+  const now = Date.now()
+  const today =
+    scheduleQ.data?.games.find((g) => g.state !== 'post' && Math.abs(Date.parse(g.date) - now) < 8 * MS.hour) ?? null
+  const id = candidate?.id ?? today?.id ?? null
+  const liveQ = useQuery({
+    queryKey: qk.live(id ?? 'none'),
+    queryFn: ({ signal }) => api.live(id!, signal),
+    enabled: false,
+  })
+  if (liveQ.data && liveQ.data.gameId === id) return liveQ.data.state === 'in'
+  return !!candidate
+}

@@ -1,0 +1,46 @@
+import type { LiveGame } from '@/lib/types'
+import { Card } from '@/components/ui/Card'
+import { TeamMark } from '@/components/ui/TeamMark'
+import { cn } from '@/lib/cn'
+import { periodLabel, teamAbbr } from './field'
+
+export function ScoringPlays({ live, className, title = 'Scoring plays' }: { live: LiveGame; className?: string; title?: string }) {
+  const plays = live.scoringPlays
+  return (
+    <Card className={className} aria-label={title}>
+      <h3 className="font-display text-lg font-bold uppercase tracking-wide">{title}</h3>
+      {plays.length === 0 ? (
+        <p className="mt-2 text-sm text-ink-1">No points scored yet.</p>
+      ) : (
+        <ol className="mt-3 space-y-3">
+          {plays.map((p, i) => {
+            const prevPeriod = i > 0 ? plays[i - 1]!.period : null
+            const abbr = teamAbbr(live, p.teamId)
+            return (
+              <li key={p.id}>
+                {p.period !== prevPeriod ? (
+                  <p className={cn('mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2', i > 0 && 'mt-4')}>{periodLabel(p.period)}</p>
+                ) : null}
+                <div className="flex items-start gap-3">
+                  <TeamMark abbr={abbr || '?'} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-ink-0">
+                      <span className="mr-1.5 font-semibold">{p.type}</span>
+                      {p.text}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-2 tabular">
+                      {periodLabel(p.period)} {p.clock}
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-display text-lg font-bold tabular" aria-label={`${live.away.abbr} ${p.awayScore}, ${live.home.abbr} ${p.homeScore}`}>
+                    {p.awayScore}–{p.homeScore}
+                  </p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      )}
+    </Card>
+  )
+}

@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react'
+import { Chip } from '@/components/ui/Chip'
+import { TeamMark } from '@/components/ui/TeamMark'
+import { cn } from '@/lib/cn'
+import { clockLabel } from '@/lib/time'
+import type { LiveGame, TeamRef } from '@/lib/types'
+
+/** Score numeral that flashes once when the value changes (not on first render). */
+export function ScoreNumber({ value, className }: { value: number | null; className?: string }) {
+  const prev = useRef(value)
+  const [flashKey, setFlashKey] = useState(0)
+  useEffect(() => {
+    if (prev.current !== value && prev.current != null) setFlashKey((k) => k + 1)
+    prev.current = value
+  }, [value])
+  return (
+    <span key={flashKey} className={cn('font-display font-black leading-none tabular', flashKey > 0 && 'animate-score-flash', className)}>
+      {value ?? '–'}
+    </span>
+  )
+}
+
+function Timeouts({ n, label }: { n: number | null; label: string }) {
+  if (n == null) return null
+  return (
+    <span className="inline-flex items-center gap-1" role="img" aria-label={`${label}: ${n} timeout${n === 1 ? '' : 's'} left`}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} aria-hidden="true" className={cn('h-1 w-3 rounded-full', i < n ? 'bg-ink-0' : 'bg-line')} />
+      ))}
+    </span>
+  )
+}
+
+function TeamBlock({
+  team,
+  score,
+  record,
+  hasBall,
+  timeouts,
+  align,
+}: {
+  team: TeamRef
+  score: number
+  record: string | null
+  hasBall: boolean
+  timeouts: number | null
+  align: 'left' | 'right'
+}) {
+  return (
+    <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
+      <TeamMark abbr={team.abbr} size="lg" className="max-sm:hidden" />
+      <div className="min-w-0">
+        <p className={cn('flex items-center gap-1.5 font-display text-xl leading-none font-bold uppercase', align === 'right' && 'justify-end')}>
+          <span>{team.abbr}</span>
+          {hasBall ? (
+            <span className="text-stripe" title="Possession">
+              <span aria-hidden="true">●</span>
+              <span className="sr-only"> has the ball</span>
+            </span>
+          ) : null}
+        </p>
+        <p className="mt-1 truncate text-xs text-ink-2">{record ?? team.location}</p>
+        <div className={cn('mt-1.5 flex', align === 'right' && 'justify-end')}>
+          <Timeouts n={timeouts} label={team.abbr} />
+        </div>
+      </div>
+      <ScoreNumber value={score} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0')} />
+    </div>
+  )
+}
+
+export interface ScoreboardProps {
+  live: LiveGame
+  className?: string
+}
+
+/** Away on the left, home on the right (same as the field graphic). */
+export function Scoreboard({ live, className }: ScoreboardProps) {
+  const s = live.situation
+  const isIn = live.state === 'in'
+  const pid = isIn ? s?.possessionTeamId : null
+  const label = live.state === 'post' ? live.statusDetail || 'Final' : live.state === 'pre' ? live.statusDetail : clockLabel(live.period, live.clock, live.status)
+
+  // Announce score changes only.
+  const [announce, setAnnounce] = useState('')
+  const prev = useRef<string | null>(null)
+  useEffect(() => {
+    const key = `${live.awayScore}-${live.homeScore}`
+    if (prev.current !== null && prev.current !== key) {
+      setAnnounce(`Score update: ${live.away.abbr} ${live.awayScore}, ${live.home.abbr} ${live.homeScore}. ${label}.`)
+    }
+    prev.current = key
+  }, [live.awayScore, live.homeScore, live.away.abbr, live.home.abbr, label])
+
+  return (
+    <div className={cn('rounded-card', isIn && s?.isRedZone && 'shadow-[0_0_0_1px_var(--color-stripe),0_0_28px_var(--color-stripe-glow)]', className)}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          {isIn ? <Chip variant="live" /> : live.state === 'post' ? <Chip variant="final">{live.overtime ? 'Final/OT' : 'Final'}</Chip> : null}
+          {live.state !== 'post' ? <span className="font-display text-lg font-bold tabular uppercase">{label}</span> : null}
+        </div>
+        {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe">Red zone</Chip> : null}
+      </div>
+      <div className="mt-4 flex items-center gap-3 sm:gap-6">
+        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" />
+        <span aria-hidden="true" className="font-display text-2xl text-ink-2">–</span>
+        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" />
+      </div>
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {announce}
+      </div>
+    </div>
+  )
+}

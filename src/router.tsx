@@ -9,6 +9,7 @@ import {
 } from '@tanstack/react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
+import { useLiveDot } from '@/hooks/useDashboard'
 
 const Home = lazy(() => import('./routes/Home'))
 const Schedule = lazy(() => import('./routes/Schedule'))
@@ -35,8 +36,9 @@ const page = (C: ComponentType) =>
 
 function RootLayout() {
   const { pathname } = useLocation()
+  const liveDot = useLiveDot()
   return (
-    <AppShell>
+    <AppShell liveDot={liveDot}>
       <Suspense fallback={<PageFallback />}>
         <div key={pathname} className="animate-route-fade">
           <Outlet />
