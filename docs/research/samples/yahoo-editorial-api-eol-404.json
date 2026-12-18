@@ -1,0 +1,8 @@
+{
+    "error": {
+        "xml:lang": "en-us",
+        "yahoo:uri": "\/v1\/editorial\/s\/scoreboard?leagues=nfl&amp;format=json",
+        "description": "https:\/\/api-secure.sports.yahoo.com\/v1\/editorial\/s\/scoreboard?format=json&leagues=nfl sierra scream test triggered. slack #sports-apis-eol",
+        "detail": ""
+    }
+}

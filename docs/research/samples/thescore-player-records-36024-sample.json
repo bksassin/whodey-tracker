@@ -1,0 +1,705 @@
+[
+  {
+    "position_types": [
+      "kicking"
+    ],
+    "alignment": "away",
+    "defensive_blocked_kicks": 0,
+    "defensive_misc_assists": null,
+    "defensive_misc_tackles": null,
+    "defensive_passes": null,
+    "defensive_sack_yards": 0,
+    "defensive_sacks": 0,
+    "defensive_safeties": null,
+    "defensive_sp_assists": null,
+    "defensive_sp_tackles": null,
+    "defensive_stuff_yards": null,
+    "defensive_tackles_assists": 0,
+    "defensive_tackles_total": 0,
+    "defensive_touchdown_total": 0,
+    "field_goals_blocked": 0,
+    "fumbles": null,
+    "fumbles_forced": 0,
+    "fumbles_opponent_recovered": 0,
+    "fumbles_opponent_recovered_touchdowns": null,
+    "fumbles_opponent_recovered_yards": null,
+    "fumbles_own_recovered_touchdowns": null,
+    "fumbles_own_recovered_yards": null,
+    "id": 1751802,
+    "kick_return_touchdowns": null,
+    "kick_return_yards": null,
+    "kick_return_yards_long": null,
+    "kick_returns": null,
+    "kicking_blocked_extra_points": 0,
+    "kicking_extra_points_attempted": 2,
+    "kicking_extra_points_made": 2,
+    "passing_rating": null,
+    "pat_blocked": 0,
+    "punt_return_touchdowns": null,
+    "punt_return_yards": null,
+    "punt_return_yards_long": null,
+    "punt_returns": null,
+    "punts_blocked": null,
+    "punts_net_average": null,
+    "receiving_targets": null,
+    "return_touchdowns": 0,
+    "return_yards": 0,
+    "updated_at": "Sun, 13 Dec 2026 20:18:36 -0000",
+    "api_uri": "/nfl/player_records/1751802",
+    "defensive_assists": 0,
+    "defensive_stuffs": 0,
+    "defensive_tackles": 0,
+    "field_goals_attempted": 2,
+    "field_goals_long": 41,
+    "field_goals_made": 2,
+    "fumbles_lost": 0,
+    "fumbles_own_recovered": 0,
+    "interceptions": 0,
+    "interceptions_touchdowns": 0,
+    "interceptions_yards": 0,
+    "interceptions_yards_long": 0,
+    "kick_return_yards_average": "0.0",
+    "passing_attempts": 0,
+    "passing_completions": 0,
+    "passing_interceptions": 0,
+    "passing_sacks": 0,
+    "passing_touchdowns": 0,
+    "passing_yards": 0,
+    "passing_yards_long": 0,
+    "passing_yards_lost": 0,
+    "pat_attempted": 2,
+    "pat_made": 2,
+    "punt_return_yards_average": "0.0",
+    "punts": 0,
+    "punts_average": 0,
+    "punts_inside_20": 0,
+    "punts_touchbacks": 0,
+    "punts_yards": 0,
+    "punts_yards_long": 0,
+    "receiving_receptions": 0,
+    "receiving_touchdowns": 0,
+    "receiving_yards": 0,
+    "receiving_yards_average": "",
+    "receiving_yards_long": 0,
+    "rushing_attempts": 0,
+    "rushing_touchdowns": 0,
+    "rushing_yards": 0,
+    "rushing_yards_average": "",
+    "rushing_yards_long": 0,
+    "player": {
+      "first_initial_and_last_name": "J. Tucker",
+      "first_name": "Justin",
+      "full_name": "Justin Tucker",
+      "headshots": {
+        "original": "https://assets-sports-gcp.thescore.com/football/player/21259/headshot.png",
+        "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/21259/w192xh192_headshot.png",
+        "large": "https://assets-sports-gcp.thescore.com/football/player/21259/large_headshot.png",
+        "small": "https://assets-sports-gcp.thescore.com/football/player/21259/small_headshot.png",
+        "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_large_headshot.png",
+        "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_medium_headshot.png",
+        "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_small_headshot.png"
+      },
+      "id": 21259,
+      "last_name": "Tucker",
+      "number": 25,
+      "position": "K",
+      "position_abbreviation": "K",
+      "subscription_count": 16169,
+      "updated_at": "Thu, 17 Dec 2026 08:46:02 -0000",
+      "has_headshots": true,
+      "has_transparent_headshots": true,
+      "api_uri": "/nfl/players/21259",
+      "resource_uri": "/football/players/21259",
+      "teams": [
+        {
+          "colour_1": "E31837",
+          "colour_2": "FFB612",
+          "division": "AFC West",
+          "full_name": "Kansas City Chiefs",
+          "name": "Chiefs",
+          "search_name": "Kansas City Chiefs",
+          "location": "Kansas City",
+          "short_name": "KC",
+          "conference": "AFC",
+          "has_injuries": true,
+          "has_rosters": true,
+          "has_extra_info": true,
+          "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+          "subscription_count": 1495273,
+          "id": 6,
+          "abbreviation": "KC",
+          "medium_name": "Chiefs",
+          "api_uri": "/nfl/teams/6",
+          "resource_uri": "/football/teams/6",
+          "logos": {
+            "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+            "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+            "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+            "facing": null
+          },
+          "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+          "subscribable_alerts": [
+            {
+              "key": "live_activity",
+              "display": "Live Activity",
+              "default": true
+            },
+            {
+              "key": "breaking_news",
+              "display": "Breaking News",
+              "default": true
+            },
+            {
+              "key": "social",
+              "display": "Social",
+              "default": true
+            },
+            {
+              "key": "features",
+              "display": "Features",
+              "default": true
+            },
+            {
+              "key": "video",
+              "display": "Video",
+              "default": true
+            },
+            {
+              "key": "game_start",
+              "display": "Game Start",
+              "default": true
+            },
+            {
+              "key": "game_end",
+              "display": "Game End",
+              "default": true
+            },
+            {
+              "key": "score_change",
+              "display": "Every Scoring Play",
+              "default": true
+            },
+            {
+              "key": "red_zone",
+              "display": "Red Zone",
+              "default": false
+            },
+            {
+              "key": "segment_end",
+              "display": "Score - Each Quarter",
+              "default": false
+            },
+            {
+              "key": "tight_game",
+              "display": "Close Game",
+              "default": false
+            },
+            {
+              "key": "turnovers",
+              "display": "Turnovers",
+              "default": false
+            },
+            {
+              "key": "mid_game_start",
+              "display": "Start of Half",
+              "default": false
+            },
+            {
+              "key": "line_movement",
+              "display": "Line Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_movement",
+              "display": "Over/Under Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_watch",
+              "display": "Over/Under Watch (In-Game)",
+              "default": false
+            },
+            {
+              "key": "close_bet",
+              "display": "Close Bet (In-Game)",
+              "default": false
+            }
+          ],
+          "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+          "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+        }
+      ]
+    },
+    "box_score": "/nfl/box_scores/36024",
+    "team": "/nfl/teams/6"
+  },
+  {
+    "position_types": [
+      "receiving"
+    ],
+    "alignment": "away",
+    "defensive_blocked_kicks": 0,
+    "defensive_misc_assists": null,
+    "defensive_misc_tackles": null,
+    "defensive_passes": null,
+    "defensive_sack_yards": 0,
+    "defensive_sacks": 0,
+    "defensive_safeties": null,
+    "defensive_sp_assists": null,
+    "defensive_sp_tackles": null,
+    "defensive_stuff_yards": null,
+    "defensive_tackles_assists": 0,
+    "defensive_tackles_total": 0,
+    "defensive_touchdown_total": 1,
+    "field_goals_blocked": null,
+    "fumbles": null,
+    "fumbles_forced": 0,
+    "fumbles_opponent_recovered": 0,
+    "fumbles_opponent_recovered_touchdowns": null,
+    "fumbles_opponent_recovered_yards": null,
+    "fumbles_own_recovered_touchdowns": null,
+    "fumbles_own_recovered_yards": null,
+    "id": 1752005,
+    "kick_return_touchdowns": null,
+    "kick_return_yards": null,
+    "kick_return_yards_long": null,
+    "kick_returns": null,
+    "kicking_blocked_extra_points": null,
+    "kicking_extra_points_attempted": null,
+    "kicking_extra_points_made": null,
+    "passing_rating": null,
+    "pat_blocked": null,
+    "punt_return_touchdowns": null,
+    "punt_return_yards": null,
+    "punt_return_yards_long": null,
+    "punt_returns": null,
+    "punts_blocked": null,
+    "punts_net_average": null,
+    "receiving_targets": 10,
+    "return_touchdowns": 0,
+    "return_yards": 0,
+    "updated_at": "Sun, 13 Dec 2026 20:54:20 -0000",
+    "api_uri": "/nfl/player_records/1752005",
+    "defensive_assists": 0,
+    "defensive_stuffs": 0,
+    "defensive_tackles": 0,
+    "field_goals_attempted": 0,
+    "field_goals_long": 0,
+    "field_goals_made": 0,
+    "fumbles_lost": 0,
+    "fumbles_own_recovered": 0,
+    "interceptions": 0,
+    "interceptions_touchdowns": 0,
+    "interceptions_yards": 0,
+    "interceptions_yards_long": 0,
+    "kick_return_yards_average": "0.0",
+    "passing_attempts": 0,
+    "passing_completions": 0,
+    "passing_interceptions": 0,
+    "passing_sacks": 0,
+    "passing_touchdowns": 0,
+    "passing_yards": 0,
+    "passing_yards_long": 0,
+    "passing_yards_lost": 0,
+    "pat_attempted": 0,
+    "pat_made": 0,
+    "punt_return_yards_average": "0.0",
+    "punts": 0,
+    "punts_average": 0,
+    "punts_inside_20": 0,
+    "punts_touchbacks": 0,
+    "punts_yards": 0,
+    "punts_yards_long": 0,
+    "receiving_receptions": 7,
+    "receiving_touchdowns": 1,
+    "receiving_yards": 100,
+    "receiving_yards_average": "14.3",
+    "receiving_yards_long": 22,
+    "rushing_attempts": 0,
+    "rushing_touchdowns": 0,
+    "rushing_yards": 0,
+    "rushing_yards_average": "",
+    "rushing_yards_long": 0,
+    "player": {
+      "first_initial_and_last_name": "T. Kelce",
+      "first_name": "Travis",
+      "full_name": "Travis Kelce",
+      "headshots": {
+        "original": "https://assets-sports-gcp.thescore.com/football/player/23150/headshot.png",
+        "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/23150/w192xh192_headshot.png",
+        "large": "https://assets-sports-gcp.thescore.com/football/player/23150/large_headshot.png",
+        "small": "https://assets-sports-gcp.thescore.com/football/player/23150/small_headshot.png",
+        "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/23150/transparent_large_headshot.png",
+        "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/23150/transparent_medium_headshot.png",
+        "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/23150/transparent_small_headshot.png"
+      },
+      "id": 23150,
+      "last_name": "Kelce",
+      "number": 87,
+      "position": "TE",
+      "position_abbreviation": "TE",
+      "subscription_count": 28211,
+      "updated_at": "Thu, 17 Dec 2026 08:47:15 -0000",
+      "has_headshots": true,
+      "has_transparent_headshots": true,
+      "api_uri": "/nfl/players/23150",
+      "resource_uri": "/football/players/23150",
+      "teams": [
+        {
+          "colour_1": "E31837",
+          "colour_2": "FFB612",
+          "division": "AFC West",
+          "full_name": "Kansas City Chiefs",
+          "name": "Chiefs",
+          "search_name": "Kansas City Chiefs",
+          "location": "Kansas City",
+          "short_name": "KC",
+          "conference": "AFC",
+          "has_injuries": true,
+          "has_rosters": true,
+          "has_extra_info": true,
+          "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+          "subscription_count": 1495273,
+          "id": 6,
+          "abbreviation": "KC",
+          "medium_name": "Chiefs",
+          "api_uri": "/nfl/teams/6",
+          "resource_uri": "/football/teams/6",
+          "logos": {
+            "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+            "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+            "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+            "facing": null
+          },
+          "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+          "subscribable_alerts": [
+            {
+              "key": "live_activity",
+              "display": "Live Activity",
+              "default": true
+            },
+            {
+              "key": "breaking_news",
+              "display": "Breaking News",
+              "default": true
+            },
+            {
+              "key": "social",
+              "display": "Social",
+              "default": true
+            },
+            {
+              "key": "features",
+              "display": "Features",
+              "default": true
+            },
+            {
+              "key": "video",
+              "display": "Video",
+              "default": true
+            },
+            {
+              "key": "game_start",
+              "display": "Game Start",
+              "default": true
+            },
+            {
+              "key": "game_end",
+              "display": "Game End",
+              "default": true
+            },
+            {
+              "key": "score_change",
+              "display": "Every Scoring Play",
+              "default": true
+            },
+            {
+              "key": "red_zone",
+              "display": "Red Zone",
+              "default": false
+            },
+            {
+              "key": "segment_end",
+              "display": "Score - Each Quarter",
+              "default": false
+            },
+            {
+              "key": "tight_game",
+              "display": "Close Game",
+              "default": false
+            },
+            {
+              "key": "turnovers",
+              "display": "Turnovers",
+              "default": false
+            },
+            {
+              "key": "mid_game_start",
+              "display": "Start of Half",
+              "default": false
+            },
+            {
+              "key": "line_movement",
+              "display": "Line Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_movement",
+              "display": "Over/Under Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_watch",
+              "display": "Over/Under Watch (In-Game)",
+              "default": false
+            },
+            {
+              "key": "close_bet",
+              "display": "Close Bet (In-Game)",
+              "default": false
+            }
+          ],
+          "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+          "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+        }
+      ]
+    },
+    "box_score": "/nfl/box_scores/36024",
+    "team": "/nfl/teams/6"
+  },
+  {
+    "position_types": [],
+    "alignment": "home",
+    "defensive_blocked_kicks": 0,
+    "defensive_misc_assists": null,
+    "defensive_misc_tackles": null,
+    "defensive_passes": null,
+    "defensive_sack_yards": 0,
+    "defensive_sacks": 0,
+    "defensive_safeties": null,
+    "defensive_sp_assists": null,
+    "defensive_sp_tackles": null,
+    "defensive_stuff_yards": null,
+    "defensive_tackles_assists": 0,
+    "defensive_tackles_total": 0,
+    "defensive_touchdown_total": 0,
+    "field_goals_blocked": null,
+    "fumbles": null,
+    "fumbles_forced": 0,
+    "fumbles_opponent_recovered": 0,
+    "fumbles_opponent_recovered_touchdowns": null,
+    "fumbles_opponent_recovered_yards": null,
+    "fumbles_own_recovered_touchdowns": null,
+    "fumbles_own_recovered_yards": null,
+    "id": 1751868,
+    "kick_return_touchdowns": null,
+    "kick_return_yards": null,
+    "kick_return_yards_long": null,
+    "kick_returns": null,
+    "kicking_blocked_extra_points": null,
+    "kicking_extra_points_attempted": null,
+    "kicking_extra_points_made": null,
+    "passing_rating": null,
+    "pat_blocked": null,
+    "punt_return_touchdowns": null,
+    "punt_return_yards": null,
+    "punt_return_yards_long": null,
+    "punt_returns": null,
+    "punts_blocked": null,
+    "punts_net_average": null,
+    "receiving_targets": null,
+    "return_touchdowns": 0,
+    "return_yards": 0,
+    "updated_at": "Sun, 13 Dec 2026 18:06:20 -0000",
+    "api_uri": "/nfl/player_records/1751868",
+    "defensive_assists": 0,
+    "defensive_stuffs": 0,
+    "defensive_tackles": 0,
+    "field_goals_attempted": 0,
+    "field_goals_long": 0,
+    "field_goals_made": 0,
+    "fumbles_lost": 0,
+    "fumbles_own_recovered": 0,
+    "interceptions": 0,
+    "interceptions_touchdowns": 0,
+    "interceptions_yards": 0,
+    "interceptions_yards_long": 0,
+    "kick_return_yards_average": "0.0",
+    "passing_attempts": 0,
+    "passing_completions": 0,
+    "passing_interceptions": 0,
+    "passing_sacks": 0,
+    "passing_touchdowns": 0,
+    "passing_yards": 0,
+    "passing_yards_long": 0,
+    "passing_yards_lost": 0,
+    "pat_attempted": 0,
+    "pat_made": 0,
+    "punt_return_yards_average": "0.0",
+    "punts": 0,
+    "punts_average": 0,
+    "punts_inside_20": 0,
+    "punts_touchbacks": 0,
+    "punts_yards": 0,
+    "punts_yards_long": 0,
+    "receiving_receptions": 0,
+    "receiving_touchdowns": 0,
+    "receiving_yards": 0,
+    "receiving_yards_average": "",
+    "receiving_yards_long": 0,
+    "rushing_attempts": 0,
+    "rushing_touchdowns": 0,
+    "rushing_yards": 0,
+    "rushing_yards_average": "",
+    "rushing_yards_long": 0,
+    "player": {
+      "first_initial_and_last_name": "T. Karras",
+      "first_name": "Ted",
+      "full_name": "Ted Karras",
+      "headshots": {
+        "original": "https://assets-sports-gcp.thescore.com/football/player/54502/headshot.png",
+        "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/54502/w192xh192_headshot.png",
+        "large": "https://assets-sports-gcp.thescore.com/football/player/54502/large_headshot.png",
+        "small": "https://assets-sports-gcp.thescore.com/football/player/54502/small_headshot.png",
+        "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_large_headshot.png",
+        "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_medium_headshot.png",
+        "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_small_headshot.png"
+      },
+      "id": 54502,
+      "last_name": "Karras",
+      "number": 64,
+      "position": "C",
+      "position_abbreviation": "C",
+      "subscription_count": 452,
+      "updated_at": "Thu, 17 Dec 2026 08:51:01 -0000",
+      "has_headshots": true,
+      "has_transparent_headshots": true,
+      "api_uri": "/nfl/players/54502",
+      "resource_uri": "/football/players/54502",
+      "teams": [
+        {
+          "colour_1": "FB4F14",
+          "colour_2": "343434",
+          "division": "AFC North",
+          "full_name": "Cincinnati Bengals",
+          "name": "Bengals",
+          "search_name": "Cincinnati Bengals",
+          "location": "Cincinnati",
+          "short_name": "CIN",
+          "conference": "AFC",
+          "has_injuries": true,
+          "has_rosters": true,
+          "has_extra_info": true,
+          "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+          "subscription_count": 866273,
+          "id": 9,
+          "abbreviation": "CIN",
+          "medium_name": "Bengals",
+          "api_uri": "/nfl/teams/9",
+          "resource_uri": "/football/teams/9",
+          "logos": {
+            "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+            "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+            "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+            "facing": null
+          },
+          "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+          "subscribable_alerts": [
+            {
+              "key": "live_activity",
+              "display": "Live Activity",
+              "default": true
+            },
+            {
+              "key": "breaking_news",
+              "display": "Breaking News",
+              "default": true
+            },
+            {
+              "key": "social",
+              "display": "Social",
+              "default": true
+            },
+            {
+              "key": "features",
+              "display": "Features",
+              "default": true
+            },
+            {
+              "key": "video",
+              "display": "Video",
+              "default": true
+            },
+            {
+              "key": "game_start",
+              "display": "Game Start",
+              "default": true
+            },
+            {
+              "key": "game_end",
+              "display": "Game End",
+              "default": true
+            },
+            {
+              "key": "score_change",
+              "display": "Every Scoring Play",
+              "default": true
+            },
+            {
+              "key": "red_zone",
+              "display": "Red Zone",
+              "default": false
+            },
+            {
+              "key": "segment_end",
+              "display": "Score - Each Quarter",
+              "default": false
+            },
+            {
+              "key": "tight_game",
+              "display": "Close Game",
+              "default": false
+            },
+            {
+              "key": "turnovers",
+              "display": "Turnovers",
+              "default": false
+            },
+            {
+              "key": "mid_game_start",
+              "display": "Start of Half",
+              "default": false
+            },
+            {
+              "key": "line_movement",
+              "display": "Line Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_movement",
+              "display": "Over/Under Movement (Pre-Game)",
+              "default": false
+            },
+            {
+              "key": "over_under_watch",
+              "display": "Over/Under Watch (In-Game)",
+              "default": false
+            },
+            {
+              "key": "close_bet",
+              "display": "Close Bet (In-Game)",
+              "default": false
+            }
+          ],
+          "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+          "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+        }
+      ]
+    },
+    "box_score": "/nfl/box_scores/36024",
+    "team": "/nfl/teams/9"
+  }
+]

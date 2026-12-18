@@ -1,0 +1,88 @@
+// All upstream times are ISO UTC. We only ever format, never parse local strings.
+export const EASTERN = 'America/New_York'
+
+export function deviceTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || EASTERN
+  } catch {
+    return EASTERN
+  }
+}
+
+export function fmtTime(iso: string | Date, tz: string): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso
+  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d)
+}
+
+export function fmtTimeWithZone(iso: string | Date, tz: string): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso
+  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: 'short' }).format(d)
+}
+
+export function fmtDate(iso: string | Date, tz: string, opts: Intl.DateTimeFormatOptions = {}): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: tz, ...opts }).format(d)
+}
+
+export function fmtDateLong(iso: string | Date, tz: string): string {
+  return fmtDate(iso, tz, { weekday: 'long', month: 'long', day: 'numeric' })
+}
+
+/** Calendar day key (YYYY-MM-DD) of an instant in a given zone. */
+export function dayKey(iso: string | Date, tz: string): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso
+  const parts = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz }).formatToParts(d)
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '00'
+  return `${get('year')}-${get('month')}-${get('day')}`
+}
+
+export function isSameDay(a: string | Date, b: string | Date, tz: string): boolean {
+  return dayKey(a, tz) === dayKey(b, tz)
+}
+
+export interface Countdown {
+  totalMs: number
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+}
+
+export function countdownTo(iso: string, now: number = Date.now()): Countdown {
+  const totalMs = Math.max(0, new Date(iso).getTime() - now)
+  const s = Math.floor(totalMs / 1000)
+  return {
+    totalMs,
+    days: Math.floor(s / 86400),
+    hours: Math.floor((s % 86400) / 3600),
+    minutes: Math.floor((s % 3600) / 60),
+    seconds: s % 60,
+  }
+}
+
+export function fmtCountdown(c: Countdown): string {
+  if (c.days > 0) return `${c.days}d ${c.hours}h ${c.minutes}m`
+  if (c.hours > 0) return `${c.hours}h ${c.minutes}m ${c.seconds.toString().padStart(2, '0')}s`
+  return `${c.minutes}m ${c.seconds.toString().padStart(2, '0')}s`
+}
+
+export function fmtAgo(iso: string, now: number = Date.now()): string {
+  const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000))
+  if (s < 5) return 'just now'
+  if (s < 60) return `${s}s ago`
+  const m = Math.floor(s / 60)
+  if (m < 60) return `${m}m ago`
+  const h = Math.floor(m / 60)
+  if (h < 24) return `${h}h ago`
+  return `${Math.floor(h / 24)}d ago`
+}
+
+export function clockLabel(period: number, clock: string, status: string): string {
+  if (status === 'halftime') return 'Halftime'
+  if (status === 'final') return 'Final'
+  const p = period <= 4 ? `Q${period}` : period === 5 ? 'OT' : `${period - 4}OT`
+  if (status === 'end_period') return `End ${p}`
+  return `${p} ${clock}`
+}
+
+export const MS = { second: 1000, minute: 60_000, hour: 3_600_000, day: 86_400_000 } as const

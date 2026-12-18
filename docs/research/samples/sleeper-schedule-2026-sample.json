@@ -1,0 +1,141 @@
+{
+  "_note": "GET https://api.sleeper.app/schedule/nfl/regular/2026 (undocumented) - 272 games; status is only pre_game/complete. CIN games shown.",
+  "games": [
+    {
+      "status": "complete",
+      "date": "2026-09-13",
+      "home": "CIN",
+      "week": 1,
+      "game_id": "202610107",
+      "away": "TB"
+    },
+    {
+      "status": "complete",
+      "date": "2026-09-20",
+      "home": "HOU",
+      "week": 2,
+      "game_id": "202610213",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-09-27",
+      "home": "PIT",
+      "week": 3,
+      "game_id": "202610328",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-10-04",
+      "home": "CIN",
+      "week": 4,
+      "game_id": "202610407",
+      "away": "JAX"
+    },
+    {
+      "status": "complete",
+      "date": "2026-10-11",
+      "home": "MIA",
+      "week": 5,
+      "game_id": "202610519",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-10-25",
+      "home": "BAL",
+      "week": 7,
+      "game_id": "202610703",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-11-01",
+      "home": "CIN",
+      "week": 8,
+      "game_id": "202610807",
+      "away": "TEN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-11-08",
+      "home": "ATL",
+      "week": 9,
+      "game_id": "202610902",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-11-15",
+      "home": "CIN",
+      "week": 10,
+      "game_id": "202611007",
+      "away": "PIT"
+    },
+    {
+      "status": "complete",
+      "date": "2026-11-23",
+      "home": "WAS",
+      "week": 11,
+      "game_id": "202611135",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-11-29",
+      "home": "CIN",
+      "week": 12,
+      "game_id": "202611207",
+      "away": "NO"
+    },
+    {
+      "status": "complete",
+      "date": "2026-12-06",
+      "home": "CLE",
+      "week": 13,
+      "game_id": "202611308",
+      "away": "CIN"
+    },
+    {
+      "status": "complete",
+      "date": "2026-12-13",
+      "home": "CIN",
+      "week": 14,
+      "game_id": "202611407",
+      "away": "KC"
+    },
+    {
+      "status": "pre_game",
+      "date": "2026-12-20",
+      "home": "CAR",
+      "week": 15,
+      "game_id": "202611505",
+      "away": "CIN"
+    },
+    {
+      "status": "pre_game",
+      "date": "2026-12-26",
+      "home": "IND",
+      "week": 16,
+      "game_id": "202611614",
+      "away": "CIN"
+    },
+    {
+      "status": "pre_game",
+      "date": "2026-12-31",
+      "home": "CIN",
+      "week": 17,
+      "game_id": "202611707",
+      "away": "BAL"
+    },
+    {
+      "status": "pre_game",
+      "date": "2027-01-10",
+      "home": "CIN",
+      "week": 18,
+      "game_id": "202611807",
+      "away": "CLE"
+    }
+  ]
+}

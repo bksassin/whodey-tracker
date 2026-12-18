@@ -1,0 +1,2477 @@
+{
+  "_note": "GET https://api.thescore.com/nfl/events/140780/play_by_play_records -> 167 records, 1.33 MB. First 6 records + a scoring play shown.",
+  "count": 167,
+  "records": [
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": null,
+      "down": null,
+      "header": "At KC 35",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179246,
+      "minutes": 15,
+      "play_type": "Kickoff",
+      "progress": {
+        "clock_label": "15:00 1st",
+        "string": "15:00 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "15:00",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 0,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": null,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "J. Tucker",
+        "first_name": "Justin",
+        "full_name": "Justin Tucker",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/21259/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/21259/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/21259/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/21259/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/21259/transparent_small_headshot.png"
+        },
+        "id": 21259,
+        "last_name": "Tucker",
+        "number": 25,
+        "position": "K",
+        "position_abbreviation": "K",
+        "subscription_count": 16169,
+        "updated_at": "Thu, 17 Dec 2026 08:46:02 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/21259",
+        "resource_uri": "/football/players/21259",
+        "teams": [
+          {
+            "colour_1": "E31837",
+            "colour_2": "FFB612",
+            "division": "AFC West",
+            "full_name": "Kansas City Chiefs",
+            "name": "Chiefs",
+            "search_name": "Kansas City Chiefs",
+            "location": "Kansas City",
+            "short_name": "KC",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+            "subscription_count": 1495273,
+            "id": 6,
+            "abbreviation": "KC",
+            "medium_name": "Chiefs",
+            "api_uri": "/nfl/teams/6",
+            "resource_uri": "/football/teams/6",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+          }
+        ]
+      },
+      "player2": {
+        "first_initial_and_last_name": "S. Perine",
+        "first_name": "Samaje",
+        "full_name": "Samaje Perine",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/82727/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/82727/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/82727/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/82727/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/82727/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/82727/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/82727/transparent_small_headshot.png"
+        },
+        "id": 82727,
+        "last_name": "Perine",
+        "number": 34,
+        "position": "RB",
+        "position_abbreviation": "RB",
+        "subscription_count": 7459,
+        "updated_at": "Wed, 16 Dec 2026 08:55:23 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/82727",
+        "resource_uri": "/football/players/82727",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player3": null,
+      "tackle1": {
+        "first_initial_and_last_name": "M. Smith",
+        "first_name": "Melvin",
+        "full_name": "Melvin Smith",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/210713/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/210713/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/210713/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/210713/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/210713/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/210713/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/210713/transparent_small_headshot.png"
+        },
+        "id": 210713,
+        "last_name": "Smith",
+        "number": 39,
+        "position": "CB",
+        "position_abbreviation": "CB",
+        "subscription_count": 22,
+        "updated_at": "Wed, 16 Dec 2026 22:26:05 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/210713",
+        "resource_uri": "/football/players/210713",
+        "teams": [
+          {
+            "colour_1": "E31837",
+            "colour_2": "FFB612",
+            "division": "AFC West",
+            "full_name": "Kansas City Chiefs",
+            "name": "Chiefs",
+            "search_name": "Kansas City Chiefs",
+            "location": "Kansas City",
+            "short_name": "KC",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+            "subscription_count": 1495273,
+            "id": 6,
+            "abbreviation": "KC",
+            "medium_name": "Chiefs",
+            "api_uri": "/nfl/teams/6",
+            "resource_uri": "/football/teams/6",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+          }
+        ]
+      },
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179246",
+      "details": "J. Tucker kicks 64 yards from KC 35 to the CIN 1. S. Perine returns the kickoff. Tackled by M. Smith at CIN 35.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/6",
+      "team_uri": "/nfl/teams/6",
+      "yards": null,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 35,
+            "end": 65
+          },
+          "home": {
+            "start": 65,
+            "end": 35
+          }
+        },
+        "start_yardline": "KC 35",
+        "end_yardline": "CIN 35",
+        "label": "CIN 35"
+      },
+      "end_yardline": "CIN 35",
+      "yardline": "KC 35",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": "Right Sideline",
+      "down": 1,
+      "header": "1st & 10 on CIN 35",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179259,
+      "minutes": 14,
+      "play_type": "Pass",
+      "progress": {
+        "clock_label": "14:54 1st",
+        "string": "14:54 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "14:54",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 54,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": 10,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "J. Burrow",
+        "first_name": "Joe",
+        "full_name": "Joe Burrow",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/97638/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/97638/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/97638/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/97638/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_small_headshot.png"
+        },
+        "id": 97638,
+        "last_name": "Burrow",
+        "number": 9,
+        "position": "QB",
+        "position_abbreviation": "QB",
+        "subscription_count": 14146,
+        "updated_at": "Thu, 17 Dec 2026 08:59:25 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/97638",
+        "resource_uri": "/football/players/97638",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": {
+        "first_initial_and_last_name": "J. Chase",
+        "first_name": "Ja'Marr",
+        "full_name": "Ja'Marr Chase",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/161655/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/161655/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/161655/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/161655/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_small_headshot.png"
+        },
+        "id": 161655,
+        "last_name": "Chase",
+        "number": 1,
+        "position": "WR",
+        "position_abbreviation": "WR",
+        "subscription_count": 10864,
+        "updated_at": "Thu, 17 Dec 2026 08:38:05 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/161655",
+        "resource_uri": "/football/players/161655",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player3": null,
+      "tackle1": {
+        "first_initial_and_last_name": "C. Conner",
+        "first_name": "Chamarri",
+        "full_name": "Chamarri Conner",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/188213/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/188213/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/188213/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/188213/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/188213/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/188213/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/188213/transparent_small_headshot.png"
+        },
+        "id": 188213,
+        "last_name": "Conner",
+        "number": 27,
+        "position": "DB",
+        "position_abbreviation": "DB",
+        "subscription_count": 199,
+        "updated_at": "Mon, 14 Dec 2026 08:38:50 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/188213",
+        "resource_uri": "/football/players/188213",
+        "teams": [
+          {
+            "colour_1": "E31837",
+            "colour_2": "FFB612",
+            "division": "AFC West",
+            "full_name": "Kansas City Chiefs",
+            "name": "Chiefs",
+            "search_name": "Kansas City Chiefs",
+            "location": "Kansas City",
+            "short_name": "KC",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+            "subscription_count": 1495273,
+            "id": 6,
+            "abbreviation": "KC",
+            "medium_name": "Chiefs",
+            "api_uri": "/nfl/teams/6",
+            "resource_uri": "/football/teams/6",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+          }
+        ]
+      },
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179259",
+      "details": "J. Burrow pass short right complete. Catch made by J. Chase for 4 yards. Tackled by C. Conner at CIN 39.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 10,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 65,
+            "end": 61
+          },
+          "home": {
+            "start": 35,
+            "end": 39
+          }
+        },
+        "start_yardline": "CIN 35",
+        "end_yardline": "CIN 39",
+        "label": "CIN 39"
+      },
+      "end_yardline": "CIN 39",
+      "yardline": "CIN 35",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": "Right",
+      "down": 2,
+      "header": "2nd & 6 on CIN 39",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179265,
+      "minutes": 14,
+      "play_type": "Rush",
+      "progress": {
+        "clock_label": "14:12 1st",
+        "string": "14:12 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "14:12",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 12,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": 6,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "C. Brown",
+        "first_name": "Chase",
+        "full_name": "Chase Brown",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/188276/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/188276/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/188276/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/188276/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_small_headshot.png"
+        },
+        "id": 188276,
+        "last_name": "Brown",
+        "number": 30,
+        "position": "RB",
+        "position_abbreviation": "RB",
+        "subscription_count": 3313,
+        "updated_at": "Thu, 17 Dec 2026 08:42:22 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/188276",
+        "resource_uri": "/football/players/188276",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": null,
+      "player3": null,
+      "tackle1": {
+        "first_initial_and_last_name": "G. Karlaftis",
+        "first_name": "George",
+        "full_name": "George Karlaftis",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/173980/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/173980/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/173980/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/173980/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/173980/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/173980/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/173980/transparent_small_headshot.png"
+        },
+        "id": 173980,
+        "last_name": "Karlaftis",
+        "number": 56,
+        "position": "DE",
+        "position_abbreviation": "DE",
+        "subscription_count": 674,
+        "updated_at": "Thu, 17 Dec 2026 08:40:06 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/173980",
+        "resource_uri": "/football/players/173980",
+        "teams": [
+          {
+            "colour_1": "E31837",
+            "colour_2": "FFB612",
+            "division": "AFC West",
+            "full_name": "Kansas City Chiefs",
+            "name": "Chiefs",
+            "search_name": "Kansas City Chiefs",
+            "location": "Kansas City",
+            "short_name": "KC",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+            "subscription_count": 1495273,
+            "id": 6,
+            "abbreviation": "KC",
+            "medium_name": "Chiefs",
+            "api_uri": "/nfl/teams/6",
+            "resource_uri": "/football/teams/6",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+          }
+        ]
+      },
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179265",
+      "details": "C. Brown rushed left guard for -2 yards. Tackled by G. Karlaftis at CIN 37.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 6,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 61,
+            "end": 63
+          },
+          "home": {
+            "start": 39,
+            "end": 37
+          }
+        },
+        "start_yardline": "CIN 39",
+        "end_yardline": "CIN 37",
+        "label": "CIN 37"
+      },
+      "end_yardline": "CIN 37",
+      "yardline": "CIN 39",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": "Right Sideline",
+      "down": 3,
+      "header": "3rd & 8 on CIN 37",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179275,
+      "minutes": 13,
+      "play_type": "Pass",
+      "progress": {
+        "clock_label": "13:33 1st",
+        "string": "13:33 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "13:33",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 33,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": 8,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "J. Burrow",
+        "first_name": "Joe",
+        "full_name": "Joe Burrow",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/97638/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/97638/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/97638/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/97638/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_small_headshot.png"
+        },
+        "id": 97638,
+        "last_name": "Burrow",
+        "number": 9,
+        "position": "QB",
+        "position_abbreviation": "QB",
+        "subscription_count": 14146,
+        "updated_at": "Thu, 17 Dec 2026 08:59:25 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/97638",
+        "resource_uri": "/football/players/97638",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": {
+        "first_initial_and_last_name": "T. Higgins",
+        "first_name": "Tee",
+        "full_name": "Tee Higgins",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/115870/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/115870/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/115870/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/115870/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/115870/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/115870/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/115870/transparent_small_headshot.png"
+        },
+        "id": 115870,
+        "last_name": "Higgins",
+        "number": 5,
+        "position": "WR",
+        "position_abbreviation": "WR",
+        "subscription_count": 6135,
+        "updated_at": "Thu, 17 Dec 2026 08:31:33 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/115870",
+        "resource_uri": "/football/players/115870",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player3": null,
+      "tackle1": {
+        "first_initial_and_last_name": "N. Williams",
+        "first_name": "Nohl",
+        "full_name": "Nohl Williams",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/210016/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/210016/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/210016/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/210016/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/210016/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/210016/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/210016/transparent_small_headshot.png"
+        },
+        "id": 210016,
+        "last_name": "Williams",
+        "number": 20,
+        "position": "DB",
+        "position_abbreviation": "DB",
+        "subscription_count": 103,
+        "updated_at": "Thu, 17 Dec 2026 08:45:28 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/210016",
+        "resource_uri": "/football/players/210016",
+        "teams": [
+          {
+            "colour_1": "E31837",
+            "colour_2": "FFB612",
+            "division": "AFC West",
+            "full_name": "Kansas City Chiefs",
+            "name": "Chiefs",
+            "search_name": "Kansas City Chiefs",
+            "location": "Kansas City",
+            "short_name": "KC",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:18 -0000",
+            "subscription_count": 1495273,
+            "id": 6,
+            "abbreviation": "KC",
+            "medium_name": "Chiefs",
+            "api_uri": "/nfl/teams/6",
+            "resource_uri": "/football/teams/6",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/6/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/6/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/6/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/6/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/6.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/kansas-city-chiefs"
+          }
+        ]
+      },
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179275",
+      "details": "J. Burrow pass deep right complete. Catch made by T. Higgins for 20 yards. Tackled by N. Williams at KC 43.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 8,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 63,
+            "end": 43
+          },
+          "home": {
+            "start": 37,
+            "end": 57
+          }
+        },
+        "start_yardline": "CIN 37",
+        "end_yardline": "KC 43",
+        "label": "KC 43"
+      },
+      "end_yardline": "KC 43",
+      "yardline": "CIN 37",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": null,
+      "down": 1,
+      "header": "1st & 10 on KC 43",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179282,
+      "minutes": 12,
+      "play_type": "Penalty",
+      "progress": {
+        "clock_label": "12:47 1st",
+        "string": "12:47 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "12:47",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 47,
+      "segment": 1,
+      "updated_at": "Sun, 13 Dec 2026 18:06:16 -0000",
+      "distance": 10,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "T. Karras",
+        "first_name": "Ted",
+        "full_name": "Ted Karras",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/54502/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/54502/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/54502/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/54502/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/54502/transparent_small_headshot.png"
+        },
+        "id": 54502,
+        "last_name": "Karras",
+        "number": 64,
+        "position": "C",
+        "position_abbreviation": "C",
+        "subscription_count": 452,
+        "updated_at": "Thu, 17 Dec 2026 08:51:01 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/54502",
+        "resource_uri": "/football/players/54502",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": null,
+      "player3": null,
+      "tackle1": null,
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179282",
+      "details": "PENALTY on CIN-T. Karras, False Start, 5 yards, accepted. No Play.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 10,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 43,
+            "end": 48
+          },
+          "home": {
+            "start": 57,
+            "end": 52
+          }
+        },
+        "start_yardline": "KC 43",
+        "end_yardline": "KC 48",
+        "label": "KC 48"
+      },
+      "end_yardline": "KC 48",
+      "yardline": "KC 43",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": "Right",
+      "down": 1,
+      "header": "1st & 15 on KC 48",
+      "home_score_after": 0,
+      "home_score_before": 0,
+      "id": 4179288,
+      "minutes": 12,
+      "play_type": "Pass",
+      "progress": {
+        "clock_label": "12:23 1st",
+        "string": "12:23 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "12:23",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 23,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": 15,
+      "score": {
+        "away": 0,
+        "home": 0,
+        "short_summary": "KC 0, CIN 0",
+        "string": "0-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "J. Burrow",
+        "first_name": "Joe",
+        "full_name": "Joe Burrow",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/97638/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/97638/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/97638/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/97638/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_small_headshot.png"
+        },
+        "id": 97638,
+        "last_name": "Burrow",
+        "number": 9,
+        "position": "QB",
+        "position_abbreviation": "QB",
+        "subscription_count": 14146,
+        "updated_at": "Thu, 17 Dec 2026 08:59:25 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/97638",
+        "resource_uri": "/football/players/97638",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": null,
+      "player3": null,
+      "tackle1": null,
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179288",
+      "details": "J. Burrow steps back to pass. Pass incomplete short right intended for M. Gesicki (C. Jones).",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 15,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 48,
+            "end": 48
+          },
+          "home": {
+            "start": 52,
+            "end": 52
+          }
+        },
+        "start_yardline": "KC 48",
+        "end_yardline": "KC 48",
+        "label": "KC 48"
+      },
+      "end_yardline": "KC 48",
+      "yardline": "KC 48",
+      "is_scoring_play": false
+    },
+    {
+      "away_score_after": 0,
+      "away_score_before": 0,
+      "continuation": false,
+      "direction": null,
+      "down": 4,
+      "header": "4th & 5 on KC 38",
+      "home_score_after": 3,
+      "home_score_before": 0,
+      "id": 4179319,
+      "minutes": 10,
+      "play_type": "Made Field Goal",
+      "progress": {
+        "clock_label": "10:27 1st",
+        "string": "10:27 1st",
+        "status": "in_progress",
+        "event_status": "in_progress",
+        "segment": 1,
+        "segment_string": "1st",
+        "segment_description": "1st Quarter",
+        "clock": "10:27",
+        "overtime": false
+      },
+      "quarter": 1,
+      "seconds": 27,
+      "segment": 1,
+      "updated_at": "Mon, 14 Dec 2026 16:00:15 -0000",
+      "distance": 5,
+      "score": {
+        "away": 0,
+        "home": 3,
+        "short_summary": "CIN 3, KC 0",
+        "string": "CIN 3-0"
+      },
+      "player1": {
+        "first_initial_and_last_name": "E. McPherson",
+        "first_name": "Evan",
+        "full_name": "Evan McPherson",
+        "headshots": {
+          "original": "https://assets-sports-gcp.thescore.com/football/player/162019/headshot.png",
+          "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/162019/w192xh192_headshot.png",
+          "large": "https://assets-sports-gcp.thescore.com/football/player/162019/large_headshot.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/player/162019/small_headshot.png",
+          "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/162019/transparent_large_headshot.png",
+          "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/162019/transparent_medium_headshot.png",
+          "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/162019/transparent_small_headshot.png"
+        },
+        "id": 162019,
+        "last_name": "McPherson",
+        "number": 2,
+        "position": "K",
+        "position_abbreviation": "K",
+        "subscription_count": 1170,
+        "updated_at": "Thu, 17 Dec 2026 08:38:13 -0000",
+        "has_headshots": true,
+        "has_transparent_headshots": true,
+        "api_uri": "/nfl/players/162019",
+        "resource_uri": "/football/players/162019",
+        "teams": [
+          {
+            "colour_1": "FB4F14",
+            "colour_2": "343434",
+            "division": "AFC North",
+            "full_name": "Cincinnati Bengals",
+            "name": "Bengals",
+            "search_name": "Cincinnati Bengals",
+            "location": "Cincinnati",
+            "short_name": "CIN",
+            "conference": "AFC",
+            "has_injuries": true,
+            "has_rosters": true,
+            "has_extra_info": true,
+            "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+            "subscription_count": 866273,
+            "id": 9,
+            "abbreviation": "CIN",
+            "medium_name": "Bengals",
+            "api_uri": "/nfl/teams/9",
+            "resource_uri": "/football/teams/9",
+            "logos": {
+              "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+              "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+              "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+              "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+              "facing": null
+            },
+            "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+            "subscribable_alerts": [
+              {
+                "key": "live_activity",
+                "display": "Live Activity",
+                "default": true
+              },
+              {
+                "key": "breaking_news",
+                "display": "Breaking News",
+                "default": true
+              },
+              {
+                "key": "social",
+                "display": "Social",
+                "default": true
+              },
+              {
+                "key": "features",
+                "display": "Features",
+                "default": true
+              },
+              {
+                "key": "video",
+                "display": "Video",
+                "default": true
+              },
+              {
+                "key": "game_start",
+                "display": "Game Start",
+                "default": true
+              },
+              {
+                "key": "game_end",
+                "display": "Game End",
+                "default": true
+              },
+              {
+                "key": "score_change",
+                "display": "Every Scoring Play",
+                "default": true
+              },
+              {
+                "key": "red_zone",
+                "display": "Red Zone",
+                "default": false
+              },
+              {
+                "key": "segment_end",
+                "display": "Score - Each Quarter",
+                "default": false
+              },
+              {
+                "key": "tight_game",
+                "display": "Close Game",
+                "default": false
+              },
+              {
+                "key": "turnovers",
+                "display": "Turnovers",
+                "default": false
+              },
+              {
+                "key": "mid_game_start",
+                "display": "Start of Half",
+                "default": false
+              },
+              {
+                "key": "line_movement",
+                "display": "Line Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_movement",
+                "display": "Over/Under Movement (Pre-Game)",
+                "default": false
+              },
+              {
+                "key": "over_under_watch",
+                "display": "Over/Under Watch (In-Game)",
+                "default": false
+              },
+              {
+                "key": "close_bet",
+                "display": "Close Bet (In-Game)",
+                "default": false
+              }
+            ],
+            "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+            "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+          }
+        ]
+      },
+      "player2": null,
+      "player3": null,
+      "tackle1": null,
+      "tackle2": null,
+      "api_uri": "/nfl/play_by_play_records/4179319",
+      "details": "E. McPherson 56 yard field goal attempt is good, Center-W. Wagner, Holder-R. Rehkow.",
+      "end_possession": "/nfl/teams/9",
+      "event": "/nfl/events/140780",
+      "possession": "/nfl/teams/9",
+      "team_uri": "/nfl/teams/9",
+      "yards": 5,
+      "field_position": {
+        "absolute_yardlines": {
+          "away": {
+            "start": 38,
+            "end": 0
+          },
+          "home": {
+            "start": 62,
+            "end": 100
+          }
+        },
+        "start_yardline": "KC 38",
+        "end_yardline": "CIN 35",
+        "label": "KO"
+      },
+      "end_yardline": "CIN 35",
+      "yardline": "KC 38",
+      "is_scoring_play": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+season,round,pick,team,gsis_id,pfr_player_id,cfb_player_id,pfr_player_name,hof,position,category,side,college,age,to,allpro,probowls,seasons_started,w_av,car_av,dr_av,games,pass_completions,pass_attempts,pass_yards,pass_tds,pass_ints,rush_atts,rush_yards,rush_tds,receptions,rec_yards,rec_tds,def_solo_tackles,def_ints,def_sacks
+2024,1,18,CIN,00-0039925,MimsAm00,amarius-mims-1,Amarius Mims,FALSE,OL,OL,O,Georgia,21,2026,0,0,2,16,,16,45,0,0,0,0,0,0,0,0,0,0,0,,,
+2024,2,49,CIN,00-0039908,JenkKr01,kris-jenkins-1,Kris Jenkins,FALSE,DL,DL,D,Michigan,22,2026,0,0,0,6,,6,42,0,0,0,0,0,0,0,0,0,0,0,36,,6.5
+2024,3,80,CIN,00-0039810,BurtJe01,jermaine-burton-1,Jermaine Burton,FALSE,WR,WR,O,Alabama,23,2024,0,0,0,1,,1,14,0,0,0,0,0,0,0,0,4,107,0,,,
+2024,3,97,CIN,00-0039354,JackMc00,mckinnley-jackson-1,McKinnley Jackson,FALSE,DL,DL,D,Texas A&M,22,2026,0,0,0,2,,2,23,0,0,0,0,0,0,0,0,0,0,0,7,,1
+2024,4,115,CIN,00-0039814,AllxEr00,erick-all-1,Erick All,FALSE,TE,TE,O,Iowa,23,2026,0,0,1,1,,1,15,0,0,0,0,0,0,0,0,28,214,0,,,
+2024,5,149,CIN,00-0039375,NewtJo00,josh-newton-1,Josh Newton,FALSE,CB,DB,D,TCU,23,2026,0,0,0,3,,3,41,0,0,0,0,0,0,0,0,0,0,0,56,1,
+2024,6,194,CIN,00-0039399,McLaTa00,tanner-mclachlan-2,Tanner McLachlan,FALSE,TE,TE,O,Arizona,25,2024,0,0,0,0,,0,2,0,0,0,0,0,0,0,0,0,0,0,,,
+2024,6,214,CIN,00-0039752,JohnCe01,cedric-johnson-4,Cedric Johnson,FALSE,DE,DL,D,Mississippi,22,2026,0,0,0,2,,2,31,0,0,0,0,0,0,0,0,0,0,0,25,,5
+2024,7,224,CIN,00-0039414,AnthDa00,daijahn-anthony-1,Daijahn Anthony,FALSE,SAF,DB,D,Mississippi,23,2025,0,0,0,1,,1,18,0,0,0,0,0,0,0,0,0,0,0,4,,
+2024,7,237,CIN,00-0039426,LeexMa02,matthew-lee-1,Matt Lee,FALSE,C,OL,O,Miami (FL),23,2025,0,0,0,2,,2,22,0,0,0,0,0,0,0,0,0,0,0,,,
+2025,1,17,CIN,00-0040756,StewSh00,shemar-stewart-1,Shemar Stewart,FALSE,DE,DL,D,Texas A&M,21,2026,0,0,0,2,,2,17,0,0,0,0,0,0,0,0,0,0,0,7,,2
+2025,2,49,CIN,00-0040738,KnigDe00,demetrius-knight-ii-1,Demetrius Knight,FALSE,LB,LB,D,South Carolina,25,2026,0,0,1,6,,6,29,0,0,0,0,0,0,0,0,0,0,0,103,3,3
+2025,3,81,CIN,00-0040140,FairDy00,dylan-fairchild-1,Dylan Fairchild,FALSE,OL,OL,O,Georgia,22,2026,0,0,1,6,,6,28,0,0,0,0,0,0,0,0,0,0,0,,,
+2025,4,119,CIN,00-0040157,CartBa00,barrett-carter-1,Barrett Carter,FALSE,LB,LB,D,Clemson,22,2026,0,0,1,5,,5,30,0,0,0,0,0,0,0,0,0,0,0,95,2,1.5
+2025,5,153,CIN,00-0040180,RiveJa00,jalen-rivers-1,Jalen Rivers,FALSE,OL,OL,O,Miami (FL),22,2026,0,0,0,3,,3,29,0,0,0,0,0,0,0,0,0,0,0,,,
+2025,6,193,CIN,00-0040208,BrooTa00,tahj-brooks-1,Tahj Brooks,FALSE,RB,RB,O,Texas Tech,23,2026,0,0,0,0,,0,29,0,0,0,0,0,27,81,0,1,9,0,9,,
+2026,2,41,CIN,00-0041546,HoweCa00,cashius-howell-1,Cashius Howell,FALSE,DE,DL,D,Texas A&M,23,2026,0,0,0,0,,0,7,0,0,0,0,0,0,0,0,0,0,0,3,,1
+2026,3,72,CIN,00-0041464,DaviTa01,tacario-davis-1,Tacario Davis,FALSE,CB,DB,D,Washington,22,2026,0,0,0,0,,0,13,0,0,0,0,0,0,0,0,0,0,0,13,,
+2026,4,128,CIN,00-0041062,LewxCo00,connor-lew-1,Connor Lew,FALSE,C,OL,O,Auburn,21,,0,0,0,,,,,,,,,,,,,,,,,,
+2026,4,140,CIN,00-0041069,YounCo01,colbie-young-1,Colbie Young,FALSE,WR,WR,O,Georgia,24,2026,0,0,0,0,,0,11,0,0,0,0,0,0,0,0,6,38,2,,,
+2026,6,189,CIN,00-0041098,ParkBr02,brian-parker-ii-1,Brian Parker II,FALSE,OT,OL,O,Duke,22,,0,0,0,,,,,,,,,,,,,,,,,,
+2026,7,221,CIN,00-0041116,EndrJa00,jack-endries-1,Jack Endries,FALSE,TE,TE,O,Texas,22,2026,0,0,0,0,,0,10,0,0,0,0,0,0,0,0,13,105,1,,,
+2026,7,226,CIN,00-0041118,RobiLa04,landon-robinson-1,Landon Robinson,FALSE,NT,DL,D,Navy,23,,0,0,0,,,,,,,,,,,,,,,,,,

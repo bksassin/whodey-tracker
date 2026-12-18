@@ -1,0 +1,2316 @@
+{
+  "lastUpdateId": 5862949197,
+  "requestedUpdateId": -1,
+  "ttl": 300,
+  "game": {
+    "lineTypesIds": [
+      86,
+      87,
+      88,
+      90,
+      16,
+      91,
+      92,
+      93,
+      94,
+      95,
+      97,
+      98,
+      61,
+      99,
+      62
+    ],
+    "id": 4714880,
+    "sportId": 6,
+    "competitionId": 352,
+    "statusId": 60,
+    "seasonNum": 101,
+    "stageNum": 2,
+    "groupNum": 7,
+    "roundNum": 15,
+    "roundName": "Week",
+    "competitionDisplayName": "USA, NFL",
+    "startTime": "2026-12-21T20:15:00-05:00",
+    "statusGroup": 2,
+    "statusText": "Scheduled",
+    "shortStatusText": "Sched.",
+    "gameTimeAndStatusDisplayType": 0,
+    "justEnded": false,
+    "gameTime": -1,
+    "gameTimeDisplay": "",
+    "hasMissingPlayers": true,
+    "homeCompetitor": {
+      "id": 6764,
+      "countryId": 343,
+      "sportId": 6,
+      "name": "Kansas City Chiefs",
+      "shortName": "Chiefs",
+      "score": -1,
+      "isQualified": false,
+      "toQualify": false,
+      "isWinner": false,
+      "type": 1,
+      "recentMatches": [
+        4715087,
+        4715063,
+        4715050,
+        4715042,
+        4714854,
+        4715032,
+        4715025,
+        4715012,
+        4714997,
+        4714983,
+        4714959,
+        4714956,
+        4713910,
+        4714942,
+        4714931,
+        4714913,
+        4426890,
+        4427452
+      ],
+      "lineups": {
+        "hasFieldPositions": false,
+        "members": [
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 53,
+              "name": "Cornerback",
+              "shortName": "CB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/21/2026",
+              "imageId": "KNEE",
+              "imageVersion": 271
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "createdAt": "2021-05-11T15:11:26.983Z",
+            "id": 58865342
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "1/17/2027",
+              "imageId": "ANKLE",
+              "imageVersion": 276
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2021-09-25T19:54:25.657Z",
+            "id": 63627265
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Undisclosed",
+              "expectedReturn": "2/15/2027",
+              "imageId": "UNDISCLOSED",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2022-09-01T23:51:38.923Z",
+            "id": 66666236
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 48,
+              "name": "Tight End",
+              "shortName": "TE"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "12/27/2026",
+              "imageId": "ANKLE",
+              "imageVersion": 270
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2022-09-03T03:49:21.91Z",
+            "id": 66668985
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 45,
+              "name": "Running Back",
+              "shortName": "RB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Hamstring",
+              "expectedReturn": "12/27/2026",
+              "imageId": "HAMSTRING",
+              "imageVersion": 8
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2022-09-10T16:20:19.34Z",
+            "id": 66724315
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "12/21/2026",
+              "imageId": "ANKLE",
+              "imageVersion": 8
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-09-25T09:07:20.137Z",
+            "id": 66848521
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 55,
+              "name": "Defensive Tackle",
+              "shortName": "DT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/21/2026",
+              "imageId": "KNEE",
+              "imageVersion": 6
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-11-19T23:02:40.55Z",
+            "id": 67355177
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/27/2026",
+              "imageId": "KNEE",
+              "imageVersion": 269
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2023-08-13T00:48:55.607Z",
+            "id": 70860380
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee - ACL",
+              "expectedReturn": "2/15/2027",
+              "imageId": "KNEE_-_ACL",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2023-09-02T19:09:29.517Z",
+            "id": 70909844
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 48,
+              "name": "Tight End",
+              "shortName": "TE"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "2/15/2027",
+              "imageId": "KNEE",
+              "imageVersion": 2
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2023-09-03T01:24:30.95Z",
+            "id": 70911739
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "1/3/2027",
+              "imageId": "ANKLE",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2024-09-01T00:07:25.053Z",
+            "id": 75489651
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 57,
+              "name": "Offensive Tackle",
+              "shortName": "OT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Back",
+              "expectedReturn": "12/27/2026",
+              "imageId": "BACK",
+              "imageVersion": 6
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2025-03-11T20:56:34.797Z",
+            "id": 77061880
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "2/15/2027",
+              "imageId": "KNEE",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2025-08-25T22:09:00.49Z",
+            "id": 77411764
+          }
+        ]
+      },
+      "nameForURL": "kansas-city-chiefs",
+      "record": {
+        "loses": 4,
+        "wins": 9
+      },
+      "imageVersion": 1,
+      "color": "#E31837",
+      "awayColor": "#F2B92A",
+      "mainCompetitionId": 352,
+      "gender": 1
+    },
+    "awayCompetitor": {
+      "id": 6765,
+      "countryId": 339,
+      "sportId": 6,
+      "name": "New England Patriots",
+      "shortName": "Patriots",
+      "score": -1,
+      "isQualified": false,
+      "toQualify": false,
+      "isWinner": false,
+      "type": 1,
+      "recentMatches": [
+        4715077,
+        4715073,
+        4715062,
+        4714181,
+        4715038,
+        4715024,
+        4715001,
+        4714995,
+        4714834,
+        4714975,
+        4714962,
+        4714829,
+        4714818,
+        4714935,
+        4714929
+      ],
+      "lineups": {
+        "hasFieldPositions": false,
+        "members": [
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 57,
+              "name": "Offensive Tackle",
+              "shortName": "OT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/21/2026",
+              "imageId": "KNEE",
+              "imageVersion": 273
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2015-11-22T20:32:07.66Z",
+            "id": 1407137
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 46,
+              "name": "Full Back",
+              "shortName": "FB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/21/2026",
+              "imageId": "KNEE",
+              "imageVersion": 275
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2021-05-11T15:08:00.45Z",
+            "id": 58863222
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 57,
+              "name": "Offensive Tackle",
+              "shortName": "OT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Thumb",
+              "expectedReturn": "12/21/2026",
+              "imageId": "THUMB",
+              "imageVersion": 286
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2021-05-11T15:09:38.39Z",
+            "id": 58864178
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "1/16/2027",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 282
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2021-05-11T15:10:03.517Z",
+            "id": 58864441
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/27/2026",
+              "imageId": "KNEE",
+              "imageVersion": 7
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "createdAt": "2021-05-11T15:10:06.66Z",
+            "id": 58864475
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 58,
+              "name": "Guard",
+              "shortName": "G"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "1/16/2027",
+              "imageId": "ANKLE",
+              "imageVersion": 277
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2021-05-11T15:11:32.523Z",
+            "id": 58865397
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 44,
+              "name": "Quarterback",
+              "shortName": "QB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Chest",
+              "expectedReturn": "12/21/2026",
+              "imageId": "CHEST",
+              "imageVersion": 275
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-08-27T20:03:42.597Z",
+            "id": 66634889
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 45,
+              "name": "Running Back",
+              "shortName": "RB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Illness",
+              "expectedReturn": "12/21/2026",
+              "imageId": "ILLNESS",
+              "imageVersion": 11
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "createdAt": "2022-09-04T00:10:34.303Z",
+            "id": 66672923
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Shoulder",
+              "expectedReturn": "12/21/2026",
+              "imageId": "SHOULDER",
+              "imageVersion": 271
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-10-08T20:20:10.44Z",
+            "id": 67030764
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 48,
+              "name": "Tight End",
+              "shortName": "TE"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "2/15/2027",
+              "imageId": "KNEE",
+              "imageVersion": 275
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2023-08-19T20:58:09.557Z",
+            "id": 70878180
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "1/16/2027",
+              "imageId": "KNEE",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2024-05-28T07:48:37.89Z",
+            "id": 72704434
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 52,
+              "name": "Linebacker",
+              "shortName": "LB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Undisclosed",
+              "expectedReturn": "1/16/2027",
+              "imageId": "UNDISCLOSED",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2024-08-30T00:28:07.983Z",
+            "id": 75482628
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 57,
+              "name": "Offensive Tackle",
+              "shortName": "OT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Knee",
+              "expectedReturn": "12/21/2026",
+              "imageId": "KNEE",
+              "imageVersion": 4
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2024-11-30T02:02:04.09Z",
+            "id": 76827623
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 57,
+              "name": "Offensive Tackle",
+              "shortName": "OT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "reason": "Ankle",
+              "expectedReturn": "12/21/2026",
+              "imageId": "ANKLE",
+              "imageVersion": 6
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2025-03-11T19:09:34.543Z",
+            "id": 77061668
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 47,
+              "name": "Wide Receiver",
+              "shortName": "WR"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "12/21/2026",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 269
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-09-03T23:40:19.08Z",
+            "id": 66672839
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 55,
+              "name": "Defensive Tackle",
+              "shortName": "DT"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "12/21/2026",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 271
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2022-11-06T03:54:10.38Z",
+            "id": 67184905
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 18,
+              "name": "Defense"
+            },
+            "formation": {
+              "id": 53,
+              "name": "Cornerback",
+              "shortName": "CB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "12/21/2026",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 279
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2021-09-25T23:24:17.62Z",
+            "id": 63635398
+          },
+          {
+            "status": 3,
+            "statusText": "Missing",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 44,
+              "name": "Quarterback",
+              "shortName": "QB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "1/3/2027",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 273
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": false,
+            "createdAt": "2022-08-28T00:27:39.987Z",
+            "id": 66636626
+          },
+          {
+            "status": 5,
+            "statusText": "Doubtful",
+            "position": {
+              "id": 16,
+              "name": "Offense"
+            },
+            "formation": {
+              "id": 45,
+              "name": "Running Back",
+              "shortName": "RB"
+            },
+            "injury": {
+              "categoryId": 1,
+              "expectedReturn": "12/21/2026",
+              "imageId": "UNKNOWN_INJURY",
+              "imageVersion": 282
+            },
+            "hasStats": false,
+            "popularityRank": 0,
+            "competitorId": 0,
+            "nationalId": 18,
+            "isDoubtful": true,
+            "createdAt": "2021-05-11T15:11:37.15Z",
+            "id": 58865441
+          }
+        ]
+      },
+      "nameForURL": "new-england-patriots",
+      "record": {
+        "loses": 6,
+        "wins": 7
+      },
+      "imageVersion": 1,
+      "color": "#002244",
+      "awayColor": "#C60C30",
+      "mainCompetitionId": 352,
+      "gender": 1
+    },
+    "stages": [
+      {
+        "id": 64,
+        "name": "Q1",
+        "shortName": "Q1",
+        "homeCompetitorScore": -1,
+        "awayCompetitorScore": -1
+      },
+      {
+        "id": 65,
+        "name": "Q2",
+        "shortName": "Q2",
+        "homeCompetitorScore": -1,
+        "awayCompetitorScore": -1
+      },
+      {
+        "id": 66,
+        "name": "Q3",
+        "shortName": "Q3",
+        "homeCompetitorScore": -1,
+        "awayCompetitorScore": -1
+      },
+      {
+        "id": 67,
+        "name": "Q4",
+        "shortName": "Q4",
+        "homeCompetitorScore": -1,
+        "awayCompetitorScore": -1
+      },
+      {
+        "id": 70,
+        "name": "Current Score",
+        "shortName": "Score",
+        "homeCompetitorScore": -1,
+        "awayCompetitorScore": -1,
+        "isCurrent": true
+      }
+    ],
+    "bestOdds": [
+      {
+        "lineId": 2522872361,
+        "gameId": 4714880,
+        "bookmakerId": 14,
+        "lineTypeId": 16,
+        "lineType": {
+          "id": 16,
+          "name": "Game Winner",
+          "title": "Game Winner",
+          "internalOptionType": -1
+        },
+        "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+        "bookmaker": {
+          "id": 14,
+          "name": "Bet365",
+          "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+          "nameForURL": "bet365",
+          "actionButton": {
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "label": "Bet Now"
+          },
+          "color": "#007B5B",
+          "imageVersion": 3
+        },
+        "options": [
+          {
+            "num": 1,
+            "name": "1",
+            "rate": {
+              "decimal": 1.15,
+              "fractional": "2/13",
+              "american": "-667"
+            },
+            "originalRate": {
+              "decimal": 1.17,
+              "fractional": "1/6",
+              "american": "-588"
+            },
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "trend": 2
+          },
+          {
+            "num": 2,
+            "name": "2",
+            "rate": {
+              "decimal": 5.75,
+              "fractional": "9/2",
+              "american": "+475"
+            },
+            "oldRate": {
+              "decimal": 5.5,
+              "fractional": "9/2",
+              "american": "+450"
+            },
+            "originalRate": {
+              "decimal": 5.25,
+              "fractional": "4/1",
+              "american": "+425"
+            },
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "trend": 3
+          }
+        ]
+      }
+    ],
+    "isHomeAwayInverted": false,
+    "hasStandings": true,
+    "standingsName": "Standings",
+    "hasBrackets": false,
+    "hasPreviousMeetings": true,
+    "hasRecentMatches": true,
+    "hasBets": true,
+    "hasPlayerBets": true,
+    "hasPointByPoint": false,
+    "venue": {
+      "id": 0,
+      "name": "Arrowhead Stadium",
+      "shortName": "arrowhead-stadium"
+    },
+    "members": [
+      {
+        "competitorId": 6764,
+        "id": 58865342,
+        "athleteId": 94462,
+        "name": "L'Jarius Sneed",
+        "shortName": "L. Sneed",
+        "jerseyNumber": 38,
+        "nameForURL": "l'jarius-sneed",
+        "imageVersion": 271,
+        "createdAt": "2021-05-11T15:11:26.983Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 63627265,
+        "athleteId": 110618,
+        "name": "Tyquan Thornton",
+        "shortName": "T. Thornton",
+        "jerseyNumber": 2,
+        "nameForURL": "tyquan-thornton",
+        "imageVersion": 276,
+        "createdAt": "2021-09-25T19:54:25.657Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 66666236,
+        "athleteId": 117767,
+        "name": "Jimmy Holiday",
+        "shortName": "J. Holiday",
+        "jerseyNumber": 82,
+        "nameForURL": "jimmy-holiday",
+        "imageVersion": 4,
+        "createdAt": "2022-09-01T23:51:38.923Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 66668985,
+        "athleteId": 118187,
+        "name": "Jared Wiley",
+        "shortName": "J. Wiley",
+        "jerseyNumber": 12,
+        "nameForURL": "jared-wiley",
+        "imageVersion": 270,
+        "createdAt": "2022-09-03T03:49:21.91Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 66724315,
+        "athleteId": 118697,
+        "name": "Brashard Smith",
+        "shortName": "B. Smith",
+        "jerseyNumber": 24,
+        "nameForURL": "brashard-smith",
+        "imageVersion": 8,
+        "createdAt": "2022-09-10T16:20:19.34Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 66848521,
+        "athleteId": 122427,
+        "name": "Jeffrey Bassa",
+        "shortName": "J. Bassa",
+        "jerseyNumber": 31,
+        "nameForURL": "jeffrey-bassa",
+        "imageVersion": 8,
+        "createdAt": "2022-09-25T09:07:20.137Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 67355177,
+        "athleteId": 123754,
+        "name": "Omarr Norman-Lott",
+        "shortName": "O. Norman-Lott",
+        "jerseyNumber": 55,
+        "nameForURL": "omarr-norman-lott",
+        "imageVersion": 6,
+        "createdAt": "2022-11-19T23:02:40.55Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 70860380,
+        "athleteId": 136740,
+        "name": "Ben VanSumeren",
+        "shortName": "B. VanSumeren",
+        "jerseyNumber": 47,
+        "nameForURL": "ben-vansumeren",
+        "imageVersion": 269,
+        "createdAt": "2023-08-13T00:48:55.607Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 70909844,
+        "athleteId": 138863,
+        "name": "Ethan Downs",
+        "shortName": "E. Downs",
+        "jerseyNumber": 40,
+        "nameForURL": "ethan-downs",
+        "imageVersion": 4,
+        "createdAt": "2023-09-02T19:09:29.517Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 70911739,
+        "athleteId": 140687,
+        "name": "John Michael Gyllenborg",
+        "shortName": "J.M. Gylleorg",
+        "jerseyNumber": 84,
+        "nameForURL": "john-michael-gyllenborg",
+        "imageVersion": 2,
+        "createdAt": "2023-09-03T01:24:30.95Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 75489651,
+        "athleteId": 201243,
+        "name": "Jalen Royals",
+        "shortName": "J. Royals",
+        "jerseyNumber": 11,
+        "nameForURL": "jalen-royals",
+        "imageVersion": 4,
+        "createdAt": "2024-09-01T00:07:25.053Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 77061880,
+        "athleteId": 200218,
+        "name": "Josh Simmons",
+        "shortName": "J. Simmons",
+        "jerseyNumber": 71,
+        "nameForURL": "josh-simmons",
+        "imageVersion": 6,
+        "createdAt": "2025-03-11T20:56:34.797Z"
+      },
+      {
+        "competitorId": 6764,
+        "id": 77411764,
+        "athleteId": 222176,
+        "name": "Jeff Caldwell",
+        "shortName": "J. Caldwell",
+        "jerseyNumber": 8,
+        "nameForURL": "jeff-caldwell",
+        "imageVersion": 4,
+        "createdAt": "2025-08-25T22:09:00.49Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 1407137,
+        "athleteId": 63571,
+        "name": "Morgan Moses",
+        "shortName": "M. Moses",
+        "jerseyNumber": 76,
+        "nameForURL": "morgan-moses",
+        "imageVersion": 273,
+        "createdAt": "2015-11-22T20:32:07.66Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58863222,
+        "athleteId": 92342,
+        "name": "Reggie Gilliam",
+        "shortName": "R. Gilliam",
+        "jerseyNumber": 44,
+        "nameForURL": "reggie-gilliam",
+        "imageVersion": 275,
+        "createdAt": "2021-05-11T15:08:00.45Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58864178,
+        "athleteId": 93298,
+        "name": "Matt Pryor",
+        "shortName": "M. Pryor",
+        "jerseyNumber": 65,
+        "nameForURL": "matt-pryor",
+        "imageVersion": 286,
+        "createdAt": "2021-05-11T15:09:38.39Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58864441,
+        "athleteId": 93561,
+        "name": "A.J. Brown",
+        "shortName": "Brown",
+        "jerseyNumber": 1,
+        "nameForURL": "a.j.-brown",
+        "imageVersion": 282,
+        "createdAt": "2021-05-11T15:10:03.517Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58864475,
+        "athleteId": 93595,
+        "name": "Harold Landry III",
+        "shortName": "H. Landry III",
+        "jerseyNumber": 2,
+        "nameForURL": "harold-landry-iii",
+        "imageVersion": 7,
+        "createdAt": "2021-05-11T15:10:06.66Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58865397,
+        "athleteId": 94517,
+        "name": "Mike Onwenu",
+        "shortName": "M. Onwenu",
+        "jerseyNumber": 71,
+        "nameForURL": "mike-onwenu",
+        "imageVersion": 277,
+        "createdAt": "2021-05-11T15:11:32.523Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 66634889,
+        "athleteId": 117425,
+        "name": "Tommy DeVito",
+        "shortName": "T. DeVito",
+        "jerseyNumber": 16,
+        "nameForURL": "tommy-devito",
+        "imageVersion": 275,
+        "createdAt": "2022-08-27T20:03:42.597Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 66672923,
+        "athleteId": 118263,
+        "name": "TreVeyon Henderson",
+        "shortName": "T. Henderson",
+        "jerseyNumber": 32,
+        "nameForURL": "treveyon-henderson",
+        "imageVersion": 11,
+        "createdAt": "2022-09-04T00:10:34.303Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 67030764,
+        "athleteId": 121592,
+        "name": "Darius Muasau",
+        "shortName": "D. Muasau",
+        "jerseyNumber": 54,
+        "nameForURL": "darius-muasau",
+        "imageVersion": 271,
+        "createdAt": "2022-10-08T20:20:10.44Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 70878180,
+        "athleteId": 137440,
+        "name": "Julian Hill",
+        "shortName": "J. Hill",
+        "jerseyNumber": 80,
+        "nameForURL": "julian-hill",
+        "imageVersion": 275,
+        "createdAt": "2023-08-19T20:58:09.557Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 72704434,
+        "athleteId": 172987,
+        "name": "Quintayvious Hutchins",
+        "shortName": "Q. Hutchins",
+        "jerseyNumber": 45,
+        "nameForURL": "quintayvious-hutchins",
+        "imageVersion": 4,
+        "createdAt": "2024-05-28T07:48:37.89Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 75482628,
+        "athleteId": 182014,
+        "name": "Khalil Jacobs",
+        "shortName": "Jacobs",
+        "jerseyNumber": 59,
+        "nameForURL": "khalil-jacobs",
+        "imageVersion": 4,
+        "createdAt": "2024-08-30T00:28:07.983Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 76827623,
+        "athleteId": 192978,
+        "name": "Caleb Lomu",
+        "shortName": "C. Lomu",
+        "jerseyNumber": 74,
+        "nameForURL": "caleb-lomu",
+        "imageVersion": 4,
+        "createdAt": "2024-11-30T02:02:04.09Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 77061668,
+        "athleteId": 200199,
+        "name": "Will Campbell",
+        "shortName": "W. Campbell",
+        "jerseyNumber": 66,
+        "nameForURL": "will-campbell",
+        "imageVersion": 6,
+        "createdAt": "2025-03-11T19:09:34.543Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 66672839,
+        "athleteId": 130652,
+        "name": "Demario Douglas",
+        "shortName": "D. Douglas",
+        "jerseyNumber": 3,
+        "nameForURL": "demario-douglas",
+        "imageVersion": 269,
+        "createdAt": "2022-09-03T23:40:19.08Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 67184905,
+        "athleteId": 123390,
+        "name": "Cory Durden",
+        "shortName": "C. Durden",
+        "jerseyNumber": 94,
+        "nameForURL": "cory-durden",
+        "imageVersion": 271,
+        "createdAt": "2022-11-06T03:54:10.38Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 63635398,
+        "athleteId": 112915,
+        "name": "Marcus Jones",
+        "shortName": "M. Jones",
+        "jerseyNumber": 25,
+        "nameForURL": "marcus-jones",
+        "imageVersion": 279,
+        "createdAt": "2021-09-25T23:24:17.62Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 66636626,
+        "athleteId": 117472,
+        "name": "Drake Maye",
+        "shortName": "D. Maye",
+        "jerseyNumber": 10,
+        "nameForURL": "drake-maye",
+        "imageVersion": 273,
+        "createdAt": "2022-08-28T00:27:39.987Z"
+      },
+      {
+        "competitorId": 6765,
+        "id": 58865441,
+        "athleteId": 94561,
+        "name": "Rhamondre Stevenson",
+        "shortName": "R. Stevenson",
+        "jerseyNumber": 38,
+        "nameForURL": "rhamondre-stevenson",
+        "imageVersion": 282,
+        "createdAt": "2021-05-11T15:11:37.15Z"
+      }
+    ],
+    "promotedPredictions": {
+      "predictions": [
+        {
+          "id": 27175359,
+          "type": 16,
+          "title": "Who Will Win?",
+          "showVotes": true,
+          "totalVotes": 264,
+          "odds": {
+            "lineId": 2522872361,
+            "gameId": 4714880,
+            "bookmakerId": 14,
+            "lineTypeId": 16,
+            "lineType": {
+              "id": 16,
+              "name": "Game Winner",
+              "title": "Game Winner",
+              "internalOptionType": -1
+            },
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "bookmaker": {
+              "id": 14,
+              "name": "Bet365",
+              "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+              "nameForURL": "bet365",
+              "actionButton": {
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "label": "Bet Now"
+              },
+              "color": "#007B5B",
+              "imageVersion": 3
+            },
+            "options": [
+              {
+                "num": 1,
+                "name": "1",
+                "rate": {
+                  "decimal": 1.15,
+                  "fractional": "2/13",
+                  "american": "-667"
+                },
+                "originalRate": {
+                  "decimal": 1.17,
+                  "fractional": "1/6",
+                  "american": "-588"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 2
+              },
+              {
+                "num": 2,
+                "name": "2",
+                "rate": {
+                  "decimal": 5.75,
+                  "fractional": "9/2",
+                  "american": "+475"
+                },
+                "oldRate": {
+                  "decimal": 5.5,
+                  "fractional": "9/2",
+                  "american": "+450"
+                },
+                "originalRate": {
+                  "decimal": 5.25,
+                  "fractional": "4/1",
+                  "american": "+425"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 3
+              }
+            ]
+          },
+          "options": [
+            {
+              "num": 1,
+              "name": "Chiefs",
+              "symbol": 0,
+              "vote": {
+                "count": 173,
+                "key": "http://www.365scores.com/Objects/Game/WWW/?GameID=4714880",
+                "percentage": 66
+              }
+            },
+            {
+              "num": 2,
+              "name": "Patriots",
+              "symbol": 0,
+              "vote": {
+                "count": 91,
+                "key": "http://www.365scores.com/Objects/Game/WWW/?GameID=4714880",
+                "percentage": 34
+              }
+            }
+          ]
+        },
+        {
+          "id": 105232059,
+          "type": 62,
+          "title": "Spread (-10.5)",
+          "showVotes": false,
+          "totalVotes": 18,
+          "odds": {
+            "lineId": 2523071800,
+            "gameId": 4714880,
+            "bookmakerId": 14,
+            "lineTypeId": 62,
+            "lineType": {
+              "id": 62,
+              "name": "Spread",
+              "title": "Spread",
+              "internalOptionType": -1
+            },
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "bookmaker": {
+              "id": 14,
+              "name": "Bet365",
+              "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+              "nameForURL": "bet365",
+              "actionButton": {
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "label": "Bet Now"
+              },
+              "color": "#007B5B",
+              "imageVersion": 3
+            },
+            "options": [
+              {
+                "num": 1,
+                "name": "Home",
+                "rate": {
+                  "decimal": 1.92,
+                  "fractional": "11/12",
+                  "american": "-109"
+                },
+                "oldRate": {
+                  "decimal": 1.89,
+                  "fractional": "8/9",
+                  "american": "-112"
+                },
+                "originalRate": {
+                  "decimal": 1.98,
+                  "fractional": "1/1",
+                  "american": "-102"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 3,
+                "lead": -10.5
+              },
+              {
+                "num": 2,
+                "name": "Away",
+                "rate": {
+                  "decimal": 1.9,
+                  "fractional": "9/10",
+                  "american": "-111"
+                },
+                "oldRate": {
+                  "decimal": 1.92,
+                  "fractional": "11/12",
+                  "american": "-109"
+                },
+                "originalRate": {
+                  "decimal": 1.72,
+                  "fractional": "5/7",
+                  "american": "-139"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 1,
+                "lead": 10.5
+              }
+            ],
+            "internalOption": "-10.5",
+            "internalOptionValue": "-10.5"
+          },
+          "options": [
+            {
+              "num": 1,
+              "name": "Chiefs (-10.5)",
+              "symbol": 0,
+              "vote": {
+                "count": 12,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=62&p=-10.5",
+                "percentage": 67
+              }
+            },
+            {
+              "num": 2,
+              "name": "Patriots (10.5)",
+              "symbol": 0,
+              "vote": {
+                "count": 6,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=62&p=-10.5",
+                "percentage": 33
+              }
+            }
+          ]
+        },
+        {
+          "id": -1771495557,
+          "type": 61,
+          "title": "Total Points (37.5)",
+          "showVotes": false,
+          "totalVotes": 9,
+          "odds": {
+            "lineId": 2534880910,
+            "gameId": 4714880,
+            "bookmakerId": 14,
+            "lineTypeId": 61,
+            "lineType": {
+              "id": 61,
+              "name": "Total Points",
+              "shortName": "O/U",
+              "title": "Total Points",
+              "internalOptionType": -1
+            },
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "bookmaker": {
+              "id": 14,
+              "name": "Bet365",
+              "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+              "nameForURL": "bet365",
+              "actionButton": {
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "label": "Bet Now"
+              },
+              "color": "#007B5B",
+              "imageVersion": 3
+            },
+            "options": [
+              {
+                "num": 1,
+                "name": "Under",
+                "rate": {
+                  "decimal": 1.9,
+                  "fractional": "9/10",
+                  "american": "-111"
+                },
+                "oldRate": {
+                  "decimal": 1.92,
+                  "fractional": "11/12",
+                  "american": "-109"
+                },
+                "originalRate": {
+                  "decimal": 2,
+                  "fractional": "1/1",
+                  "american": "+100"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 1
+              },
+              {
+                "num": 2,
+                "name": "Over",
+                "rate": {
+                  "decimal": 1.92,
+                  "fractional": "11/12",
+                  "american": "-109"
+                },
+                "oldRate": {
+                  "decimal": 1.91,
+                  "fractional": "9/10",
+                  "american": "-110"
+                },
+                "originalRate": {
+                  "decimal": 1.71,
+                  "fractional": "5/7",
+                  "american": "-141"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 3
+              }
+            ],
+            "internalOption": "37.5 Points",
+            "internalOptionValue": "37.5"
+          },
+          "options": [
+            {
+              "num": 1,
+              "name": "Under",
+              "symbol": 0,
+              "vote": {
+                "count": 2,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=61&p=37.5",
+                "percentage": 22
+              }
+            },
+            {
+              "num": 2,
+              "name": "Over",
+              "symbol": 0,
+              "vote": {
+                "count": 7,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=61&p=37.5",
+                "percentage": 78
+              }
+            }
+          ]
+        }
+      ],
+      "playersBetsPredictions": [
+        {
+          "athleteId": 117425,
+          "athlete": {
+            "age": 0,
+            "gender": 0,
+            "popularityRank": 0,
+            "id": 117425,
+            "createdAt": "2022-08-27T20:03:42.597Z",
+            "name": "Tommy DeVito",
+            "shortName": "T. DeVito",
+            "nameForURL": "tommy-devito",
+            "sportId": 6,
+            "clubId": 6765,
+            "nationalityId": 18,
+            "imageVersion": 275,
+            "clubName": "New England Patriots"
+          },
+          "recordsText": "In last 6 games: Over- 3, Under- 3",
+          "parameter": "170.5",
+          "hasRecords": true,
+          "id": 1221904585,
+          "type": 86,
+          "title": "Total QB Passing Yards (170.5)",
+          "showVotes": false,
+          "totalVotes": 2,
+          "odds": {
+            "lineId": 2541972841,
+            "gameId": 4714880,
+            "bookmakerId": 14,
+            "lineTypeId": 86,
+            "lineType": {
+              "id": 86,
+              "name": "Total QB Passing Yards",
+              "title": "Total QB Passing Yards",
+              "internalOptionType": -1
+            },
+            "playerId": 66634889,
+            "athleteId": 117425,
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "bookmaker": {
+              "id": 14,
+              "name": "Bet365",
+              "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+              "nameForURL": "bet365",
+              "actionButton": {
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "label": "Bet Now"
+              },
+              "color": "#007B5B",
+              "imageVersion": 3
+            },
+            "options": [
+              {
+                "num": 1,
+                "name": "Under",
+                "rate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "originalRate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 2
+              },
+              {
+                "num": 2,
+                "name": "Over",
+                "rate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "originalRate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 2
+              }
+            ],
+            "internalOption": "170.5",
+            "internalOptionValue": "170.5"
+          },
+          "options": [
+            {
+              "num": 1,
+              "name": "Under",
+              "symbol": 0,
+              "vote": {
+                "count": 1,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=86&p=170.5&ath=117425",
+                "percentage": 50
+              }
+            },
+            {
+              "num": 2,
+              "name": "Over",
+              "symbol": 0,
+              "vote": {
+                "count": 1,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=86&p=170.5&ath=117425",
+                "percentage": 50
+              }
+            }
+          ]
+        },
+        {
+          "athleteId": 110685,
+          "athlete": {
+            "age": 0,
+            "gender": 0,
+            "popularityRank": 0,
+            "id": 110685,
+            "createdAt": "2021-09-25T23:12:13.08Z",
+            "name": "Kenneth Walker III",
+            "shortName": "K. Walker III",
+            "nameForURL": "kenneth-walker-iii",
+            "sportId": 6,
+            "clubId": 6764,
+            "nationalityId": 18,
+            "imageVersion": 15,
+            "clubName": "Kansas City Chiefs"
+          },
+          "recordsText": "In last 10 games: Over- 5, Under- 5",
+          "parameter": "83.5",
+          "hasRecords": true,
+          "id": -299182406,
+          "type": 88,
+          "title": "Total Rushing Yards (83.5)",
+          "showVotes": false,
+          "totalVotes": 2,
+          "odds": {
+            "lineId": 2541996588,
+            "gameId": 4714880,
+            "bookmakerId": 14,
+            "lineTypeId": 88,
+            "lineType": {
+              "id": 88,
+              "name": "Total Rushing Yards",
+              "title": "Total Rushing Yards",
+              "internalOptionType": -1
+            },
+            "playerId": 63635123,
+            "athleteId": 110685,
+            "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+            "bookmaker": {
+              "id": 14,
+              "name": "Bet365",
+              "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+              "nameForURL": "bet365",
+              "actionButton": {
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "label": "Bet Now"
+              },
+              "color": "#007B5B",
+              "imageVersion": 3
+            },
+            "options": [
+              {
+                "num": 1,
+                "name": "Under",
+                "rate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "originalRate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 2
+              },
+              {
+                "num": 2,
+                "name": "Over",
+                "rate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "originalRate": {
+                  "decimal": 1.86,
+                  "fractional": "6/7",
+                  "american": "-116"
+                },
+                "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+                "trend": 2
+              }
+            ],
+            "internalOption": "83.5",
+            "internalOptionValue": "83.5"
+          },
+          "options": [
+            {
+              "num": 1,
+              "name": "Under",
+              "symbol": 0,
+              "vote": {
+                "count": 1,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=88&p=83.5&ath=110685",
+                "percentage": 50
+              }
+            },
+            {
+              "num": 2,
+              "name": "Over",
+              "symbol": 0,
+              "vote": {
+                "count": 1,
+                "key": "http://www.365scores.com/Objects/Game/Prediction/?GameID=4714880&lt=88&p=83.5&ath=110685",
+                "percentage": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "topPerformers": {
+      "categories": [
+        {
+          "name": "Passing Yards",
+          "homePlayer": {
+            "id": 1139046,
+            "athleteId": 63626,
+            "name": "Patrick Mahomes",
+            "shortName": "P. Mahomes",
+            "stats": [
+              {
+                "type": 34,
+                "name": "Passing TDs",
+                "shortName": "TD",
+                "value": "24"
+              },
+              {
+                "type": 35,
+                "name": "Interceptions",
+                "shortName": "INT",
+                "value": "0"
+              },
+              {
+                "type": 30,
+                "name": "Total Passes Attempted",
+                "shortName": "ATT",
+                "value": "289/443"
+              }
+            ],
+            "positionName": "Quarterback",
+            "positionShortName": "QB",
+            "imageVersion": 271,
+            "nameForURL": "patrick-mahomes",
+            "createdAt": "2015-10-24T20:51:41.87Z"
+          },
+          "awayPlayer": {
+            "id": 66636626,
+            "athleteId": 117472,
+            "name": "Drake Maye",
+            "shortName": "D. Maye",
+            "stats": [
+              {
+                "type": 34,
+                "name": "Passing TDs",
+                "shortName": "TD",
+                "value": "18"
+              },
+              {
+                "type": 35,
+                "name": "Interceptions",
+                "shortName": "INT",
+                "value": "0"
+              },
+              {
+                "type": 30,
+                "name": "Total Passes Attempted",
+                "shortName": "ATT",
+                "value": "181/276"
+              }
+            ],
+            "positionName": "Quarterback",
+            "positionShortName": "QB",
+            "imageVersion": 273,
+            "nameForURL": "drake-maye",
+            "createdAt": "2022-08-28T00:27:39.987Z"
+          }
+        },
+        {
+          "name": "Rushing Yards",
+          "homePlayer": {
+            "id": 63635123,
+            "athleteId": 110685,
+            "name": "Kenneth Walker III",
+            "shortName": "K. Walker III",
+            "stats": [
+              {
+                "type": 52,
+                "name": "Carries",
+                "shortName": "CAR",
+                "value": "198"
+              },
+              {
+                "type": 53,
+                "name": "Rushing Yards",
+                "shortName": "YDS",
+                "value": "991"
+              },
+              {
+                "type": 54,
+                "name": "Rushing TDs",
+                "shortName": "TD",
+                "value": "8"
+              }
+            ],
+            "positionName": "Running Back",
+            "positionShortName": "RB",
+            "imageVersion": 15,
+            "nameForURL": "kenneth-walker-iii",
+            "createdAt": "2021-09-25T23:12:13.08Z"
+          },
+          "awayPlayer": {
+            "id": 58865441,
+            "athleteId": 94561,
+            "name": "Rhamondre Stevenson",
+            "shortName": "R. Stevenson",
+            "stats": [
+              {
+                "type": 52,
+                "name": "Carries",
+                "shortName": "CAR",
+                "value": "156"
+              },
+              {
+                "type": 53,
+                "name": "Rushing Yards",
+                "shortName": "YDS",
+                "value": "638"
+              },
+              {
+                "type": 54,
+                "name": "Rushing TDs",
+                "shortName": "TD",
+                "value": "5"
+              }
+            ],
+            "positionName": "Running Back",
+            "positionShortName": "RB",
+            "imageVersion": 282,
+            "nameForURL": "rhamondre-stevenson",
+            "createdAt": "2021-05-11T15:11:37.15Z"
+          }
+        },
+        {
+          "name": "Receiving Yards",
+          "homePlayer": {
+            "id": 560295,
+            "athleteId": 63848,
+            "name": "Travis Kelce",
+            "shortName": "T. Kelce",
+            "stats": [
+              {
+                "type": 46,
+                "name": "Total Receptions",
+                "shortName": "REC",
+                "value": "55"
+              },
+              {
+                "type": 47,
+                "name": "Receiving Yards",
+                "shortName": "YDS",
+                "value": "771"
+              },
+              {
+                "type": 48,
+                "name": "TDs",
+                "value": "5"
+              }
+            ],
+            "positionName": "Tight End",
+            "positionShortName": "TE",
+            "imageVersion": 276,
+            "nameForURL": "travis-kelce",
+            "createdAt": "2014-10-06T00:36:59.4Z"
+          },
+          "awayPlayer": {
+            "id": 66672839,
+            "athleteId": 130652,
+            "name": "Demario Douglas",
+            "shortName": "D. Douglas",
+            "stats": [
+              {
+                "type": 46,
+                "name": "Total Receptions",
+                "shortName": "REC",
+                "value": "42"
+              },
+              {
+                "type": 47,
+                "name": "Receiving Yards",
+                "shortName": "YDS",
+                "value": "583"
+              },
+              {
+                "type": 48,
+                "name": "TDs",
+                "value": "4"
+              }
+            ],
+            "positionName": "Wide Receiver",
+            "positionShortName": "WR",
+            "imageVersion": 269,
+            "nameForURL": "demario-douglas",
+            "createdAt": "2022-09-03T23:40:19.08Z"
+          }
+        }
+      ]
+    },
+    "spread": "Chiefs -10.5",
+    "atsRecords": {
+      "title": "Last 5 Games",
+      "columns": [
+        {
+          "id": 1,
+          "name": "W/L"
+        },
+        {
+          "id": 2,
+          "name": "ATS"
+        },
+        {
+          "id": 3,
+          "name": "O/U"
+        }
+      ],
+      "rows": [
+        {
+          "competitorNum": 1,
+          "isHomeCompetitor": true,
+          "values": [
+            {
+              "col": 1,
+              "val": "3-2-0"
+            },
+            {
+              "col": 2,
+              "val": "3-1-1"
+            },
+            {
+              "col": 3,
+              "val": "2-2-1"
+            }
+          ]
+        },
+        {
+          "competitorNum": 2,
+          "isHomeCompetitor": false,
+          "values": [
+            {
+              "col": 1,
+              "val": "2-3-0"
+            },
+            {
+              "col": 2,
+              "val": "3-2-0"
+            },
+            {
+              "col": 3,
+              "val": "3-2-0"
+            }
+          ]
+        }
+      ]
+    },
+    "gameStageHasTable": true,
+    "hasTrends": true,
+    "hasTopTrends": false
+  },
+  "sports": [
+    {
+      "id": 6,
+      "name": "A. Football",
+      "nameForURL": "a.-football",
+      "imageVersion": 1786265020
+    }
+  ],
+  "countries": [
+    {
+      "id": 18,
+      "name": "USA",
+      "totalGames": 1,
+      "liveGames": 0,
+      "nameForURL": "usa",
+      "imageVersion": 1,
+      "isNotReal": false
+    },
+    {
+      "id": 343,
+      "name": "Missouri (USA)",
+      "nameForURL": "missouri-(usa)",
+      "imageVersion": 2,
+      "isNotReal": false
+    },
+    {
+      "id": 339,
+      "name": "Massachusetts (USA)",
+      "nameForURL": "massachusetts-(usa)",
+      "imageVersion": 2,
+      "isNotReal": false
+    }
+  ],
+  "competitions": [
+    {
+      "id": 352,
+      "countryId": 18,
+      "sportId": 6,
+      "name": "NFL",
+      "hasStandings": true,
+      "hasLiveStandings": false,
+      "hasStandingsGroups": false,
+      "hasBrackets": false,
+      "nameForURL": "nfl",
+      "totalGames": 1,
+      "liveGames": 0,
+      "popularityRank": 7266637,
+      "hasActiveGames": true,
+      "imageVersion": 2,
+      "currentStageType": 1,
+      "color": "#AF0D0D",
+      "competitorsType": 0,
+      "currentPhaseNum": 1,
+      "currentPhaseName": "Regular Season",
+      "currentSeasonNum": 101,
+      "currentStageNum": 2,
+      "hideOnCatalog": false,
+      "hideOnSearch": false,
+      "isInternational": false
+    }
+  ],
+  "bookmakers": [
+    {
+      "id": 14,
+      "name": "Bet365",
+      "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_03415948",
+      "nameForURL": "bet365",
+      "actionButton": {
+        "link": "https://www.bet365.com/hub/aff/open-account?affiliate=365_01303661",
+        "label": "Bet Now"
+      },
+      "color": "#007B5B",
+      "imageVersion": 3
+    }
+  ]
+}

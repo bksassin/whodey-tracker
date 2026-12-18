@@ -1,0 +1,28 @@
+Source: https://rapidapi.com/tank01/api/tank01-nfl-live-in-game-real-time-statistics-nfl (embedded Next.js payload, fetched 2026-12-18)
+
+--- getNFLBoxScore endpoint description ---
+
+A specific "fantasyPoints" element will appear if you want to enter league specific scoring.  
+
+A "fantasyPointsDefault" map will always exist when fantasyStats=true, which includes scoring for PPR, Half PPR, and Standard.  
+Default Scoring is:
+Passing: 4pts TD and  .04pts passing yards and -1 pts for interceptions
+Rushing: 6pts TD and .1 pts rushing yards
+Receiving: 6pts TD and .1pts receiving yards
+-1 for fumbles
+Fumble Recovery (defTD): 6pts
+See the example inputs/outputs on how to use the endpoint for entering your league specific fantasy points.  
+
+The stats retrieved here are what are normally shown in box scores or used in fantasy games.  If there are any stats here that you'd like to see, please message me.  
+
+The call looks like this /getNFLBoxScore?gameID=20221212_NE@ARI
+
+The call needs to be exactly in the same format as above.  8 digit date, underscore, then the away team abbreviation, @, then home team abbreviation.  Complete list of team abbreviations can be retrieved with the getNFLTeams call or various other calls.  
+
+But, the best way to find specific game ID's are either from the "getNFLGamesForDate" call, or the "getNFLTeamSchedule" call.
+
+NOTE: Play by play data can be retrieved using playByPlay=true 
+
+Every stat here is delivered LIVE except for snap counts.  Those are not available until the day after the game.
+
+--- listing metadata ---

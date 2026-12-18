@@ -1,0 +1,210 @@
+{
+  "_note": "GET https://prod-cdn-public-api.lsmedia1.com/v1/api/app/date/american-football/20261220/0 - fixture/score level only.",
+  "Stage": {
+    "Snm": "Regular Season",
+    "CompN": "NFL"
+  },
+  "Events": [
+    {
+      "Eid": "1780178",
+      "Pids": {
+        "8": "1780178",
+        "112": "SBTE_2_1028825054"
+      },
+      "Media": {
+        "112": [
+          {
+            "eventId": "DAZN",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "thumbnail": "dazn.png",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "NFL Game Pass",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "thumbnail": "nfl-game-pass.png",
+            "allowedCountries": [
+              "GB",
+              "MX",
+              "IE"
+            ]
+          },
+          {
+            "eventId": "RDS",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "TSN1",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "TSN3",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "TSN4",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "13906465",
+            "provider": "BETGENIUS",
+            "type": "LIVE_STREAMING",
+            "allowedCountries": [
+              "NG",
+              "GB",
+              "IE"
+            ]
+          }
+        ]
+      },
+      "T1": [
+        {
+          "ID": "338373",
+          "Nm": "Buffalo Bills",
+          "Img": "enet/59598.png",
+          "Abr": "BUF",
+          "Fc": "00338D",
+          "Sc": "FDFDFD"
+        }
+      ],
+      "T2": [
+        {
+          "ID": "338377",
+          "Nm": "Chicago Bears",
+          "Img": "teambadge/chicago-bears-2024.png",
+          "Abr": "CHI",
+          "Fc": "0B162A",
+          "Sc": "C83803"
+        }
+      ],
+      "Eps": "NS",
+      "Esid": 1,
+      "Epr": 0,
+      "Ecov": 0,
+      "ErnInf": "15",
+      "Et": 1,
+      "Esd": 20261220012000,
+      "EO": 1605639,
+      "EOX": 1605639,
+      "Spid": 24,
+      "Pid": 8
+    },
+    {
+      "Eid": "1780165",
+      "Pids": {
+        "8": "1780165",
+        "112": "SBTE_2_1028825129"
+      },
+      "Media": {
+        "112": [
+          {
+            "eventId": "5Action",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "thumbnail": "channel-5.png",
+            "allowedCountries": [
+              "GB"
+            ]
+          },
+          {
+            "eventId": "DAZN",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "thumbnail": "dazn.png",
+            "allowedCountries": [
+              "CA"
+            ]
+          },
+          {
+            "eventId": "FOX One",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "MX"
+            ]
+          },
+          {
+            "eventId": "FOX+",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "allowedCountries": [
+              "MX"
+            ]
+          },
+          {
+            "eventId": "NFL Game Pass",
+            "provider": "ABELSON",
+            "type": "TV_CHANNEL",
+            "thumbnail": "nfl-game-pass.png",
+            "allowedCountries": [
+              "MX",
+              "GB",
+              "IE"
+            ]
+          },
+          {
+            "eventId": "13906472",
+            "provider": "BETGENIUS",
+            "type": "LIVE_STREAMING",
+            "allowedCountries": [
+              "NG",
+              "GB",
+              "IE"
+            ]
+          }
+        ]
+      },
+      "T1": [
+        {
+          "ID": "338386",
+          "Nm": "Carolina Panthers",
+          "Img": "enet/59609.png",
+          "Abr": "CAR",
+          "Fc": "0085CA",
+          "Sc": "101820"
+        }
+      ],
+      "T2": [
+        {
+          "ID": "338379",
+          "Nm": "Cincinnati Bengals",
+          "Img": "enet/59653.png",
+          "Abr": "CIN",
+          "Fc": "FB4F14",
+          "Sc": "000000"
+        }
+      ],
+      "Eps": "NS",
+      "Esid": 1,
+      "Epr": 0,
+      "Ecov": 0,
+      "ErnInf": "15",
+      "Et": 1,
+      "Esd": 20261220180000,
+      "EO": 1605639,
+      "EOX": 1605639,
+      "Spid": 24,
+      "Pid": 8
+    }
+  ]
+}

@@ -1,0 +1,2342 @@
+{
+  "bowl": null,
+  "important": null,
+  "location": "Charlotte, NC",
+  "season_week": "2026-15",
+  "stadium": "Bank of America Stadium",
+  "station": "FOX",
+  "total_quarters": 4,
+  "twitter_search_query": "from:Panthers OR from:DNewtonespn OR from:josephperson OR from:Bengals OR from:BengalsMarisa OR from:JayMorrisonATH OR from:GeoffHobsonCin",
+  "last_matchup": "CIN 34-24, September 29th, 2024",
+  "sport_name": "football",
+  "colours": {
+    "away": "FB4F14",
+    "home": "0085CA"
+  },
+  "has_play_by_play_records": false,
+  "stubhub_url": null,
+  "week": 15,
+  "home_ranking": null,
+  "away_ranking": null,
+  "id": 140792,
+  "event_status": "pre_game",
+  "game_date": "Sun, 20 Dec 2026 18:00:00 -0000",
+  "game_type": "Regular Season",
+  "game_description": null,
+  "tba": false,
+  "updated_at": "Thu, 17 Dec 2026 23:39:04 -0000",
+  "bet_works_id": null,
+  "betradar_id": "71516148",
+  "top_match": null,
+  "status": "pre_game",
+  "api_uri": "/nfl/events/140792",
+  "resource_uri": "/football/events/140792",
+  "away_team": {
+    "medium_name": "Bengals",
+    "short_name": "CIN",
+    "colour_1": "FB4F14",
+    "colour_2": "343434",
+    "division": "AFC North",
+    "full_name": "Cincinnati Bengals",
+    "name": "Bengals",
+    "search_name": "Cincinnati Bengals",
+    "location": "Cincinnati",
+    "conference": "AFC",
+    "has_injuries": true,
+    "has_rosters": true,
+    "has_extra_info": true,
+    "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+    "subscription_count": 866273,
+    "id": 9,
+    "abbreviation": "CIN",
+    "api_uri": "/nfl/teams/9",
+    "resource_uri": "/football/teams/9",
+    "logos": {
+      "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+      "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+      "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+      "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+      "facing": null
+    }
+  },
+  "home_team": {
+    "medium_name": "Panthers",
+    "short_name": "CAR",
+    "colour_1": "0085CA",
+    "colour_2": "BFC0BF",
+    "division": "NFC South",
+    "full_name": "Carolina Panthers",
+    "name": "Panthers",
+    "search_name": "Carolina Panthers",
+    "location": "Carolina",
+    "conference": "NFC",
+    "has_injuries": true,
+    "has_rosters": true,
+    "has_extra_info": true,
+    "updated_at": "Thu, 17 Dec 2026 09:00:10 -0000",
+    "subscription_count": 1082140,
+    "id": 32,
+    "abbreviation": "CAR",
+    "api_uri": "/nfl/teams/32",
+    "resource_uri": "/football/teams/32",
+    "logos": {
+      "large": "https://assets-sports-gcp.thescore.com/football/team/32/logo.png",
+      "small": "https://assets-sports-gcp.thescore.com/football/team/32/small_logo.png",
+      "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/32/w72xh72_logo.png",
+      "tiny": "https://assets-sports-gcp.thescore.com/football/team/32/tiny_logo.png",
+      "facing": null
+    }
+  },
+  "tv_listings_by_country_code": {
+    "us": [
+      {
+        "short_name": "FOX",
+        "long_name": "FOX"
+      }
+    ],
+    "ca": [
+      {
+        "short_name": "DAZN",
+        "long_name": "DAZN"
+      }
+    ]
+  },
+  "display_fpi": false,
+  "league": {
+    "id": 1,
+    "daily_rollover_offset": 28800,
+    "daily_rollover_time": "13:00:00 +0000",
+    "default_section": "events",
+    "full_name": "NFL Football",
+    "medium_name": "NFL",
+    "season_type": "regular",
+    "short_name": "NFL",
+    "slug": "nfl",
+    "sport_name": "football",
+    "updated_at": "Thu, 17 Dec 2026 08:28:40 -0000",
+    "subscription_count": 19561995,
+    "sex": "M",
+    "localizations": {},
+    "api_uri": "/nfl",
+    "resource_uri": "/football/leagues/1"
+  },
+  "preview": "/articles/8894802",
+  "event_details": [
+    {
+      "label": "Charlotte, NC",
+      "content": "Bank of America Stadium",
+      "identifier": "stadium_location"
+    },
+    {
+      "label": "Watch on",
+      "content": "DAZN",
+      "identifier": "broadcast/ca"
+    },
+    {
+      "label": "Watch on",
+      "content": "FOX",
+      "identifier": "broadcast/us"
+    },
+    {
+      "label": "Previous matchup",
+      "content": "CIN 34-24, September 29th, 2024",
+      "identifier": "previous_matchup"
+    }
+  ],
+  "has_team_twitter_handles": true,
+  "box_score": null,
+  "odd": {
+    "away_odd": "-3.5",
+    "home_odd": "T:56.5",
+    "id": 4479140,
+    "line": "CIN -3.5",
+    "over_under": "56.5",
+    "api_uri": "/nfl/odds/4479140",
+    "eu_away_odd": "-3.5",
+    "eu_home_odd": "T:56.5",
+    "eu_over_under": "56.5"
+  },
+  "subscribable_alerts": [
+    {
+      "key": "live_activity",
+      "display": "Live Activity",
+      "default": true
+    },
+    {
+      "key": "game_start",
+      "display": "Game Start",
+      "default": true
+    },
+    {
+      "key": "game_end",
+      "display": "Game End",
+      "default": true
+    },
+    {
+      "key": "score_change",
+      "display": "Every Scoring Play",
+      "default": true
+    },
+    {
+      "key": "red_zone",
+      "display": "Red Zone",
+      "default": false
+    },
+    {
+      "key": "segment_end",
+      "display": "Score - Each Quarter",
+      "default": true
+    },
+    {
+      "key": "tight_game",
+      "display": "Close Game",
+      "default": false
+    },
+    {
+      "key": "turnovers",
+      "display": "Turnovers",
+      "default": false
+    },
+    {
+      "key": "mid_game_start",
+      "display": "Start of Half",
+      "default": false
+    },
+    {
+      "key": "line_movement",
+      "display": "Line Movement (Pre-Game)",
+      "default": false
+    },
+    {
+      "key": "over_under_movement",
+      "display": "Over/Under Movement (Pre-Game)",
+      "default": false
+    },
+    {
+      "key": "over_under_watch",
+      "display": "Over/Under Watch (In-Game)",
+      "default": false
+    },
+    {
+      "key": "close_bet",
+      "display": "Close Bet (In-Game)",
+      "default": false
+    }
+  ],
+  "share_url": "https://www.thescore.com/nfl/events/140792/box_score",
+  "attendance": null,
+  "bullets": [],
+  "previous_matchups": {
+    "home": [],
+    "away": []
+  },
+  "key_players": {
+    "quarterbacks": {
+      "home": {
+        "games_played": 13,
+        "id": 891294,
+        "interceptions": 7,
+        "passing_yard_300_games": null,
+        "passing_attempts": 465,
+        "passing_big_plays": null,
+        "passing_completions": 293,
+        "passing_completions_average": 7.574194,
+        "passing_completions_percentage": 63,
+        "passing_long_yards": 60,
+        "passing_touchdowns": 26,
+        "passing_yards": 3522,
+        "passing_yards_per_attempt": 7.574194,
+        "passing_yards_per_game": 270.9,
+        "sacked": 39,
+        "sacked_yards": 241,
+        "quarterback_rating": 98.5,
+        "player": {
+          "first_initial_and_last_name": "B. Young",
+          "first_name": "Bryce",
+          "full_name": "Bryce Young",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/188155/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/188155/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/188155/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/188155/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/188155/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/188155/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/188155/transparent_small_headshot.png"
+          },
+          "id": 188155,
+          "last_name": "Young",
+          "number": 9,
+          "position": "QB",
+          "position_abbreviation": "QB",
+          "subscription_count": 3335,
+          "updated_at": "Wed, 16 Dec 2026 08:40:57 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/188155",
+          "resource_uri": "/football/players/188155",
+          "teams": [
+            {
+              "colour_1": "0085CA",
+              "colour_2": "BFC0BF",
+              "division": "NFC South",
+              "full_name": "Carolina Panthers",
+              "name": "Panthers",
+              "search_name": "Carolina Panthers",
+              "location": "Carolina",
+              "short_name": "CAR",
+              "conference": "NFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:10 -0000",
+              "subscription_count": 1082140,
+              "id": 32,
+              "abbreviation": "CAR",
+              "medium_name": "Panthers",
+              "api_uri": "/nfl/teams/32",
+              "resource_uri": "/football/teams/32",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/32/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/32/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/32/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/32/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/32.rss",
+              "standing": {
+                "short_record": "7-6-0",
+                "streak": "W1",
+                "last_five_games_record": "4-1-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-4-0",
+                "short_division_record": "4-1-0",
+                "short_home_record": "3-3-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "NFC",
+                "conference_abbreviation": null,
+                "division": "NFC South",
+                "place": 1,
+                "formatted_rank": "1st NFC South",
+                "api_uri": "/nfl/standings/5995",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/carolina-panthers"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/891294"
+      },
+      "away": {
+        "games_played": 13,
+        "id": 872255,
+        "interceptions": 7,
+        "passing_yard_300_games": null,
+        "passing_attempts": 476,
+        "passing_big_plays": null,
+        "passing_completions": 337,
+        "passing_completions_average": 7.897059,
+        "passing_completions_percentage": 70.8,
+        "passing_long_yards": 53,
+        "passing_touchdowns": 30,
+        "passing_yards": 3759,
+        "passing_yards_per_attempt": 7.897059,
+        "passing_yards_per_game": 289.2,
+        "sacked": 28,
+        "sacked_yards": 179,
+        "quarterback_rating": 108.9,
+        "player": {
+          "first_initial_and_last_name": "J. Burrow",
+          "first_name": "Joe",
+          "full_name": "Joe Burrow",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/97638/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/97638/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/97638/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/97638/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/97638/transparent_small_headshot.png"
+          },
+          "id": 97638,
+          "last_name": "Burrow",
+          "number": 9,
+          "position": "QB",
+          "position_abbreviation": "QB",
+          "subscription_count": 14146,
+          "updated_at": "Thu, 17 Dec 2026 08:59:25 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/97638",
+          "resource_uri": "/football/players/97638",
+          "teams": [
+            {
+              "colour_1": "FB4F14",
+              "colour_2": "343434",
+              "division": "AFC North",
+              "full_name": "Cincinnati Bengals",
+              "name": "Bengals",
+              "search_name": "Cincinnati Bengals",
+              "location": "Cincinnati",
+              "short_name": "CIN",
+              "conference": "AFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+              "subscription_count": 866273,
+              "id": 9,
+              "abbreviation": "CIN",
+              "medium_name": "Bengals",
+              "api_uri": "/nfl/teams/9",
+              "resource_uri": "/football/teams/9",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+              "standing": {
+                "short_record": "9-4-0",
+                "streak": "W1",
+                "last_five_games_record": "3-2-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-3-0",
+                "short_division_record": "2-2-0",
+                "short_home_record": "5-1-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "AFC",
+                "conference_abbreviation": null,
+                "division": "AFC North",
+                "place": 1,
+                "formatted_rank": "1st AFC North",
+                "api_uri": "/nfl/standings/5972",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/872255"
+      }
+    },
+    "running_backs": {
+      "home": {
+        "games_played": 13,
+        "id": 891009,
+        "receptions": 41,
+        "receiving_yards": 331,
+        "rushing_attempts": 255,
+        "rushing_attempts_per_game": 19.6,
+        "rushing_big_plays": null,
+        "rushing_first_downs": null,
+        "rushing_fumbles_lost": 0,
+        "rushing_long_yards": 71,
+        "rushing_touchdowns": 15,
+        "rushing_yard_100_games": null,
+        "rushing_yards": 1254,
+        "rushing_yards_per_attempt": 4.92,
+        "rushing_yards_per_game": 96.5,
+        "player": {
+          "first_initial_and_last_name": "C. Hubbard",
+          "first_name": "Chuba",
+          "full_name": "Chuba Hubbard",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/161910/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/161910/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/161910/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/161910/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/161910/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/161910/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/161910/transparent_small_headshot.png"
+          },
+          "id": 161910,
+          "last_name": "Hubbard",
+          "number": 30,
+          "position": "RB",
+          "position_abbreviation": "RB",
+          "subscription_count": 3652,
+          "updated_at": "Thu, 17 Dec 2026 08:38:11 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/161910",
+          "resource_uri": "/football/players/161910",
+          "teams": [
+            {
+              "colour_1": "0085CA",
+              "colour_2": "BFC0BF",
+              "division": "NFC South",
+              "full_name": "Carolina Panthers",
+              "name": "Panthers",
+              "search_name": "Carolina Panthers",
+              "location": "Carolina",
+              "short_name": "CAR",
+              "conference": "NFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:10 -0000",
+              "subscription_count": 1082140,
+              "id": 32,
+              "abbreviation": "CAR",
+              "medium_name": "Panthers",
+              "api_uri": "/nfl/teams/32",
+              "resource_uri": "/football/teams/32",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/32/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/32/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/32/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/32/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/32.rss",
+              "standing": {
+                "short_record": "7-6-0",
+                "streak": "W1",
+                "last_five_games_record": "4-1-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-4-0",
+                "short_division_record": "4-1-0",
+                "short_home_record": "3-3-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "NFC",
+                "conference_abbreviation": null,
+                "division": "NFC South",
+                "place": 1,
+                "formatted_rank": "1st NFC South",
+                "api_uri": "/nfl/standings/5995",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/carolina-panthers"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/891009",
+        "rushing_yards_average": 4.92
+      },
+      "away": {
+        "games_played": 13,
+        "id": 872384,
+        "receptions": 61,
+        "receiving_yards": 346,
+        "rushing_attempts": 152,
+        "rushing_attempts_per_game": 11.7,
+        "rushing_big_plays": null,
+        "rushing_first_downs": null,
+        "rushing_fumbles_lost": 2,
+        "rushing_long_yards": 19,
+        "rushing_touchdowns": 2,
+        "rushing_yard_100_games": null,
+        "rushing_yards": 580,
+        "rushing_yards_per_attempt": 3.82,
+        "rushing_yards_per_game": 44.6,
+        "player": {
+          "first_initial_and_last_name": "C. Brown",
+          "first_name": "Chase",
+          "full_name": "Chase Brown",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/188276/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/188276/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/188276/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/188276/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/188276/transparent_small_headshot.png"
+          },
+          "id": 188276,
+          "last_name": "Brown",
+          "number": 30,
+          "position": "RB",
+          "position_abbreviation": "RB",
+          "subscription_count": 3313,
+          "updated_at": "Thu, 17 Dec 2026 08:42:22 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/188276",
+          "resource_uri": "/football/players/188276",
+          "teams": [
+            {
+              "colour_1": "FB4F14",
+              "colour_2": "343434",
+              "division": "AFC North",
+              "full_name": "Cincinnati Bengals",
+              "name": "Bengals",
+              "search_name": "Cincinnati Bengals",
+              "location": "Cincinnati",
+              "short_name": "CIN",
+              "conference": "AFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+              "subscription_count": 866273,
+              "id": 9,
+              "abbreviation": "CIN",
+              "medium_name": "Bengals",
+              "api_uri": "/nfl/teams/9",
+              "resource_uri": "/football/teams/9",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+              "standing": {
+                "short_record": "9-4-0",
+                "streak": "W1",
+                "last_five_games_record": "3-2-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-3-0",
+                "short_division_record": "2-2-0",
+                "short_home_record": "5-1-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "AFC",
+                "conference_abbreviation": null,
+                "division": "AFC North",
+                "place": 1,
+                "formatted_rank": "1st AFC North",
+                "api_uri": "/nfl/standings/5972",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/872384",
+        "rushing_yards_average": 3.82
+      }
+    },
+    "receivers": {
+      "home": {
+        "games_played": 13,
+        "id": 891193,
+        "receptions": 71,
+        "receiving_targets": 109,
+        "receiving_drops": 6,
+        "receiving_touchdowns": 6,
+        "receiving_yards": 973,
+        "receiving_yards_per_reception": 13.7,
+        "receiving_yards_per_game": 74.8,
+        "player": {
+          "first_initial_and_last_name": "T. McMillan",
+          "first_name": "Tetairoa",
+          "full_name": "Tetairoa McMillan",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/209929/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/209929/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/209929/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/209929/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/209929/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/209929/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/209929/transparent_small_headshot.png"
+          },
+          "id": 209929,
+          "last_name": "McMillan",
+          "number": 4,
+          "position": "WR",
+          "position_abbreviation": "WR",
+          "subscription_count": 2294,
+          "updated_at": "Thu, 17 Dec 2026 08:45:27 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/209929",
+          "resource_uri": "/football/players/209929",
+          "teams": [
+            {
+              "colour_1": "0085CA",
+              "colour_2": "BFC0BF",
+              "division": "NFC South",
+              "full_name": "Carolina Panthers",
+              "name": "Panthers",
+              "search_name": "Carolina Panthers",
+              "location": "Carolina",
+              "short_name": "CAR",
+              "conference": "NFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:10 -0000",
+              "subscription_count": 1082140,
+              "id": 32,
+              "abbreviation": "CAR",
+              "medium_name": "Panthers",
+              "api_uri": "/nfl/teams/32",
+              "resource_uri": "/football/teams/32",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/32/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/32/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/32/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/32/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/32.rss",
+              "standing": {
+                "short_record": "7-6-0",
+                "streak": "W1",
+                "last_five_games_record": "4-1-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-4-0",
+                "short_division_record": "4-1-0",
+                "short_home_record": "3-3-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "NFC",
+                "conference_abbreviation": null,
+                "division": "NFC South",
+                "place": 1,
+                "formatted_rank": "1st NFC South",
+                "api_uri": "/nfl/standings/5995",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/carolina-panthers"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/891193",
+        "receiving_yards_average": 13.7
+      },
+      "away": {
+        "games_played": 13,
+        "id": 872297,
+        "receptions": 89,
+        "receiving_targets": 132,
+        "receiving_drops": 3,
+        "receiving_touchdowns": 7,
+        "receiving_yards": 1176,
+        "receiving_yards_per_reception": 13.21,
+        "receiving_yards_per_game": 90.5,
+        "player": {
+          "first_initial_and_last_name": "J. Chase",
+          "first_name": "Ja'Marr",
+          "full_name": "Ja'Marr Chase",
+          "headshots": {
+            "original": "https://assets-sports-gcp.thescore.com/football/player/161655/headshot.png",
+            "w192xh192": "https://assets-sports-gcp.thescore.com/football/player/161655/w192xh192_headshot.png",
+            "large": "https://assets-sports-gcp.thescore.com/football/player/161655/large_headshot.png",
+            "small": "https://assets-sports-gcp.thescore.com/football/player/161655/small_headshot.png",
+            "transparent_large": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_large_headshot.png",
+            "transparent_medium": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_medium_headshot.png",
+            "transparent_small": "https://assets-sports-gcp.thescore.com/football/player/161655/transparent_small_headshot.png"
+          },
+          "id": 161655,
+          "last_name": "Chase",
+          "number": 1,
+          "position": "WR",
+          "position_abbreviation": "WR",
+          "subscription_count": 10864,
+          "updated_at": "Thu, 17 Dec 2026 08:38:05 -0000",
+          "has_headshots": true,
+          "has_transparent_headshots": true,
+          "api_uri": "/nfl/players/161655",
+          "resource_uri": "/football/players/161655",
+          "teams": [
+            {
+              "colour_1": "FB4F14",
+              "colour_2": "343434",
+              "division": "AFC North",
+              "full_name": "Cincinnati Bengals",
+              "name": "Bengals",
+              "search_name": "Cincinnati Bengals",
+              "location": "Cincinnati",
+              "short_name": "CIN",
+              "conference": "AFC",
+              "has_injuries": true,
+              "has_rosters": true,
+              "has_extra_info": true,
+              "updated_at": "Thu, 17 Dec 2026 09:00:25 -0000",
+              "subscription_count": 866273,
+              "id": 9,
+              "abbreviation": "CIN",
+              "medium_name": "Bengals",
+              "api_uri": "/nfl/teams/9",
+              "resource_uri": "/football/teams/9",
+              "logos": {
+                "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+                "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+                "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+                "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+                "facing": null
+              },
+              "rss_url": "https://feeds.thescore.com/football/teams/9.rss",
+              "standing": {
+                "short_record": "9-4-0",
+                "streak": "W1",
+                "last_five_games_record": "3-2-0",
+                "short_ats_record": null,
+                "short_away_record": "4-3-0",
+                "short_conference_record": "6-3-0",
+                "short_division_record": "2-2-0",
+                "short_home_record": "5-1-0",
+                "conference_rank": 4,
+                "conference_seed": 4,
+                "division_rank": 1,
+                "division_seed": 1,
+                "conference": "AFC",
+                "conference_abbreviation": null,
+                "division": "AFC North",
+                "place": 1,
+                "formatted_rank": "1st AFC North",
+                "api_uri": "/nfl/standings/5972",
+                "division_ranking": 1
+              },
+              "subscribable_alerts": [
+                {
+                  "key": "live_activity",
+                  "display": "Live Activity",
+                  "default": true
+                },
+                {
+                  "key": "breaking_news",
+                  "display": "Breaking News",
+                  "default": true
+                },
+                {
+                  "key": "social",
+                  "display": "Social",
+                  "default": true
+                },
+                {
+                  "key": "features",
+                  "display": "Features",
+                  "default": true
+                },
+                {
+                  "key": "video",
+                  "display": "Video",
+                  "default": true
+                },
+                {
+                  "key": "game_start",
+                  "display": "Game Start",
+                  "default": true
+                },
+                {
+                  "key": "game_end",
+                  "display": "Game End",
+                  "default": true
+                },
+                {
+                  "key": "score_change",
+                  "display": "Every Scoring Play",
+                  "default": true
+                },
+                {
+                  "key": "red_zone",
+                  "display": "Red Zone",
+                  "default": false
+                },
+                {
+                  "key": "segment_end",
+                  "display": "Score - Each Quarter",
+                  "default": false
+                },
+                {
+                  "key": "tight_game",
+                  "display": "Close Game",
+                  "default": false
+                },
+                {
+                  "key": "turnovers",
+                  "display": "Turnovers",
+                  "default": false
+                },
+                {
+                  "key": "mid_game_start",
+                  "display": "Start of Half",
+                  "default": false
+                },
+                {
+                  "key": "line_movement",
+                  "display": "Line Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_movement",
+                  "display": "Over/Under Movement (Pre-Game)",
+                  "default": false
+                },
+                {
+                  "key": "over_under_watch",
+                  "display": "Over/Under Watch (In-Game)",
+                  "default": false
+                },
+                {
+                  "key": "close_bet",
+                  "display": "Close Bet (In-Game)",
+                  "default": false
+                }
+              ],
+              "subscribable_alert_text": "Keep track of this football team by adding it to your feed and subscribing to various alerts.",
+              "payroll_url": "https://www.spotrac.com/nfl/cincinnati-bengals"
+            }
+          ]
+        },
+        "api_uri": "/nfl/player_offensive_splits/872297",
+        "receiving_yards_average": 13.21
+      }
+    },
+    "receiver_breakdowns": {
+      "home": [
+        {
+          "label": "T. McMillan",
+          "receiving_yards": 973,
+          "percentage_of_total_receiving_yards": 0.273
+        },
+        {
+          "label": "J. Coker",
+          "receiving_yards": 702,
+          "percentage_of_total_receiving_yards": 0.197
+        },
+        {
+          "label": "D. Waller",
+          "receiving_yards": 410,
+          "percentage_of_total_receiving_yards": 0.115
+        },
+        {
+          "label": "T. Tremble",
+          "receiving_yards": 377,
+          "percentage_of_total_receiving_yards": 0.106
+        },
+        {
+          "label": "Other",
+          "receiving_yards": 1107,
+          "percentage_of_total_receiving_yards": 0.31
+        }
+      ],
+      "away": [
+        {
+          "label": "J. Chase",
+          "receiving_yards": 1176,
+          "percentage_of_total_receiving_yards": 0.311
+        },
+        {
+          "label": "T. Higgins",
+          "receiving_yards": 913,
+          "percentage_of_total_receiving_yards": 0.241
+        },
+        {
+          "label": "M. Gesicki",
+          "receiving_yards": 400,
+          "percentage_of_total_receiving_yards": 0.106
+        },
+        {
+          "label": "C. Brown",
+          "receiving_yards": 346,
+          "percentage_of_total_receiving_yards": 0.091
+        },
+        {
+          "label": "Other",
+          "receiving_yards": 947,
+          "percentage_of_total_receiving_yards": 0.25
+        }
+      ]
+    }
+  },
+  "offensive_comparison": {
+    "home": {
+      "points_per_game": 27.8,
+      "yards_per_game": 390.7,
+      "passing_yards_per_game": "256.0",
+      "rushing_yards_per_game": "116.2",
+      "third_downs_percentage": "38.0",
+      "passing_yards_per_game_rank": "7th",
+      "passing_yards_per_game_rank_int": 7,
+      "rushing_yards_per_game_rank": "14th",
+      "rushing_yards_per_game_rank_int": 14,
+      "points_per_game_rank": "5th",
+      "points_per_game_rank_int": 5,
+      "yards_per_game_rank": "3rd",
+      "yards_per_game_rank_int": 3,
+      "third_downs_percentage_rank": "20th",
+      "third_downs_percentage_rank_int": 20,
+      "api_uri": "/nfl/team_stats/3732"
+    },
+    "away": {
+      "points_per_game": 27.5,
+      "yards_per_game": 376.4,
+      "passing_yards_per_game": "277.2",
+      "rushing_yards_per_game": "85.5",
+      "third_downs_percentage": "47.7",
+      "passing_yards_per_game_rank": "1st",
+      "passing_yards_per_game_rank_int": 1,
+      "rushing_yards_per_game_rank": "30th",
+      "rushing_yards_per_game_rank_int": 30,
+      "points_per_game_rank": "T7th",
+      "points_per_game_rank_int": 7,
+      "yards_per_game_rank": "9th",
+      "yards_per_game_rank_int": 9,
+      "third_downs_percentage_rank": "2nd",
+      "third_downs_percentage_rank_int": 2,
+      "api_uri": "/nfl/team_stats/3716"
+    }
+  },
+  "defensive_comparison": {
+    "home": {
+      "points_per_game": 27.1,
+      "yards_per_game": 376.2,
+      "passing_yards_per_game": "236.6",
+      "rushing_yards_per_game": "124.8",
+      "third_downs_percentage": "47.4",
+      "total_yards_rank": "27th",
+      "total_yards_rank_int": 27,
+      "passing_yards_rank": "29th",
+      "passing_yards_rank_int": 29,
+      "rushing_yards_rank": "23rd",
+      "rushing_yards_rank_int": 23,
+      "third_downs_percentage_rank": "32nd",
+      "third_downs_percentage_rank_int": 32,
+      "points_per_game_rank": "26th",
+      "points_per_game_rank_int": 26,
+      "api_uri": "/nfl/opponent_team_stats/2443"
+    },
+    "away": {
+      "points_per_game": 20.8,
+      "yards_per_game": 363.1,
+      "passing_yards_per_game": "221.6",
+      "rushing_yards_per_game": "123.6",
+      "third_downs_percentage": "44.8",
+      "total_yards_rank": "25th",
+      "total_yards_rank_int": 25,
+      "passing_yards_rank": "15th",
+      "passing_yards_rank_int": 15,
+      "rushing_yards_rank": "22nd",
+      "rushing_yards_rank_int": 22,
+      "third_downs_percentage_rank": "26th",
+      "third_downs_percentage_rank_int": 26,
+      "points_per_game_rank": "11th",
+      "points_per_game_rank_int": 11,
+      "api_uri": "/nfl/opponent_team_stats/2424"
+    }
+  },
+  "timestamped_odds": [
+    {
+      "id": 4475092,
+      "api_uri": "/nfl/timestamped_odds/4475092",
+      "created_at": "Sun, 13 Dec 2026 23:45:25 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-190",
+      "money_line_home": "160",
+      "total": "51.5o15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 51.5
+    },
+    {
+      "id": 4475254,
+      "api_uri": "/nfl/timestamped_odds/4475254",
+      "created_at": "Mon, 14 Dec 2026 00:25:28 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-175",
+      "money_line_home": "150",
+      "total": "51.5o15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 51.5
+    },
+    {
+      "id": 4475267,
+      "api_uri": "/nfl/timestamped_odds/4475267",
+      "created_at": "Mon, 14 Dec 2026 00:39:33 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-175",
+      "money_line_home": "150",
+      "total": "52.5u15",
+      "formatted_point_spread_away": "-3.0",
+      "formatted_point_spread_home": "+3.0",
+      "formatted_run_line": "+3.0",
+      "point_spread_away": -3,
+      "point_spread_home": 3,
+      "point_spread_description": "-3.0",
+      "run_line": 3,
+      "over_under": 52.5
+    },
+    {
+      "id": 4475534,
+      "api_uri": "/nfl/timestamped_odds/4475534",
+      "created_at": "Mon, 14 Dec 2026 03:12:17 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-195",
+      "money_line_home": "165",
+      "total": "52.5u15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 52.5
+    },
+    {
+      "id": 4475535,
+      "api_uri": "/nfl/timestamped_odds/4475535",
+      "created_at": "Mon, 14 Dec 2026 03:12:27 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "52.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 52.5
+    },
+    {
+      "id": 4475558,
+      "api_uri": "/nfl/timestamped_odds/4475558",
+      "created_at": "Mon, 14 Dec 2026 03:27:28 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "52.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 52.5
+    },
+    {
+      "id": 4475748,
+      "api_uri": "/nfl/timestamped_odds/4475748",
+      "created_at": "Mon, 14 Dec 2026 05:39:17 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "53.5u20",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 53.5
+    },
+    {
+      "id": 4475749,
+      "api_uri": "/nfl/timestamped_odds/4475749",
+      "created_at": "Mon, 14 Dec 2026 05:39:33 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "53.5",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 53.5
+    },
+    {
+      "id": 4475773,
+      "api_uri": "/nfl/timestamped_odds/4475773",
+      "created_at": "Mon, 14 Dec 2026 06:23:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "53.5o20",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 53.5
+    },
+    {
+      "id": 4475781,
+      "api_uri": "/nfl/timestamped_odds/4475781",
+      "created_at": "Mon, 14 Dec 2026 09:39:47 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "54.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 54.5
+    },
+    {
+      "id": 4475807,
+      "api_uri": "/nfl/timestamped_odds/4475807",
+      "created_at": "Mon, 14 Dec 2026 12:45:18 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-195",
+      "money_line_home": "165",
+      "total": "54.5u15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 54.5
+    },
+    {
+      "id": 4475850,
+      "api_uri": "/nfl/timestamped_odds/4475850",
+      "created_at": "Mon, 14 Dec 2026 14:36:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-195",
+      "money_line_home": "165",
+      "total": "54.5",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 54.5
+    },
+    {
+      "id": 4475851,
+      "api_uri": "/nfl/timestamped_odds/4475851",
+      "created_at": "Mon, 14 Dec 2026 14:37:05 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "54.5",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 54.5
+    },
+    {
+      "id": 4475863,
+      "api_uri": "/nfl/timestamped_odds/4475863",
+      "created_at": "Mon, 14 Dec 2026 15:14:34 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "54.5",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 54.5
+    },
+    {
+      "id": 4475894,
+      "api_uri": "/nfl/timestamped_odds/4475894",
+      "created_at": "Mon, 14 Dec 2026 16:13:20 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5u20",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4475903,
+      "api_uri": "/nfl/timestamped_odds/4475903",
+      "created_at": "Mon, 14 Dec 2026 16:21:17 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5u15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4475904,
+      "api_uri": "/nfl/timestamped_odds/4475904",
+      "created_at": "Mon, 14 Dec 2026 16:21:33 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-195",
+      "money_line_home": "165",
+      "total": "55.5",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4475923,
+      "api_uri": "/nfl/timestamped_odds/4475923",
+      "created_at": "Mon, 14 Dec 2026 16:44:49 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-195",
+      "money_line_home": "165",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4475941,
+      "api_uri": "/nfl/timestamped_odds/4475941",
+      "created_at": "Mon, 14 Dec 2026 16:58:18 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4475971,
+      "api_uri": "/nfl/timestamped_odds/4475971",
+      "created_at": "Mon, 14 Dec 2026 17:59:47 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-215",
+      "money_line_home": "180",
+      "total": "55.5",
+      "formatted_point_spread_away": "-4.5",
+      "formatted_point_spread_home": "+4.5",
+      "formatted_run_line": "+4.5",
+      "point_spread_away": -4.5,
+      "point_spread_home": 4.5,
+      "point_spread_description": "-4.5",
+      "run_line": 4.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476012,
+      "api_uri": "/nfl/timestamped_odds/4476012",
+      "created_at": "Mon, 14 Dec 2026 18:06:18 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-215",
+      "money_line_home": "180",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.5",
+      "formatted_point_spread_home": "+4.5",
+      "formatted_run_line": "+4.5",
+      "point_spread_away": -4.5,
+      "point_spread_home": 4.5,
+      "point_spread_description": "-4.5",
+      "run_line": 4.5,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476119,
+      "api_uri": "/nfl/timestamped_odds/4476119",
+      "created_at": "Mon, 14 Dec 2026 18:36:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476133,
+      "api_uri": "/nfl/timestamped_odds/4476133",
+      "created_at": "Mon, 14 Dec 2026 18:40:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476281,
+      "api_uri": "/nfl/timestamped_odds/4476281",
+      "created_at": "Mon, 14 Dec 2026 20:09:50 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476368,
+      "api_uri": "/nfl/timestamped_odds/4476368",
+      "created_at": "Mon, 14 Dec 2026 23:25:18 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476370,
+      "api_uri": "/nfl/timestamped_odds/4476370",
+      "created_at": "Mon, 14 Dec 2026 23:27:50 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476393,
+      "api_uri": "/nfl/timestamped_odds/4476393",
+      "created_at": "Mon, 14 Dec 2026 23:32:33 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-215",
+      "money_line_home": "180",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.5",
+      "formatted_point_spread_home": "+4.5",
+      "formatted_run_line": "+4.5",
+      "point_spread_away": -4.5,
+      "point_spread_home": 4.5,
+      "point_spread_description": "-4.5",
+      "run_line": 4.5,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476452,
+      "api_uri": "/nfl/timestamped_odds/4476452",
+      "created_at": "Mon, 14 Dec 2026 23:36:02 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476467,
+      "api_uri": "/nfl/timestamped_odds/4476467",
+      "created_at": "Tue, 15 Dec 2026 00:15:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476987,
+      "api_uri": "/nfl/timestamped_odds/4476987",
+      "created_at": "Tue, 15 Dec 2026 20:04:20 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476989,
+      "api_uri": "/nfl/timestamped_odds/4476989",
+      "created_at": "Tue, 15 Dec 2026 20:05:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476990,
+      "api_uri": "/nfl/timestamped_odds/4476990",
+      "created_at": "Tue, 15 Dec 2026 20:07:17 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476992,
+      "api_uri": "/nfl/timestamped_odds/4476992",
+      "created_at": "Tue, 15 Dec 2026 20:09:02 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476996,
+      "api_uri": "/nfl/timestamped_odds/4476996",
+      "created_at": "Tue, 15 Dec 2026 20:11:32 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4476997,
+      "api_uri": "/nfl/timestamped_odds/4476997",
+      "created_at": "Tue, 15 Dec 2026 20:12:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4476998,
+      "api_uri": "/nfl/timestamped_odds/4476998",
+      "created_at": "Tue, 15 Dec 2026 20:14:04 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4477046,
+      "api_uri": "/nfl/timestamped_odds/4477046",
+      "created_at": "Tue, 15 Dec 2026 22:18:03 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4478232,
+      "api_uri": "/nfl/timestamped_odds/4478232",
+      "created_at": "Wed, 16 Dec 2026 05:47:48 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4478237,
+      "api_uri": "/nfl/timestamped_odds/4478237",
+      "created_at": "Wed, 16 Dec 2026 05:53:02 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4478239,
+      "api_uri": "/nfl/timestamped_odds/4478239",
+      "created_at": "Wed, 16 Dec 2026 05:54:36 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4478389,
+      "api_uri": "/nfl/timestamped_odds/4478389",
+      "created_at": "Wed, 16 Dec 2026 18:25:18 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4478431,
+      "api_uri": "/nfl/timestamped_odds/4478431",
+      "created_at": "Wed, 16 Dec 2026 21:20:49 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4478433,
+      "api_uri": "/nfl/timestamped_odds/4478433",
+      "created_at": "Wed, 16 Dec 2026 21:23:04 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-210",
+      "money_line_home": "175",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4478698,
+      "api_uri": "/nfl/timestamped_odds/4478698",
+      "created_at": "Thu, 17 Dec 2026 02:29:03 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "55.5o15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 55.5
+    },
+    {
+      "id": 4478940,
+      "api_uri": "/nfl/timestamped_odds/4478940",
+      "created_at": "Thu, 17 Dec 2026 16:37:17 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4479102,
+      "api_uri": "/nfl/timestamped_odds/4479102",
+      "created_at": "Thu, 17 Dec 2026 21:40:36 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4479139,
+      "api_uri": "/nfl/timestamped_odds/4479139",
+      "created_at": "Thu, 17 Dec 2026 23:37:19 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-200",
+      "money_line_home": "170",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-4.0",
+      "formatted_point_spread_home": "+4.0",
+      "formatted_run_line": "+4.0",
+      "point_spread_away": -4,
+      "point_spread_home": 4,
+      "point_spread_description": "-4.0",
+      "run_line": 4,
+      "over_under": 56.5
+    },
+    {
+      "id": 4479140,
+      "api_uri": "/nfl/timestamped_odds/4479140",
+      "created_at": "Thu, 17 Dec 2026 23:37:33 -0000",
+      "favoured_alignment": "away",
+      "favoured_team": "/nfl/teams/9",
+      "money_line_away": "-190",
+      "money_line_home": "160",
+      "total": "56.5u15",
+      "formatted_point_spread_away": "-3.5",
+      "formatted_point_spread_home": "+3.5",
+      "formatted_run_line": "+3.5",
+      "point_spread_away": -3.5,
+      "point_spread_home": 3.5,
+      "point_spread_description": "-3.5",
+      "run_line": 3.5,
+      "over_under": 56.5
+    }
+  ],
+  "weather_forecast": null,
+  "twitter_username": "tS_lists_prod",
+  "twitter_list_name": "nfl-9-32"
+}

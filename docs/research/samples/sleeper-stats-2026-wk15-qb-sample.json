@@ -1,0 +1,105 @@
+{
+  "_note": "GET https://api.sleeper.app/stats/nfl/2026/15?season_type=regular&position=QB (undocumented). Weekly box-score totals, not plays.",
+  "sample": [
+    {
+      "status": null,
+      "date": "2026-12-17",
+      "stats": {
+        "gms_active": 1,
+        "pos_rank_half_ppr": 999,
+        "pos_rank_ppr": 999,
+        "pos_rank_std": 999
+      },
+      "category": "stat",
+      "last_modified": 1797556582376,
+      "week": 15,
+      "season": "2026",
+      "season_type": "regular",
+      "sport": "nfl",
+      "player": {
+        "fantasy_positions": [
+          "QB"
+        ],
+        "first_name": "Trey",
+        "injury_body_part": "Groin",
+        "injury_notes": null,
+        "injury_start_date": null,
+        "injury_status": "IR",
+        "last_name": "Lance",
+        "metadata": {
+          "channel_id": "1113708853565878272",
+          "genius_id": "1297985",
+          "rookie_year": "2021"
+        },
+        "news_updated": 1791935733816,
+        "position": "QB",
+        "team": "LAC",
+        "team_abbr": null,
+        "team_changed_at": null,
+        "years_exp": 5
+      },
+      "team": "LAC",
+      "player_id": "7610",
+      "opponent": "SF",
+      "game_id": "202611529",
+      "updated_at": 1797556582376,
+      "week_shard": "15_5",
+      "company": "sportradar"
+    },
+    {
+      "status": null,
+      "date": "2026-12-17",
+      "stats": {
+        "gms_active": 1,
+        "gp": 1,
+        "pass_rush_yd": -2,
+        "pos_rank_half_ppr": 3,
+        "pos_rank_ppr": 3,
+        "pos_rank_std": 3,
+        "pts_half_ppr": -0.2,
+        "pts_ppr": -0.2,
+        "pts_std": -0.2,
+        "rush_att": 2,
+        "rush_lng": -1,
+        "rush_rec_yd": -2,
+        "rush_yd": -2,
+        "rush_ypa": -1
+      },
+      "category": "stat",
+      "last_modified": 1797568203163,
+      "week": 15,
+      "season": "2026",
+      "season_type": "regular",
+      "sport": "nfl",
+      "player": {
+        "fantasy_positions": [
+          "QB"
+        ],
+        "first_name": "Mac",
+        "injury_body_part": null,
+        "injury_notes": null,
+        "injury_start_date": null,
+        "injury_status": null,
+        "last_name": "Jones",
+        "metadata": {
+          "channel_id": "1113708888517013505",
+          "genius_id": "1014935",
+          "rookie_year": "2021"
+        },
+        "news_updated": 1797460813614,
+        "position": "QB",
+        "team": "SF",
+        "team_abbr": null,
+        "team_changed_at": null,
+        "years_exp": 5
+      },
+      "team": "SF",
+      "player_id": "7527",
+      "opponent": "LAC",
+      "game_id": "202611529",
+      "updated_at": 1797568203163,
+      "week_shard": "15_4",
+      "company": "sportradar"
+    }
+  ]
+}

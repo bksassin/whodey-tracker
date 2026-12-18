@@ -1,0 +1,253 @@
+// Domain types shared by the Worker (producer) and the app (consumer).
+// The UI never sees an upstream (ESPN / nflverse) field name: adapters map into these.
+
+export type SeasonType = 'pre' | 'reg' | 'post'
+export type GameState = 'pre' | 'in' | 'post'
+export type GameStatus =
+  | 'scheduled'
+  | 'in_progress'
+  | 'halftime'
+  | 'end_period'
+  | 'delayed'
+  | 'final'
+  | 'postponed'
+  | 'canceled'
+  | 'suspended'
+  | 'unknown'
+
+export type Conference = 'AFC' | 'NFC'
+export type Division = 'East' | 'North' | 'South' | 'West'
+
+export interface TeamRef {
+  id: string // ESPN team id, stable across sources via our team table
+  abbr: string
+  name: string // "Bengals"
+  location: string // "Cincinnati"
+  displayName: string // "Cincinnati Bengals"
+}
+
+export interface Venue {
+  name: string
+  city?: string
+  state?: string
+  country?: string
+  indoor?: boolean
+}
+
+export interface Broadcast {
+  network: string // "CBS", "Fox", "NBC", "ESPN", "ABC", "NFL Net", "Prime Video", "Netflix", "Peacock"
+  kind: 'tv' | 'streaming' | 'radio' | 'unknown'
+}
+
+export interface Game {
+  id: string // ESPN event id
+  season: number
+  seasonType: SeasonType
+  week: number
+  weekLabel: string // "Week 14", "Wild Card", "Preseason Week 2"
+  date: string // ISO 8601 UTC
+  timeValid: boolean // false => kickoff time not confirmed (date portion still usable)
+  state: GameState
+  status: GameStatus
+  statusDetail: string // "Final", "Final/OT", "Postponed", "1:00 PM EST" (informational only)
+  home: TeamRef
+  away: TeamRef
+  homeScore: number | null
+  awayScore: number | null
+  venue: Venue | null
+  neutralSite: boolean
+  broadcasts: Broadcast[]
+  // Bengals-centric conveniences
+  isHome: boolean
+  opponent: TeamRef
+  result: 'W' | 'L' | 'T' | null
+  overtime: boolean
+}
+
+export interface RecordSummary {
+  wins: number
+  losses: number
+  ties: number
+  summary: string // "9-4"
+  streak: string | null // "W2"
+  playoffSeed: number | null
+  divisionRecord: string | null
+  standingSummary: string | null // "1st in AFC North"
+}
+
+export interface Schedule {
+  season: number
+  byeWeek: number | null
+  record: RecordSummary | null
+  games: Game[]
+  source: 'espn' | 'nflverse' | 'fixture'
+  fetchedAt: string
+}
+
+export interface SeasonPhaseWindow {
+  type: SeasonType | 'off'
+  start: string
+  end: string
+}
+
+export interface SeasonInfo {
+  year: number
+  currentType: SeasonType | 'off'
+  currentWeek: number | null
+  phases: SeasonPhaseWindow[]
+  fetchedAt: string
+}
+
+export interface StandingRow {
+  team: TeamRef
+  conference: Conference
+  division: Division
+  wins: number
+  losses: number
+  ties: number
+  winPct: number
+  divisionRecord: string | null
+  conferenceRecord: string | null
+  streak: string | null
+  playoffSeed: number | null
+  pointsFor: number | null
+  pointsAgainst: number | null
+  clincher: { code: string; description: string } | null
+}
+
+export interface Standings {
+  season: number
+  division: StandingRow[] // AFC North in rank order
+  conference: StandingRow[] // AFC in seed/rank order
+  fetchedAt: string
+}
+
+export interface ScoringPlay {
+  id: string
+  period: number
+  clock: string
+  teamId: string
+  text: string
+  type: string // "TD", "FG", "SF", "2PT" etc.
+  homeScore: number
+  awayScore: number
+}
+
+export interface Play {
+  id: string
+  period: number
+  clock: string
+  text: string
+  type: string
+  teamId: string | null
+  downDistanceText: string | null
+  scoringPlay: boolean
+  isTurnover: boolean
+  homeScore: number
+  awayScore: number
+}
+
+export interface Drive {
+  id: string
+  teamId: string
+  description: string // "7 plays, 27 yards, 4:39"
+  result: string | null // "TD", "FG", "Punt"
+  startText: string | null
+  endText: string | null
+  isScore: boolean
+  plays: Play[]
+  current: boolean
+}
+
+export interface StatLine {
+  name: string
+  label: string
+  home: string
+  away: string
+}
+
+export interface PlayerStatCategory {
+  teamId: string
+  name: string // passing, rushing, receiving, defensive, ...
+  label: string
+  columns: string[]
+  rows: { name: string; shortName: string; jersey: string | null; position: string | null; stats: string[] }[]
+}
+
+export interface Leader {
+  category: string
+  label: string
+  teamId: string
+  name: string
+  shortName: string
+  position: string | null
+  jersey: string | null
+  value: string
+}
+
+export interface Situation {
+  possessionTeamId: string | null
+  down: number | null
+  distance: number | null
+  yardLine: number | null // 0..100 absolute, 0 = home goal line? (ESPN convention: yards from away end zone); we expose yardsToEndzone too
+  yardsToEndzone: number | null
+  downDistanceText: string | null
+  possessionText: string | null
+  isRedZone: boolean
+  homeTimeouts: number | null
+  awayTimeouts: number | null
+  lastPlayText: string | null
+}
+
+export interface LiveGame {
+  gameId: string
+  state: GameState
+  status: GameStatus
+  statusDetail: string
+  period: number
+  clock: string
+  home: TeamRef
+  away: TeamRef
+  homeScore: number
+  awayScore: number
+  homeLinescores: number[]
+  awayLinescores: number[]
+  homeRecord: string | null
+  awayRecord: string | null
+  situation: Situation | null
+  scoringPlays: ScoringPlay[]
+  drives: Drive[] // most recent first
+  teamStats: StatLine[]
+  playerStats: PlayerStatCategory[]
+  leaders: Leader[]
+  winProbabilityHome: number | null
+  venue: Venue | null
+  broadcasts: Broadcast[]
+  attendance: number | null
+  overtime: boolean
+  lastUpdatedUpstream: string | null
+  fetchedAt: string
+}
+
+export interface NewsItem {
+  id: string
+  title: string
+  summary: string | null
+  url: string
+  source: 'bengals.com' | 'espn'
+  publishedAt: string
+}
+
+export interface InjuryItem {
+  name: string
+  position: string | null
+  status: string // "Questionable", "Out", "Doubtful", "Injured Reserve"
+  statusCode: string | null // "Q", "O", "D", "IR"
+  detail: string | null // body part / type only (no editorial comments)
+  date: string | null
+}
+
+export interface ApiError {
+  error: string
+  status?: number
+}

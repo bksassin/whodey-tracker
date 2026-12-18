@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme {
+  --color-stripe: #FB4F14;
+  --font-display: "Big Shoulders Display Variable", Impact, sans-serif;
+}

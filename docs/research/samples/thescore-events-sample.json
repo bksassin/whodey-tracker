@@ -1,0 +1,595 @@
+{
+  "_note": "GET https://api.thescore.com/nfl/events?limit=5 (limit ignored; 334 events returned, 2.0 MB). First 2 shown.",
+  "count": 334,
+  "events": [
+    {
+      "bowl": null,
+      "important": null,
+      "location": "Canton, OH",
+      "season_week": "2026-1",
+      "stadium": "Tom Benson Hall of Fame Stadium",
+      "total_quarters": 4,
+      "colours": {
+        "away": "0085CA",
+        "home": "97233F"
+      },
+      "has_play_by_play_records": true,
+      "stubhub_url": null,
+      "week": 1,
+      "home_ranking": null,
+      "away_ranking": null,
+      "id": 140560,
+      "event_status": "final",
+      "game_date": "Fri, 07 Aug 2026 00:00:00 -0000",
+      "game_type": "Exhibition",
+      "game_description": null,
+      "tba": false,
+      "updated_at": "Fri, 07 Aug 2026 04:25:05 -0000",
+      "bet_works_id": null,
+      "betradar_id": "71547222",
+      "top_match": null,
+      "status": "final",
+      "api_uri": "/nfl/events/140560",
+      "resource_uri": "/football/events/140560",
+      "away_team": {
+        "medium_name": "Panthers",
+        "short_name": "CAR",
+        "colour_1": "0085CA",
+        "colour_2": "BFC0BF",
+        "division": "NFC South",
+        "full_name": "Carolina Panthers",
+        "name": "Panthers",
+        "search_name": "Carolina Panthers",
+        "location": "Carolina",
+        "conference": "NFC",
+        "has_injuries": true,
+        "has_rosters": true,
+        "has_extra_info": true,
+        "updated_at": "Wed, 16 Dec 2026 08:59:19 -0000",
+        "subscription_count": 1082115,
+        "id": 32,
+        "abbreviation": "CAR",
+        "api_uri": "/nfl/teams/32",
+        "resource_uri": "/football/teams/32",
+        "logos": {
+          "large": "https://assets-sports-gcp.thescore.com/football/team/32/logo.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/team/32/small_logo.png",
+          "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/32/w72xh72_logo.png",
+          "tiny": "https://assets-sports-gcp.thescore.com/football/team/32/tiny_logo.png",
+          "facing": null
+        }
+      },
+      "home_team": {
+        "medium_name": "Cardinals",
+        "short_name": "ARI",
+        "colour_1": "97233F",
+        "colour_2": "FFB612",
+        "division": "NFC West",
+        "full_name": "Arizona Cardinals",
+        "name": "Cardinals",
+        "search_name": "Arizona Cardinals",
+        "location": "Arizona",
+        "conference": "NFC",
+        "has_injuries": true,
+        "has_rosters": true,
+        "has_extra_info": true,
+        "updated_at": "Wed, 16 Dec 2026 08:59:16 -0000",
+        "subscription_count": 713695,
+        "id": 22,
+        "abbreviation": "ARI",
+        "api_uri": "/nfl/teams/22",
+        "resource_uri": "/football/teams/22",
+        "logos": {
+          "large": "https://assets-sports-gcp.thescore.com/football/team/22/logo.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/team/22/small_logo.png",
+          "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/22/w72xh72_logo.png",
+          "tiny": "https://assets-sports-gcp.thescore.com/football/team/22/tiny_logo.png",
+          "facing": null
+        }
+      },
+      "tv_listings_by_country_code": {
+        "us": [
+          {
+            "short_name": "NBC/Peacock",
+            "long_name": "NBC/Peacock"
+          }
+        ],
+        "ca": [
+          {
+            "short_name": "DAZN",
+            "long_name": "DAZN"
+          },
+          {
+            "short_name": "TSN2",
+            "long_name": "TSN2"
+          }
+        ]
+      },
+      "red_zone": false,
+      "display_fpi": false,
+      "live_box_score": null,
+      "league": {
+        "id": 1,
+        "daily_rollover_offset": 28800,
+        "daily_rollover_time": "13:00:00 +0000",
+        "default_section": "events",
+        "full_name": "NFL Football",
+        "medium_name": "NFL",
+        "season_type": "regular",
+        "short_name": "NFL",
+        "slug": "nfl",
+        "sport_name": "football",
+        "updated_at": "Thu, 17 Dec 2026 08:28:40 -0000",
+        "subscription_count": 19561995,
+        "sex": "M",
+        "localizations": {},
+        "api_uri": "/nfl",
+        "resource_uri": "/football/leagues/1"
+      },
+      "preview": "/articles/8787541",
+      "preview_data": {
+        "abstract": "Carson Beck makes his NFL debut and Kenny Pickett starts for his fifth team in four years.\nWelcome to the NFL preseason. If you want to see starters play, wait until next month when the games count in the standings. Or watch joint practices.",
+        "headline": "It'll be Carson Beck vs. Kenny Pickett when Cardinals-Panthers open the NFL's exhibition season"
+      },
+      "recap": "/articles/8788251",
+      "recap_data": {
+        "abstract": "CANTON, Ohio (AP) — Maybe a team should’ve drafted Haynes King.\nThe rookie quarterback ran in from the 5 on the final play to give the Carolina Panthers a 33-30 victory over the Arizona Cardinals in the Hall of Fame game that kicked off the NFL preseason on Thursday night.",
+        "headline": "Undrafted rookie quarterback Haynes King leads Panthers to 33-30 comeback win over Cardinals"
+      },
+      "has_team_twitter_handles": true,
+      "standings": {
+        "away": {
+          "short_record": "1-0-0",
+          "streak": "W1",
+          "last_five_games_record": null,
+          "short_ats_record": null,
+          "short_away_record": "1-0-0",
+          "short_conference_record": "1-0-0",
+          "short_division_record": "0-0-0",
+          "short_home_record": "0-0-0",
+          "conference_rank": 1,
+          "conference_seed": 1,
+          "division_rank": 1,
+          "division_seed": 1,
+          "conference": "NFC",
+          "conference_abbreviation": null,
+          "division": "NFC South",
+          "place": 1,
+          "formatted_rank": "1st NFC South",
+          "api_uri": null,
+          "division_ranking": 1
+        },
+        "home": {
+          "short_record": "0-1-0",
+          "streak": "L1",
+          "last_five_games_record": null,
+          "short_ats_record": null,
+          "short_away_record": "0-0-0",
+          "short_conference_record": "0-1-0",
+          "short_division_record": "0-0-0",
+          "short_home_record": "0-1-0",
+          "conference_rank": 16,
+          "conference_seed": 16,
+          "division_rank": 4,
+          "division_seed": 4,
+          "conference": "NFC",
+          "conference_abbreviation": null,
+          "division": "NFC West",
+          "place": 4,
+          "formatted_rank": "4th NFC West",
+          "api_uri": null,
+          "division_ranking": 4
+        }
+      },
+      "box_score": {
+        "minutes": 0,
+        "segment_number": 4,
+        "down": null,
+        "formatted_distance": null,
+        "yards_from_goal": null,
+        "home_timeouts_left": null,
+        "away_timeouts_left": null,
+        "under_review": false,
+        "field_position": null,
+        "id": 34085,
+        "has_statistics": true,
+        "progress": {
+          "clock_label": "Final",
+          "string": "Final",
+          "status": "final",
+          "event_status": "final",
+          "segment": 4,
+          "segment_string": "4th",
+          "segment_description": "4th Quarter",
+          "clock": "0:00",
+          "overtime": false
+        },
+        "updated_at": "Fri, 07 Aug 2026 03:25:05 -0000",
+        "api_uri": "/nfl/box_scores/34085",
+        "score": {
+          "home": {
+            "score": 30
+          },
+          "away": {
+            "score": 33
+          },
+          "winning_team": "/nfl/teams/32",
+          "losing_team": "/nfl/teams/22",
+          "tie_game": false
+        },
+        "team_in_possession": null
+      },
+      "odd": {
+        "away_odd": "-1.5",
+        "home_odd": "T:34.5",
+        "id": 3941664,
+        "line": "CAR -1.5",
+        "over_under": "34.5",
+        "api_uri": "/nfl/odds/3941664",
+        "closing": "CAR -1.5, o/u 34.5",
+        "eu_away_odd": "-1.5",
+        "eu_home_odd": "T:34.5",
+        "eu_over_under": "34.5"
+      },
+      "subscribable_alerts": [
+        {
+          "key": "live_activity",
+          "display": "Live Activity",
+          "default": true
+        },
+        {
+          "key": "game_start",
+          "display": "Game Start",
+          "default": true
+        },
+        {
+          "key": "game_end",
+          "display": "Game End",
+          "default": true
+        },
+        {
+          "key": "score_change",
+          "display": "Every Scoring Play",
+          "default": true
+        },
+        {
+          "key": "red_zone",
+          "display": "Red Zone",
+          "default": false
+        },
+        {
+          "key": "segment_end",
+          "display": "Score - Each Quarter",
+          "default": true
+        },
+        {
+          "key": "tight_game",
+          "display": "Close Game",
+          "default": false
+        },
+        {
+          "key": "turnovers",
+          "display": "Turnovers",
+          "default": false
+        },
+        {
+          "key": "mid_game_start",
+          "display": "Start of Half",
+          "default": false
+        },
+        {
+          "key": "line_movement",
+          "display": "Line Movement (Pre-Game)",
+          "default": false
+        },
+        {
+          "key": "over_under_movement",
+          "display": "Over/Under Movement (Pre-Game)",
+          "default": false
+        },
+        {
+          "key": "over_under_watch",
+          "display": "Over/Under Watch (In-Game)",
+          "default": false
+        },
+        {
+          "key": "close_bet",
+          "display": "Close Bet (In-Game)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "bowl": null,
+      "important": null,
+      "location": "Cincinnati, OH",
+      "season_week": "2026-2",
+      "stadium": "Paycor Stadium",
+      "total_quarters": 4,
+      "colours": {
+        "away": "006DB0",
+        "home": "FB4F14"
+      },
+      "has_play_by_play_records": true,
+      "stubhub_url": null,
+      "week": 2,
+      "home_ranking": null,
+      "away_ranking": null,
+      "id": 140561,
+      "event_status": "final",
+      "game_date": "Thu, 13 Aug 2026 23:00:00 -0000",
+      "game_type": "Exhibition",
+      "game_description": null,
+      "tba": false,
+      "updated_at": "Fri, 14 Aug 2026 03:25:06 -0000",
+      "bet_works_id": null,
+      "betradar_id": "71548090",
+      "top_match": null,
+      "status": "final",
+      "api_uri": "/nfl/events/140561",
+      "resource_uri": "/football/events/140561",
+      "away_team": {
+        "medium_name": "Lions",
+        "short_name": "DET",
+        "colour_1": "006DB0",
+        "colour_2": "B0B7BC",
+        "division": "NFC North",
+        "full_name": "Detroit Lions",
+        "name": "Lions",
+        "search_name": "Detroit Lions",
+        "location": "Detroit",
+        "conference": "NFC",
+        "has_injuries": true,
+        "has_rosters": true,
+        "has_extra_info": true,
+        "updated_at": "Wed, 16 Dec 2026 08:59:17 -0000",
+        "subscription_count": 1438587,
+        "id": 26,
+        "abbreviation": "DET",
+        "api_uri": "/nfl/teams/26",
+        "resource_uri": "/football/teams/26",
+        "logos": {
+          "large": "https://assets-sports-gcp.thescore.com/football/team/26/logo.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/team/26/small_logo.png",
+          "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/26/w72xh72_logo.png",
+          "tiny": "https://assets-sports-gcp.thescore.com/football/team/26/tiny_logo.png",
+          "facing": null
+        }
+      },
+      "home_team": {
+        "medium_name": "Bengals",
+        "short_name": "CIN",
+        "colour_1": "FB4F14",
+        "colour_2": "343434",
+        "division": "AFC North",
+        "full_name": "Cincinnati Bengals",
+        "name": "Bengals",
+        "search_name": "Cincinnati Bengals",
+        "location": "Cincinnati",
+        "conference": "AFC",
+        "has_injuries": true,
+        "has_rosters": true,
+        "has_extra_info": true,
+        "updated_at": "Wed, 16 Dec 2026 08:59:33 -0000",
+        "subscription_count": 866188,
+        "id": 9,
+        "abbreviation": "CIN",
+        "api_uri": "/nfl/teams/9",
+        "resource_uri": "/football/teams/9",
+        "logos": {
+          "large": "https://assets-sports-gcp.thescore.com/football/team/9/logo.png",
+          "small": "https://assets-sports-gcp.thescore.com/football/team/9/small_logo.png",
+          "w72xh72": "https://assets-sports-gcp.thescore.com/football/team/9/w72xh72_logo.png",
+          "tiny": "https://assets-sports-gcp.thescore.com/football/team/9/tiny_logo.png",
+          "facing": null
+        }
+      },
+      "tv_listings_by_country_code": {
+        "us": [
+          {
+            "short_name": "NFL+",
+            "long_name": "NFL+"
+          }
+        ],
+        "ca": [
+          {
+            "short_name": "DAZN",
+            "long_name": "DAZN"
+          },
+          {
+            "short_name": "TSN2",
+            "long_name": "TSN2"
+          }
+        ]
+      },
+      "red_zone": false,
+      "display_fpi": false,
+      "live_box_score": null,
+      "league": {
+        "id": 1,
+        "daily_rollover_offset": 28800,
+        "daily_rollover_time": "13:00:00 +0000",
+        "default_section": "events",
+        "full_name": "NFL Football",
+        "medium_name": "NFL",
+        "season_type": "regular",
+        "short_name": "NFL",
+        "slug": "nfl",
+        "sport_name": "football",
+        "updated_at": "Thu, 17 Dec 2026 08:28:40 -0000",
+        "subscription_count": 19561995,
+        "sex": "M",
+        "localizations": {},
+        "api_uri": "/nfl",
+        "resource_uri": "/football/leagues/1"
+      },
+      "recap": "/articles/8791388",
+      "recap_data": {
+        "abstract": "CINCINNATI (AP) — Joe Flacco threw a touchdown pass in relief of Joe Burrow, Evan McPherson kicked three field goals and the Cincinnati Bengals beat the Detroit Lions 16-14 Thursday night in the preseason opener for both teams.\nCincinnati coach Zac Taylor got his starters at least three plays. Burrow and the first-string offensive line played two series, with the franchise quarterback going 5 of 6 for 39 yards.",
+        "headline": "Joe Burrow starts and backup Joe Flacco throws a TD pass as Bengals beat Lions 16-14"
+      },
+      "has_team_twitter_handles": true,
+      "standings": {
+        "away": {
+          "short_record": "0-1-0",
+          "streak": "L1",
+          "last_five_games_record": null,
+          "short_ats_record": null,
+          "short_away_record": "0-1-0",
+          "short_conference_record": "0-0-0",
+          "short_division_record": "0-0-0",
+          "short_home_record": "0-0-0",
+          "conference_rank": 14,
+          "conference_seed": 14,
+          "division_rank": 3,
+          "division_seed": 3,
+          "conference": "NFC",
+          "conference_abbreviation": null,
+          "division": "NFC North",
+          "place": 3,
+          "formatted_rank": "3rd NFC North",
+          "api_uri": null,
+          "division_ranking": 3
+        },
+        "home": {
+          "short_record": "1-0-0",
+          "streak": "W1",
+          "last_five_games_record": null,
+          "short_ats_record": null,
+          "short_away_record": "0-0-0",
+          "short_conference_record": "0-0-0",
+          "short_division_record": "0-0-0",
+          "short_home_record": "1-0-0",
+          "conference_rank": 14,
+          "conference_seed": 14,
+          "division_rank": 2,
+          "division_seed": 2,
+          "conference": "AFC",
+          "conference_abbreviation": null,
+          "division": "AFC North",
+          "place": 2,
+          "formatted_rank": "2nd AFC North",
+          "api_uri": null,
+          "division_ranking": 2
+        }
+      },
+      "box_score": {
+        "minutes": 0,
+        "segment_number": 4,
+        "down": null,
+        "formatted_distance": null,
+        "yards_from_goal": null,
+        "home_timeouts_left": null,
+        "away_timeouts_left": null,
+        "under_review": false,
+        "field_position": null,
+        "id": 34090,
+        "has_statistics": true,
+        "progress": {
+          "clock_label": "Final",
+          "string": "Final",
+          "status": "final",
+          "event_status": "final",
+          "segment": 4,
+          "segment_string": "4th",
+          "segment_description": "4th Quarter",
+          "clock": "0:00",
+          "overtime": false
+        },
+        "updated_at": "Fri, 14 Aug 2026 03:00:07 -0000",
+        "api_uri": "/nfl/box_scores/34090",
+        "score": {
+          "home": {
+            "score": 16
+          },
+          "away": {
+            "score": 14
+          },
+          "winning_team": "/nfl/teams/9",
+          "losing_team": "/nfl/teams/26",
+          "tie_game": false
+        },
+        "team_in_possession": null
+      },
+      "odd": {
+        "away_odd": "T:39.5",
+        "home_odd": "-6.5",
+        "id": 3943017,
+        "line": "CIN -6.5",
+        "over_under": "39.5",
+        "api_uri": "/nfl/odds/3943017",
+        "closing": "CIN -6.5, o/u 39.5",
+        "eu_away_odd": "T:39.5",
+        "eu_home_odd": "-6.5",
+        "eu_over_under": "39.5"
+      },
+      "subscribable_alerts": [
+        {
+          "key": "live_activity",
+          "display": "Live Activity",
+          "default": true
+        },
+        {
+          "key": "game_start",
+          "display": "Game Start",
+          "default": true
+        },
+        {
+          "key": "game_end",
+          "display": "Game End",
+          "default": true
+        },
+        {
+          "key": "score_change",
+          "display": "Every Scoring Play",
+          "default": true
+        },
+        {
+          "key": "red_zone",
+          "display": "Red Zone",
+          "default": false
+        },
+        {
+          "key": "segment_end",
+          "display": "Score - Each Quarter",
+          "default": true
+        },
+        {
+          "key": "tight_game",
+          "display": "Close Game",
+          "default": false
+        },
+        {
+          "key": "turnovers",
+          "display": "Turnovers",
+          "default": false
+        },
+        {
+          "key": "mid_game_start",
+          "display": "Start of Half",
+          "default": false
+        },
+        {
+          "key": "line_movement",
+          "display": "Line Movement (Pre-Game)",
+          "default": false
+        },
+        {
+          "key": "over_under_movement",
+          "display": "Over/Under Movement (Pre-Game)",
+          "default": false
+        },
+        {
+          "key": "over_under_watch",
+          "display": "Over/Under Watch (In-Game)",
+          "default": false
+        },
+        {
+          "key": "close_bet",
+          "display": "Close Bet (In-Game)",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
