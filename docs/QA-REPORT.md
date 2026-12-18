@@ -34,7 +34,8 @@ A development pass after QA. All BUG tests in `src/lib/__qa__/` were flipped to 
 | reducedData setting | **Fixed** | `pollIntervalFor` doubles the interval. The staleness threshold scales with it. The Settings help text explains this. Unit tests added. |
 | unused `useLiveGame` | **Removed** from `src/hooks/queries.ts`. |
 | 429 circuit breaker | **Fixed** | After a 429 on live, polling and focus refetch pause for 60 s. Home, Game Center and Game show the stale banner "Rate limited — retrying in 60 s". Unit-tested; not exercised in the browser. |
-| m7, m8, m9, m10, m11, m12, m14, m15, m16, m18, m19, c1–c9 | **Skipped** | Not in this pass's scope, or they need a product or design decision. m17 (logo) is owned by another task. |
+| m7, m8, m9, m10, m11, m12, m14, m15, m16, m18, m19, c1–c9 | **Skipped** | Not in this pass's scope, or they need a product or design decision. |
+| m17 | **Fixed** | The "B" placeholder is gone: the brand is now the stacked "WHO DEY / TRACKER" wordmark, and the app icon is a plain orange band on a dark tile (no letters, stripes or team marks). |
 
 
 ## 1. Summary

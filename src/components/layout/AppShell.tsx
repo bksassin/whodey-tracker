@@ -6,7 +6,6 @@ import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Chip } from '@/components/ui/Chip'
-import { Logo } from '@/components/ui/Logo'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
@@ -30,26 +29,33 @@ function tzShort(tz: string): string {
   }
 }
 
-function Wordmark({ logoSize = 28, className }: { logoSize?: number; className?: string }) {
+function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
   const [first, ...rest] = APP_NAME.split(' ')
   const last = rest.pop() ?? ''
   const middle = rest.join(' ')
   return (
     <Link
       to="/"
-      className={cn('group inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg', className)}
+      className={cn('group inline-flex min-h-11 min-w-0 flex-col justify-center rounded-lg', className)}
       aria-label={`${APP_NAME} home`}
     >
-      <Logo size={logoSize} variant="tile" />
       <span
         aria-hidden="true"
-        className="font-display text-[20px] leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0 min-[400px]:text-[22px] sm:text-2xl"
+        className={cn(
+          'font-display leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0',
+          compact ? 'text-[20px]' : 'text-[22px] min-[400px]:text-[24px]',
+        )}
       >
-        {first}{' '}
-        <span className="text-stripe">
-          {middle}
-          <span className="hidden min-[360px]:inline"> {last}</span>
-        </span>
+        {first} <span className="text-stripe">{middle}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'mt-0.5 font-sans leading-none font-semibold whitespace-nowrap uppercase text-stripe',
+          compact ? 'text-[8px] tracking-[0.3em]' : 'text-[9px] tracking-[0.32em] min-[400px]:text-[10px]',
+        )}
+      >
+        {last}
       </span>
     </Link>
   )
@@ -168,7 +174,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <div className="mx-auto max-w-[1360px] lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-6 xl:grid-cols-[240px_minmax(0,760px)_320px]">
         <nav aria-label="Primary" className="hidden lg:block">
           <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-1 py-4">
-            <Wordmark logoSize={32} className="mb-3 px-3 [&>span]:text-[22px]" />
+            <Wordmark className="mb-3 px-3" />
             {PRIMARY_NAV.map((item) => (
               <RailLink key={item.to} item={item} liveDot={liveDot} />
             ))}
