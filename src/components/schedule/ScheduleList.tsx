@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, Coffee } from 'lucide-react'
-import type { Game } from '@/lib/types'
+import type { Game, GameOdds } from '@/lib/types'
+import { OddsInline } from '@/components/odds'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { Chip } from '@/components/ui/Chip'
 import { cn } from '@/lib/cn'
@@ -15,6 +16,8 @@ interface ListProps {
   showEastern: boolean
   now: number
   nextId: string | null
+  /** Betting lines by game id (empty when the setting is off). */
+  odds?: Map<string, GameOdds>
   className?: string
 }
 
@@ -33,12 +36,14 @@ function MobileGameRow({
   showEastern,
   now,
   next,
+  odds,
 }: {
   game: Game
   tz: string
   showEastern: boolean
   now: number
   next: boolean
+  odds?: GameOdds
 }) {
   const k = kickoffParts(g, tz, showEastern)
   const upcoming = g.state === 'pre' && !isDeadGame(g)
@@ -74,6 +79,7 @@ function MobileGameRow({
             <GameStatus game={g} now={now} />
             <NetworkChips broadcasts={g.broadcasts} />
           </div>
+          <OddsInline odds={odds} className="mt-1.5" />
           {g.venue ? <p className="mt-1 truncate text-xs text-ink-2">{g.venue.name}</p> : null}
         </div>
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" />
@@ -100,7 +106,7 @@ export function ByeRow({ week }: { week: number }) {
 }
 
 /** Mobile / tablet list, grouped by week with sticky week labels. */
-export function ScheduleList({ items, tz, showEastern, now, nextId, className }: ListProps) {
+export function ScheduleList({ items, tz, showEastern, now, nextId, odds, className }: ListProps) {
   return (
     <ol className={cn('space-y-3', className)}>
       {items.map((it) =>
@@ -112,7 +118,7 @@ export function ScheduleList({ items, tz, showEastern, now, nextId, className }:
         ) : (
           <li key={it.game.id} data-game-row={it.game.id} className="scroll-mt-28">
             <WeekLabel next={it.game.id === nextId}>{it.game.weekLabel}</WeekLabel>
-            <MobileGameRow game={it.game} tz={tz} showEastern={showEastern} now={now} next={it.game.id === nextId} />
+            <MobileGameRow game={it.game} tz={tz} showEastern={showEastern} now={now} next={it.game.id === nextId} odds={odds?.get(it.game.id)} />
           </li>
         ),
       )}

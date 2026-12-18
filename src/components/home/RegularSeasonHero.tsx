@@ -7,6 +7,7 @@ import { isKickoffTBD } from '@/lib/season'
 import type { Game, RecordSummary } from '@/lib/types'
 import { HeroShell, NetworkChips } from './HeroShell'
 import { KickoffLine } from './Kickoff'
+import { OddsHomeLine } from '@/components/odds'
 import { vsAt } from './util'
 
 export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?: string }) {
@@ -34,6 +35,7 @@ export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?
         </div>
       </div>
       <KickoffLine game={game} long className="mt-4" />
+      <OddsHomeLine game={game} className="mt-1" />
       {tbd ? (
         <p className="mt-4 text-sm text-ink-1">Kickoff time not announced yet. The countdown starts once it is set.</p>
       ) : (

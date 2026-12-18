@@ -7,3 +7,6 @@ Open one from the app: Settings > "Test data & replay" (shown on localhost / 127
 ## Replay instead of fixtures
 To watch a real finished game play out as if live (real ESPN data, time-shifted, labelled REPLAY), use the "Replay a finished game" section of the same card, or open
 `/game-center?replay=<eventId>&replayStart=<ms epoch>&replaySpeed=<seconds per play>`. Add `replayAt=<n>` (instead of `replayStart`) to freeze at play n. The Worker side is `GET /api/live/:id?replayStart=...&replaySpeed=...` / `?replayAt=n`; details in `docs/DATA-LAYER.md` ("Replay").
+
+## Odds
+`regular-week` and `gameday-pregame` include `odds.json` built from the two real ESPN odds captures (KC @ CIN final with a closing line, CIN @ CAR upcoming). Other games have no line. Fixtures without `odds.json` answer `/api/odds` with an empty season.

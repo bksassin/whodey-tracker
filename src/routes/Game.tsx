@@ -23,6 +23,7 @@ import {
   WinProbability,
 } from '@/components/live'
 import { WatchCard } from '@/components/watch/WatchCard'
+import { OddsCard } from '@/components/odds'
 import { useSeason } from '@/hooks/queries'
 import { useScheduleFor } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
@@ -179,6 +180,7 @@ export default function GameDetails() {
                 </Card>
               ) : null}
               <LineScore live={live} />
+              {game ? <OddsCard game={game} /> : null}
               <ScoringPlays live={live} />
               <Leaders live={live} />
               <TeamStats live={live} compact />
@@ -211,6 +213,7 @@ export default function GameDetails() {
                   </div>
                 </dl>
               </Card>
+              <OddsCard game={game} />
               {game.state === 'pre' && game.status !== 'canceled' ? <WatchCard game={game} compact /> : null}
               {isNext && game.state === 'pre' ? <InjuryList /> : null}
             </>

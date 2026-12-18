@@ -10,7 +10,8 @@ import { QueryStatus } from '@/components/schedule/QueryStatus'
 import { ScheduleList } from '@/components/schedule/ScheduleList'
 import { ScheduleTable } from '@/components/schedule/ScheduleTable'
 import { scheduleItems } from '@/components/schedule/items'
-import { useSchedule, useSeason } from '@/hooks/queries'
+import { useOdds, useSchedule, useSeason } from '@/hooks/queries'
+import { OddsRecordStrip, useOddsIndex } from '@/components/odds'
 import { lastCompletedGame, nextGame } from '@/lib/season'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
@@ -62,6 +63,8 @@ export default function Schedule() {
   const data = q.isPlaceholderData ? undefined : q.data
   const phase: SeasonType = search.phase ?? defaultPhase(data, now)
   const items = useMemo(() => (data ? scheduleItems(data, phase) : []), [data, phase])
+  const oddsQ = useOdds(season)
+  const odds = useOddsIndex(oddsQ.data?.season === season ? oddsQ.data : undefined)
   const upcoming = data ? nextGame(data, now) : null
   const nextId = upcoming?.id ?? null
 
@@ -124,6 +127,8 @@ export default function Schedule() {
         />
       </div>
 
+      {data && oddsQ.data?.season === season ? <OddsRecordStrip data={oddsQ.data} className="mb-4" /> : null}
+
       <QueryStatus query={q} noun="schedule" />
 
       {!data && (q.isPending || q.isPlaceholderData || q.isFetching) ? (
@@ -148,7 +153,7 @@ export default function Schedule() {
         </EmptyState>
       ) : (
         <>
-          <ScheduleList items={items} tz={tz} showEastern={showEastern} now={now} nextId={nextId} className="lg:hidden" />
+          <ScheduleList items={items} tz={tz} showEastern={showEastern} now={now} nextId={nextId} odds={odds} className="lg:hidden" />
           <ScheduleTable
             items={items}
             caption={caption}
@@ -156,6 +161,7 @@ export default function Schedule() {
             showEastern={showEastern}
             now={now}
             nextId={nextId}
+            odds={odds}
             className="hidden lg:block"
           />
         </>

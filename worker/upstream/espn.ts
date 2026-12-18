@@ -17,6 +17,11 @@ export const espn = {
   news: (env: UpstreamEnv) => fetchJson(`${SITE}/news?team=4&limit=20`, env),
   injuries: (env: UpstreamEnv) => fetchJson(`${SITE}/injuries?team=4`, env),
   /** Tiny live resource: down, distance, yardLine, isRedZone, home/awayTimeouts, lastPlay.$ref */
+  /** Betting lines per provider (DraftKings first): open/close/current spread, total, moneylines. */
+  odds: (env: UpstreamEnv, eventId: string) => {
+    const id = encodeURIComponent(eventId)
+    return fetchJson(`${CORE}/events/${id}/competitions/${id}/odds`, env)
+  },
   coreSituation: (env: UpstreamEnv, eventId: string) => {
     const id = encodeURIComponent(eventId)
     return fetchJson(`${CORE}/events/${id}/competitions/${id}/situation`, env)

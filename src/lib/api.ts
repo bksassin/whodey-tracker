@@ -4,9 +4,9 @@
 // response becomes a query error (last good data is kept) instead of a render crash.
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
-import type { InjuryItem, LiveGame, NewsItem, Schedule, SeasonInfo, Standings } from './types'
+import type { InjuryItem, LiveGame, NewsItem, OddsResponse, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
-import { injuryListSchema, liveGameSchema, newsListSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
+import { injuryListSchema, liveGameSchema, newsListSchema, oddsResponseSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
 
 export class ApiRequestError extends Error {
   constructor(
@@ -82,4 +82,6 @@ export const api = {
   },
   news: (signal?: AbortSignal) => getJson<NewsItem[]>(withSim('/api/news'), newsListSchema, signal),
   injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
+  /** Betting lines for the season (information only). */
+  odds: (season: number, signal?: AbortSignal) => getJson<OddsResponse>(withSim(`/api/odds?season=${season}`), oddsResponseSchema, signal),
 }

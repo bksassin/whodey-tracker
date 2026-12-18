@@ -12,6 +12,7 @@ export interface Attribution {
 
 export const DATA_ATTRIBUTION: Attribution[] = [
   { name: 'ESPN', use: 'Schedules, scores, live game data, standings, news', url: 'https://www.espn.com/nfl/' },
+  { name: 'ESPN (DraftKings)', use: 'Odds via ESPN (DraftKings): point spreads and totals, shown for information only', url: 'https://www.espn.com/nfl/' },
   { name: 'nflverse', use: 'Historical schedules and results', license: 'CC-BY 4.0', url: 'https://github.com/nflverse/nflverse-data' },
   { name: 'Bengals.com RSS', use: 'Team news headlines (linked, not republished)', url: 'https://www.bengals.com/' },
   { name: 'Zippopotam.us / GeoNames', use: 'ZIP code to nearest TV market lookup', license: 'ODbL / CC BY', url: 'https://www.zippopotam.us/' },

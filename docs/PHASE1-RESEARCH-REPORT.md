@@ -33,6 +33,7 @@ Decisions I need from you before Phase 2:
 3. **Public app name.** "Who Dey" is a registered mark of the club, so the public name should be neutral. I suggest **Cincy Gameday** (or Stripes Companion, Queen City Kickoff, Jungle Report; "The Jungle" is a nickname, not a registered mark as far as the research found). The folder can stay `whodey-tracker`.
 4. **Accounts you would need to create** (free, no card): a GitHub account with a public repository, and a Cloudflare account. I will not create either. Everything else needs no account.
 5. **Scope confirmations**: odds and betting content excluded entirely (fans praised ad-free, bet-free apps); game-day weather via Open-Meteo (free, non-commercial, attribution) included; push notifications deferred to a later phase.
+   - *Superseded 2026-12-18 by owner decision:* betting lines are now shown as information only (spread, total, ATS record via ESPN/DraftKings; no sportsbook links; toggle in Settings).
 
 ---
 

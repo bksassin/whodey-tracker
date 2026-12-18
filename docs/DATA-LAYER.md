@@ -17,6 +17,7 @@ The Worker (`worker/index.ts`, Hono) is the only thing that talks to upstream so
 | `GET /api/live/:eventId` | ESPN `summary?event=`. Also core `/competitions/{id}/situation`, but only when the game is live and the summary has no situation. | 15 s live, 60 s pre, 1 h post | Drives are most recent first, and so are the plays inside each drive. `situation` is null unless `state === 'in'`. |
 | `GET /api/live/:eventId?replayStart=<ms>&replaySpeed=<s>` (or `?replayAt=<n>`) | The same cached summary as `/api/live/:eventId` (cache and circuit breaker included), replayed. | no-store | REPLAY of a **finished** game (409 otherwise). See "Replay" below. Headers `x-data-source: espn+replay`, `x-replay: REPLAY`. |
 | `GET /api/news` | Bengals.com RSS plus ESPN `news?team=4&limit=20` | 15 min | Deduped by URL, newest first, at most 30. Headline, link and summary only; no images. |
+| `GET /api/odds?season=YYYY` | ESPN core `events/{id}/competitions/{id}/odds`, one call per regular-season and playoff game of the season's schedule (via the schedule service), at most 4 in flight. Season defaults to `/api/season`'s year. | 15 min (5 min while a game is in progress or when some games failed); per game 7 days final, 5 min in progress, 15 min upcoming (1 day for a final with no line) | Information only. Adapter `worker/adapters/odds.ts`: first provider by priority (DraftKings), open/close/current from the per-team `pointSpread` and the item `total`; `close` exists only after kickoff. Results are settled server-side against the schedule's final score using the closing line (current if no close); ATS and over/under records count regular season and playoffs, pushes separate. A per-game 404 means "no line"; per-game failures drop that game; if every game fails the stale copy is served. Sportsbook `links` are never passed through. |
 | `GET /api/injuries` | ESPN `injuries?team=4` | 1 h | Status and body part only. RotoWire comments are dropped, and so are "Active" (returned) entries. |
 | `GET /api/health` | — | no-store | Version, cache stats, circuit-breaker state, fixture names. |
 
@@ -58,6 +59,7 @@ In the UI, fixture mode shows a persistent "TEST DATA: fixture <name>. Not real 
 When allowed, the Worker returns `fixtures/<name>/<route>.json` instead of calling upstream:
 - Headers: `x-data-source: fixture:<name>`, `x-fixture: TEST FIXTURE`, `x-fixture-now`, and `no-store`.
 - An unknown fixture returns 404 with the list of valid names.
+- `/api/odds`: `regular-week` and `gameday-pregame` have an `odds.json` built from the two real odds captures; any other fixture answers with an empty season (`games: []`), not 404.
 - Every ISO timestamp is shifted by whole days so the fixture's anchor day becomes today's Eastern date. `x-fixture-now` is the shifted moment the fixture represents. Add `&simShift=0` to get the fixture exactly as recorded.
 
 The fixtures are **TEST DATA ONLY**. `node scripts/make-fixtures.mjs` regenerates them by running the Worker's own adapters over the real captures in `docs/research/samples/`, and validates them against the schemas. It also writes `fixtures/index.ts`, which the Worker imports.
@@ -90,7 +92,7 @@ The fixtures are **TEST DATA ONLY**. `node scripts/make-fixtures.mjs` regenerate
 - Every request has a 10 s timeout combined with TanStack's cancellation signal. A timeout throws `ApiRequestError("timeout", status 0)`, so retries and the next poll still run.
 - Every response is validated with the same schemas (`src/lib/schemas.ts`, written with `zod/mini` to keep the client cost to about 7 KB gz). A shape mismatch throws `ApiRequestError("bad response shape")`, so the query goes to its error state and keeps the last good data.
 - Live polling (`useLiveFor`): Reduced data mode doubles every interval. After a 429 from `/api/live`, polling pauses for 60 s and the banner reads "Rate limited — retrying in 60 s".
-- The service worker uses NetworkFirst (4 s timeout) for `/api/schedule`, `/api/standings` and `/api/season`, StaleWhileRevalidate for `/api/news` and `/api/injuries`, and NetworkFirst (8 s) for `/api/live`. Only latin and latin-ext font subsets are precached.
+- The service worker uses NetworkFirst (4 s timeout) for `/api/schedule`, `/api/standings` and `/api/season`, StaleWhileRevalidate for `/api/news` and `/api/injuries` (`/api/odds` has no service-worker rule; it relies on the persisted query cache), and NetworkFirst (8 s) for `/api/live`. Only latin and latin-ext font subsets are precached.
 
 ## Client-side engines (pure, in `src/lib/`)
 - **`season.ts`:**

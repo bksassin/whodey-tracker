@@ -257,6 +257,36 @@ export const injuryItemSchema = z.object({
 })
 export const injuryListSchema = z.array(injuryItemSchema)
 
+const nnum = z.nullable(z.number())
+export const oddsLineSchema = z.object({ favoriteTeamId: nstr, spread: nnum, total: nnum })
+export const gameOddsSchema = z.object({
+  gameId: z.string(),
+  provider: z.string(),
+  favoriteTeamId: nstr,
+  spread: nnum,
+  details: z.string(),
+  total: nnum,
+  open: z.nullable(oddsLineSchema),
+  close: z.nullable(oddsLineSchema),
+  current: z.nullable(oddsLineSchema),
+  bengalsLine: nnum,
+  homeMoneyline: nnum,
+  awayMoneyline: nnum,
+  result: z.object({
+    ats: z.nullable(z.enum(['cover', 'loss', 'push'])),
+    total: z.nullable(z.enum(['over', 'under', 'push'])),
+    finalMargin: nnum,
+  }),
+  fetchedAt: z.string(),
+})
+export const oddsResponseSchema = z.object({
+  season: z.int(),
+  games: z.array(gameOddsSchema),
+  ats: z.object({ wins: z.int(), losses: z.int(), pushes: z.int() }),
+  totals: z.object({ over: z.int(), under: z.int(), push: z.int() }),
+  fetchedAt: z.string(),
+})
+
 // Compile-time check that each schema's inferred output matches the hand-written type
 // (both directions), so types.ts and schemas.ts cannot drift silently.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
@@ -269,4 +299,6 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof liveGameSchema>, T.LiveGame>>,
   Assert<Same<z.infer<typeof newsItemSchema>, T.NewsItem>>,
   Assert<Same<z.infer<typeof injuryItemSchema>, T.InjuryItem>>,
+  Assert<Same<z.infer<typeof gameOddsSchema>, T.GameOdds>>,
+  Assert<Same<z.infer<typeof oddsResponseSchema>, T.OddsResponse>>,
 ]

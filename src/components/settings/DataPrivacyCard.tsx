@@ -4,6 +4,7 @@ import { del } from 'idb-keyval'
 import { Trash2 } from 'lucide-react'
 import { Button, Card, ExternalLink } from '@/components/ui'
 import { DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { ODDS_DISCLAIMER } from '@/lib/odds'
 import { ZIP_ATTRIBUTION } from '@/lib/geo'
 import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
@@ -16,6 +17,7 @@ export function DataPrivacyCard() {
   const id = useId()
   const reducedData = useSettings((s) => s.reducedData)
   const showSponsorSlot = useSettings((s) => s.showSponsorSlot)
+  const showOdds = useSettings((s) => s.showOdds)
   const set = useSettings((s) => s.set)
   const reset = useSettings((s) => s.reset)
   const [confirming, setConfirming] = useState(false)
@@ -61,6 +63,9 @@ export function DataPrivacyCard() {
           checked={showSponsorSlot}
           onChange={(v) => set({ showSponsorSlot: v })}
         />
+      </div>
+      <div className="mt-3">
+        <Toggle label="Show betting lines" description={ODDS_DISCLAIMER} checked={showOdds} onChange={(v) => set({ showOdds: v })} />
       </div>
 
       <div className="mt-4 border-t border-line pt-3">

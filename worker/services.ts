@@ -1,7 +1,9 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, LiveGame, NewsItem, InjuryItem, Schedule, SeasonInfo, Standings } from '../src/lib/types'
+import type { Game, GameOdds, LiveGame, NewsItem, InjuryItem, OddsResponse, Schedule, SeasonInfo, Standings } from '../src/lib/types'
 import {
+  gameOddsSchema,
   injuryListSchema,
+  oddsResponseSchema,
   liveGameSchema,
   newsListSchema,
   scheduleSchema,
@@ -23,6 +25,7 @@ import {
   standingsFromEspn,
 } from './adapters/espn'
 import { scheduleFromNflverse } from './adapters/nflverse'
+import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { arr, type Raw } from './adapters/util'
 
@@ -33,6 +36,11 @@ export const TTL = {
   news: 900,
   injuries: 3600,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
+  /** Whole /api/odds response; 5 min while a game is in progress or some games failed. */
+  odds: 900,
+  oddsShort: 300,
+  /** Per-game odds in the worker cache: finals rarely change, so ~17 upstream calls happen rarely. */
+  oddsGame: (g: Game, found: boolean) => (g.state === 'post' ? (found ? 7 * 86400 : 86400) : g.state === 'in' ? 300 : 900),
 } as const
 
 export interface Sourced<T> {
@@ -159,4 +167,69 @@ export function getInjuries(env: UpstreamEnv): Promise<CacheResult<Sourced<Injur
     const raw = await espn.injuries(env)
     return { data: validate(injuryListSchema, injuriesFromEspn(raw), 'injuries'), source: 'espn' }
   })
+}
+
+/** Run `fn` over `items` with at most `limit` in flight; results keep input order. */
+export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++
+      out[i] = await fn(items[i] as T, i)
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
+  return out
+}
+
+/** One game's odds, cached by game state (final 7 days, live 5 min, upcoming 15 min). Null = no line listed. */
+function getGameOdds(env: UpstreamEnv, g: Game): Promise<GameOdds | null> {
+  return cached(
+    `odds:game:${g.id}`,
+    (v: GameOdds | null) => TTL.oddsGame(g, v !== null),
+    async () => {
+      let raw: unknown
+      try {
+        raw = await espn.odds(env, g.id)
+      } catch (e) {
+        if (e instanceof UpstreamError && e.status === 404) return null
+        throw e
+      }
+      const o = oddsFromEspn(raw, g, nowIso())
+      return o ? validate(gameOddsSchema, o, `odds:${g.id}`) : null
+    },
+  ).then((r) => r.value)
+}
+
+/**
+ * Betting lines (information only) for every regular-season and playoff game of `season`,
+ * settled against the schedule's scores. Per-game failures drop that game (and shorten the
+ * TTL); if every game fails the error propagates so the cache can serve a stale copy.
+ */
+export function getOdds(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<OddsResponse>>> {
+  let short = false
+  return cached(
+    `odds:${season}`,
+    () => (short ? TTL.oddsShort : TTL.odds),
+    async () => {
+      const sched = (await getSchedule(env, season)).value.data
+      const games = sched.games.filter((g) => g.seasonType !== 'pre' && g.status !== 'canceled')
+      let failed = 0
+      let firstErr: unknown = null
+      const list = await mapLimit(games, 4, (g) =>
+        getGameOdds(env, g).catch((e) => {
+          failed++
+          firstErr ??= e
+          console.warn(`[odds] game ${g.id} failed`, e)
+          return null
+        }),
+      )
+      if (games.length > 0 && failed === games.length) throw firstErr
+      short = failed > 0 || games.some((g) => g.state === 'in')
+      const byId = new Map(games.map((g, i) => [g.id, list[i] ?? null]))
+      const resp = buildOddsResponse(season, sched.games, byId, nowIso())
+      return { data: validate(oddsResponseSchema, resp, 'odds'), source: failed ? 'espn(partial)' : 'espn' }
+    },
+  )
 }

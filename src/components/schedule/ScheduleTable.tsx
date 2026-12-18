@@ -6,6 +6,8 @@ import { AddToCalendarButton } from './AddToCalendarButton'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
 import { NetworkChips } from './NetworkChips'
 import type { ScheduleItem } from './items'
+import type { GameOdds } from '@/lib/types'
+import { OddsInline } from '@/components/odds'
 
 interface TableProps {
   items: ScheduleItem[]
@@ -14,13 +16,14 @@ interface TableProps {
   showEastern: boolean
   now: number
   nextId: string | null
+  odds?: Map<string, GameOdds>
   className?: string
 }
 
 const th = 'px-2.5 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2'
 
 /** Dense desktop table (lg+). */
-export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, className }: TableProps) {
+export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, odds, className }: TableProps) {
   return (
     <div className={cn('overflow-x-auto rounded-card border border-line bg-bg-1', className)}>
       <table className="w-full border-collapse text-sm">
@@ -103,6 +106,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, cl
                       </span>
                     ) : null}
                     <GameStatus game={g} now={now} />
+                    <OddsInline odds={odds?.get(g.id)} className="whitespace-normal" />
                   </div>
                 </td>
                 <td className="px-2.5 py-2">

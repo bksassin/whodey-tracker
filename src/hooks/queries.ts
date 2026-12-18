@@ -2,6 +2,8 @@ import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { api, simFixture } from '@/lib/api'
 import { MS } from '@/lib/time'
 import { replayTag, type ReplayState } from '@/lib/replay'
+import type { GameOdds } from '@/lib/types'
+import { useSettings } from '@/store/settings'
 
 const sim = () => simFixture() ?? ''
 // Query keys include the active fixture name so switching ?sim= never shows another fixture's cached data.
@@ -13,6 +15,7 @@ export const qk = {
   live: (gameId: string, replay?: ReplayState | null) => ['live', gameId, sim(), replayTag(replay, gameId)] as const,
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
+  odds: (season: number) => ['odds', season, sim()] as const,
 }
 
 export function useSeason() {
@@ -40,4 +43,26 @@ export function useNews() {
 
 export function useInjuries(enabled = true) {
   return useQuery({ queryKey: qk.injuries(), queryFn: ({ signal }) => api.injuries(signal), staleTime: MS.hour, enabled })
+}
+
+/**
+ * Season betting lines (information only). Not polled; persisted like the schedule.
+ * Disabled (no request) when the "Show betting lines" setting is off.
+ */
+export function useOdds(season: number | undefined, enabled = true) {
+  const show = useSettings((s) => s.showOdds)
+  return useQuery({
+    queryKey: qk.odds(season ?? 0),
+    queryFn: ({ signal }) => api.odds(season!, signal),
+    enabled: enabled && show && !!season,
+    staleTime: 10 * MS.minute,
+  })
+}
+
+/** One game's line, or null (setting off, preseason, not loaded, or no line listed). */
+export function useGameOdds(gameId: string | null | undefined, season: number | undefined): GameOdds | null {
+  const show = useSettings((s) => s.showOdds)
+  const q = useOdds(season, !!gameId)
+  if (!show || !gameId) return null
+  return q.data?.games.find((g) => g.gameId === gameId) ?? null
 }

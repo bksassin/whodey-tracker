@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn'
 import { simFixture } from '@/lib/api'
 import { clockLabel } from '@/lib/time'
 import type { LiveGame, TeamRef } from '@/lib/types'
+import { OddsChip } from '@/components/odds'
 
 /** Score numeral that flashes once when the value changes (not on first render). */
 export function ScoreNumber({ value, className }: { value: number | null; className?: string }) {
@@ -109,9 +110,10 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   return (
     <div className={cn('rounded-card', isIn && s?.isRedZone && 'shadow-[0_0_0_1px_var(--color-stripe),0_0_28px_var(--color-stripe-glow)]', className)}>
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isIn ? <Chip variant="live" /> : live.state === 'post' ? <Chip variant="final">{live.overtime ? 'Final/OT' : 'Final'}</Chip> : null}
           {live.state !== 'post' ? <span className="font-display text-lg font-bold tabular uppercase">{label}</span> : null}
+          {isIn && !live.replay ? <OddsChip gameId={live.gameId} /> : null}
           {sim ? (
             <Chip variant="info" className="border-tie/60 text-tie" title={`Fixture ${sim}: not real game data`}>
               Test data

@@ -8,6 +8,7 @@ Every upstream call for game data goes through the Worker (`worker/`). The brows
 | --- | --- | --- | --- | --- | --- | --- |
 | ESPN site API (undocumented) | Season calendar, team schedule (pre/reg/post), team record, AFC standings, game summary (live and final), news list, injuries | `site.api.espn.com/apis/site/v2/sports/football/nfl/` `scoreboard`, `teams/cin/schedule?season=&seasontype=1\|2\|3`, `teams/cin`, `summary?event=`, `news?team=4&limit=20`, `injuries?team=4`; `site.api.espn.com/apis/v2/sports/football/nfl/standings?group=8` | Season 1 h; schedule 15 min; standings 10 min; live 15 s in progress, 60 s pre-game, 1 h final; news 15 min; injuries 1 h | Not licensed. Disney Terms of Use grant a personal, non-commercial licence and prohibit automated extraction. Gray area, accepted by the owner (report section 5.1). | Facts: scores, clock, down and distance, field position, timeouts, play descriptions, drives, box-score numbers, leaders, win probability, standings, kickoff times, TV networks, injury status and body part, news headline and link | ESPN logos and branding, team logos, player headshots, article text, injury comments (RotoWire text is dropped), odds, ticket links |
 | ESPN core API (undocumented) | Live down, distance, ball position, red zone, timeouts | `sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{id}/competitions/{id}/situation` | Shares the live TTL | Same as ESPN above | Same facts | Same |
+| ESPN core API odds (undocumented) | Betting lines per game, provider DraftKings: opening, current and closing (after kickoff) point spread and total, moneylines | `sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{id}/competitions/{id}/odds` (one call per regular-season/playoff game) | Final games 7 days, game in progress 5 min, upcoming 15 min; the whole `/api/odds` response 15 min | Same as ESPN above. Attributed in the app as "Odds via ESPN (DraftKings)". | Spread, total, moneylines as plain numbers, and the Bengals' result against the closing line (covered / missed / push, over / under), shown for information only and hidden by Settings > "Show betting lines" | Sportsbook links (the response's DraftKings `links` are dropped), promotions, prop bets, any betting call to action |
 | nflverse `games.csv` | Schedule and results (fallback only) | `raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv` | Same as schedule (15 min) | CC BY 4.0. Attribution required. | Dates, opponents, scores when ESPN's schedule fails | n/a |
 | Bengals.com RSS | Club news headlines | `www.bengals.com/rss/news` | 15 min (merged with ESPN news) | NFL Terms treat RSS as voluntarily provided modular content. Headline and link only. | Headline, short summary, time, link to the article | Article body, images |
 | Zippopotam.us (GeoNames data) | ZIP code to latitude, longitude, city, state | `api.zippopotam.us/us/{zip}`, called **from the browser**, only when the user enters a ZIP | Not cached by the app | GeoNames data CC BY 4.0; API under ODbL. Attribution shown in Settings. | Nothing directly; used to pick the nearest TV market | The ZIP is not sent anywhere else |
@@ -28,6 +29,7 @@ Google News and Bing News RSS (terms limit to personal feed readers), Pro-Footba
 
 - The More page lists data sources (from `DATA_ATTRIBUTION`) and shows the unofficial notice.
 - Settings → Data & privacy names GeoNames via Zippopotam.us with its licence.
+- Betting lines carry "Via ESPN (DraftKings). Information only." on Schedule and "Lines are shown for information only, via ESPN (DraftKings). Not betting advice." on the game Odds card and in the Settings toggle.
 - The footer on every page and the About section say the app is not affiliated with the Bengals or the NFL.
 - No team or league logos, marks or photos are used. Team identity is shown with abbreviations and original graphics.
 
@@ -42,6 +44,7 @@ Google News and Bing News RSS (terms limit to personal feed readers), Pro-Footba
 | Standings | 10 min | Refetched after 15 min | |
 | News | 15 min | Refetched after 15 min | |
 | Injuries | 1 h | Refetched after 1 h | |
+| Odds (betting lines) | 15 min response; per game 7 days final, 5 min live, 15 min upcoming | Refetched after 10 min, not polled | Persisted to IndexedDB. Not requested when "Show betting lines" is off. |
 | Season calendar | 1 h | Refetched after 1 h | |
 
 The client persists all successful queries except live data to IndexedDB for up to 7 days. The service worker also caches `/api/*` responses: slow data stale-while-revalidate (up to 7 days), live data network-first with an 8 s timeout and the last copy used only if the network fails.

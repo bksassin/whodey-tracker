@@ -16,6 +16,8 @@ export interface SettingsState {
   reducedData: boolean
   /** Show the reserved sponsor slot (src/ads). No ads are served either way. */
   showSponsorSlot: boolean
+  /** Show betting lines (information only, via ESPN/DraftKings). */
+  showOdds: boolean
 }
 
 export interface SettingsActions {
@@ -34,6 +36,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   onboardingDone: false,
   reducedData: false,
   showSponsorSlot: true,
+  showOdds: true,
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(

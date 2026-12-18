@@ -1,0 +1,76 @@
+{
+ "season": 2026,
+ "games": [
+  {
+   "gameId": "401873119",
+   "provider": "DraftKings",
+   "favoriteTeamId": "12",
+   "spread": 1.5,
+   "details": "KC -1.5",
+   "total": 49.5,
+   "open": {
+    "favoriteTeamId": "4",
+    "spread": 1.5,
+    "total": 48.5
+   },
+   "close": {
+    "favoriteTeamId": "12",
+    "spread": 1.5,
+    "total": 49.5
+   },
+   "current": {
+    "favoriteTeamId": "12",
+    "spread": 1.5,
+    "total": 49.5
+   },
+   "bengalsLine": 1.5,
+   "homeMoneyline": 106,
+   "awayMoneyline": -125,
+   "result": {
+    "ats": "cover",
+    "total": "over",
+    "finalMargin": 10
+   },
+   "fetchedAt": "2026-12-18T06:00:00.000Z"
+  },
+  {
+   "gameId": "401873129",
+   "provider": "DraftKings",
+   "favoriteTeamId": "4",
+   "spread": 3.5,
+   "details": "CIN -3.5",
+   "total": 55.5,
+   "open": {
+    "favoriteTeamId": "4",
+    "spread": 2.5,
+    "total": 47.5
+   },
+   "close": null,
+   "current": {
+    "favoriteTeamId": "4",
+    "spread": 3.5,
+    "total": 55.5
+   },
+   "bengalsLine": -3.5,
+   "homeMoneyline": 159,
+   "awayMoneyline": -190,
+   "result": {
+    "ats": null,
+    "total": null,
+    "finalMargin": null
+   },
+   "fetchedAt": "2026-12-18T06:00:00.000Z"
+  }
+ ],
+ "ats": {
+  "wins": 1,
+  "losses": 0,
+  "pushes": 0
+ },
+ "totals": {
+  "over": 1,
+  "under": 0,
+  "push": 0
+ },
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

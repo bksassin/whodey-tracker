@@ -1,0 +1,166 @@
+// Betting lines shown as INFORMATION ONLY (ESPN core odds, DraftKings). No sportsbook links,
+// no calls to action. Everything here renders nothing when Settings > "Show betting lines" is off.
+import type { ReactNode } from 'react'
+import { Card } from '@/components/ui/Card'
+import { Chip } from '@/components/ui/Chip'
+import { useGameOdds, useSeason } from '@/hooks/queries'
+import { cn } from '@/lib/cn'
+import {
+  ATS_WORD,
+  ODDS_ATTRIBUTION,
+  ODDS_DISCLAIMER,
+  TOTAL_WORD,
+  hasFinalWithOdds,
+  headlineLine,
+  lineSummary,
+  moneylineText,
+  recordText,
+  signedLine,
+  spreadText,
+} from '@/lib/odds'
+import type { AtsResult, Game, GameOdds, OddsResponse } from '@/lib/types'
+import { BENGALS } from '@/lib/teams'
+import { useSettings } from '@/store/settings'
+
+const ATS_VARIANT: Record<AtsResult, 'win' | 'loss' | 'tie'> = { cover: 'win', loss: 'loss', push: 'tie' }
+
+function AtsBadge({ ats }: { ats: AtsResult }) {
+  return (
+    <Chip variant={ATS_VARIANT[ats]} className="h-5 px-1.5 text-[10px]" title={`Against the spread: ${ATS_WORD[ats]}`}>
+      {ATS_WORD[ats]}
+    </Chip>
+  )
+}
+
+/** Index a season response by game id (empty when the setting is off or nothing loaded). */
+export function useOddsIndex(data: OddsResponse | undefined): Map<string, GameOdds> {
+  const show = useSettings((s) => s.showOdds)
+  if (!show || !data) return new Map()
+  return new Map(data.games.map((g) => [g.gameId, g]))
+}
+
+/** Compact schedule-row line: "Line CIN -3.5 · O/U 55.5" or "Close KC -1.5 · O/U 49.5 [Covered] Over". */
+export function OddsInline({ odds, className }: { odds: GameOdds | undefined; className?: string }) {
+  if (!odds) return null
+  const head = headlineLine(odds)
+  const text = lineSummary(head?.line)
+  if (!head || !text) return null
+  const { ats, total } = odds.result
+  return (
+    <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-1 tabular', className)}>
+      <span>
+        <span className="text-ink-2">{head.kind === 'close' ? 'Close' : 'Line'}</span> {text}
+      </span>
+      {ats ? <AtsBadge ats={ats} /> : null}
+      {total ? <span className="text-ink-2">{TOTAL_WORD[total]}</span> : null}
+    </p>
+  )
+}
+
+/** "ATS 8-5-0 · O/U 7-6" strip plus the attribution note. Renders nothing without lines. */
+export function OddsRecordStrip({ data, className }: { data: OddsResponse | undefined; className?: string }) {
+  const show = useSettings((s) => s.showOdds)
+  if (!show || !data || data.games.length === 0) return null
+  const r = recordText(data)
+  return (
+    <div className={cn('text-xs text-ink-2', className)}>
+      {hasFinalWithOdds(data) ? (
+        <p className="text-sm text-ink-1 tabular">
+          <abbr title="Against the spread (wins-losses-pushes)" className="no-underline">
+            ATS
+          </abbr>{' '}
+          <span className="font-semibold text-ink-0">{r.ats}</span>
+          <span aria-hidden="true"> · </span>
+          <abbr title="Over/under (overs-unders)" className="no-underline">
+            O/U
+          </abbr>{' '}
+          <span className="font-semibold text-ink-0">{r.ou}</span>
+          <span className="text-ink-2"> · {data.season}</span>
+        </p>
+      ) : null}
+      <p className="mt-0.5">{ODDS_ATTRIBUTION}</p>
+    </div>
+  )
+}
+
+/** Home cards: "Line: CIN -3.5 · O/U 55.5" (or "Kickoff line:" once ESPN has the closing line). */
+export function OddsHomeLine({ game, className }: { game: Game; className?: string }) {
+  const odds = useGameOdds(game.seasonType === 'pre' ? null : game.id, game.season)
+  if (!odds) return null
+  const head = headlineLine(odds)
+  const text = lineSummary(head?.line)
+  if (!head || !text) return null
+  return (
+    <p className={cn('text-sm text-ink-1 tabular', className)} title={ODDS_DISCLAIMER}>
+      <span className="text-ink-2">{head.kind === 'close' ? 'Kickoff line' : 'Line'}:</span> {text}
+    </p>
+  )
+}
+
+/** Small chip near the live scoreboard status: "Line CIN -3.5". */
+export function OddsChip({ gameId }: { gameId: string }) {
+  const seasonQ = useSeason()
+  const odds = useGameOdds(gameId, seasonQ.data?.year)
+  const head = odds ? headlineLine(odds) : null
+  const text = spreadText(head?.line)
+  if (!head || !text) return null
+  return (
+    <Chip variant="info" className="normal-case tracking-normal" title={`${head.kind === 'close' ? 'Closing' : 'Current'} line. ${ODDS_DISCLAIMER}`}>
+      Line {text}
+    </Chip>
+  )
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-3">
+      <dt className="w-24 shrink-0 text-ink-2">{label}</dt>
+      <dd className="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1 tabular">{children}</dd>
+    </div>
+  )
+}
+
+/** Game details: open / close (or current) / moneylines and, for finals, the result vs the line. */
+export function OddsCard({ game }: { game: Game }) {
+  const odds = useGameOdds(game.seasonType === 'pre' ? null : game.id, game.season)
+  if (!odds) return null
+  const settle = odds.close ?? odds.current
+  const settleLabel = odds.close ? 'Close' : 'Current'
+  const { ats, total, finalMargin } = odds.result
+  const bl = odds.bengalsLine
+  const awayMl = moneylineText(odds.awayMoneyline)
+  const homeMl = moneylineText(odds.homeMoneyline)
+  const sum = game.homeScore != null && game.awayScore != null ? game.homeScore + game.awayScore : null
+  return (
+    <Card aria-label="Odds">
+      <h2 className="font-display text-lg font-bold uppercase tracking-wide">Odds</h2>
+      <dl className="mt-2 space-y-2 text-sm">
+        {odds.open ? <Row label="Open">{lineSummary(odds.open) ?? '–'}</Row> : null}
+        {settle ? <Row label={settleLabel}>{lineSummary(settle) ?? '–'}</Row> : null}
+        {awayMl || homeMl ? (
+          <Row label="Moneyline">
+            {[awayMl ? `${game.away.abbr} ${awayMl}` : null, homeMl ? `${game.home.abbr} ${homeMl}` : null].filter(Boolean).join(' · ')}
+          </Row>
+        ) : null}
+        {finalMargin != null && ats && bl != null ? (
+          <Row label="Vs spread">
+            <span>
+              {finalMargin > 0 ? 'Won' : finalMargin < 0 ? 'Lost' : 'Tied'}
+              {finalMargin ? ` by ${Math.abs(finalMargin)}` : ''} with {BENGALS.abbr} {signedLine(bl)}
+            </span>
+            <AtsBadge ats={ats} />
+          </Row>
+        ) : null}
+        {total && sum != null && settle?.total != null ? (
+          <Row label="Total">
+            <span>
+              {sum} points vs {settle.total}
+            </span>
+            <span className="font-semibold text-ink-0">{TOTAL_WORD[total]}</span>
+          </Row>
+        ) : null}
+      </dl>
+      <p className="mt-3 text-xs text-ink-2">{ODDS_DISCLAIMER}</p>
+    </Card>
+  )
+}

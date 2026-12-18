@@ -264,6 +264,56 @@ export interface InjuryItem {
   date: string | null
 }
 
+/** One betting line snapshot (opening, closing or current). Shown as information only. */
+export interface OddsLine {
+  /** Team favored by the spread; null for a pick'em or when unknown. */
+  favoriteTeamId: string | null
+  /** Favorite's margin (always >= 0; 0 = pick'em). */
+  spread: number | null
+  /** Over/under points total. */
+  total: number | null
+}
+
+export type AtsResult = 'cover' | 'loss' | 'push'
+export type TotalResult = 'over' | 'under' | 'push'
+
+export interface GameOddsResult {
+  /** Bengals against the spread (closing line, or current if ESPN has no close). Final games only. */
+  ats: AtsResult | null
+  total: TotalResult | null
+  /** Bengals points minus opponent points. */
+  finalMargin: number | null
+}
+
+/** Betting line for one Bengals game (ESPN core odds, provider DraftKings). Information only. */
+export interface GameOdds {
+  gameId: string
+  provider: string
+  /** Headline line (close, else current, else open). */
+  favoriteTeamId: string | null
+  spread: number | null
+  details: string // "CIN -3.5", "PK"
+  total: number | null
+  open: OddsLine | null
+  close: OddsLine | null
+  current: OddsLine | null
+  /** Headline spread from the Bengals' side: -3.5 when favored by 3.5, +1.5 as a 1.5-point underdog. */
+  bengalsLine: number | null
+  homeMoneyline: number | null
+  awayMoneyline: number | null
+  result: GameOddsResult
+  fetchedAt: string
+}
+
+export interface OddsResponse {
+  season: number
+  games: GameOdds[]
+  /** Bengals against the spread: final regular-season and playoff games with a line. */
+  ats: { wins: number; losses: number; pushes: number }
+  totals: { over: number; under: number; push: number }
+  fetchedAt: string
+}
+
 export interface ApiError {
   error: string
   status?: number

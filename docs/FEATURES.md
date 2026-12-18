@@ -25,6 +25,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Automatic mode switching: Regular Season, Game Day, Offseason | Done | `resolveDashboardMode()` in `src/lib/season.ts`. |
 | Game Day sub-phases: pre-game, live, post-game | Done | Driven by live status, not by scheduled time alone. |
 | Next game: opponent, home/away, date, kickoff in your time zone, countdown | Done | Countdown hidden when kickoff is TBD. |
+| Next game betting line (information only) | Done | "Line: CIN -3.5 · O/U 55.5" on the next-game hero, game-day hero and Next up card; "Kickoff line" once ESPN has the closing line. Hidden by the setting. |
 | Current record and division standing | Done | `RecordStrip`, `MiniStandings`. |
 | Most recent result | Done | `LastResultCard`. |
 | Where to Watch card on the dashboard | Done | Regular season and pre-game. |
@@ -56,6 +57,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Adaptive polling, pause when hidden | Done | 20 s, 15 s red zone, 60 s breaks; 1/min from 30 min before kickoff. |
 | Venue, kickoff, TV networks for upcoming games | Done | Game info card. |
 | No game today: last game's box score and next game | Done | Game Center. |
+| Odds card on game pages (open, close or current, moneylines, result vs the line for finals) | Done | `OddsCard` in `src/components/odds`. Information only, no sportsbook links. |
+| "Line CIN -3.5" chip on the live scoreboard | Done | Only while live and not in a replay. |
 | Game pages for the current and previous season | Done | |
 
 ## Schedule (`/schedule`)
@@ -71,6 +74,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Download whole season (.ics) | Done | One file; does not update itself. |
 | Subscribe to season calendar (webcal) | Deferred | The page says it is coming later. |
 | Jump to next game | Done | Scrolls to the next game on load. |
+| Betting lines per game (information only) | Done | Upcoming: "Line CIN -3.5 · O/U 55.5" (current line). Past: "Close KC -1.5 · O/U 49.5" with a Covered / Missed / Push badge and Over / Under. Via ESPN (DraftKings). Hidden by Settings > "Show betting lines". |
+| Season ATS and over/under record | Done | "ATS 7-6-0 · O/U 7-6" above the list, regular season and playoffs, once a final game has a line. |
 
 ## Standings (`/standings`)
 
@@ -105,6 +110,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Time zone (auto or chosen) and Eastern toggle | Done | |
 | Clear all saved data | Done | Settings, cached data, reload. |
 | Reduced data mode | Partial | Toggle is saved but not read by the polling code; it does hide the sponsor slot. |
+| Show betting lines toggle | Done | Default on. Off hides every line, badge, record and card, and stops the `/api/odds` request. |
 | Show sponsor slot toggle | Done | Default on. Hides the house sponsor card everywhere. No ads are served either way. |
 | No accounts; everything stored locally | Done | |
 | Test data picker (fixtures) | Done | Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |

@@ -35,6 +35,7 @@ A development pass after QA. All BUG tests in `src/lib/__qa__/` were flipped to 
 | unused `useLiveGame` | **Removed** from `src/hooks/queries.ts`. |
 | 429 circuit breaker | **Fixed** | After a 429 on live, polling and focus refetch pause for 60 s. Home, Game Center and Game show the stale banner "Rate limited — retrying in 60 s". Unit-tested; not exercised in the browser. |
 | m7, m8, m9, m10, m11, m12, m14, m15, m16, m18, m19, c1–c9 | **Skipped** | Not in this pass's scope, or they need a product or design decision. |
+| Odds (post-QA) | **Added by owner decision** | After QA, on 2026-12-18, the owner reversed "no odds": betting lines are shown for information only (`/api/odds`, Settings > "Show betting lines"). Test 13's "No odds or betting content" result predates this change. |
 | m17 | **Fixed** | The "B" placeholder is gone: the brand is now the stacked "WHO DEY / TRACKER" wordmark, and the app icon is a plain orange band on a dark tile (no letters, stripes or team marks). |
 
 

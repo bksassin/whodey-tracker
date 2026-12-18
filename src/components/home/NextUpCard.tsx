@@ -5,6 +5,7 @@ import { Countdown } from '@/components/ui/Countdown'
 import { TeamMark } from '@/components/ui/TeamMark'
 import type { Game } from '@/lib/types'
 import { KickoffLine } from './Kickoff'
+import { OddsHomeLine } from '@/components/odds'
 import { NetworkChips } from './HeroShell'
 import { vsAt } from './util'
 
@@ -21,6 +22,7 @@ export function NextUpCard({ game, title = 'Next up', countdown = false }: { gam
             {vsAt(game)} {game.opponent.displayName}
           </p>
           <KickoffLine game={game} className="mt-1" />
+          <OddsHomeLine game={game} className="mt-1" />
           <div className="mt-2">
             <NetworkChips networks={game.broadcasts.filter((b) => b.kind !== 'radio').map((b) => b.network)} />
           </div>

@@ -3,7 +3,7 @@
 An independent, unofficial, free fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.
 
 - **Unofficial.** Not affiliated with, endorsed by or sponsored by the Cincinnati Bengals or the NFL.
-- **Free.** No ads, no betting content, no paid features. `src/ads` is a dormant ad slot scaffold that defaults to a static house "Sponsor slot" card; no ad network script is loaded and no ads are served.
+- **Free.** No ads, no betting links or betting calls to action, no paid features. Point spreads and totals are shown for information only (via ESPN, DraftKings lines), and Settings > "Show betting lines" hides them everywhere. `src/ads` is a dormant ad slot scaffold that defaults to a static house "Sponsor slot" card; no ad network script is loaded and no ads are served.
 - **No accounts.** Settings and cached data live only in your browser (localStorage and IndexedDB). There is no user database.
 - **Installable.** It is a Progressive Web App (PWA): add it to your home screen and the last-loaded schedule opens offline.
 
@@ -20,9 +20,10 @@ _Placeholder. Add phone and desktop screenshots of Home (regular season, game da
 | Game Center and game pages | Score, clock, possession, down and distance, an original field graphic, timeouts, last play, scoring plays, drives and plays, line score, leaders, team and player stats, win probability (while live), and a "last updated" freshness indicator. |
 | Standings | AFC North and full AFC tables, playoff picture by seed, clincher legend. |
 | Where to watch | National network, your local station for your TV market, streaming options and radio, with honest labels: National, Confirmed local, Regional (not confirmed), Likely out of market. |
+| Betting lines (information only) | Spread and total for upcoming games (current and opening line), the closing ("kickoff") line for past games with whether the Bengals covered and whether the total went over or under, and the season's ATS and over/under record. Via ESPN (DraftKings). No sportsbook links. Can be turned off in Settings. |
 | News and injuries | Headlines from Bengals.com RSS and ESPN (headline, source, time and link only). Injury report status on game week. |
 | Offseason | Last season's results, next-season countdown or "not announced", and a key-dates timeline. |
-| Settings | ZIP code or device location to pick your TV market (or choose from a list), time zone, optional Eastern time alongside, clear all saved data. |
+| Settings | ZIP code or device location to pick your TV market (or choose from a list), time zone, optional Eastern time alongside, show or hide betting lines, clear all saved data. |
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full checklist, including what is partial or deferred.
 
@@ -158,14 +159,14 @@ Fallback: the same app still deploys to **Cloudflare Workers** for free (`npm ru
 
 Live scores, schedules, standings, news headlines and injury status come from ESPN's public but undocumented JSON endpoints, fetched by the Worker and cached so ESPN sees one well-behaved client rather than every user. If ESPN's schedule fails, the Worker falls back to the nflverse schedule (CC BY 4.0). Team news headlines come from the Bengals.com RSS feed. ZIP codes are looked up with Zippopotam.us (data from GeoNames, CC BY 4.0; API under ODbL). Local TV stations, streaming services, radio and key dates are hand-curated tables in `src/data/`, built from FCC and public sources. Full details: [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 
-ESPN has never authorised third-party use of these endpoints, and its terms of use restrict automated access. The app's position is that raw game facts are not copyrightable, and it limits itself accordingly: it shows facts only (scores, times, play descriptions, standings), never ESPN or team logos, photos, article text, odds or injury commentary; it caches server-side and polls on a game-aware schedule; it identifies itself with an honest User-Agent; and it is free and ad-free. News is shown as headline and link only. No team or league logos or artwork are used; all graphics are original. This is a risk the owner accepted for a non-commercial fan app, not a licence. See section 5.1 of [docs/PHASE1-RESEARCH-REPORT.md](docs/PHASE1-RESEARCH-REPORT.md).
+ESPN has never authorised third-party use of these endpoints, and its terms of use restrict automated access. The app's position is that raw game facts are not copyrightable, and it limits itself accordingly: it shows facts only (scores, times, play descriptions, standings), never ESPN or team logos, photos, article text or injury commentary; betting lines (spread, total, moneyline from ESPN's DraftKings feed) are shown as plain numbers for information only, with no sportsbook links; it caches server-side and polls on a game-aware schedule; it identifies itself with an honest User-Agent; and it is free and ad-free. News is shown as headline and link only. No team or league logos or artwork are used; all graphics are original. This is a risk the owner accepted for a non-commercial fan app, not a licence. See section 5.1 of [docs/PHASE1-RESEARCH-REPORT.md](docs/PHASE1-RESEARCH-REPORT.md).
 
 ## Contributing
 
 - Run `npm test` and `npm run check` before sending changes.
 - Keep upstream field names inside `worker/adapters/`. The UI should only use domain types.
 - If you change an adapter or schema, regenerate fixtures with `node scripts/make-fixtures.mjs` and make sure they still validate.
-- Do not add team or league logos, photos, article bodies, odds or betting content.
+- Do not add team or league logos, photos or article bodies. Betting lines stay information only: no sportsbook links, promotions or betting calls to action, and they must respect the "Show betting lines" setting.
 - Curated tables in `src/data/` carry a `season` or `asOf` field. Update it when you update the data. See [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 
 ## License

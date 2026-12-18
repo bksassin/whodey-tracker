@@ -8,7 +8,8 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
-import { getInjuries, getLive, getNews, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { getInjuries, getLive, getNews, getOdds, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { emptyOddsResponse } from './adapters/odds'
 import type { CacheResult } from './cache'
 import { liveGameSchema } from '../src/lib/schemas'
 import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
@@ -68,7 +69,14 @@ function sim(c: C, route: FixtureRoute): Response | null {
   const name = c.req.query('sim')
   if (!name) return null
   if (!fixturesAllowed(c.env, c.req.url)) return json({ error: 'fixtures disabled', status: 404 }, 404, { 'cache-control': 'no-store' })
-  const hit = loadFixture(name, route, c.req.query('simShift') !== '0')
+  const shift = c.req.query('simShift') !== '0'
+  let hit = loadFixture(name, route, shift)
+  if (!hit && route === 'odds') {
+    // Fixtures without odds.json answer with an empty season of lines (not a 404).
+    const sched = loadFixture(name, 'schedule', shift)
+    const season = (sched?.body as { season?: number } | undefined)?.season
+    if (sched && typeof season === 'number') hit = { ...sched, body: emptyOddsResponse(season, new Date().toISOString()) }
+  }
   if (!hit) return json({ error: `unknown fixture '${name}' for ${route}`, status: 404, fixtures: fixtureNames() }, 404)
   return json(hit.body, 200, {
     'cache-control': 'no-store',
@@ -93,6 +101,17 @@ app.get('/api/schedule', async (c) => {
   const season = q ? Number(q) : currentSeasonGuess()
   if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
   return getSchedule(c.env ?? {}, season).then((r) => ok(r, TTL.schedule), errorResponse)
+})
+
+// Betting lines, information only (ESPN core odds, DraftKings). Season defaults to the current one.
+app.get('/api/odds', async (c) => {
+  const s = sim(c, 'odds')
+  if (s) return s
+  const env = c.env ?? {}
+  const q = c.req.query('season')
+  const season = q ? Number(q) : await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
+  if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
+  return getOdds(env, season).then((r) => ok(r, TTL.odds), errorResponse)
 })
 
 app.get('/api/standings', async (c) => sim(c, 'standings') ?? getStandings(c.env ?? {}).then((r) => ok(r, TTL.standings), errorResponse))
