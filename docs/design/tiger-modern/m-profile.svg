@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<g stroke-linejoin="round" transform="translate(2,20) scale(0.9)">
+<!-- swept cheek tufts -->
+<polygon points="184,192 140,162 78,170 116,186 52,202 116,206 80,230 140,216 130,242 180,212" fill="#FB4F14" stroke="#0B0B0C" stroke-width="7"/>
+<polygon points="52,202 116,206 104,198" fill="#F5F5F4"/>
+<polygon points="78,170 140,162 130,174" fill="#0B0B0C"/>
+<polygon points="80,230 140,216 128,212" fill="#0B0B0C"/>
+<g transform="translate(130,90) scale(1.12) translate(-130,-90)">
+<!-- face -->
+<polygon points="116,84 198,74 226,84 246,94 256,104 256,120 248,128 166,146 236,168 230,182 210,194 176,198 136,198 106,172" fill="#FB4F14" stroke="#0B0B0C" stroke-width="7"/>
+<polygon points="216,110 250,108 256,124 210,137" fill="#F5F5F4"/>
+<polygon points="240,90 258,102 258,118 244,112" fill="#0B0B0C"/>
+<polygon points="257,125 164,146 236,170 248,150" fill="#0B0B0C"/>
+<polygon points="246,129 230,132 240,164" fill="#F5F5F4"/>
+<polygon points="208,138 197,140 203,154" fill="#F5F5F4"/>
+<polygon points="211,166 223,167 219,149" fill="#F5F5F4"/>
+<polygon points="236,170 230,182 210,194 186,194 214,174" fill="#F5F5F4"/>
+<polygon points="122,164 156,168 128,180" fill="#0B0B0C"/>
+<polygon points="116,134 148,140 120,148" fill="#0B0B0C"/>
+<!-- brow + eye -->
+<polygon points="132,86 210,76 204,104 196,124 148,126 130,102" fill="#0B0B0C"/>
+<polygon points="138,92 200,101 188,120 150,120" fill="#F5F5F4"/>
+<circle cx="176" cy="107" r="9" fill="#0B0B0C"/>
+<polygon points="130,84 210,76 200,101 138,92" fill="#0B0B0C"/>
+</g>
+<!-- helmet -->
+<path d="M28,172 L14,118 L22,70 L50,36 L94,16 L142,14 L182,28 L204,54 L212,76 L146,84 L126,96 L118,140 L132,158 L116,178 L70,180 Z" fill="#FB4F14" stroke="#0B0B0C" stroke-width="8"/>
+<path d="M32,100 L44,60 L90,32 L140,27 L172,39 L190,58 L198,78 L180,80 L174,64 L158,51 L138,45 L98,49 L68,68 L56,102 Z" fill="#0B0B0C"/>
+<polygon points="26,164 68,170 118,168 116,178 70,180 30,174" fill="#0B0B0C"/>
+<!-- facemask -->
+<g transform="translate(130,90) scale(1.12) translate(-130,-90)">
+<polyline points="122,126 198,120 222,188 136,180" fill="none" stroke="#0B0B0C" stroke-width="12" stroke-linecap="round"/>
+<polyline points="122,126 198,120 222,188 136,180" fill="none" stroke="#E8E8EA" stroke-width="5.5" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

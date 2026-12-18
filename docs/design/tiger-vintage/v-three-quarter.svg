@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+ <path id="shell" d="M40,150 C24,96 50,28 118,24 C172,22 208,54 212,96 C182,94 150,100 128,112 C122,140 122,166 132,186 L96,188 C70,184 50,170 40,150 Z"/>
+ <clipPath id="sc"><use href="#shell"/></clipPath>
+</defs>
+<g transform="translate(-4 2)" stroke="#0B0B0C" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <!-- ears (scaled with helmet) -->
+ <g transform="translate(150 130) scale(0.9) translate(-150 -130)">
+  <path d="M44,80 Q22,34 44,16 Q76,22 96,44 Z" fill="#FB4F14"/>
+  <path d="M52,60 Q42,40 50,30 Q66,32 78,44 Z" fill="#F5F5F4" stroke-width="4"/>
+  <path d="M162,44 Q176,12 202,16 Q210,44 198,62 Z" fill="#FB4F14"/>
+ </g>
+ <!-- cheek ruff -->
+ <path d="M118,176 Q90,182 64,198 Q82,204 90,210 Q74,222 68,236 Q100,232 124,222 Q134,216 142,206 Z" fill="#F5F5F4"/>
+ <!-- face -->
+ <path d="M104,104 C140,90 196,92 214,116 C230,138 230,170 216,192 C198,218 156,230 120,222 L96,196 Z" fill="#FB4F14"/>
+ <!-- helmet -->
+ <g transform="translate(150 130) scale(0.9) translate(-150 -130)">
+  <use href="#shell" fill="#FB4F14"/>
+  <path d="M172,104 C164,34 96,8 26,86" fill="none" stroke-width="26" clip-path="url(#sc)"/>
+  <use href="#shell" fill="none" stroke-width="8"/>
+  <circle cx="84" cy="124" r="7" fill="#0B0B0C"/>
+ </g>
+ <g fill="#0B0B0C" stroke="none">
+  <path d="M132,160 L158,166 L134,174 Z"/><path d="M136,184 L152,186 L140,194 Z"/>
+ </g>
+ <!-- eyes -->
+ <ellipse cx="141" cy="136" rx="20" ry="24" fill="#F5F5F4"/>
+ <ellipse cx="190" cy="131" rx="14" ry="21" fill="#F5F5F4"/>
+ <circle cx="148" cy="141" r="11" fill="#0B0B0C" stroke="none"/>
+ <circle cx="195" cy="137" r="8.5" fill="#0B0B0C" stroke="none"/>
+ <circle cx="152" cy="137" r="3.4" fill="#F5F5F4" stroke="none"/>
+ <circle cx="197" cy="133" r="2.8" fill="#F5F5F4" stroke="none"/>
+ <!-- brows -->
+ <path d="M114,110 L167,122 L163,133 L118,122 Z" fill="#0B0B0C"/>
+ <path d="M209,104 L175,120 L177,129 L209,114 Z" fill="#0B0B0C"/>
+ <!-- muzzle -->
+ <g stroke-width="14"><circle cx="186" cy="172" r="22"/><circle cx="213" cy="167" r="15"/><ellipse cx="172" cy="205" rx="30" ry="18"/></g>
+ <g fill="#F5F5F4" stroke="none"><circle cx="186" cy="172" r="22"/><circle cx="213" cy="167" r="15"/><ellipse cx="172" cy="205" rx="30" ry="18"/></g>
+ <g fill="#0B0B0C" stroke="none"><circle cx="176" cy="166" r="2.6"/><circle cx="184" cy="160" r="2.6"/><circle cx="172" cy="176" r="2.6"/></g>
+ <!-- snarl -->
+ <path d="M142,178 Q184,196 228,174 Q220,222 180,224 Q150,220 142,178 Z" fill="#0B0B0C"/>
+ <ellipse cx="182" cy="216" rx="14" ry="5" fill="#FB4F14" stroke="none"/>
+ <path d="M155,185 L176,192 L167,210 Z M215,182 L198,190 L206,206 Z" fill="#F5F5F4" stroke-width="3"/>
+ <!-- nose -->
+ <path d="M194,146 L226,143 Q226,158 211,164 Q197,158 194,146 Z" fill="#0B0B0C"/>
+ <!-- facemask: one bar from the jaw guard, under the chin -->
+ <path d="M126,182 C128,228 174,244 224,226" fill="none" stroke-width="14"/>
+ <path d="M126,182 C128,228 174,244 224,226" fill="none" stroke="#E8E8EA" stroke-width="5"/>
+</g>
+</svg>

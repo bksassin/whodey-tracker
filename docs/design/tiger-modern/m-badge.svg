@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+<!-- Who Dey Tracker: original minimal helmeted-tiger badge (favicon / app icon). Left halves mirrored. -->
+<defs>
+<polygon id="helm" points="129,24 80,32 44,58 28,100 28,158 58,158 60,132 64,138 120,149 129,150" fill="#0B0B0C"/>
+<g id="feat">
+<polygon points="108,27 129,25 129,126 119,124" fill="#FB4F14"/>
+<polygon points="39,102 51,98 53,128 41,132" fill="#FB4F14"/>
+<polygon points="62,137 121,149 112,170 78,170" fill="#F5F5F4"/>
+<circle cx="95" cy="156" r="8" fill="#0B0B0C"/>
+<polygon points="129,174 110,174 129,188" fill="#0B0B0C"/>
+<polygon points="129,190 80,186 94,222 129,232" fill="#0B0B0C"/>
+<polygon points="85,189 111,190 100,227" fill="#F5F5F4"/>
+<polygon points="18,164 72,178 18,186" fill="#0B0B0C"/>
+<polygon points="24,200 66,204 30,216" fill="#0B0B0C"/>
+</g>
+<clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="52" fill="#FB4F14"/>
+<g clip-path="url(#tile)">
+<use xlink:href="#helm"/><use xlink:href="#helm" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#feat"/><use xlink:href="#feat" transform="translate(256,0) scale(-1,1)"/>
+</g>
+</svg>

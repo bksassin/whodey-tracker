@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+ <path id="shell" d="M36,126 C32,58 78,22 128,22 C178,22 224,58 220,126 L216,140 L194,140 L188,108 C170,100 150,98 128,98 C106,98 86,100 68,108 L62,140 L40,140 Z"/>
+ <clipPath id="sc"><use href="#shell"/></clipPath>
+ <clipPath id="lidL"><path d="M50,110 L126,126 L126,180 L50,180 Z"/></clipPath>
+ <clipPath id="lidR"><path d="M206,110 L130,126 L130,180 L206,180 Z"/></clipPath>
+ <g id="sil">
+  <path d="M58,86 Q44,50 50,26 Q82,30 102,52 Z"/>
+  <path d="M198,86 Q212,50 206,26 Q174,30 154,52 Z"/>
+  <path d="M60,100 C52,196 88,236 128,236 C168,236 204,196 196,100 Z"/>
+  <use href="#shell"/>
+ </g>
+</defs>
+<circle cx="128" cy="128" r="123" fill="#0B0B0C"/>
+<circle cx="128" cy="128" r="109" fill="#FB4F14"/>
+<g transform="translate(128 133) scale(0.85) translate(-128 -128)" stroke="#0B0B0C" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+ <!-- white keyline so the head pops off the orange field -->
+ <use href="#sil" fill="#F5F5F4" stroke="#F5F5F4" stroke-width="34"/>
+ <use href="#sil" fill="#FB4F14"/>
+ <use href="#shell" fill="#FB4F14"/>
+ <rect x="111" y="14" width="34" height="90" fill="#0B0B0C" clip-path="url(#sc)" stroke="none"/>
+ <use href="#shell" fill="none"/>
+ <path d="M62,150 L90,160 L64,172 Z M194,150 L166,160 L192,172 Z" fill="#0B0B0C" stroke="none"/>
+ <!-- eyes -->
+ <ellipse cx="96" cy="140" rx="27" ry="26" fill="#F5F5F4" clip-path="url(#lidL)"/>
+ <ellipse cx="160" cy="140" rx="27" ry="26" fill="#F5F5F4" clip-path="url(#lidR)"/>
+ <circle cx="102" cy="146" r="10" fill="#0B0B0C" stroke="none"/>
+ <circle cx="154" cy="146" r="10" fill="#0B0B0C" stroke="none"/>
+ <!-- brows -->
+ <path d="M62,104 L126,120 L123,131 L66,116 Z" fill="#0B0B0C"/>
+ <path d="M194,104 L130,120 L133,131 L190,116 Z" fill="#0B0B0C"/>
+ <!-- muzzle -->
+ <g stroke-width="14"><circle cx="107" cy="186" r="24"/><circle cx="149" cy="186" r="24"/><ellipse cx="128" cy="216" rx="30" ry="18"/></g>
+ <g fill="#F5F5F4" stroke="none"><circle cx="107" cy="186" r="24"/><circle cx="149" cy="186" r="24"/><ellipse cx="128" cy="216" rx="30" ry="18"/></g>
+ <!-- grin -->
+ <path d="M90,200 Q128,216 166,200 Q160,234 128,234 Q96,234 90,200 Z" fill="#0B0B0C"/>
+ <path d="M99,205 L117,210 L109,226 Z M157,205 L139,210 L147,226 Z" fill="#F5F5F4" stroke="none"/>
+ <!-- nose -->
+ <path d="M110,164 L146,164 Q146,176 128,184 Q110,176 110,164 Z" fill="#0B0B0C"/>
+</g>
+</svg>

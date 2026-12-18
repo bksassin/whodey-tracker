@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+<!-- Who Dey Tracker: original front-facing helmeted tiger (unofficial fan app). Left halves mirrored. -->
+<defs>
+<polygon id="ruffB" points="129,244 100,232 96,246 74,224 58,232 54,206 32,210 40,184 16,176 40,156 42,136 129,136" fill="#0B0B0C"/>
+<g id="ruffF">
+<polygon points="129,234 102,224 100,234 78,215 64,220 62,198 44,200 50,181 30,174 48,160 50,144 129,144" fill="#FB4F14"/>
+<polygon points="30,174 50,181 56,172" fill="#F5F5F4"/>
+<polygon points="44,200 62,198 60,190" fill="#F5F5F4"/>
+<polygon points="78,215 86,212 82,206 72,206" fill="#F5F5F4"/>
+<polygon points="48,166 76,176 52,182" fill="#0B0B0C"/>
+<polygon points="64,198 90,196 74,210" fill="#0B0B0C"/>
+</g>
+<polygon id="faceB" points="129,92 60,92 52,148 62,188 92,220 129,234" fill="#0B0B0C"/>
+<g id="faceF">
+<polygon points="129,100 67,100 60,148 69,184 96,212 129,225" fill="#FB4F14"/>
+<polygon points="60,146 92,154 61,160" fill="#0B0B0C"/>
+<polygon points="66,170 90,172 69,182" fill="#0B0B0C"/>
+<polygon points="58,100 129,116 129,124 122,144 78,144 56,122" fill="#0B0B0C"/>
+<polygon points="64,108 123,119 115,140 78,140" fill="#F5F5F4"/>
+<circle cx="97" cy="130" r="7" fill="#0B0B0C"/>
+<polygon points="56,98 129,112 129,121 121,127 66,115" fill="#0B0B0C"/>
+<polygon points="128,152 113,152 102,165 107,175 128,172" fill="#F5F5F4" stroke="#0B0B0C" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="129,140 106,142 129,162" fill="#0B0B0C"/>
+<polygon points="129,172 100,176 90,188 102,208 129,216" fill="#0B0B0C"/>
+<polygon points="98,179 112,177 106,203" fill="#F5F5F4"/>
+<polygon points="108,210 117,211 115,196" fill="#F5F5F4"/>
+<polygon points="129,216 102,208 108,222 129,228" fill="#F5F5F4"/>
+</g>
+<path id="helmB" d="M129,10 L86,16 L50,34 L29,62 L20,98 L22,140 L38,158 L62,154 L64,110 L80,96 L129,108 Z" fill="#0B0B0C"/>
+<g id="helmF">
+<path d="M129,17 L88,23 L55,40 L36,66 L28,98 L29,136 L40,149 L56,146 L57,106 L78,89 L129,100 Z" fill="#FB4F14"/>
+<polygon points="129,17 106,18 113,97 129,100" fill="#0B0B0C"/>
+<polygon points="37,102 48,98 50,122 39,126" fill="#0B0B0C"/>
+</g>
+<polyline id="maskB" points="56,142 86,148 86,204 104,222 129,222" fill="none" stroke="#0B0B0C" stroke-width="11.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline id="maskF" points="56,142 86,148 86,204 104,222 129,222" fill="none" stroke="#E8E8EA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+</defs>
+<use xlink:href="#ruffB"/><use xlink:href="#ruffB" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#ruffF"/><use xlink:href="#ruffF" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#faceB"/><use xlink:href="#faceB" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#faceF"/><use xlink:href="#faceF" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#helmB"/><use xlink:href="#helmB" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#helmF"/><use xlink:href="#helmF" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#maskB"/><use xlink:href="#maskB" transform="translate(256,0) scale(-1,1)"/>
+<use xlink:href="#maskF"/><use xlink:href="#maskF" transform="translate(256,0) scale(-1,1)"/>
+</svg>
