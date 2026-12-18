@@ -1,5 +1,17 @@
-import { ComingSoon } from '@/components/layout/ComingSoon'
+import { PageHeader } from '@/components/layout/PageHeader'
+import { LocationCard } from '@/components/settings/LocationCard'
+import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
+import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
 
 export default function Settings() {
-  return <ComingSoon title="Settings" eyebrow="Location & time" note="Broadcast location, time zone and data options land in the next milestone." />
+  return (
+    <div className="mx-auto max-w-3xl">
+      <PageHeader eyebrow="Location & time" title="Settings" description="Everything here is saved only in this browser." />
+      <div className="space-y-4">
+        <LocationCard />
+        <TimeZoneCard />
+        <DataPrivacyCard />
+      </div>
+    </div>
+  )
 }

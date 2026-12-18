@@ -1,5 +1,5 @@
 // App-wide constants. Rename the app by changing APP_NAME only.
-export const APP_NAME = 'Cincy Gameday'
+export const APP_NAME = 'Who Dey Tracker'
 export const APP_TAGLINE = 'Schedule, live tracker, standings and where to watch. Free and unofficial.'
 export const UNOFFICIAL_NOTICE = 'Independent fan app. Not affiliated with the Cincinnati Bengals or the NFL.'
 

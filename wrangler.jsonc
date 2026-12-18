@@ -10,6 +10,6 @@
   },
   "observability": { "enabled": true },
   "vars": {
-    "UPSTREAM_USER_AGENT": "Mozilla/5.0 (compatible; CincyGameday/0.1)"
+    "UPSTREAM_USER_AGENT": "Mozilla/5.0 (compatible; WhoDeyTracker/0.1)"
   }
 }

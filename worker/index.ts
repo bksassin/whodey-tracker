@@ -1,4 +1,4 @@
-// Cincy Gameday API Worker (Hono). Serves /api/* from ESPN (unofficial) with nflverse and
+// Who Dey Tracker API Worker (Hono). Serves /api/* from ESPN (unofficial) with nflverse and
 // Bengals.com RSS; static assets are served by Workers Assets (wrangler.jsonc).
 // Also loaded in dev by the Vite `devApi()` middleware (vite.config.ts) — keep it Node-safe.
 import { Hono, type Context } from 'hono'

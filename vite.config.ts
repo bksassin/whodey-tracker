@@ -27,7 +27,7 @@ function devApi(): Plugin {
             if (typeof v === 'string') headers.set(k, v)
             else if (Array.isArray(v)) headers.set(k, v.join(', '))
           }
-          const env = { UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; CincyGameday/0.1)' }
+          const env = { UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)' }
           const response = await mod.default.fetch(new Request(url, { method: req.method, headers }), env)
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
@@ -52,8 +52,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
-        name: 'Cincy Gameday (unofficial Bengals companion)',
-        short_name: 'Cincy Gameday',
+        name: 'Who Dey Tracker (unofficial Bengals companion)',
+        short_name: 'Who Dey Tracker',
         description:
           'Independent, unofficial fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.',
         theme_color: '#0B0B0C',

@@ -1,6 +1,6 @@
 # App icons
 
-Original artwork (no team or league marks): a dark rounded tile, a hot-orange diagonal band and the letters "CG", drawn from simple geometry.
+Original artwork (no team or league marks): a dark rounded tile, a hot-orange diagonal band and the letters "WD", drawn from simple geometry.
 
 | File | Size | Use |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ node make-icons.mjs public/icons
 ```
 
 ```js
-// One-off generator for original PWA icons: dark rounded tile, orange diagonal band, "CG" letters.
+// One-off generator for original PWA icons: dark rounded tile, orange diagonal band, "WD" letters.
 // Pure JS + node:zlib PNG encoder. Usage: node make-icons.mjs <outDir>
 import { deflateSync } from 'node:zlib'
 import { writeFileSync } from 'node:fs'
@@ -48,12 +48,16 @@ function inBand(x, y) { // parallelogram: top edge x 292..352 at y=40, bottom 16
   if (y < 40 || y > 472) return false; const t = (y - 40) / 432; const l = 292 + (160 - 292) * t; return x >= l && x <= l + 58 }
 function ring(x, y, cx, cy) { const d = Math.hypot(x - cx, y - cy); return d <= 88 && d >= 55 }
 function ang(x, y, cx, cy) { return Math.atan2(-(y - cy), x - cx) * 180 / Math.PI }
-function inC(x, y) { const cx = 166, cy = 256; return ring(x, y, cx, cy) && Math.abs(ang(x, y, cx, cy)) > 42 }
-function inG(x, y) {
-  const cx = 346, cy = 256
-  const a = ang(x, y, cx, cy)
-  if (ring(x, y, cx, cy) && !(a > 0 && a < 48)) return true
-  return x >= cx + 4 && x <= cx + 88 && y >= cy - 4 && y <= cy + 26 && Math.hypot(x - cx, y - cy) <= 88 // G bar
+function segDist(x, y, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) }
+function inW(x, y) { // four strokes
+  const P = [[84, 172], [126, 340], [164, 232], [202, 340], [244, 172]]
+  for (let i = 0; i < 4; i++) if (segDist(x, y, P[i][0], P[i][1], P[i + 1][0], P[i + 1][1]) <= 15) return true
+  return false
+}
+function inD(x, y) {
+  if (x >= 292 && x <= 324 && y >= 172 && y <= 340) return true // stem
+  const cx = 324, cy = 256, d = Math.hypot(x - cx, y - cy)
+  return x >= cx && d <= 84 && d >= 52 // right half-ring
 }
 
 function render(size, { maskable = false, rounded = true } = {}) {
@@ -69,7 +73,7 @@ function render(size, { maskable = false, rounded = true } = {}) {
       const x = 256 + (X - 256) / scale, y = 256 + (Y - 256) / scale
       let c = BG
       if (inBand(x, y)) c = OR
-      if (inC(x, y) || inG(x, y)) c = INK
+      if (inW(x, y) || inD(x, y)) c = INK
       r += c[0]; g += c[1]; b += c[2]; a += 255
     }
     const n = SS * SS, i = (py * size + px) * 4

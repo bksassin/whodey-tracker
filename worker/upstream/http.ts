@@ -2,7 +2,7 @@
 // 429/5xx, and a per-host circuit breaker after repeated 403s (ESPN's edge blocks some UAs).
 // IMPORTANT: send no custom headers beyond UA/Accept/Accept-Encoding — ESPN 403s preflight-y requests.
 
-export const DEFAULT_UA = 'Mozilla/5.0 (compatible; CincyGameday/0.1)'
+export const DEFAULT_UA = 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)'
 const TIMEOUT_MS = 10_000
 const MAX_RETRIES = 2
 const BREAKER_THRESHOLD = 3
