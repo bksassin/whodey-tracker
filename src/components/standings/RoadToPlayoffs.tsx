@@ -8,6 +8,8 @@ import { BENGALS_ID, teamByAbbr, teamById } from '@/lib/teams'
 import type { LeagueGame, StandingRow, TeamFpi } from '@/lib/types'
 import type { RoadState } from '@/hooks/useRoadToPlayoffs'
 import { fmtOdds } from './format'
+import { fmtDate, fmtTime } from '@/lib/time'
+import { useResolvedTimeZone } from '@/store/settings'
 
 const STATUS: Record<RoadStatus, { text: string; variant: ChipVariant }> = {
   'clinched-bye': { text: 'Clinched bye', variant: 'win' },
@@ -43,42 +45,51 @@ const OUTCOME: Record<Prize, string> = {
 const nick = (id: string | null) => (id ? (teamById(id)?.name ?? id) : null)
 const nickAbbr = (abbr: string) => teamByAbbr(abbr)?.name ?? abbr
 
-function MagicTile({ label, short, prize, road }: { label: string; short: string; prize: Prize; road: Road }) {
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : (word.endsWith('s') ? 'es' : 's')}`
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const asWord = (n: number) => WORDS[n] ?? String(n)
+
+/** Plain-English explanation of a magic number. Exported for tests. */
+export function goalSentence(n: number, rival: string | null, left: number, exact: boolean): string {
+  const counts = rival ? `Every Bengals win or ${rival} loss counts one.` : 'Every Bengals win counts one.'
+  let path: string
+  if (n <= 0) path = ''
+  else if (n <= left) path = n === left ? 'Win out and it is done.' : `${asWord(n)[0]!.toUpperCase()}${asWord(n).slice(1)} more Bengals ${n === 1 ? 'win does' : 'wins do'} it on their own.`
+  else path = rival ? `Even winning out still needs ${plural(n - left, `${rival} loss`)}.` : 'Out of the Bengals\' hands.'
+  const tb = exact ? '' : ' Tiebreakers could make it sooner.'
+  return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
+}
+
+function GoalRow({ label, prize, road }: { label: string; prize: Prize; road: Road }) {
   const status: PrizeStatus = prize === 'playoffs' ? road.playoffStatus : prize === 'division' ? road.divisionStatus : road.byeStatus
   const n = road.magic[prize]
   const rival = nick(road.magicRival[prize])
   const exact = road.magicExact[prize]
+  const left = road.remaining.length
+  const gone = status === 'eliminated' || (status !== 'clinched' && n === null)
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-bg-2/40 px-2.5 py-2 sm:px-3">
-      <p className="truncate text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2">
-        <span className="sm:hidden" aria-hidden="true">{short}</span>
-        <span className="max-sm:sr-only">{label}</span>
-      </p>
-      <p className="mt-1 flex items-baseline gap-1.5">
+    <li className="flex items-start justify-between gap-3 px-3 py-2.5">
+      <div className="min-w-0">
+        <p className={cn('text-sm font-semibold', gone ? 'text-ink-2' : 'text-ink-0')}>{label}</p>
+        <p className="mt-0.5 text-xs leading-snug text-ink-2">
+          {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence(n!, rival, left, exact)}
+        </p>
+      </div>
+      <div className="shrink-0 text-right">
         {status === 'clinched' ? (
-          <Check aria-hidden="true" className="size-7 text-win" />
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-win">
+            <Check aria-hidden="true" className="size-4" /> Clinched
+          </span>
+        ) : gone ? (
+          <span className="text-xs font-semibold text-ink-2">Out of reach</span>
         ) : (
-          <span className={cn('font-display text-3xl leading-none font-black tabular', status === 'eliminated' ? 'text-ink-2' : 'text-stripe')}>
-            {status === 'eliminated' || n === null ? '—' : n}
+          <span className="inline-flex items-baseline gap-1">
+            <span className="font-display text-2xl leading-none font-black tabular text-stripe">{n}</span>
+            <span className="text-[11px] text-ink-2">to go</span>
           </span>
         )}
-        {status === 'alive' && n !== null ? (
-          <span
-            className="text-[10px] text-ink-2"
-            title={
-              exact
-                ? 'Exact: every result with this many Bengals wins plus rival losses clinches it.'
-                : 'Counted without tiebreakers, so the Bengals could clinch sooner.'
-            }
-          >
-            {exact ? 'exact' : 'at most'}
-          </span>
-        ) : null}
-      </p>
-      <p className="mt-1 truncate text-xs text-ink-1">
-        {status === 'clinched' ? 'Clinched' : status === 'eliminated' || n === null ? 'Out of reach' : rival ? `vs ${rival}` : 'Magic number'}
-      </p>
-    </div>
+      </div>
+    </li>
   )
 }
 
@@ -162,23 +173,26 @@ function RootForList({ road, games }: { road: Road; games: Map<string, LeagueGam
 
 function FpiLine({ fpi }: { fpi: TeamFpi | undefined }) {
   if (!fpi) return null
-  const proj = fpi.projectedWins != null && fpi.projectedLosses != null ? `ESPN FPI projects ${fpi.projectedWins.toFixed(1)}-${fpi.projectedLosses.toFixed(1)}` : null
+  const proj =
+    fpi.projectedWins != null && fpi.projectedLosses != null
+      ? `ESPN FPI expects the Bengals to finish around ${Math.round(fpi.projectedWins)}-${Math.round(fpi.projectedLosses)}`
+      : null
   const odds = [
-    fpi.playoffPct != null ? `Playoffs ${fmtOdds(fpi.playoffPct)}` : null,
-    fpi.divisionPct != null ? `AFC North ${fmtOdds(fpi.divisionPct)}` : null,
-    fpi.confChampPct != null ? `AFC title game ${fmtOdds(fpi.confChampPct)}` : null,
+    fpi.playoffPct != null ? `${fmtOdds(fpi.playoffPct)} to make the playoffs` : null,
+    fpi.divisionPct != null ? `${fmtOdds(fpi.divisionPct)} to win the AFC North` : null,
+    fpi.confChampPct != null ? `${fmtOdds(fpi.confChampPct)} to reach the AFC title game` : null,
   ].filter(Boolean)
   return (
-    <p className="mt-1.5 text-xs text-ink-1 tabular">
-      {proj ? <span className="font-semibold text-ink-0">{proj}</span> : null}
-      {proj && odds.length ? ' · ' : ''}
-      {odds.join(' · ')}
+    <p className="mt-2 text-xs leading-relaxed text-ink-1">
+      {proj ? <span className="font-semibold text-ink-0">{proj}.</span> : null}
+      {odds.length ? ` ${odds.join(', ')}.` : ''}
     </p>
   )
 }
 
 /** Bengals-only "Road to the playoffs": status, magic numbers, this week's scenarios, who to root for. */
 export function RoadToPlayoffs({ state }: { state: RoadState }) {
+  const tz = useResolvedTimeZone()
   const { road, standings, gamesById, pending, gamesFailed } = state
   if (pending && !road) return <SkeletonBlock shape="row" count={3} label="Loading the road to the playoffs" />
   if (!standings) return null
@@ -200,12 +214,11 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
 
       {road ? (
         <>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            <MagicTile label="Playoff spot" short="Playoffs" prize="playoffs" road={road} />
-            <MagicTile label="AFC North" short="Division" prize="division" road={road} />
-            <MagicTile label="First-round bye" short="Bye" prize="bye" road={road} />
-          </div>
-          <p className="mt-1.5 text-[11px] text-ink-2">Magic number: Bengals wins plus losses by the named team needed to clinch.</p>
+          <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-bg-2/40" aria-label="What the Bengals still need">
+            <GoalRow label="A playoff spot" prize="playoffs" road={road} />
+            <GoalRow label="The AFC North" prize="division" road={road} />
+            <GoalRow label="A first-round bye" prize="bye" road={road} />
+          </ul>
           <div className="mt-4 space-y-4">
             <ThisWeek road={road} />
             <RootForList road={road} games={gamesById} />
@@ -235,15 +248,34 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
       <div className="mt-4">
         <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">Remaining</h3>
         {road?.remaining.length ? (
-          <ul className="mt-1.5 flex flex-wrap gap-1.5">
-            {road.remaining.map((g) => (
-              <li key={g.gameId} className="rounded-md border border-line bg-bg-2/40 px-2 py-0.5 text-xs tabular text-ink-1">
-                <span className="font-semibold text-ink-0">
-                  {g.home ? 'vs' : 'at'} {teamById(g.opponentId)?.abbr ?? g.opponentId}
-                </span>{' '}
-                · Wk {g.week}
-              </li>
-            ))}
+          <ul className="mt-1.5 divide-y divide-line rounded-lg border border-line bg-bg-2/40">
+            {road.remaining.map((g) => {
+              const opp = teamById(g.opponentId)
+              const row = state.standings?.league.find((r) => r.team.id === g.opponentId)
+              const cin = state.standings?.league.find((r) => r.team.id === BENGALS_ID)
+              const divGame = !!row && !!cin && row.conference === cin.conference && row.division === cin.division
+              const lg = state.gamesById.get(g.gameId)
+              const when = lg?.kickoff ? `${fmtDate(lg.kickoff, tz)} · ${fmtTime(lg.kickoff, tz)}` : `Week ${g.week}`
+              return (
+                <li key={g.gameId} className="flex items-center justify-between gap-3 px-3 py-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink-0">
+                      {g.home ? 'vs' : 'at'} {opp?.displayName ?? opp?.abbr ?? g.opponentId}
+                      {divGame ? <span className="ml-1.5 rounded border border-line px-1 py-px text-[10px] font-semibold uppercase tracking-wide text-ink-2">Division</span> : null}
+                    </p>
+                    <p className="text-xs text-ink-2">
+                      Week {g.week} · {when}
+                    </p>
+                  </div>
+                  {row ? (
+                    <p className="shrink-0 text-right text-xs tabular text-ink-2">
+                      <span className="block font-semibold text-ink-1">{row.wins}-{row.losses}{row.ties ? `-${row.ties}` : ''}</span>
+                      {opp?.name ?? 'record'}
+                    </p>
+                  ) : null}
+                </li>
+              )
+            })}
           </ul>
         ) : road ? (
           <p className="mt-1.5 text-sm text-ink-1">Regular season complete.</p>
