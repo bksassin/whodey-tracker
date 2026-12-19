@@ -25,7 +25,7 @@ _Placeholder. Add phone and desktop screenshots of Home (regular season, game da
 | Offseason | Last season's results, next-season countdown or "not announced", and a key-dates timeline. |
 | Settings | ZIP code or device location to pick your TV market (or choose from a list), time zone, optional Eastern time alongside, show or hide betting lines, clear all saved data. |
 
-See [docs/FEATURES.md](docs/FEATURES.md) for the full checklist, including what is partial or deferred.
+See [docs/FEATURES.md](docs/FEATURES.md) for the full checklist, including what is partial or deferred. What to do next, in order, is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Quick start
 
