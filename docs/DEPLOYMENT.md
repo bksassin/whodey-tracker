@@ -249,6 +249,12 @@ curl -s https://whodey-tracker.<your-subdomain>.workers.dev/api/health
 
 Expect JSON with `"ok": true`, `"version": "0.1.0"`, cache stats, circuit-breaker state and the fixture names.
 
+**If the deploy stops with "User code failed to load. Cannot determine backend specification. Timeout after 10000"**, the functions bundle took longer than 10 s to load during discovery (seen once on 2026-12-19 on a busy machine; the bundle itself was fine, `cd functions && node smoke.mjs` served requests). Retry with a longer discovery timeout:
+
+```powershell
+$env:FUNCTIONS_DISCOVERY_TIMEOUT = "60000"; npm run deploy:firebase
+```
+
 ```sh
 curl -si "https://whodey-tracker.<your-subdomain>.workers.dev/api/schedule" | head -20
 ```
