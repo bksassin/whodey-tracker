@@ -57,8 +57,8 @@ export function DataPrivacyCard() {
       </div>
       <div className="mt-3">
         <Toggle
-          label="Show sponsor slot"
-          description="No ads are served. This reserves space for a future sponsor or support link."
+          label="Show the share-the-app card"
+          description="A small card inviting you to send the app to another fan. No ads are served; this space is a placeholder for one if that ever changes."
           checked={showSponsorSlot}
           onChange={(v) => set({ showSponsorSlot: v })}
         />

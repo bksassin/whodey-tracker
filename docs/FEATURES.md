@@ -18,7 +18,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
 | In-app install button / iOS install instructions | Deferred | Users install from the browser menu. |
 | Unofficial notice in the footer and About | Done | `UnofficialFooter.tsx` on every page; the header chip was removed on 2026-12-18 by owner decision. |
-| Sponsor / ad slot scaffold (house card, no ads served) | Done | `src/ads/`. Left rail under Settings (desktop), bottom of right rail (xl), end of page above the footer (phone). Hidden by `?ads=off`, Reduced data mode, or Settings > "Show sponsor slot". See `src/ads/README.md`. |
+| Sponsor / ad slot scaffold (house card, no ads served) | Done | `src/ads/`. Since 2026-12-19 the house card is a "Free and ad-free" share-the-app card (Web Share API, copies the link where sharing is unavailable; owner decision). Left rail under Settings (desktop), bottom of right rail (xl), end of page above the footer (phone). Hidden by `?ads=off`, Reduced data mode, or Settings > "Show the share-the-app card". See `src/ads/README.md`. |
 
 ## Home dashboard (`/`)
 
@@ -122,7 +122,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Clear all saved data | Done | Settings, cached data, reload. |
 | Reduced data mode | Partial | Toggle is saved but not read by the polling code; it does hide the sponsor slot. |
 | Show betting lines toggle | Done | Default on. Off hides every line, badge, record and card, and stops the `/api/odds` request. |
-| Show sponsor slot toggle | Done | Default on. Hides the house sponsor card everywhere. No ads are served either way. |
+| Show the share-the-app card toggle | Done | Default on. Hides the house card everywhere. No ads are served either way. |
 | No accounts; everything stored locally | Done | |
 | Data sources | Done | One line linking to More > Data sources (the full list); the duplicate list and unofficial notice were removed from Settings (audit M2). |
 | Test data picker (fixtures) | Done | Local development hosts only (localhost, 127.0.0.1, *.local); hidden on the deployed site since 2026-12-18. Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |

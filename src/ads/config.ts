@@ -20,7 +20,8 @@ export interface PlacementConfig {
 export interface AdsConfig {
   provider: AdProvider
   placements: Record<PlacementId, PlacementConfig>
-  house: { title: string; body: string; href: string; cta: string }
+  /** `kind: 'share'` renders a share-the-app card (Web Share API, clipboard fallback) and ignores href. */
+  house: { kind: 'link' | 'share'; title: string; body: string; href: string; cta: string; shareUrl: string; shareText: string }
   adsense: { client: string | null; slots: Record<PlacementId, string | null> }
   /** Hide every slot when the user turned on reduced data mode. */
   respectReducedData: boolean
@@ -31,15 +32,18 @@ export interface AdsConfig {
 export const ADS_CONFIG: AdsConfig = {
   provider: 'house',
   placements: {
-    'rail-bottom': { enabled: true, sizes: { desktop: [240, 200] }, label: 'Sponsor slot' },
-    'rail-right': { enabled: true, sizes: { desktop: [300, 250] }, label: 'Sponsor slot' },
-    'mobile-bottom': { enabled: true, sizes: { mobile: [320, 100] }, label: 'Sponsor slot' },
+    'rail-bottom': { enabled: true, sizes: { desktop: [240, 200] }, label: 'Who Dey Tracker' },
+    'rail-right': { enabled: true, sizes: { desktop: [300, 250] }, label: 'Who Dey Tracker' },
+    'mobile-bottom': { enabled: true, sizes: { mobile: [320, 100] }, label: 'Who Dey Tracker' },
   },
   house: {
-    title: 'Your message here',
-    body: 'This space is reserved for a future sponsor or support link. No ads are served.',
+    kind: 'share',
+    title: 'Free and ad-free',
+    body: 'A fan project with no ads, no account and no tracking. Know another Bengals fan? Send them the link.',
     href: '/more',
-    cta: 'Learn more',
+    cta: 'Share the app',
+    shareUrl: 'https://whodey-tracker.web.app/',
+    shareText: 'Who Dey Tracker: a free, ad-free Bengals schedule, scores and live game companion.',
   },
   adsense: {
     client: null, // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'; never commit a real id to a fork that should stay ad-free

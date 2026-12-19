@@ -1,4 +1,5 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Check, Share2 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
@@ -63,7 +64,8 @@ export function AdSlot({ placement, className }: AdSlotProps) {
 }
 
 function HouseCard() {
-  const { title, body, href, cta } = ADS_CONFIG.house
+  const { kind, title, body, href, cta } = ADS_CONFIG.house
+  if (kind === 'share') return <ShareCard />
   const internal = href.startsWith('/')
   const linkCls = 'mt-2 inline-flex min-h-11 items-center text-sm text-ink-1 underline decoration-line underline-offset-4 hover:text-ink-0 hover:decoration-stripe'
   return (
@@ -79,6 +81,51 @@ function HouseCard() {
           {cta}
         </ExternalLink>
       )}
+    </Card>
+  )
+}
+
+/** Share-the-app house card: Web Share API where available, otherwise copies the link. Nothing is loaded or tracked. */
+function ShareCard() {
+  const { title, body, cta, shareUrl, shareText } = ADS_CONFIG.house
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timer = useRef<number | null>(null)
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current) }, [])
+  const flash = (s: 'copied' | 'failed') => {
+    setState(s)
+    if (timer.current) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setState('idle'), 2000)
+  }
+  const share = async () => {
+    const data = { title: 'Who Dey Tracker', text: shareText, url: shareUrl }
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
+        await navigator.share(data)
+        return
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      flash('copied')
+    } catch {
+      flash('failed')
+    }
+  }
+  return (
+    <Card padded={false} className="flex flex-1 flex-col justify-center p-4 shadow-none">
+      <p className="text-sm font-semibold text-ink-1">{title}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-2">{body}</p>
+      <button
+        type="button"
+        onClick={share}
+        className="mt-2 inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-ink-1 underline decoration-line underline-offset-4 hover:text-ink-0 hover:decoration-stripe"
+      >
+        {state === 'copied' ? <Check aria-hidden="true" className="size-4 text-stripe" /> : <Share2 aria-hidden="true" className="size-4" />}
+        {state === 'copied' ? 'Link copied' : state === 'failed' ? shareUrl.replace(/^https:\/\//, '').replace(/\/$/, '') : cta}
+      </button>
+      <span aria-live="polite" className="sr-only">{state === 'copied' ? 'Link copied to clipboard' : ''}</span>
     </Card>
   )
 }

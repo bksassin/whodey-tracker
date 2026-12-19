@@ -1,7 +1,7 @@
 # `src/ads`: ad slot scaffold
 
 A small, dormant, copy-paste module that reserves sponsor/ad placements. By default the provider is
-`'house'`: each slot shows a static "Sponsor slot" card. **No third-party script loads and no ads are
+`'house'`: each slot shows a static house card, either a link card or (as in Who Dey Tracker) a share-the-app card using the Web Share API with a copy-link fallback. **No third-party script loads and no ads are
 served** unless you switch to a real network and fill in its ids.
 
 Who Dey Tracker intentionally stays on `'house'`. It is a free, ad-free, non-commercial fan app.
@@ -16,7 +16,7 @@ Who Dey Tracker intentionally stays on `'house'`. It is a free, ad-free, non-com
 | `consent.ts` | Consent store (`cg.ads-consent.v1`). Only used for real networks. |
 | `ConsentBanner.tsx` | Bottom sheet asking for consent. Only shown for real networks with unknown consent. |
 | `loader.ts` | Injects the network script lazily, once, only with consent and a client id. |
-| `host.ts` | The only file that reads app state (reduced data, "Show sponsor slot"). |
+| `host.ts` | The only file that reads app state (reduced data, "Show the share-the-app card"). |
 
 ## Copying into another app
 

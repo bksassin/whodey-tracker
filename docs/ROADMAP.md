@@ -18,7 +18,7 @@ Checked on the live site at 390x844, 320x700 and 1280x900 on 2026-12-19. The liv
 | A2 | Final game headers: W/L chip next to FINAL, dim the losing score, hide the green "Updated just now" dot on finals | high | S | done 2026-12-19 |
 | A3 | Stop opening the "Where do you watch?" sheet on first load; open it from the Where to Watch card's "Set your market" link | high | S | done 2026-12-19 |
 | A4 | Fix back navigation: return to where the fan came from, and skip Schedule's jump-to-next-game when returning (matters most in the installed iOS app, which has no back button) | high | M | done 2026-12-19 |
-| A5 | Sponsor placeholder "Your message here" is on every page (two at once on desktop Schedule): default it off or make it an honest "free and ad-free, share it" house card | medium | S | idea |
+| A5 | Sponsor placeholder "Your message here" is on every page (two at once on desktop Schedule): default it off or make it an honest "free and ad-free, share it" house card | medium | S | done 2026-12-19: share-the-app card |
 | A6 | Live ordering: scoring plays newest first while live; keep a compact Where to Watch card on Home during the game | medium | S | done 2026-12-19 |
 | A7 | Upcoming game page: countdown, Add to calendar, hide the empty Box score / Plays tabs before kickoff | medium | S-M | idea |
 | A8 | Tap "Updated … ago" to refresh (installed iOS apps have no pull-to-refresh); tap the active tab to scroll to top | medium | S | done 2026-12-19 |
