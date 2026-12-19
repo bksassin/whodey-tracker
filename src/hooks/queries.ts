@@ -17,6 +17,7 @@ export const qk = {
   injuries: () => ['injuries', sim()] as const,
   odds: (season: number) => ['odds', season, sim()] as const,
   leagueGames: (season: number) => ['league-games', season, sim()] as const,
+  pregame: (eventId: string) => ['pregame', eventId, sim()] as const,
 }
 
 export function useSeason() {
@@ -43,6 +44,16 @@ export function useLeagueGames(season: number | undefined) {
     queryFn: ({ signal }) => api.leagueGames(season!, signal),
     enabled: !!season,
     staleTime: 30 * MS.minute,
+  })
+}
+
+/** Venue, kickoff weather and ESPN FPI predictor for one game. Disabled until an event id is known. */
+export function usePregame(eventId: string | undefined) {
+  return useQuery({
+    queryKey: qk.pregame(eventId ?? ''),
+    queryFn: ({ signal }) => api.pregame(eventId!, signal),
+    enabled: !!eventId,
+    staleTime: 15 * MS.minute,
   })
 }
 

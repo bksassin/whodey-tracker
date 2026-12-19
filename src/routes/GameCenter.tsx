@@ -10,6 +10,7 @@ import { FullGame } from '@/components/live/FullGame'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { useDashboard } from '@/hooks/useDashboard'
+import { pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
 import { RATE_LIMIT_TEXT, useLiveFor, type LiveFor } from '@/hooks/useLiveFor'
 
 function ErrorLine({ q }: { q: LiveFor }) {
@@ -30,6 +31,11 @@ export default function GameCenter() {
   const boxId = !followed ? (s?.lastGame?.id ?? null) : null
   const box = useLiveFor(boxId, s?.lastGame ?? null)
   const refreshFollowed = useLiveRefresh(followed?.id)
+  // Live: "CIN 17-13 KC · Q3 4:12 · Who Dey Tracker"; after a final today: "FINAL CIN 30-20 KC · …".
+  const l = followed && (s?.phase === 'live' || s?.phase === 'postgame') ? d.live : null
+  const score = l ? scoreTitle(l) : null
+  useDocumentTitle(pageTitle(score ?? 'Game Center'))
+  useLiveAppBadge(l?.state === 'in')
 
   if (!s) {
     return (

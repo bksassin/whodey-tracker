@@ -1,6 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useCanGoBack, useParams, useRouter, useSearch } from '@tanstack/react-router'
-import { ArrowLeft, MapPin } from 'lucide-react'
+import { ArrowLeft, CalendarPlus, MapPin, Tv } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { TeamMark } from '@/components/ui/TeamMark'
@@ -20,9 +20,12 @@ import {
   PlayerStats,
   ScoreNumber,
   ScoringPlays,
+  ShareButton,
   SituationLine,
   TeamStats,
   WinProbability,
+  PregameCard,
+  FinalConditions,
   bengalsResultOf,
   loserSide,
   useLiveRefresh,
@@ -31,11 +34,17 @@ import {
 import { resultVariant, resultWord } from '@/components/home/util'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { OddsCard } from '@/components/odds'
+import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
+import { buttonStyles } from '@/components/ui/Button'
+import { countdownLabel } from '@/components/ui/Countdown'
+import { finalShareText, pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
+import { resolveWatch } from '@/lib/watch'
+import { useSettings } from '@/store/settings'
 import { useSeason } from '@/hooks/queries'
 import { useScheduleFor } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
 import { isKickoffTBD, nextGame } from '@/lib/season'
-import { clockLabel } from '@/lib/time'
+import { clockLabel, countdownTo, fmtCountdown, MS } from '@/lib/time'
 import { cn } from '@/lib/cn'
 import type { Game, LiveGame, TeamRef } from '@/lib/types'
 
@@ -46,6 +55,43 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'plays', label: 'Plays' },
   { value: 'watch', label: 'Watch' },
 ]
+
+/** "Kickoff in 2d 3h 14m": ticks once a minute, every second only in the final hour. */
+function PregameCountdown({ game }: { game: Game }) {
+  const [now, setNow] = useState(() => Date.now())
+  const hidden = !game.timeValid || isKickoffTBD(game) || game.status === 'postponed' || game.status === 'canceled'
+  const c = countdownTo(game.date, now)
+  const underHour = c.totalMs < MS.hour
+  const elapsed = c.totalMs <= 0
+  useEffect(() => {
+    if (hidden || elapsed) return
+    const id = window.setInterval(() => setNow(Date.now()), underHour ? 1000 : MS.minute)
+    return () => window.clearInterval(id)
+  }, [hidden, underHour, elapsed])
+  if (hidden || elapsed) return null
+  const text = underHour ? fmtCountdown(c) : `${c.days ? `${c.days}d ` : ''}${c.hours}h ${c.minutes}m`
+  return (
+    <p role="timer" aria-live="off" aria-label={countdownLabel(c)} className="text-sm text-ink-1">
+      Kickoff in <span className="font-display text-xl font-bold tabular text-ink-0">{text}</span>
+    </p>
+  )
+}
+
+/** TV network (and the local station for the saved market) in one line. */
+function TvLine({ game }: { game: Game }) {
+  const marketId = useSettings((s) => s.marketId)
+  const marketConfidence = useSettings((s) => s.marketConfidence)
+  const w = resolveWatch(game, { marketId, marketConfidence })
+  if (!w.network) return null
+  return (
+    <p className="flex items-center gap-1.5 text-sm text-ink-1">
+      <Tv aria-hidden="true" className="size-4 text-ink-2" />
+      <span className="sr-only">TV: </span>
+      <span className="font-semibold text-ink-0">{w.network}</span>
+      {w.station ? <span className="tabular">{w.station.callSign}{w.station.channel ? ` Ch. ${w.station.channel}` : ''}</span> : null}
+    </p>
+  )
+}
 
 function StatusChip({ game, live }: { game: Game | undefined; live: LiveGame | undefined }) {
   const state = live?.state ?? game?.state
@@ -76,7 +122,6 @@ function Side({ team, score, align, show, dim = false }: { team: TeamRef; score:
 export default function GameDetails() {
   const { gameId } = useParams({ from: '/game/$gameId' })
   const { tab: tabParam } = useSearch({ from: '/game/$gameId' })
-  const tab: Tab = tabParam ?? 'summary'
 
   const seasonQ = useSeason()
   const year = seasonQ.data?.year
@@ -93,6 +138,9 @@ export default function GameDetails() {
   const away = live?.away ?? game?.away
   const state = live?.state ?? game?.state
   const showScore = state === 'in' || state === 'post'
+  // Box score and Plays are empty before kickoff: hide them (and fall back to Summary).
+  const tabs = state === 'pre' ? TABS.filter((t) => t.value === 'summary' || t.value === 'watch') : TABS
+  const tab: Tab = tabs.some((t) => t.value === tabParam) ? tabParam! : 'summary'
   const isNext = !!game && !!cur.data && nextGame(cur.data, Date.now())?.id === game.id
 
   const homeScore = live?.homeScore ?? game?.homeScore ?? null
@@ -105,6 +153,11 @@ export default function GameDetails() {
   const heroRef = useRef<HTMLDivElement>(null)
   const isLive = live?.state === 'in'
   const past = useScrolledPast(heroRef, isLive, 44)
+
+  const score = home && away ? scoreTitle({ state, status: live?.status, period: live?.period, clock: live?.clock, home, away, homeScore, awayScore }) : null
+  useDocumentTitle(home && away ? pageTitle(score ?? `${away.abbr} at ${home.abbr}`, isLive ? null : game?.weekLabel) : null)
+  useLiveAppBadge(isLive)
+  const isFinal = state === 'post' && homeScore != null && awayScore != null
 
   // Back: arrived from inside the app → go back (Schedule keeps its week in the URL);
   // a direct or shared link → Schedule.
@@ -147,6 +200,14 @@ export default function GameDetails() {
               {live?.state === 'in' ? <span className="font-display text-lg font-bold tabular uppercase">{clockLabel(live.period, live.clock, live.status)}</span> : null}
               <StatusChip game={game} live={live} />
               {result ? <Chip variant={resultVariant(result)}>{`${result} · ${resultWord(result)}`}</Chip> : null}
+              {isFinal && home && away ? (
+                <ShareButton
+                  label="Share this result"
+                  title={`${away.abbr} at ${home.abbr}${game ? ` · ${game.weekLabel}` : ''}`}
+                  text={finalShareText({ home, away, homeScore: homeScore!, awayScore: awayScore!, overtime: live?.overtime ?? game?.overtime })}
+                  url={typeof window !== 'undefined' ? window.location.href : ''}
+                />
+              ) : null}
             </div>
           </div>
           <h1 id="game-title" className="sr-only">
@@ -158,6 +219,25 @@ export default function GameDetails() {
             <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} />
           </div>
           {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}
+          {game && state === 'pre' ? (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="space-y-1">
+                <PregameCountdown game={game} />
+                <TvLine game={game} />
+              </div>
+              {game.status !== 'canceled' ? (
+                <button
+                  type="button"
+                  onClick={() => downloadGamesIcs([game])}
+                  aria-label={`Add ${game.weekLabel}, Bengals ${game.isHome || game.neutralSite ? 'vs' : 'at'} ${game.opponent.name}, to calendar`}
+                  title="Add to calendar (.ics)"
+                  className={buttonStyles('secondary', 'sm')}
+                >
+                  <CalendarPlus aria-hidden="true" className="size-4" /> Add to calendar
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           {(live?.venue ?? game?.venue) ? (
             <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-1">
               <MapPin aria-hidden="true" className="size-4 text-ink-2" />
@@ -169,10 +249,12 @@ export default function GameDetails() {
           ) : null}
         </Card>
       </div>
+      {/* PREGAME_CARD_SLOT */}
+      {state === 'pre' && home && away ? <PregameCard eventId={gameId} home={home} away={away} className="mt-4" /> : null}
 
       <nav aria-label={`${title} sections`} className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mx-4 mt-4 border-b border-line bg-bg-0/90 px-4 backdrop-blur-md lg:mx-0 lg:px-0">
         <div className="flex gap-1 overflow-x-auto">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <Link
               key={t.value}
               to="/game/$gameId"
@@ -211,6 +293,7 @@ export default function GameDetails() {
                 </Card>
               ) : null}
               <LineScore live={live} />
+              {live.state === 'post' ? <FinalConditions eventId={gameId} home={live.home} away={live.away} /> : null}
               {/* Finals: the story of the game first, betting context last. */}
               {game && live.state !== 'post' ? <OddsCard game={game} /> : null}
               <ScoringPlays live={live} />

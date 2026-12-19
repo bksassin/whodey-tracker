@@ -57,13 +57,13 @@ export default defineConfig({
       includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
         name: 'Who Dey Tracker',
-        short_name: 'Who Dey Tracker',
+        short_name: 'Who Dey',
         description:
           'Independent, unofficial fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.',
         theme_color: '#0B0B0C',
         background_color: '#0B0B0C',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         start_url: '/',
         scope: '/',
         categories: ['sports'],
@@ -71,6 +71,11 @@ export default defineConfig({
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+        shortcuts: [
+          { name: 'Schedule', short_name: 'Schedule', url: '/schedule', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Game Center', short_name: 'Game Center', url: '/game-center', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Standings', short_name: 'Standings', url: '/standings', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
         ],
       },
       workbox: {

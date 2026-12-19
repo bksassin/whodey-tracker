@@ -380,3 +380,60 @@ export interface ApiError {
   error: string
   status?: number
 }
+
+// ---------------------------------------------------------------- pre-game (venue, weather, predictor)
+
+export type RoofType = 'outdoor' | 'dome' | 'retractable'
+
+/** Curated stadium facts (worker/data/stadiums.ts), not ESPN's venue object. */
+export interface VenueInfo {
+  name: string
+  city: string
+  state: string | null
+  roof: RoofType
+  surface: 'grass' | 'turf' | null
+  lat: number
+  lon: number
+  timeZone: string
+}
+
+/** Open-Meteo conditions for the hour containing kickoff. */
+export interface KickoffWeather {
+  source: 'open-meteo'
+  /** ISO hour the values are for (the forecast/archive hour containing kickoff). */
+  at: string
+  isForecast: boolean
+  tempF: number | null
+  feelsLikeF: number | null
+  /** Probability 0-100 (forecast only; null for archive). */
+  precipPct: number | null
+  /** Amount for that hour, inches. */
+  precipIn: number | null
+  windMph: number | null
+  gustMph: number | null
+  humidityPct: number | null
+  /** WMO weather code. */
+  code: number | null
+  /** "Light rain", "Clear", "Overcast" from the WMO code table. */
+  summary: string
+}
+
+/** ESPN FPI matchup predictor (the pre-game number, kept for finals too). Percentages 0-100. */
+export interface Predictor {
+  source: 'espn-fpi'
+  homeWinPct: number
+  awayWinPct: number
+  matchupQuality: number | null
+}
+
+export interface PregameInfo {
+  eventId: string
+  kickoff: string | null
+  venue: VenueInfo | null
+  /** null for domes/closed roofs, neutral-site games without a known venue, kickoffs more than 15 days away, or when Open-Meteo fails. */
+  weather: KickoffWeather | null
+  /** e.g. "Indoors at Lucas Oil Stadium", "Forecast opens about two weeks before kickoff", "Weather unavailable". */
+  weatherNote: string | null
+  predictor: Predictor | null
+  fetchedAt: string
+}

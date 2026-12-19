@@ -8,6 +8,7 @@ import type { Game, LiveGame, RecordSummary, TeamRef } from '@/lib/types'
 import { HeroShell, NetworkChips } from './HeroShell'
 import { KickoffLine } from './Kickoff'
 import { OddsHomeLine } from '@/components/odds'
+import { PregameTeaser } from '@/components/live/PregameCard'
 
 function Side({ team, record, tag }: { team: TeamRef; record: string | null; tag: string }) {
   return (
@@ -49,6 +50,7 @@ export function GameDayPregameHero({ game, live, record }: { game: Game; live?: 
         )}
         <KickoffLine game={game} className="mt-3 justify-center" />
         <OddsHomeLine game={game} className="mt-1 text-center" />
+        <PregameTeaser eventId={game.id} home={game.home} away={game.away} />
         <div className="mt-3">
           <NetworkChips networks={game.broadcasts.filter((b) => b.kind !== 'radio').map((b) => b.network)} />
         </div>

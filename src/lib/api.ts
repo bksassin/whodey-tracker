@@ -4,9 +4,19 @@
 // response becomes a query error (last good data is kept) instead of a render crash.
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
-import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsResponse, Schedule, SeasonInfo, Standings } from './types'
+import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsResponse, PregameInfo, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
-import { injuryListSchema, leagueGamesSchema, liveGameSchema, newsListSchema, oddsResponseSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
+import {
+  injuryListSchema,
+  leagueGamesSchema,
+  liveGameSchema,
+  newsListSchema,
+  oddsResponseSchema,
+  pregameInfoSchema,
+  scheduleSchema,
+  seasonInfoSchema,
+  standingsSchema,
+} from './schemas'
 
 export class ApiRequestError extends Error {
   constructor(
@@ -88,4 +98,7 @@ export const api = {
   injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
   /** Betting lines for the season (information only). */
   odds: (season: number, signal?: AbortSignal) => getJson<OddsResponse>(withSim(`/api/odds?season=${season}`), oddsResponseSchema, signal),
+  /** Venue, kickoff-hour weather (Open-Meteo) and ESPN FPI predictor for one Bengals game. */
+  pregame: (eventId: string, signal?: AbortSignal) =>
+    getJson<PregameInfo>(withSim(`/api/pregame/${encodeURIComponent(eventId)}`), pregameInfoSchema, signal),
 }

@@ -16,6 +16,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Installable PWA (manifest, icons, service worker) | Done | `vite-plugin-pwa` in `vite.config.ts`; original icons in `public/icons/`. |
 | Offline shell and offline data | Done | App shell precached; slow data cached by the service worker and persisted to IndexedDB for 7 days; offline banner. |
 | Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
+| Page titles and live score in the tab title | Done | `useDocumentTitle` on every route ("Schedule · Who Dey Tracker"); game pages "KC at CIN · Week 14", live "CIN 17-13 KC · Q2 10:56", finals "FINAL CIN 30-20 KC". Game Center shows the live / final score the same way. App badge dot (`navigator.setAppBadge`) while a game is live, cleared on final or leaving the page (A9, N7, D2). |
+| Manifest polish | Done | `short_name: "Who Dey"`, `orientation: "any"` (no portrait lock), `categories: ["sports"]`, shortcuts to Schedule, Game Center and Standings. No store screenshots (A10). |
 | In-app install button / iOS install instructions | Deferred | Users install from the browser menu. |
 | Unofficial notice in the footer and About | Done | `UnofficialFooter.tsx` on every page; the header chip was removed on 2026-12-18 by owner decision. |
 | Sponsor / ad slot scaffold (house card, no ads served) | Done | `src/ads/`. Since 2026-12-19 the house card is a "Free and ad-free" share-the-app card (Web Share API, copies the link where sharing is unavailable; owner decision). Left rail under Settings (desktop), bottom of right rail (xl), end of page above the footer (phone). Hidden by `?ads=off`, Reduced data mode, or Settings > "Show the share-the-app card". See `src/ads/README.md`. |
@@ -70,6 +72,10 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Tap "Updated … ago" to refresh now | Done | `FreshnessIndicator` `onRefresh` (44 px hit area, spinning icon while fetching), wired via `useLiveRefresh` on game pages, Game Center and the live hero (N2). |
 | Scoring credited to the team that scored | Done | Worker `scoringPlaysFrom` uses ESPN `scoringPlay.team`, else the score change; drive chips read "CIN TD" / "KC FG" by scorer, so a defensive fumble-return TD on a KC drive shows as CIN (G6). |
 | Odds card after the story on finals; no win probability on finished games in Game Center | Done | Final game pages: line score, scoring, leaders, team stats, then odds (G4). `FullGame` shows win probability only while live (G9). |
+| Upcoming game page: countdown, TV line, Add to calendar; no empty tabs | Done | Hero shows "Kickoff in 1d 10h 50m" (ticks once a minute, every second in the final hour; hidden when kickoff is TBD), the TV network and local station, and an "Add to calendar" button (same .ics as Schedule). Box score and Plays tabs are hidden until kickoff; a hidden tab in the URL falls back to Summary. The "Kickoff conditions" card sits under the hero (A7, U1-U3, 2026-12-19). |
+| Kickoff conditions card (upcoming games) | Done | `PregameCard` from `usePregame`: WMO-code icon, temperature, summary, "Feels like 43° · Wind 9 mph, gusts 18 · 0% rain" (snow wording for snow codes, humidity only at 70%+), venue line with roof and surface; "Forecast for 1:00 PM kickoff"; `weatherNote` instead for domes or games more than ~15 days out. Beside it (stacked on phones) the ESPN FPI pre-game win chance as a split bar, Bengals side orange, plus matchup quality. Credit "Weather data by Open-Meteo.com". Loading skeleton; renders nothing on error (B2, B3 half, 2026-12-19). |
+| Kickoff weather teasers | Done | Home game-day hero: "51° Clear · Wind 9 mph · ESPN FPI: CIN 62%" linking to the game page (skipped when neither exists). Next-up card: "51° Clear forecast at kickoff" when the game is within 7 days. Final game pages: a compact "Conditions at kickoff" card (archive weather plus the pre-game FPI number) after the line score. |
+| Share a final | Done | Share icon next to the Final chip: Web Share API ("Bengals 30, Chiefs 20 · Final" + link), else copies the link and flashes "Link copied" (`ShareButton`, D1). |
 
 ## Schedule (`/schedule`)
 
@@ -158,7 +164,6 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Feature | Notes |
 | --- | --- |
 | Push notifications and game reminders | Planned with Web Push (VAPID) later. iOS requires Home Screen install. |
-| Game-day weather | Open-Meteo planned; not implemented. |
 | Player profiles and season stats | nflverse planned. |
 | Current roster, depth chart | |
 | Historical opponent matchups | |

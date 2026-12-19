@@ -1,6 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import { ChevronRight, FlaskConical, History, Info, Settings as SettingsIcon } from 'lucide-react'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -64,6 +65,7 @@ function NavRow({ to, label, Icon, hash }: { to: '/settings' | '/more'; label: s
 }
 
 export default function More() {
+  useDocumentTitle(pageTitle('More'))
   return (
     <>
       <PageHeader title="More" />

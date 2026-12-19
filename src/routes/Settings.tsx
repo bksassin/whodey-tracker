@@ -1,3 +1,4 @@
+import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { LocationCard } from '@/components/settings/LocationCard'
 import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
@@ -5,6 +6,7 @@ import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
 import { TestDataCard, isFixtureHost } from '@/components/settings/TestDataCard'
 
 export default function Settings() {
+  useDocumentTitle(pageTitle('Settings'))
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader eyebrow="Your preferences" title="Settings" description="Everything here is saved only in this browser." />

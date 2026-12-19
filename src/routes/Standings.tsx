@@ -13,6 +13,7 @@ import { StandingsLegend } from '@/components/standings/Legend'
 import { LeagueGrid, DIVISION_NAMES, divisionRows } from '@/components/standings/LeagueGrid'
 import { RoadToPlayoffs } from '@/components/standings/RoadToPlayoffs'
 import { isBengals } from '@/components/standings/format'
+import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useStandings } from '@/hooks/queries'
 import { useRoadToPlayoffs } from '@/hooks/useRoadToPlayoffs'
 import type { Conference, Standings as StandingsData } from '@/lib/types'
@@ -94,6 +95,7 @@ function ConferenceView({ data, conference }: { data: StandingsData; conference:
 export default function Standings() {
   const q = useStandings()
   const road = useRoadToPlayoffs()
+  useDocumentTitle(pageTitle('Standings'))
   const online = useOnline()
   const search = useSearch({ from: '/standings' })
   const navigate = useNavigate({ from: '/standings' })

@@ -8,8 +8,12 @@ import { KickoffLine } from './Kickoff'
 import { OddsHomeLine } from '@/components/odds'
 import { NetworkChips } from './HeroShell'
 import { vsAt } from './util'
+import { KickoffWeatherLine } from '@/components/live/PregameCard'
+import { MS } from '@/lib/time'
 
 export function NextUpCard({ game, title = 'Next up', countdown = false }: { game: Game; title?: string; countdown?: boolean }) {
+  const msToKickoff = new Date(game.date).getTime() - Date.now()
+  const weatherSoon = game.state === 'pre' && msToKickoff > 0 && msToKickoff < 7 * MS.day
   return (
     <Card aria-label={title}>
       <div className="flex items-start gap-3">
@@ -23,6 +27,7 @@ export function NextUpCard({ game, title = 'Next up', countdown = false }: { gam
           </p>
           <KickoffLine game={game} className="mt-1" />
           <OddsHomeLine game={game} className="mt-1" />
+          <KickoffWeatherLine eventId={weatherSoon ? game.id : undefined} className="mt-1" />
           <div className="mt-2">
             <NetworkChips networks={game.broadcasts.filter((b) => b.kind !== 'radio').map((b) => b.network)} />
           </div>

@@ -27,6 +27,11 @@ export const espn = {
     const id = encodeURIComponent(eventId)
     return fetchJson(`${CORE}/events/${id}/competitions/${id}/odds`, env)
   },
+  /** ESPN FPI matchup predictor: home/awayTeam.statistics[] gameProjection (win %), matchupQuality. Kept after the game. */
+  predictor: (env: UpstreamEnv, eventId: string) => {
+    const id = encodeURIComponent(eventId)
+    return fetchJson(`${CORE}/events/${id}/competitions/${id}/predictor`, env)
+  },
   coreSituation: (env: UpstreamEnv, eventId: string) => {
     const id = encodeURIComponent(eventId)
     return fetchJson(`${CORE}/events/${id}/competitions/${id}/situation`, env)

@@ -10,6 +10,7 @@ import { QueryStatus } from '@/components/schedule/QueryStatus'
 import { ScheduleList } from '@/components/schedule/ScheduleList'
 import { ScheduleTable } from '@/components/schedule/ScheduleTable'
 import { scheduleItems } from '@/components/schedule/items'
+import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useOdds, useSchedule, useSeason } from '@/hooks/queries'
 import { OddsRecordStrip, useOddsIndex } from '@/components/odds'
 import { lastCompletedGame, nextGame } from '@/lib/season'
@@ -49,6 +50,7 @@ export default function Schedule() {
   const tz = useResolvedTimeZone()
   const showEastern = useSettings((s) => s.showEastern)
   const now = useNow()
+  useDocumentTitle(pageTitle('Schedule'))
 
   const seasonQ = useSeason()
   const currentYear = seasonQ.data?.year ?? new Date().getFullYear()

@@ -324,6 +324,47 @@ export const oddsResponseSchema = z.object({
   fetchedAt: z.string(),
 })
 
+export const roofTypeSchema = z.enum(['outdoor', 'dome', 'retractable'])
+export const venueInfoSchema = z.object({
+  name: z.string(),
+  city: z.string(),
+  state: nstr,
+  roof: roofTypeSchema,
+  surface: z.nullable(z.enum(['grass', 'turf'])),
+  lat: z.number(),
+  lon: z.number(),
+  timeZone: z.string(),
+})
+export const kickoffWeatherSchema = z.object({
+  source: z.literal('open-meteo'),
+  at: z.string(),
+  isForecast: z.boolean(),
+  tempF: nnum,
+  feelsLikeF: nnum,
+  precipPct: nnum,
+  precipIn: nnum,
+  windMph: nnum,
+  gustMph: nnum,
+  humidityPct: nnum,
+  code: nint,
+  summary: z.string(),
+})
+export const predictorSchema = z.object({
+  source: z.literal('espn-fpi'),
+  homeWinPct: z.number(),
+  awayWinPct: z.number(),
+  matchupQuality: nnum,
+})
+export const pregameInfoSchema = z.object({
+  eventId: z.string(),
+  kickoff: nstr,
+  venue: z.nullable(venueInfoSchema),
+  weather: z.nullable(kickoffWeatherSchema),
+  weatherNote: nstr,
+  predictor: z.nullable(predictorSchema),
+  fetchedAt: z.string(),
+})
+
 // Compile-time check that each schema's inferred output matches the hand-written type
 // (both directions), so types.ts and schemas.ts cannot drift silently.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
@@ -340,4 +381,8 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof injuryItemSchema>, T.InjuryItem>>,
   Assert<Same<z.infer<typeof gameOddsSchema>, T.GameOdds>>,
   Assert<Same<z.infer<typeof oddsResponseSchema>, T.OddsResponse>>,
+  Assert<Same<z.infer<typeof venueInfoSchema>, T.VenueInfo>>,
+  Assert<Same<z.infer<typeof kickoffWeatherSchema>, T.KickoffWeather>>,
+  Assert<Same<z.infer<typeof predictorSchema>, T.Predictor>>,
+  Assert<Same<z.infer<typeof pregameInfoSchema>, T.PregameInfo>>,
 ]

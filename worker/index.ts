@@ -8,8 +8,9 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
-import { getInjuries, getLeagueGames, getLive, getNews, getOdds, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getPregame, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import { emptyOddsResponse } from './adapters/odds'
+import { emptyPregame } from './adapters/pregame'
 import type { CacheResult } from './cache'
 import { liveGameSchema } from '../src/lib/schemas'
 import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
@@ -65,7 +66,7 @@ export function fixturesAllowed(env: { ALLOW_FIXTURES?: string } | undefined, ur
 }
 
 /** `?sim=<fixture>` short-circuit. Returns null when no sim param is present. */
-function sim(c: C, route: FixtureRoute): Response | null {
+function sim(c: C, route: FixtureRoute, eventId?: string): Response | null {
   const name = c.req.query('sim')
   if (!name) return null
   if (!fixturesAllowed(c.env, c.req.url)) return json({ error: 'fixtures disabled', status: 404 }, 404, { 'cache-control': 'no-store' })
@@ -76,6 +77,14 @@ function sim(c: C, route: FixtureRoute): Response | null {
     const sched = loadFixture(name, 'schedule', shift)
     const season = (sched?.body as { season?: number } | undefined)?.season
     if (sched && typeof season === 'number') hit = { ...sched, body: emptyOddsResponse(season, new Date().toISOString()) }
+  }
+  if (route === 'pregame' && eventId) {
+    // One pregame.json per fixture, for one game; any other game (or a fixture without one) gets an empty answer.
+    const body = hit?.body as { eventId?: string } | undefined
+    if (!hit || body?.eventId !== eventId) {
+      const any = loadFixture(name, 'season', shift)
+      if (any) hit = { ...any, body: emptyPregame(eventId, new Date().toISOString(), 'No test data for this game') }
+    }
   }
   if (!hit) return json({ error: `unknown fixture '${name}' for ${route}`, status: 404, fixtures: fixtureNames() }, 404)
   return json(hit.body, 200, {
@@ -159,6 +168,25 @@ app.get('/api/live/:eventId', async (c) => {
     (r) => ok(r, TTL.live(r.value.data), r.value.data.state === 'in' ? LIVE_IN_PROGRESS_CACHE : undefined),
     errorResponse,
   )
+})
+
+// Pre-game info for one Bengals game (current or previous season): curated venue, Open-Meteo
+// kickoff-hour weather, ESPN FPI predictor. TTL depends on the game (see TTL.pregame).
+app.get('/api/pregame/:eventId', async (c) => {
+  const id = c.req.param('eventId') ?? ''
+  if (!/^\d{6,12}$/.test(id)) return json({ error: 'bad event id', status: 400 }, 400)
+  const s = sim(c, 'pregame', id)
+  if (s) return s
+  const env = c.env ?? {}
+  try {
+    const season = await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
+    const game = await findGame(env, id, season)
+    if (!game) return json({ error: 'unknown event', status: 404 }, 404, { 'cache-control': 'no-store' })
+    const r = await getPregame(env, game)
+    return ok(r, r.value.ttl)
+  } catch (e) {
+    return errorResponse(e)
+  }
 })
 
 app.get('/api/news', async (c) => sim(c, 'news') ?? getNews(c.env ?? {}).then((r) => ok(r, TTL.news), errorResponse))

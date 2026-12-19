@@ -1,0 +1,36 @@
+{
+ "eventId": "401873129",
+ "kickoff": "2026-12-20T18:00:00.000Z",
+ "venue": {
+  "name": "Bank of America Stadium",
+  "city": "Charlotte",
+  "state": "NC",
+  "roof": "outdoor",
+  "surface": "turf",
+  "lat": 35.2258,
+  "lon": -80.8528,
+  "timeZone": "America/New_York"
+ },
+ "weather": {
+  "source": "open-meteo",
+  "at": "2026-12-20T18:00:00.000Z",
+  "isForecast": true,
+  "tempF": 51,
+  "feelsLikeF": 43.1,
+  "precipPct": 0,
+  "precipIn": null,
+  "windMph": 9.4,
+  "gustMph": 17.9,
+  "humidityPct": null,
+  "code": 0,
+  "summary": "Clear"
+ },
+ "weatherNote": null,
+ "predictor": {
+  "source": "espn-fpi",
+  "homeWinPct": 37.7,
+  "awayWinPct": 62,
+  "matchupQuality": 65.6
+ },
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

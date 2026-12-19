@@ -1,10 +1,11 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, GameOdds, LeagueGames, LiveGame, NewsItem, InjuryItem, OddsResponse, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
+import type { Game, GameOdds, KickoffWeather, LeagueGames, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
 import {
   gameOddsSchema,
   injuryListSchema,
   leagueGamesSchema,
   oddsResponseSchema,
+  pregameInfoSchema,
   liveGameSchema,
   newsListSchema,
   scheduleSchema,
@@ -29,6 +30,8 @@ import {
 import { leagueGamesFromNflverse, scheduleFromNflverse } from './adapters/nflverse'
 import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
+import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
+import { openMeteo } from './upstream/openmeteo'
 import { arr, type Raw } from './adapters/util'
 
 export const TTL = {
@@ -46,6 +49,12 @@ export const TTL = {
   oddsShort: 300,
   /** Per-game odds in the worker cache: finals rarely change, so ~17 upstream calls happen rarely. */
   oddsGame: (g: Game, found: boolean) => (g.state === 'post' ? (found ? 7 * 86400 : 86400) : g.state === 'in' ? 300 : 900),
+  /**
+   * Pre-game info: final 7 days (1 day while the weather archive has not caught up), upcoming
+   * within 48 h (or in progress) 30 min, further out 3 h; 5 min when a call failed.
+   */
+  pregame: (g: Game, p: { degraded: boolean; weatherPending: boolean }, now = Date.now()) =>
+    p.degraded ? 300 : g.state === 'post' ? (p.weatherPending ? 86400 : 7 * 86400) : Date.parse(g.date) - now <= 48 * 3600_000 ? 1800 : 3 * 3600,
 } as const
 
 export interface Sourced<T> {
@@ -273,4 +282,77 @@ export function getOdds(env: UpstreamEnv, season: number): Promise<CacheResult<S
       return { data: validate(oddsResponseSchema, resp, 'odds'), source: failed ? 'espn(partial)' : 'espn' }
     },
   )
+}
+
+/** The Bengals game with ESPN event id `eventId` in the current season's schedule, else the previous season's. */
+export async function findGame(env: UpstreamEnv, eventId: string, currentSeason: number): Promise<Game | null> {
+  for (const season of [currentSeason, currentSeason - 1]) {
+    const sched = await getSchedule(env, season).then(
+      (r) => r.value.data,
+      (e) => {
+        if (season === currentSeason) throw e
+        return null
+      },
+    )
+    const g = sched?.games.find((x) => x.id === eventId)
+    if (g) return g
+  }
+  return null
+}
+
+export type SourcedPregame = Sourced<PregameInfo> & { ttl: number }
+
+/**
+ * Venue (curated table), kickoff-hour weather (Open-Meteo forecast, or archive for finals with
+ * a forecast-API fallback while the archive lags) and the ESPN FPI predictor for one game.
+ * Weather and predictor failures null that part (and shorten the TTL); they never fail the route.
+ */
+export function getPregame(env: UpstreamEnv, game: Game): Promise<CacheResult<SourcedPregame>> {
+  return cached(`pregame:${game.id}`, (v: SourcedPregame) => v.ttl, async () => {
+    const now = Date.now()
+    const venue = venueForGame(game)
+    const plan = planWeather(game, venue, now)
+    let degraded = false
+    let weatherPending = false
+    let weather: KickoffWeather | null = null
+    let weatherFailed = false
+    if (plan.fetch && venue && plan.day) {
+      const tryKind = async (kind: 'forecast' | 'archive', isForecast: boolean) =>
+        weatherFromOpenMeteo(await openMeteo.hourly(env, kind, venue.lat, venue.lon, plan.day!), game.date, isForecast)
+      try {
+        if (plan.fetch === 'archive') {
+          weather = await tryKind('archive', false).catch((e) => {
+            console.warn(`[pregame] archive weather failed for ${game.id}`, e)
+            return null
+          })
+          if (!weather) {
+            // The archive lags a few days; the forecast API still serves recent past hours.
+            weatherPending = true
+            weather = await tryKind('forecast', false)
+          }
+        } else {
+          weather = await tryKind('forecast', true)
+        }
+      } catch (e) {
+        console.warn(`[pregame] weather failed for ${game.id}`, e)
+        weather = null
+      }
+      if (!weather) {
+        weatherFailed = true
+        degraded = true
+      }
+    }
+    let predictor: Predictor | null = null
+    try {
+      predictor = predictorFromEspn(await espn.predictor(env, game.id), game)
+    } catch (e) {
+      if (!(e instanceof UpstreamError && e.status === 404)) {
+        console.warn(`[pregame] predictor failed for ${game.id}`, e)
+        degraded = true
+      }
+    }
+    const info = buildPregame(game, plan, venue, { weather, weatherFailed, predictor }, nowIso())
+    const source = [weather ? 'open-meteo' : '', predictor ? 'espn' : ''].filter(Boolean).join('+') || 'none'
+    return { data: validate(pregameInfoSchema, info, 'pregame'), source, ttl: TTL.pregame(game, { degraded, weatherPending }, now) }
+  })
 }

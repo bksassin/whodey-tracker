@@ -23,6 +23,7 @@ import {
   GameDayHeroFallback,
 } from '@/components/home'
 import { LineScore, Leaders, ScoringPlays, TeamStats } from '@/components/live'
+import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useDashboard, type Dashboard } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT } from '@/hooks/useLiveFor'
 import { dayKey, fmtAgo, MS } from '@/lib/time'
@@ -186,6 +187,7 @@ function Offseason({ d }: { d: Dashboard }) {
 
 export default function Home() {
   const d = useDashboard()
+  useDocumentTitle(pageTitle())
   const s = d.state
   let body
   if (!s) {

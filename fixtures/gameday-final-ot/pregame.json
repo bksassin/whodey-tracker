@@ -1,0 +1,31 @@
+{
+ "eventId": "401873119",
+ "kickoff": "2026-12-13T18:00:00.000Z",
+ "venue": {
+  "name": "Paycor Stadium",
+  "city": "Cincinnati",
+  "state": "OH",
+  "roof": "outdoor",
+  "surface": "turf",
+  "lat": 39.0954,
+  "lon": -84.516,
+  "timeZone": "America/New_York"
+ },
+ "weather": {
+  "source": "open-meteo",
+  "at": "2026-12-13T18:00:00.000Z",
+  "isForecast": false,
+  "tempF": 46.4,
+  "feelsLikeF": 42.8,
+  "precipPct": null,
+  "precipIn": 0,
+  "windMph": 5.1,
+  "gustMph": 11.9,
+  "humidityPct": 92,
+  "code": 3,
+  "summary": "Overcast"
+ },
+ "weatherNote": null,
+ "predictor": null,
+ "fetchedAt": "2026-12-18T06:00:00.000Z"
+}

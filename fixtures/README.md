@@ -11,5 +11,8 @@ To watch a real finished game play out as if live (real ESPN data, time-shifted,
 ## Odds
 `regular-week` and `gameday-pregame` include `odds.json` built from the two real ESPN odds captures (KC @ CIN final with a closing line, CIN @ CAR upcoming). Other games have no line. Fixtures without `odds.json` answer `/api/odds` with an empty season.
 
+## Pre-game
+`regular-week` and `gameday-pregame` include `pregame.json` for CIN @ CAR (real Open-Meteo forecast capture for Charlotte, real ESPN FPI predictor); the three KC @ CIN game-day fixtures include one for KC @ CIN (real Open-Meteo archive hour at Paycor, no predictor). `/api/pregame/<other id>` (or a fixture without one) answers an empty PregameInfo with weatherNote "No test data for this game".
+
 ## League games and standings
 Every fixture serves `/api/league-games` (real nflverse 2026 rows, written once in `regular-week/league-games.json` and shared; `offseason-march` has its own 2025 file) and `standings.json` with AFC, NFC (real Dec 19, 2026 captures) and ESPN FPI (real Dec 18 run).

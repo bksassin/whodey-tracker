@@ -20,10 +20,10 @@ Checked on the live site at 390x844, 320x700 and 1280x900 on 2026-12-19. The liv
 | A4 | Fix back navigation: return to where the fan came from, and skip Schedule's jump-to-next-game when returning (matters most in the installed iOS app, which has no back button) | high | M | done 2026-12-19 |
 | A5 | Sponsor placeholder "Your message here" is on every page (two at once on desktop Schedule): default it off or make it an honest "free and ad-free, share it" house card | medium | S | done 2026-12-19: share-the-app card |
 | A6 | Live ordering: scoring plays newest first while live; keep a compact Where to Watch card on Home during the game | medium | S | done 2026-12-19 |
-| A7 | Upcoming game page: countdown, Add to calendar, hide the empty Box score / Plays tabs before kickoff | medium | S-M | idea |
+| A7 | Upcoming game page: countdown, Add to calendar, hide the empty Box score / Plays tabs before kickoff | medium | S-M | done 2026-12-19 |
 | A8 | Tap "Updated … ago" to refresh (installed iOS apps have no pull-to-refresh); tap the active tab to scroll to top | medium | S | done 2026-12-19 |
-| A9 | Per-page tab titles, live score in the title during games, Share button on finals | medium | S-M | idea |
-| A10 | Manifest: short_name "Who Dey" (current name is cut off on home screens), app shortcuts, screenshots, drop the portrait lock; move the Odds card below scoring plays and top performers on finals | medium/low | S | idea |
+| A9 | Per-page tab titles, live score in the title during games, Share button on finals | medium | S-M | done 2026-12-19 |
+| A10 | Manifest: short_name "Who Dey" (current name is cut off on home screens), app shortcuts, screenshots, drop the portrait lock; move the Odds card below scoring plays and top performers on finals | medium/low | S | done 2026-12-19 (no screenshots; Odds-card move done earlier as G4) |
 
 Smaller fixes (all done 2026-12-19): the Plays tab labels a Bengals defensive fumble-return touchdown under the KC drive with a SCORE chip that does not say who scored; Game Center's "last game" view shows win probability 0.0% / 100.0% for a finished game (the game page already hides it); the Home streak "· W1" reads like Week 1; the ZIP placeholder 45202 looks pre-filled; data sources are listed three times on Settings and GeoNames twice.
 
@@ -36,8 +36,8 @@ Every item below works with no account, no paid source and no new licensing expo
 | Order | Feature | Effort | Value | Why now | Status |
 | --- | --- | --- | --- | --- | --- |
 | B1 | Playoff odds card (ESPN FPI) + "games that matter this week" out-of-town scoreboard | S-M | 5 | It is December; FPI already publishes the odds (CIN 99% playoffs, 74.9% division on 2026-12-18), one cached call. | done 2026-12-19 (FPI playoff % in the standings tables and the road card; the "games that matter" scoreboard is the road card's Root for list) |
-| B2 | Kickoff weather in the pre-game hero (Open-Meteo, free, no key; curated stadium table with roof type) | S | 4 | Already credited on More, not built. | idea |
-| B3 | Win-probability chart after the game + pre-game win % (ESPN predictor) | M | 4 | The per-play series is already in the summary we fetch (189 points per game). | idea |
+| B2 | Kickoff weather in the pre-game hero (Open-Meteo, free, no key; curated stadium table with roof type) | S | 4 | Already credited on More, not built. | done 2026-12-19 ("Kickoff conditions" card on game pages, teaser in the Home game-day hero and Next up card, conditions at kickoff on finals) |
+| B3 | Win-probability chart after the game + pre-game win % (ESPN predictor) | M | 4 | The per-play series is already in the summary we fetch (189 points per game). | half done 2026-12-19 (pre-game win % from ESPN FPI on the game page and Home hero; the post-game chart is still an idea) |
 | B4 | Play filters: scoring plays, 20+ yard plays, turnovers, Bengals only | S | 4 | Pure UI on fields we already have; makes the Plays tab usable on a phone. | idea |
 | B5 | Webcal subscription (`/api/season.ics`) so flex changes update themselves | S | 4 | The .ics download goes stale; page already says "coming later". | idea |
 | B6 | Head-to-head history + "last meeting" on game pages (nflverse games.csv, CC-BY, since 1999) | S-M | 4 | One file covers every opponent; also gives closing lines back to 1999 for ATS history. | idea |
