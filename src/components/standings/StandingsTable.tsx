@@ -76,7 +76,7 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
                 </abbr>
               </th>
             ) : null}
-            <th scope="col" className={cn(th, 'pr-3 pl-2 text-right')}>
+            <th scope="col" className={cn(th, 'pr-3 pl-2 text-right', showOdds && 'hidden min-[400px]:table-cell')}>
               Seed
             </th>
           </tr>
@@ -131,6 +131,7 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
                   className={cn(
                     td,
                     'pr-3 pl-2 text-right font-semibold',
+                    showOdds && 'hidden min-[400px]:table-cell',
                     r.playoffSeed && r.playoffSeed <= 7 && !out ? 'text-ink-0' : 'text-ink-2',
                   )}
                 >
