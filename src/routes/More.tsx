@@ -99,6 +99,7 @@ export default function More() {
       </Section>
 
       <Section title="Data sources">
+        <div id="sources" className="scroll-mt-24" />
         <Card padded={false}>
           <ul className="divide-y divide-line">
             {DATA_ATTRIBUTION.map((a) => (

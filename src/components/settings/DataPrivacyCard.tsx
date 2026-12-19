@@ -2,10 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { del } from 'idb-keyval'
 import { Trash2 } from 'lucide-react'
-import { Button, Card, ExternalLink } from '@/components/ui'
-import { DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { Button, Card } from '@/components/ui'
 import { ODDS_DISCLAIMER } from '@/lib/odds'
-import { ZIP_ATTRIBUTION } from '@/lib/geo'
 import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
 
@@ -114,26 +112,12 @@ export function DataPrivacyCard() {
         )}
       </div>
 
-      <div className="mt-4 border-t border-line pt-3">
-        <h3 className="text-sm font-semibold text-ink-0">Data sources</h3>
-        <ul className="mt-1 space-y-1.5 text-sm">
-          {DATA_ATTRIBUTION.map((a) => (
-            <li key={a.name} className="text-ink-1">
-              <ExternalLink href={a.url}>{a.name}</ExternalLink>
-              {a.license ? <span className="text-ink-2"> ({a.license})</span> : null}: {a.use}
-            </li>
-          ))}
-          <li className="text-ink-1">
-            <ExternalLink href={ZIP_ATTRIBUTION.url}>GeoNames</ExternalLink> via{' '}
-            <ExternalLink href={ZIP_ATTRIBUTION.apiUrl}>Zippopotam.us</ExternalLink>
-            <span className="text-ink-2"> ({ZIP_ATTRIBUTION.license})</span>: ZIP code to location
-          </li>
-        </ul>
-        <p className="mt-3 text-xs text-ink-2">{UNOFFICIAL_NOTICE}</p>
-        <Link to="/more" hash="about" className="mt-1 inline-flex min-h-11 items-center text-sm text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe">
-          About this app
+      <p className="mt-4 border-t border-line pt-3 text-sm text-ink-1">
+        Scores, schedules, standings and news come from public sources.{' '}
+        <Link to="/more" hash="sources" className="inline-flex min-h-11 items-center text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe">
+          Data sources &amp; about
         </Link>
-      </div>
+      </p>
     </Card>
   )
 }

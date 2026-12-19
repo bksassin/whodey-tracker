@@ -12,6 +12,7 @@ import { ErrorCard, RouteErrorBoundary } from '@/components/layout/ErrorFallback
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
+import { parseScheduleSearch, type ScheduleSearch } from '@/lib/scheduleSearch'
 
 const Home = lazy(() => import('./routes/Home'))
 const Schedule = lazy(() => import('./routes/Schedule'))
@@ -69,10 +70,7 @@ export interface RootSearch extends ReplaySearch {
   /** Dev/QA fixture name; retained across navigation. */
   sim?: string
 }
-export interface ScheduleSearch {
-  season?: number
-  phase?: 'pre' | 'reg' | 'post'
-}
+export type { ScheduleSearch }
 export interface GameSearch {
   tab?: 'summary' | 'box' | 'plays' | 'watch'
 }
@@ -91,13 +89,8 @@ const homeRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', comp
 const scheduleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/schedule',
-  validateSearch: (s: Record<string, unknown>): ScheduleSearch => {
-    const n = typeof s.season === 'number' ? s.season : typeof s.season === 'string' ? Number.parseInt(s.season, 10) : NaN
-    return {
-      season: Number.isInteger(n) && n >= 1990 && n <= 2100 ? n : undefined,
-      phase: oneOf(s.phase, ['pre', 'reg', 'post'] as const),
-    }
-  },
+  // ?week= keeps your place: back from a game lands on the week you left, not the next game.
+  validateSearch: parseScheduleSearch,
   component: page(Schedule),
 })
 

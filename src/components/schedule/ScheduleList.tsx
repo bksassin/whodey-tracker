@@ -111,12 +111,12 @@ export function ScheduleList({ items, tz, showEastern, now, nextId, odds, classN
     <ol className={cn('space-y-3', className)}>
       {items.map((it) =>
         it.kind === 'bye' ? (
-          <li key={`bye-${it.week}`}>
+          <li key={`bye-${it.week}`} data-week={it.week} className="scroll-mt-28">
             <WeekLabel>{`Week ${it.week}`}</WeekLabel>
             <ByeRow week={it.week} />
           </li>
         ) : (
-          <li key={it.game.id} data-game-row={it.game.id} className="scroll-mt-28">
+          <li key={it.game.id} data-game-row={it.game.id} data-week={it.game.week} className="scroll-mt-28">
             <WeekLabel next={it.game.id === nextId}>{it.game.weekLabel}</WeekLabel>
             <MobileGameRow game={it.game} tz={tz} showEastern={showEastern} now={now} next={it.game.id === nextId} odds={odds?.get(it.game.id)} />
           </li>

@@ -304,6 +304,28 @@ function scoringPlayFrom(p: Raw): ScoringPlay {
   }
 }
 
+/**
+ * Scoring plays credited to the team that SCORED (ESPN scoringPlay.team), never the drive's
+ * offense: a defensive fumble-return TD happens on the other team's drive. When team is missing,
+ * fall back to whichever side's score went up since the previous scoring play.
+ */
+export function scoringPlaysFrom(list: unknown, homeId: string, awayId: string): ScoringPlay[] {
+  let prevHome = 0
+  let prevAway = 0
+  return arr(list).map((raw) => {
+    const p = scoringPlayFrom(raw)
+    if (!p.teamId) {
+      const dh = p.homeScore - prevHome
+      const da = p.awayScore - prevAway
+      if (dh > 0 && da <= 0) p.teamId = homeId
+      else if (da > 0 && dh <= 0) p.teamId = awayId
+    }
+    prevHome = p.homeScore
+    prevAway = p.awayScore
+    return p
+  })
+}
+
 function shortNameOf(a: Raw): string {
   const s = str(a?.shortName)
   if (s) return s
@@ -500,7 +522,7 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
     homeRecord: record(homeC),
     awayRecord: record(awayC),
     situation,
-    scoringPlays: arr(sum?.scoringPlays).map(scoringPlayFrom),
+    scoringPlays: scoringPlaysFrom(sum?.scoringPlays, home.id, away.id),
     drives: drivesFrom(sum?.drives),
     teamStats: teamStatsFrom(sum?.boxscore, home.id),
     playerStats: playerStatsFrom(sum?.boxscore),

@@ -14,18 +14,18 @@ Checked on the live site at 390x844, 320x700 and 1280x900 on 2026-12-19. The liv
 
 | Order | Change | Severity | Effort | Status |
 | --- | --- | --- | --- | --- |
-| A1 | Sticky mini scoreboard when the score card scrolls away during a live game: "CIN 17-13 KC · Q3 4:12 · 2nd & 6 · KC 34" | high | M | idea |
-| A2 | Final game headers: W/L chip next to FINAL, dim the losing score, hide the green "Updated just now" dot on finals | high | S | idea |
-| A3 | Stop opening the "Where do you watch?" sheet on first load; open it from the Where to Watch card's "Set your market" link | high | S | idea |
-| A4 | Fix back navigation: return to where the fan came from, and skip Schedule's jump-to-next-game when returning (matters most in the installed iOS app, which has no back button) | high | M | idea |
+| A1 | Sticky mini scoreboard when the score card scrolls away during a live game: "CIN 17-13 KC · Q3 4:12 · 2nd & 6 · KC 34" | high | M | done 2026-12-19 |
+| A2 | Final game headers: W/L chip next to FINAL, dim the losing score, hide the green "Updated just now" dot on finals | high | S | done 2026-12-19 |
+| A3 | Stop opening the "Where do you watch?" sheet on first load; open it from the Where to Watch card's "Set your market" link | high | S | done 2026-12-19 |
+| A4 | Fix back navigation: return to where the fan came from, and skip Schedule's jump-to-next-game when returning (matters most in the installed iOS app, which has no back button) | high | M | done 2026-12-19 |
 | A5 | Sponsor placeholder "Your message here" is on every page (two at once on desktop Schedule): default it off or make it an honest "free and ad-free, share it" house card | medium | S | idea |
-| A6 | Live ordering: scoring plays newest first while live; keep a compact Where to Watch card on Home during the game | medium | S | idea |
+| A6 | Live ordering: scoring plays newest first while live; keep a compact Where to Watch card on Home during the game | medium | S | done 2026-12-19 |
 | A7 | Upcoming game page: countdown, Add to calendar, hide the empty Box score / Plays tabs before kickoff | medium | S-M | idea |
-| A8 | Tap "Updated … ago" to refresh (installed iOS apps have no pull-to-refresh); tap the active tab to scroll to top | medium | S | idea |
+| A8 | Tap "Updated … ago" to refresh (installed iOS apps have no pull-to-refresh); tap the active tab to scroll to top | medium | S | done 2026-12-19 |
 | A9 | Per-page tab titles, live score in the title during games, Share button on finals | medium | S-M | idea |
 | A10 | Manifest: short_name "Who Dey" (current name is cut off on home screens), app shortcuts, screenshots, drop the portrait lock; move the Odds card below scoring plays and top performers on finals | medium/low | S | idea |
 
-Smaller fixes worth bundling: the Plays tab labels a Bengals defensive fumble-return touchdown under the KC drive with a SCORE chip that does not say who scored; Game Center's "last game" view shows win probability 0.0% / 100.0% for a finished game (the game page already hides it); the Home streak "· W1" reads like Week 1; the ZIP placeholder 45202 looks pre-filled; data sources are listed three times on Settings and GeoNames twice.
+Smaller fixes (all done 2026-12-19): the Plays tab labels a Bengals defensive fumble-return touchdown under the KC drive with a SCORE chip that does not say who scored; Game Center's "last game" view shows win probability 0.0% / 100.0% for a finished game (the game page already hides it); the Home streak "· W1" reads like Week 1; the ZIP placeholder 45202 looks pre-filled; data sources are listed three times on Settings and GeoNames twice.
 
 Delight ideas that need no new data: share the final score as text; app badge while a game is live; a one-line "Tomorrow · 1:00 PM on FOX (WXIX 19) · CIN -3.5" summary under the countdown; streak and clinch lines on the post-game card; the sponsor slot as a "share the app" card.
 
@@ -56,7 +56,7 @@ Next Gen Stats, cap and contract tables (link to OverTheCap instead), headshots 
 
 ### Reliability item to do before the first live Sunday
 
-On 2026-12-19 about eight quick calls to `site.api.espn.com` drew Akamai 403 pages while `site.web.api.espn.com` kept answering the same paths. Two small changes: try `site.web.api.espn.com` once before counting a 403 toward the breaker in `worker/upstream/http.ts`, and lower the per-game `/api/odds` fan-out from 4 to 2 concurrent calls. Status: proposed, waiting for the owner's go-ahead.
+On 2026-12-19 about eight quick calls to `site.api.espn.com` drew Akamai 403 pages while `site.web.api.espn.com` kept answering the same paths. Done 2026-12-19 as part of the game-day polish bundle: `worker/upstream/http.ts` tries `site.web.api.espn.com` once before counting a 403 toward the breaker, and `/api/odds` fans out 2 at a time instead of 4.
 
 ## C. Accounts: what a login would even be for
 

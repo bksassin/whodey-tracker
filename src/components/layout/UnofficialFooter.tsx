@@ -10,7 +10,7 @@ export function UnofficialFooter({ compact, className }: { compact?: boolean; cl
       {compact ? (
         <p className="mt-2">
           Data: {DATA_ATTRIBUTION.map((a) => a.name).join(', ')}.{' '}
-          <Link to="/more" hash="about" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink-0">
+          <Link to="/more" hash="sources" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink-0">
             Sources &amp; licenses
           </Link>
         </p>

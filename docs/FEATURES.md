@@ -11,6 +11,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Feature | Status | Notes |
 | --- | --- | --- |
 | Bottom tabs (phone) and left rail (desktop): Home, Schedule, Game Center, Standings, More | Done | `src/components/layout/AppShell.tsx`, `nav.ts`. Game Center tab shows a live dot during a game. |
+| Tap the active tab to scroll to the top | Done | Tab bar and left rail; smooth unless reduced motion (UX audit N3, 2026-12-19). |
+| Header location pill | Done | Shows the ZIP (phone) or market (desktop) when set; when not set it reads "Set" and opens the "Where do you watch?" sheet (audit P3). |
 | Installable PWA (manifest, icons, service worker) | Done | `vite-plugin-pwa` in `vite.config.ts`; original icons in `public/icons/`. |
 | Offline shell and offline data | Done | App shell precached; slow data cached by the service worker and persisted to IndexedDB for 7 days; offline banner. |
 | Update prompt (no forced reload mid-game) | Done | `registerType: 'prompt'`, `UpdatePrompt.tsx`. |
@@ -26,9 +28,9 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Game Day sub-phases: pre-game, live, post-game | Done | Driven by live status, not by scheduled time alone. |
 | Next game: opponent, home/away, date, kickoff in your time zone, countdown | Done | Countdown hidden when kickoff is TBD. |
 | Next game betting line (information only) | Done | "Line: CIN -3.5 · O/U 55.5" on the next-game hero, game-day hero and Next up card; "Kickoff line" once ESPN has the closing line. Hidden by the setting. |
-| Current record and division standing | Done | `RecordStrip`, `MiniStandings`. |
+| Current record and division standing | Done | `RecordStrip`, `MiniStandings`. Streak reads "Won 1" / "Lost 2" (not "W1", which looked like Week 1); the last-5 pips show the opponent under each (audit H2, H3). |
 | Most recent result | Done | `LastResultCard`. |
-| Where to Watch card on the dashboard | Done | Regular season and pre-game. |
+| Where to Watch card on the dashboard | Done | Regular season and pre-game. While live, a one-line version (network, local station, radio flagship) sits under the live hero (`WatchLine`, audit C6). |
 | Pre-game: both teams' records, venue, where to watch, injury report | Done | `GameDayPregameHero`, `WatchCard`, `InjuryList`. |
 | Pre-game: inactives | Deferred | Not available from the sources used. |
 | Pre-game: recent matchup history | Deferred | |
@@ -38,7 +40,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | News headlines | Done | Bengals.com RSS and ESPN; headline, source, time, link. |
 | News thumbnails from both feeds (hotlinked, lazy, 16:9, "Show article images" toggle, off in Reduced data) | Done | Owner decision 2026-12-18. |
 | Postponed / canceled banner | Done | For games within 10 days. Says a new date is not announced yet; it does not detect the rescheduled date. |
-| Onboarding prompt to set location | Done | `OnboardingPrompt`. |
+| Onboarding prompt to set location | Done | `OnboardingPrompt` ("Where do you watch?" sheet). Since 2026-12-19 it never opens by itself: the Where to Watch card's "Find my local channel" button and the header "Set" pill open it, so a shared link shows the page, not a sheet (audit O1). After "Skip for now" the card drops back to a quiet "Set your TV market" link. |
 
 ## Game Center (`/game-center`) and game details (`/game/:id`)
 
@@ -61,6 +63,13 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Odds card on game pages (open, close or current, moneylines, result vs the line for finals) | Done | `OddsCard` in `src/components/odds`. Information only, no sportsbook links. |
 | "Line CIN -3.5" chip on the live scoreboard | Done | Only while live and not in a replay. |
 | Game pages for the current and previous season | Done | |
+| Sticky mini scoreboard while live | Done | `MiniScoreBar`: "KC 3 – 3 CIN · Q2 10:56 · 1st & Goal · KC 1" appears when the scoreboard scrolls away (IntersectionObserver), under the header in Game Center and under the section nav on game pages; overlay, no layout shift; tap to jump back; no motion with reduced motion (UX audit C2). |
+| Clear result on finals | Done | W/L/T chip from the Bengals' side next to Final on the game page and Game Center scoreboard; losing score dimmed (also Home post-game hero); no "Updated … ago" on finals unless a fetch failed (G1, G2). |
+| Back link on game pages | Done | "← Back" returns to where the fan came from (`useCanGoBack`); direct or shared links show "← Schedule" (N1, G7). |
+| Scoring plays newest first while live | Done | Chronological on finals; small "Newest first" / "In order" caption (C3). |
+| Tap "Updated … ago" to refresh now | Done | `FreshnessIndicator` `onRefresh` (44 px hit area, spinning icon while fetching), wired via `useLiveRefresh` on game pages, Game Center and the live hero (N2). |
+| Scoring credited to the team that scored | Done | Worker `scoringPlaysFrom` uses ESPN `scoringPlay.team`, else the score change; drive chips read "CIN TD" / "KC FG" by scorer, so a defensive fumble-return TD on a KC drive shows as CIN (G6). |
+| Odds card after the story on finals; no win probability on finished games in Game Center | Done | Final game pages: line score, scoring, leaders, team stats, then odds (G4). `FullGame` shows win probability only while live (G9). |
 
 ## Schedule (`/schedule`)
 
@@ -74,7 +83,8 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Add one game to calendar (.ics) | Done | Per-game button. |
 | Download whole season (.ics) | Done | One file; does not update itself. |
 | Subscribe to season calendar (webcal) | Deferred | The page says it is coming later. |
-| Jump to next game | Done | Scrolls to the next game on load. |
+| Jump to next game | Done | Instant scroll to the next game, only when the URL has no `?week=`. |
+| Keeps your place (`?week=`) | Done | The week in the middle of the screen is kept in the URL (replace, so Back doesn't step through weeks). Back from a game, reload or a shared link returns to that week instead of re-jumping (audit S2). Parsed in `src/lib/scheduleSearch.ts`. |
 | Betting lines per game (information only) | Done | Upcoming: "Line CIN -3.5 · O/U 55.5" (current line). Past: "Close KC -1.5 · O/U 49.5" with a Covered / Missed / Push badge and Over / Under. Via ESPN (DraftKings). Hidden by Settings > "Show betting lines". |
 | Season ATS and over/under record | Done | "ATS 7-6-0 · O/U 7-6" above the list, regular season and playoffs, once a final game has a line. |
 
@@ -105,7 +115,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| ZIP code to TV market | Done | Via Zippopotam.us; marked approximate. |
+| ZIP code to TV market | Done | Via Zippopotam.us; marked approximate. Placeholder "5-digit ZIP" (was "45202", which looked prefilled). |
 | Device location to TV market | Done | One-shot, coarse; marked approximate. |
 | Pick market from a list | Done | Treated as certain. |
 | Time zone (auto or chosen) and Eastern toggle | Done | |
@@ -114,6 +124,7 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Show betting lines toggle | Done | Default on. Off hides every line, badge, record and card, and stops the `/api/odds` request. |
 | Show sponsor slot toggle | Done | Default on. Hides the house sponsor card everywhere. No ads are served either way. |
 | No accounts; everything stored locally | Done | |
+| Data sources | Done | One line linking to More > Data sources (the full list); the duplicate list and unofficial notice were removed from Settings (audit M2). |
 | Test data picker (fixtures) | Done | Local development hosts only (localhost, 127.0.0.1, *.local); hidden on the deployed site since 2026-12-18. Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |
 | Replay a finished game as if live | Done | Same card, so visible only on a local dev host since 2026-12-18 (the `?replay=` URL still works anywhere). Pick a finished game of the current season and a speed (2/5/15/30 s per play); opens Game Center in REPLAY mode. Real ESPN plays, time-shifted, labelled "REPLAY" in a banner (Pause/Resume, Slower/Faster, Exit replay) and on the scoreboard. See DATA-LAYER.md "Replay". |
 

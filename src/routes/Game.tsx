@@ -1,4 +1,5 @@
-import { Link, useParams, useSearch } from '@tanstack/react-router'
+import { useRef } from 'react'
+import { Link, useCanGoBack, useParams, useRouter, useSearch } from '@tanstack/react-router'
 import { ArrowLeft, MapPin } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
@@ -15,13 +16,19 @@ import {
   LastPlay,
   Leaders,
   LineScore,
+  MiniScoreBar,
   PlayerStats,
   ScoreNumber,
   ScoringPlays,
   SituationLine,
   TeamStats,
   WinProbability,
+  bengalsResultOf,
+  loserSide,
+  useLiveRefresh,
+  useScrolledPast,
 } from '@/components/live'
+import { resultVariant, resultWord } from '@/components/home/util'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { OddsCard } from '@/components/odds'
 import { useSeason } from '@/hooks/queries'
@@ -53,7 +60,7 @@ function StatusChip({ game, live }: { game: Game | undefined; live: LiveGame | u
   return <Chip variant="info">Scheduled</Chip>
 }
 
-function Side({ team, score, align, show }: { team: TeamRef; score: number | null; align: 'left' | 'right'; show: boolean }) {
+function Side({ team, score, align, show, dim = false }: { team: TeamRef; score: number | null; align: 'left' | 'right'; show: boolean; dim?: boolean }) {
   return (
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
       <TeamMark abbr={team.abbr} size="lg" className="max-sm:hidden" />
@@ -61,7 +68,7 @@ function Side({ team, score, align, show }: { team: TeamRef; score: number | nul
         <p className="font-display text-xl leading-none font-bold uppercase">{team.abbr}</p>
         <p className="mt-1 truncate text-xs text-ink-2">{team.name}</p>
       </div>
-      {show ? <ScoreNumber value={score} className={cn('text-5xl', align === 'left' ? 'ml-auto' : 'mr-auto')} /> : null}
+      {show ? <ScoreNumber value={score} className={cn('text-5xl', align === 'left' ? 'ml-auto' : 'mr-auto', dim && 'text-ink-2')} /> : null}
     </div>
   )
 }
@@ -88,8 +95,28 @@ export default function GameDetails() {
   const showScore = state === 'in' || state === 'post'
   const isNext = !!game && !!cur.data && nextGame(cur.data, Date.now())?.id === game.id
 
-  const back = (
-    <Link to="/schedule" className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-1 hover:text-ink-0">
+  const homeScore = live?.homeScore ?? game?.homeScore ?? null
+  const awayScore = live?.awayScore ?? game?.awayScore ?? null
+  const result = home && away ? bengalsResultOf({ state, home, away, homeScore, awayScore }) : null
+  const loser = loserSide({ state, homeScore, awayScore })
+  const refresh = useLiveRefresh(q.rateLimited ? null : gameId)
+
+  // Mini scoreboard under the sticky section nav once the hero scrolls away (live only).
+  const heroRef = useRef<HTMLDivElement>(null)
+  const isLive = live?.state === 'in'
+  const past = useScrolledPast(heroRef, isLive, 44)
+
+  // Back: arrived from inside the app → go back (Schedule keeps its week in the URL);
+  // a direct or shared link → Schedule.
+  const router = useRouter()
+  const canGoBack = useCanGoBack()
+  const linkCls = 'mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-1 hover:text-ink-0'
+  const back = canGoBack ? (
+    <button type="button" onClick={() => router.history.back()} className={linkCls}>
+      <ArrowLeft aria-hidden="true" className="size-4" /> Back
+    </button>
+  ) : (
+    <Link to="/schedule" className={linkCls}>
       <ArrowLeft aria-hidden="true" className="size-4" /> Schedule
     </Link>
   )
@@ -111,37 +138,40 @@ export default function GameDetails() {
   return (
     <>
       {back}
-      <Card variant="hero" aria-labelledby="game-title">
-        <StripeTexture seed={17} opacity={0.04} />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">{game?.weekLabel ?? 'Game'}{game ? ` · ${game.season}` : ''}</p>
-          <div className="flex items-center gap-2">
-            {live?.state === 'in' ? <span className="font-display text-lg font-bold tabular uppercase">{clockLabel(live.period, live.clock, live.status)}</span> : null}
-            <StatusChip game={game} live={live} />
+      <div ref={heroRef} className="scroll-mt-[calc(56px+env(safe-area-inset-top)+60px)]">
+        <Card variant="hero" aria-labelledby="game-title">
+          <StripeTexture seed={17} opacity={0.04} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">{game?.weekLabel ?? 'Game'}{game ? ` · ${game.season}` : ''}</p>
+            <div className="flex items-center gap-2">
+              {live?.state === 'in' ? <span className="font-display text-lg font-bold tabular uppercase">{clockLabel(live.period, live.clock, live.status)}</span> : null}
+              <StatusChip game={game} live={live} />
+              {result ? <Chip variant={resultVariant(result)}>{`${result} · ${resultWord(result)}`}</Chip> : null}
+            </div>
           </div>
-        </div>
-        <h1 id="game-title" className="sr-only">
-          {away.displayName} at {home.displayName}
-        </h1>
-        <div className="mt-4 flex items-center gap-3 sm:gap-6">
-          <Side team={away} score={live?.awayScore ?? game?.awayScore ?? null} align="left" show={showScore} />
-          <span aria-hidden="true" className="font-display text-2xl text-ink-2">{showScore ? '–' : '@'}</span>
-          <Side team={home} score={live?.homeScore ?? game?.homeScore ?? null} align="right" show={showScore} />
-        </div>
-        {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}
-        {(live?.venue ?? game?.venue) ? (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-1">
-            <MapPin aria-hidden="true" className="size-4 text-ink-2" />
-            {(live?.venue ?? game?.venue)!.name}
-          </p>
-        ) : null}
-        {live || q.isError ? (
-          <FreshnessIndicator className="mt-2" fetchedAt={q.fetchedAt} status={q.freshness} staleAfterSec={q.staleAfterSec} />
-        ) : null}
-      </Card>
+          <h1 id="game-title" className="sr-only">
+            {away.displayName} at {home.displayName}
+          </h1>
+          <div className="mt-4 flex items-center gap-3 sm:gap-6">
+            <Side team={away} score={awayScore} align="left" show={showScore} dim={loser === 'away'} />
+            <span aria-hidden="true" className="font-display text-2xl text-ink-2">{showScore ? '–' : '@'}</span>
+            <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} />
+          </div>
+          {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}
+          {(live?.venue ?? game?.venue) ? (
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-1">
+              <MapPin aria-hidden="true" className="size-4 text-ink-2" />
+              {(live?.venue ?? game?.venue)!.name}
+            </p>
+          ) : null}
+          {live || q.isError ? (
+            <FreshnessIndicator className="mt-2" fetchedAt={q.fetchedAt} status={q.freshness} staleAfterSec={q.staleAfterSec} final={state === 'post'} onRefresh={refresh} />
+          ) : null}
+        </Card>
+      </div>
 
-      <nav aria-label={`${title} sections`} className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mx-4 mt-4 overflow-x-auto border-b border-line bg-bg-0/90 px-4 backdrop-blur-md lg:mx-0 lg:px-0">
-        <div className="flex gap-1">
+      <nav aria-label={`${title} sections`} className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mx-4 mt-4 border-b border-line bg-bg-0/90 px-4 backdrop-blur-md lg:mx-0 lg:px-0">
+        <div className="flex gap-1 overflow-x-auto">
           {TABS.map((t) => (
             <Link
               key={t.value}
@@ -159,6 +189,7 @@ export default function GameDetails() {
             </Link>
           ))}
         </div>
+        {isLive && live ? <MiniScoreBar live={live} visible={past} target={heroRef} className="absolute inset-x-0 top-full" /> : null}
       </nav>
 
       <div className="mt-4 space-y-4">
@@ -180,11 +211,13 @@ export default function GameDetails() {
                 </Card>
               ) : null}
               <LineScore live={live} />
-              {game ? <OddsCard game={game} /> : null}
+              {/* Finals: the story of the game first, betting context last. */}
+              {game && live.state !== 'post' ? <OddsCard game={game} /> : null}
               <ScoringPlays live={live} />
               <Leaders live={live} />
               <TeamStats live={live} compact />
               {live.state === 'in' ? <WinProbability live={live} /> : null}
+              {game && live.state === 'post' ? <OddsCard game={game} /> : null}
             </>
           ) : showScore && q.isLoading ? (
             <SkeletonBlock shape="table" count={3} label="Loading box score" />

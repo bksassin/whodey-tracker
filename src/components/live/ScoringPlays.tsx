@@ -5,14 +5,19 @@ import { cn } from '@/lib/cn'
 import { periodLabel, teamAbbr } from './field'
 
 export function ScoringPlays({ live, className, title = 'Scoring plays' }: { live: LiveGame; className?: string; title?: string }) {
-  const plays = live.scoringPlays
+  // Live: newest first ("what just happened?"). Finals read as a story, oldest first.
+  const newestFirst = live.state === 'in'
+  const plays = newestFirst ? [...live.scoringPlays].reverse() : live.scoringPlays
   return (
     <Card className={className} aria-label={title}>
-      <h3 className="font-display text-lg font-bold uppercase tracking-wide">{title}</h3>
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-display text-lg font-bold uppercase tracking-wide">{title}</h3>
+        {plays.length > 1 ? <p className="text-xs text-ink-2">{newestFirst ? 'Newest first' : 'In order'}</p> : null}
+      </div>
       {plays.length === 0 ? (
         <p className="mt-2 text-sm text-ink-1">No points scored yet.</p>
       ) : (
-        <ol className="mt-3 space-y-3">
+        <ol className="mt-3 space-y-3" aria-label={newestFirst ? `${title}, newest first` : `${title}, in game order`}>
           {plays.map((p, i) => {
             const prevPeriod = i > 0 ? plays[i - 1]!.period : null
             const abbr = teamAbbr(live, p.teamId)

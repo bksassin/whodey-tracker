@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
@@ -6,12 +6,35 @@ import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { AdSlot, ConsentBanner } from '@/ads'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
+import { useMarketSheet } from '@/store/ui'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
 import { OfflineBanner } from './OfflineBanner'
 import { ReplayBanner } from './ReplayBanner'
 import { UnofficialFooter } from './UnofficialFooter'
+
+// Loaded the first time something asks for it (Where to Watch card, header pill); it never opens by itself.
+const MarketSheet = lazy(() => import('@/components/settings/OnboardingPrompt'))
+
+function MarketSheetHost() {
+  const requested = useMarketSheet((s) => s.requested)
+  if (!requested) return null
+  return (
+    <Suspense fallback={null}>
+      <MarketSheet />
+    </Suspense>
+  )
+}
+
+/** Tapping the tab you're already on scrolls to the top (the native iOS/Android pattern, UX audit N3). */
+function scrollTopIfActive(e: MouseEvent<HTMLAnchorElement>) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  if (e.currentTarget.getAttribute('aria-current') !== 'page') return
+  e.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+}
 
 export interface AppShellProps {
   children: ReactNode
@@ -62,21 +85,37 @@ function Wordmark({ className, compact = false }: { className?: string; compact?
   )
 }
 
+const PILL =
+  'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-chip border border-line bg-bg-1 px-2.5 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0 sm:gap-1.5 sm:px-3'
+
 function MarketPill() {
   const label = useSettings((s) => s.marketLabel)
   const zip = useSettings((s) => s.zip)
+  const showSheet = useMarketSheet((s) => s.show)
   const tz = useResolvedTimeZone()
   const tzLabel = tzShort(tz)
+  if (!label) {
+    // Not set: the pill opens the "Where do you watch?" sheet instead of sending you to Settings.
+    return (
+      <button type="button" onClick={showSheet} className={PILL} aria-label={`Set your TV market; time zone ${tz}`}>
+        <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
+        <span aria-hidden="true">Set</span>
+        <span aria-hidden="true" className="hidden sm:inline">location</span>
+        <span aria-hidden="true" className="hidden text-ink-2 sm:inline">·</span>
+        <span aria-hidden="true" className="hidden shrink-0 tabular sm:inline">{tzLabel}</span>
+      </button>
+    )
+  }
   return (
     <Link
       to="/settings"
-      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-chip border border-line bg-bg-1 px-2.5 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0 sm:gap-1.5 sm:px-3"
-      aria-label={`Broadcast location: ${label ?? 'not set'}; time zone ${tz}. Open settings`}
+      className={PILL}
+      aria-label={`Broadcast location: ${label}; time zone ${tz}. Open settings`}
     >
       <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
-      {/* Mobile: compact short label (ZIP or time-zone abbreviation). */}
-      <span aria-hidden="true" className="max-w-[5.5rem] truncate tabular sm:hidden">{zip ?? tzLabel}</span>
-      <span aria-hidden="true" className="hidden max-w-[12rem] truncate sm:inline">{label ?? 'Set location'}</span>
+      {/* Mobile: compact short label (ZIP, else the market name). */}
+      <span aria-hidden="true" className="max-w-[5.5rem] truncate tabular sm:hidden">{zip ?? label}</span>
+      <span aria-hidden="true" className="hidden max-w-[12rem] truncate sm:inline">{label}</span>
       <span aria-hidden="true" className="hidden text-ink-2 sm:inline">·</span>
       <span aria-hidden="true" className="hidden shrink-0 tabular sm:inline">{tzLabel}</span>
     </Link>
@@ -97,6 +136,7 @@ function TabLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
     <Link
       to={item.to}
       activeOptions={{ exact: item.to === '/' }}
+      onClick={scrollTopIfActive}
       aria-label={item.live && liveDot ? `${item.label} (live game)` : item.label}
       className="group relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 select-none focus-visible:bg-bg-2 focus-visible:-outline-offset-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
     >
@@ -119,6 +159,7 @@ function RailLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
     <Link
       to={item.to}
       activeOptions={{ exact: item.to === '/' }}
+      onClick={scrollTopIfActive}
       className={cn(
         'group relative flex min-h-11 items-center gap-3 rounded-card px-3 text-sm font-medium text-ink-1 hover:bg-bg-1 hover:text-ink-0',
         'aria-[current=page]:bg-bg-1 aria-[current=page]:text-ink-0 aria-[current=page]:ring-1 aria-[current=page]:ring-line',
@@ -217,6 +258,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
         </div>
       </nav>
       <ConsentBanner />
+      <MarketSheetHost />
     </RightRailContext.Provider>
   )
 }

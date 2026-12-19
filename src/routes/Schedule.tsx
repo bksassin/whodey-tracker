@@ -13,6 +13,7 @@ import { scheduleItems } from '@/components/schedule/items'
 import { useOdds, useSchedule, useSeason } from '@/hooks/queries'
 import { OddsRecordStrip, useOddsIndex } from '@/components/odds'
 import { lastCompletedGame, nextGame } from '@/lib/season'
+import { weekAt } from '@/lib/scheduleSearch'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import type { Schedule as ScheduleData, SeasonType } from '@/lib/types'
@@ -68,23 +69,63 @@ export default function Schedule() {
   const upcoming = data ? nextGame(data, now) : null
   const nextId = upcoming?.id ?? null
 
-  // Jump to the next game once per page visit (only in the default view).
-  const jumped = useRef(false)
+  // Position the list once per visit: restore ?week= (back from a game, reload, shared link), otherwise jump to the
+  // next game in the default view. The jump is instant: a smooth 3000 px trip on load reads as slow (UX audit S3).
+  const positioned = useRef(false)
+  const weekRef = useRef(search.week)
+  weekRef.current = search.week
   useEffect(() => {
-    if (jumped.current || !data || !nextId || search.phase) return
-    if (!items.some((i) => i.kind === 'game' && i.game.id === nextId)) return
+    if (positioned.current || !data) return
+    const restoring = search.week != null
+    const next = !restoring && !search.phase && nextId ? items.find((i) => i.kind === 'game' && i.game.id === nextId) : undefined
+    if (!restoring && !next) {
+      positioned.current = true
+      return
+    }
     // Mark done inside the callback: StrictMode runs effect -> cleanup -> effect in dev.
-    const raf = requestAnimationFrame(() => {
-      jumped.current = true
-      const el = [...document.querySelectorAll<HTMLElement>(`[data-game-row="${nextId}"]`)].find((e) => e.offsetParent !== null)
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      el?.scrollIntoView({
-        block: 'center',
-        behavior: reduce ? 'auto' : 'smooth',
-      })
-    })
-    return () => cancelAnimationFrame(raf)
-  }, [data, items, nextId, search.phase])
+    // A timeout, not rAF: rAF never fires in a background tab, which would leave the list unpositioned.
+    const t = window.setTimeout(() => {
+      positioned.current = true
+      const sel = restoring ? `[data-week="${search.week}"]` : `[data-game-row="${nextId}"]`
+      const el = [...document.querySelectorAll<HTMLElement>(sel)].find((e) => e.offsetParent !== null)
+      if (!el) return
+      if (restoring) {
+        // Scroll restoration usually has the row on screen already; only move when it doesn't.
+        const r = el.getBoundingClientRect()
+        if (r.top >= 0 && r.bottom <= window.innerHeight) return
+      }
+      el.scrollIntoView({ block: 'center', behavior: 'auto' })
+      if (next?.kind === 'game') navigate({ search: (prev) => ({ ...prev, week: next.game.week }), replace: true, resetScroll: false })
+    }, 0)
+    return () => window.clearTimeout(t)
+  }, [data, items, nextId, search.phase, search.week, navigate])
+
+  // Keep ?week= in step with the row in the middle of the screen (replace, so Back doesn't walk through weeks).
+  useEffect(() => {
+    if (!data) return
+    let t = 0
+    const update = () => {
+      if (!positioned.current || window.location.pathname !== '/schedule') return
+      const rows = [...document.querySelectorAll<HTMLElement>('[data-week]')]
+        .filter((e) => e.offsetParent !== null)
+        .map((e) => {
+          const r = e.getBoundingClientRect()
+          return { week: Number(e.dataset.week), top: r.top, bottom: r.bottom }
+        })
+      const w = weekAt(rows, window.innerHeight / 2)
+      if (w == null || w === weekRef.current) return
+      navigate({ search: (prev) => ({ ...prev, week: w }), replace: true, resetScroll: false })
+    }
+    const onScroll = () => {
+      window.clearTimeout(t)
+      t = window.setTimeout(update, 200)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(t)
+    }
+  }, [data, navigate])
 
   const setSeason = (y: number) =>
     navigate({
@@ -92,10 +133,12 @@ export default function Schedule() {
         ...prev,
         season: y === currentYear ? undefined : y,
         phase: undefined,
+        week: undefined,
       }),
       replace: true,
     })
-  const setPhase = (p: SeasonType) => navigate({ search: (prev) => ({ ...prev, phase: p }), replace: true })
+  const setPhase = (p: SeasonType) =>
+    navigate({ search: (prev) => ({ ...prev, phase: p, week: undefined }), replace: true })
 
   const allGames = data?.games ?? []
   const caption = `Bengals ${season} ${PHASE_NAME[phase].toLowerCase()} schedule`

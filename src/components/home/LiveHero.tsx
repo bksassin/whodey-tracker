@@ -7,6 +7,7 @@ import { Scoreboard, withTeams } from '@/components/live/Scoreboard'
 import { FieldPanel } from '@/components/live/FieldPanel'
 import { SituationLine } from '@/components/live/SituationLine'
 import { LastPlay } from '@/components/live/LastPlay'
+import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import type { LiveGame } from '@/lib/types'
 
 export function LiveHero({
@@ -23,6 +24,7 @@ export function LiveHero({
   staleAfterSec?: number
 }) {
   const live = withTeams(rawLive)
+  const refresh = useLiveRefresh(live.gameId)
   return (
     <Card variant="hero" aria-label="Live game">
       <StripeTexture seed={5} opacity={0.04} />
@@ -35,7 +37,7 @@ export function LiveHero({
         </>
       ) : null}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <FreshnessIndicator fetchedAt={fetchedAt} status={freshness} staleAfterSec={staleAfterSec} />
+        <FreshnessIndicator fetchedAt={fetchedAt} status={freshness} staleAfterSec={staleAfterSec} final={live.state === 'post'} onRefresh={refresh} />
         {showLink ? (
           <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
             Open Game Center <ChevronRight aria-hidden="true" className="size-4" />

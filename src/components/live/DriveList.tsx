@@ -4,19 +4,26 @@ import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { TeamMark } from '@/components/ui/TeamMark'
-import { periodLabel, teamAbbr } from './field'
+import { BENGALS_ID } from '@/lib/teams'
+import { periodLabel, scoringTeamByPlay, teamAbbr } from './field'
 
 /** Drives most recent first; the current drive starts open. */
 export function DriveList({ live, className }: { live: LiveGame; className?: string }) {
   if (live.drives.length === 0) {
     return <EmptyState className={className} title="Play-by-play not available">Drives show here once the game is under way and the source publishes them.</EmptyState>
   }
+  const scorer = scoringTeamByPlay(live)
+  const typeById = new Map(live.scoringPlays.map((p) => [p.id, p.type]))
   return (
     <Card className={className} padded={false} aria-label="Drives">
       <h3 className="px-4 pt-4 font-display text-lg font-bold uppercase tracking-wide sm:px-5">Drives</h3>
       <ul className="mt-2 divide-y divide-line">
         {live.drives.map((d, i) => {
           const abbr = teamAbbr(live, d.teamId)
+          // Credit the team that scored, not the drive's offense (defensive / return TDs).
+          const sp = d.isScore ? d.plays.find((p) => p.scoringPlay && scorer.has(p.id)) : undefined
+          const scoredBy = sp ? scorer.get(sp.id)! : d.teamId
+          const scoreLabel = `${teamAbbr(live, scoredBy) || abbr} ${(sp && typeById.get(sp.id)) || 'score'}`
           return (
             <li key={d.id}>
               <details open={d.current || (i === 0 && live.state === 'in')} className="group">
@@ -26,7 +33,9 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                       <span>{d.result ?? (d.current ? 'In progress' : 'Drive')}</span>
                       {d.current && live.state === 'in' ? <Chip variant="info">Current</Chip> : null}
-                      {d.isScore ? <Chip variant="info" className="text-stripe">Score</Chip> : null}
+                      {d.isScore ? (
+                        scoredBy === BENGALS_ID ? <Chip variant="win">{scoreLabel}</Chip> : <Chip variant="info">{scoreLabel}</Chip>
+                      ) : null}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-ink-2 tabular">
                       {d.description}
@@ -46,7 +55,9 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
                           {p.downDistanceText ? ` · ${p.downDistanceText}` : ''}
                         </p>
                         <p className="mt-0.5 text-sm text-ink-0">
-                          {p.scoringPlay ? <span className="mr-1 font-semibold text-stripe">Score.</span> : null}
+                          {p.scoringPlay ? (
+                            <span className="mr-1 font-semibold text-stripe">{teamAbbr(live, scorer.get(p.id)) ? `${teamAbbr(live, scorer.get(p.id))} score.` : 'Score.'}</span>
+                          ) : null}
                           {p.isTurnover ? <span className="mr-1 font-semibold text-loss">Turnover.</span> : null}
                           {p.text}
                         </p>

@@ -70,7 +70,7 @@ export function ZipForm({ onResolved, initialZip, autoFocus, className }: ZipFor
           autoComplete="postal-code"
           pattern="[0-9]{5}"
           maxLength={10}
-          placeholder="45202"
+          placeholder="5-digit ZIP"
           autoFocus={autoFocus}
           value={value}
           onChange={(e) => {

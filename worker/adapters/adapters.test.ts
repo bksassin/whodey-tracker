@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { gamesFromSchedule, injuriesFromEspn, liveGameFromSummary, recordFromEspn, seasonFromScoreboard, standingsFromEspn } from './espn'
+import { gamesFromSchedule, injuriesFromEspn, liveGameFromSummary, scoringPlaysFrom, recordFromEspn, seasonFromScoreboard, standingsFromEspn } from './espn'
 import { scheduleFromNflverse, parseCsv } from './nflverse'
 import { newsFromRss, mergeNews } from './rss'
 import { scheduleSchema, liveGameSchema, standingsSchema } from '../../src/lib/schemas'
@@ -61,6 +61,19 @@ describe('ESPN adapters', () => {
     expect(l.playerStats.find((c) => c.name === 'passing')!.columns[0]).toBe('C/ATT')
     expect(l.winProbabilityHome).toBe(1)
     expect(liveGameSchema.safeParse(l).success).toBe(true)
+  })
+
+  it('scoring plays credit the scoring team, not the drive (CIN fumble-return TD on a KC drive)', () => {
+    const raw = J('espn-siteweb-summary-401873119.json')
+    const l = liveGameFromSummary(raw, null, 'x')
+    const fumble = l.scoringPlays.find((p) => /Fumble Recovery/.test(p.text))!
+    expect(fumble).toMatchObject({ teamId: '4', type: 'TD', homeScore: 30, awayScore: 20 })
+    // It sits on a KC (12) drive.
+    expect(l.drives.find((d) => d.plays.some((p) => p.id === fumble.id))!.teamId).toBe('12')
+    // Without ESPN's team ref, the score delta decides.
+    const stripped = raw.scoringPlays.map((p: Record<string, unknown>) => ({ ...p, team: undefined }))
+    const fallback = scoringPlaysFrom(stripped, '4', '12')
+    expect(fallback.map((p) => p.teamId)).toEqual(l.scoringPlays.map((p) => p.teamId))
   })
 
   it('pregame summary', () => {

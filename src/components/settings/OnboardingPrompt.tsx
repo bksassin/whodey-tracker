@@ -1,37 +1,38 @@
 import { useState } from 'react'
 import { List } from 'lucide-react'
 import { Button, Sheet } from '@/components/ui'
-import { simFixture } from '@/lib/api'
 import { useSettings } from '@/store/settings'
-import { useReplay } from '@/hooks/useReplay'
+import { useMarketSheet } from '@/store/ui'
 import { MarketList } from './MarketList'
 import { UseLocationButton } from './UseLocationButton'
 import { ZipForm } from './ZipForm'
 
 /**
- * First-launch "Where do you watch?" sheet. Mounted at the top of Home.
- * Never blocks: any outcome (set, skip, close) marks onboarding done. Hidden with ?sim= fixtures and in replay mode.
+ * "Where do you watch?" sheet. Mounted once in the AppShell and opened on request (Where to Watch card, header pill)
+ * via useMarketSheet; it never opens by itself, so a friend opening a shared link sees the page, not a sheet (UX audit O1).
+ * Any outcome (set, skip, close) marks onboarding done, which quiets the inline "Find my channel" prompt.
  */
 export default function OnboardingPrompt() {
-  const done = useSettings((s) => s.onboardingDone)
+  const open = useMarketSheet((s) => s.open)
+  const hide = useMarketSheet((s) => s.hide)
   const set = useSettings((s) => s.set)
   const [picking, setPicking] = useState(false)
-  const replay = useReplay()
-  if (done || simFixture() || replay) return null
 
   const finish = () => {
     set({ onboardingDone: true })
-    // The sheet unmounts with the dialog, so move focus to the page instead of leaving it on <body>.
-    requestAnimationFrame(() => {
+    hide()
+    setPicking(false)
+    // If the trigger is gone (e.g. the prompt hid itself), move focus to the page instead of leaving it on <body>.
+    window.setTimeout(() => {
       if (document.activeElement === document.body || !document.activeElement?.isConnected) {
         document.getElementById('main')?.focus({ preventScroll: true })
       }
-    })
+    }, 50)
   }
 
   return (
-    <Sheet open onClose={finish} title="Where do you watch?" description="Set your location to see which local channel carries each game. Saved only on this device.">
-      {picking ? (
+    <Sheet open={open} onClose={finish} title="Where do you watch?" description="Set your location to see which local channel carries each game. Saved only on this device.">
+      {!open ? null : picking ? (
         <div>
           <MarketList autoFocus onChosen={finish} />
           <Button variant="ghost" className="mt-2" onClick={() => setPicking(false)}>

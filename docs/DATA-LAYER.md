@@ -34,6 +34,8 @@ Successful responses carry these headers:
   - 10 s timeout.
   - Up to 2 retries with exponential backoff on 429/5xx.
   - Per-host circuit breaker: after 3 consecutive 403s, that host is not called for 15 min.
+  - Before a 403 counts toward the breaker, the same path is tried once on `site.web.api.espn.com` (ESPN's edge was seen blocking a burst on `site.api.espn.com` on 2026-12-19 while the sibling host kept answering). Core-API and non-ESPN hosts have no fallback.
+  - `/api/odds` fans out to at most 2 upstream calls at a time (was 4) to stay under that burst limit.
 - **Cache** (`worker/cache.ts`): isolate-memory map with expiry, coalescing of concurrent identical requests, and stale fallback. It is also mirrored to `caches.default` when running on Workers. On Cloud Functions the map lives per function instance (up to 2 instances, 80 concurrent requests each) and is lost on a cold start; the Firebase Hosting CDN sits in front instead (see HTTP caching below).
 - **HTTP caching** (`ok()` in `worker/index.ts`): successful responses carry `Cache-Control: public, max-age=<route TTL>` (stale fallbacks `max-age=30`), so browsers and the Firebase Hosting CDN can reuse them. An in-progress game (`/api/live/:id` with `state: "in"`) gets `public, max-age=0, s-maxage=10`: browsers always revalidate, the CDN serves one copy for at most 10 s. Replay, `?sim=` fixtures, `/api/health` and errors are `no-store`.
 

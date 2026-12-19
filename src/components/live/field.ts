@@ -1,4 +1,5 @@
 import type { LiveGame } from '@/lib/types'
+import { BENGALS_ID } from '@/lib/teams'
 
 /**
  * Field-position convention (derived from the fixtures' real plays and situation):
@@ -64,4 +65,43 @@ export function ordinal(n: number): string {
 
 export function periodLabel(p: number): string {
   return p <= 4 ? `Q${p}` : p === 5 ? 'OT' : `${p - 4}OT`
+}
+
+/** The Bengals' result for a finished game ('W' | 'L' | 'T'), or null if not final / not a Bengals game. */
+export function bengalsResultOf(g: { state?: string; home: { id: string }; away: { id: string }; homeScore: number | null; awayScore: number | null }): 'W' | 'L' | 'T' | null {
+  if (g.state !== 'post' || g.homeScore == null || g.awayScore == null) return null
+  const cinHome = g.home.id === BENGALS_ID
+  if (!cinHome && g.away.id !== BENGALS_ID) return null
+  const cin = cinHome ? g.homeScore : g.awayScore
+  const opp = cinHome ? g.awayScore : g.homeScore
+  return cin > opp ? 'W' : cin < opp ? 'L' : 'T'
+}
+
+/** On a final, the side whose score should be dimmed (the loser), or null for ties / not final. */
+export function loserSide(g: { state?: string; homeScore: number | null; awayScore: number | null }): 'home' | 'away' | null {
+  if (g.state !== 'post' || g.homeScore == null || g.awayScore == null || g.homeScore === g.awayScore) return null
+  return g.homeScore < g.awayScore ? 'home' : 'away'
+}
+
+/**
+ * Team that scored on each scoring play, keyed by play id. Uses the game's scoring-play list
+ * (credited to the scoring team by the Worker), falling back to which side's score went up, so a
+ * defensive or return TD on the other team's drive is credited correctly.
+ */
+export function scoringTeamByPlay(live: Pick<LiveGame, 'home' | 'away' | 'scoringPlays' | 'drives'>): Map<string, string> {
+  const out = new Map<string, string>()
+  for (const p of live.scoringPlays) if (p.teamId) out.set(p.id, p.teamId)
+  // Drives and their plays are newest first; walk them oldest first for the score delta.
+  const plays = [...live.drives].reverse().flatMap((d) => [...d.plays].reverse())
+  let h = 0
+  let a = 0
+  for (const p of plays) {
+    if (p.scoringPlay && !out.has(p.id)) {
+      if (p.homeScore > h && p.awayScore <= a) out.set(p.id, live.home.id)
+      else if (p.awayScore > a && p.homeScore <= h) out.set(p.id, live.away.id)
+    }
+    h = Math.max(h, p.homeScore)
+    a = Math.max(a, p.awayScore)
+  }
+  return out
 }

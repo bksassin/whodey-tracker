@@ -217,7 +217,7 @@ export function getOdds(env: UpstreamEnv, season: number): Promise<CacheResult<S
       const games = sched.games.filter((g) => g.seasonType !== 'pre' && g.status !== 'canceled')
       let failed = 0
       let firstErr: unknown = null
-      const list = await mapLimit(games, 4, (g) =>
+      const list = await mapLimit(games, 2, (g) =>
         getGameOdds(env, g).catch((e) => {
           failed++
           firstErr ??= e

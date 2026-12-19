@@ -3,9 +3,11 @@ import { ChevronRight } from 'lucide-react'
 import { Chip } from '@/components/ui/Chip'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { ScoreNumber } from '@/components/live/Scoreboard'
+import { cn } from '@/lib/cn'
 import type { Game, LiveGame, RecordSummary } from '@/lib/types'
 import { HeroShell } from './HeroShell'
 import { resultVariant, resultWord } from './util'
+import { loserSide } from '@/components/live/field'
 
 export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGame; record: RecordSummary | null }) {
   const homeScore = live?.homeScore ?? game.homeScore
@@ -17,6 +19,7 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
     result = cin > opp ? 'W' : cin < opp ? 'L' : 'T'
   }
   const ot = live?.overtime ?? game.overtime
+  const loser = loserSide({ state: 'post', homeScore, awayScore })
   return (
     <HeroShell
       eyebrow="Final"
@@ -32,16 +35,16 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
     >
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
         {[
-          { t: game.away, s: awayScore },
-          { t: game.home, s: homeScore },
-        ].map(({ t, s }, i) => (
+          { t: game.away, s: awayScore, dim: loser === 'away' },
+          { t: game.home, s: homeScore, dim: loser === 'home' },
+        ].map(({ t, s, dim }, i) => (
           <div key={t.id} className={i === 1 ? 'flex flex-1 flex-row-reverse items-center gap-3 text-right' : 'flex flex-1 items-center gap-3'}>
             <TeamMark abbr={t.abbr} size="lg" className="max-sm:hidden" />
             <div className="min-w-0">
               <p className="font-display text-xl leading-none font-bold uppercase">{t.abbr}</p>
               <p className="mt-1 truncate text-xs text-ink-2">{t.name}</p>
             </div>
-            <ScoreNumber value={s} className={i === 1 ? 'mr-auto text-5xl sm:text-6xl' : 'ml-auto text-5xl sm:text-6xl'} />
+            <ScoreNumber value={s} className={cn(i === 1 ? 'mr-auto text-5xl sm:text-6xl' : 'ml-auto text-5xl sm:text-6xl', dim && 'text-ink-2')} />
           </div>
         ))}
       </div>

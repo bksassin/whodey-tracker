@@ -7,7 +7,7 @@ import { TestDataCard, isFixtureHost } from '@/components/settings/TestDataCard'
 export default function Settings() {
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader eyebrow="Location & time" title="Settings" description="Everything here is saved only in this browser." />
+      <PageHeader eyebrow="Your preferences" title="Settings" description="Everything here is saved only in this browser." />
       <div className="space-y-4">
         <LocationCard />
         <TimeZoneCard />

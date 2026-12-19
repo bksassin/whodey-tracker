@@ -6,6 +6,8 @@ import { simFixture } from '@/lib/api'
 import { clockLabel } from '@/lib/time'
 import type { LiveGame, TeamRef } from '@/lib/types'
 import { OddsChip } from '@/components/odds'
+import { resultVariant, resultWord } from '@/components/home/util'
+import { bengalsResultOf, loserSide } from './field'
 
 /** Score numeral that flashes once when the value changes (not on first render). */
 export function ScoreNumber({ value, className }: { value: number | null; className?: string }) {
@@ -40,6 +42,7 @@ function TeamBlock({
   hasBall,
   timeouts,
   align,
+  dim = false,
 }: {
   team: TeamRef
   score: number
@@ -47,6 +50,8 @@ function TeamBlock({
   hasBall: boolean
   timeouts: number | null
   align: 'left' | 'right'
+  /** Losing side of a final: score drawn quieter so the winner reads first. */
+  dim?: boolean
 }) {
   return (
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
@@ -66,7 +71,7 @@ function TeamBlock({
           <Timeouts n={timeouts} label={team.abbr} />
         </div>
       </div>
-      <ScoreNumber value={score} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0')} />
+      <ScoreNumber value={score} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0', dim && 'text-ink-2')} />
     </div>
   )
 }
@@ -94,6 +99,8 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   const s = live.situation
   const isIn = live.state === 'in'
   const pid = isIn ? s?.possessionTeamId : null
+  const result = bengalsResultOf(live)
+  const loser = loserSide(live)
   const label = live.state === 'post' ? live.statusDetail || 'Final' : live.state === 'pre' ? live.statusDetail : clockLabel(live.period, live.clock, live.status)
 
   // Announce score changes only.
@@ -112,6 +119,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {isIn ? <Chip variant="live" /> : live.state === 'post' ? <Chip variant="final">{live.overtime ? 'Final/OT' : 'Final'}</Chip> : null}
+          {result ? <Chip variant={resultVariant(result)}>{`${result} · ${resultWord(result)}`}</Chip> : null}
           {live.state !== 'post' ? <span className="font-display text-lg font-bold tabular uppercase">{label}</span> : null}
           {isIn && !live.replay ? <OddsChip gameId={live.gameId} /> : null}
           {sim ? (
@@ -128,9 +136,9 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
         {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe">Red zone</Chip> : null}
       </div>
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
-        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" />
+        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} />
         <span aria-hidden="true" className="font-display text-2xl text-ink-2">–</span>
-        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" />
+        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" dim={loser === 'home'} />
       </div>
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {announce}

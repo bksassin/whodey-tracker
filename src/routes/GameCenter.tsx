@@ -7,6 +7,7 @@ import { FreshnessIndicator } from '@/components/ui/FreshnessIndicator'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { GameDayPregameHero, NextUpCard } from '@/components/home'
 import { FullGame } from '@/components/live/FullGame'
+import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { useDashboard } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT, useLiveFor, type LiveFor } from '@/hooks/useLiveFor'
@@ -28,6 +29,7 @@ export default function GameCenter() {
   // When no game today, show the last completed game's box score.
   const boxId = !followed ? (s?.lastGame?.id ?? null) : null
   const box = useLiveFor(boxId, s?.lastGame ?? null)
+  const refreshFollowed = useLiveRefresh(followed?.id)
 
   if (!s) {
     return (
@@ -66,7 +68,7 @@ export default function GameCenter() {
   if (followed && s.phase === 'pregame') {
     return (
       <>
-        <PageHeader title="Game Center" eyebrow="Game day" description={<FreshnessIndicator fetchedAt={d.liveQuery.fetchedAt} status={d.liveQuery.freshness} staleAfterSec={d.liveQuery.staleAfterSec} />} />
+        <PageHeader title="Game Center" eyebrow="Game day" description={<FreshnessIndicator fetchedAt={d.liveQuery.fetchedAt} status={d.liveQuery.freshness} staleAfterSec={d.liveQuery.staleAfterSec} onRefresh={refreshFollowed} />} />
         <div className="space-y-4">
           <StatusBanner variant="info">Live tracking starts at kickoff. This page updates on its own.</StatusBanner>
           <GameDayPregameHero game={followed} live={d.live} record={d.schedule?.record ?? null} />

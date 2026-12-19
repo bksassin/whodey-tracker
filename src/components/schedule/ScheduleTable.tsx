@@ -54,7 +54,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, od
           {items.map((it) => {
             if (it.kind === 'bye') {
               return (
-                <tr key={`bye-${it.week}`} className="border-b border-line last:border-0">
+                <tr key={`bye-${it.week}`} data-week={it.week} className="border-b border-line last:border-0">
                   <th scope="row" className="px-3 py-3 text-left font-semibold whitespace-nowrap text-ink-1">
                     Week {it.week}
                   </th>
@@ -72,6 +72,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, od
               <tr
                 key={g.id}
                 data-game-row={g.id}
+                data-week={g.week}
                 className={cn(
                   'scroll-mt-28 border-b border-line last:border-0 hover:bg-bg-2/50',
                   next && 'bg-stripe/[0.08] shadow-[inset_3px_0_0_var(--color-stripe)]',

@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { CalendarDays, ListOrdered, Settings as SettingsIcon } from 'lucide-react'
-import OnboardingPrompt from '@/components/settings/OnboardingPrompt'
-import { WatchCard } from '@/components/watch/WatchCard'
+import { WatchCard, WatchLine } from '@/components/watch/WatchCard'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { buttonStyles } from '@/components/ui/Button'
@@ -142,6 +141,7 @@ function Live({ d }: { d: Dashboard }) {
       ) : (
         <GameDayHeroFallback game={game} onRetry={d.liveQuery.refetch} />
       )}
+      <WatchLine game={game} />
       {live ? <ScoringPlays live={live} /> : null}
       {live ? <TeamStats live={live} compact /> : null}
       <SideContent news={false} />
@@ -202,7 +202,6 @@ export default function Home() {
 
   return (
     <>
-      <OnboardingPrompt />
       <h1 className="sr-only">Home{s ? ` · ${s.reason}` : ''}</h1>
       <Banners d={d} />
       {body}

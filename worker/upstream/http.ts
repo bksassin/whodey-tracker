@@ -31,6 +31,16 @@ export function breakerState() {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+/** Alternate ESPN host serving the same site API paths; null when there is no known fallback. */
+export function fallbackUrl(url: string): string | null {
+  const u = new URL(url)
+  if (u.host === 'site.api.espn.com') {
+    u.host = 'site.web.api.espn.com'
+    return u.toString()
+  }
+  return null
+}
+
 export async function fetchUpstream(
   url: string,
   env: UpstreamEnv,
@@ -53,6 +63,18 @@ export async function fetchUpstream(
     const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS)
     try {
       const res = await fetch(url, { headers, signal: ctl.signal })
+      if (res.status === 403) {
+        // ESPN's edge sometimes 403s a burst on site.api; the same path on site.web.api usually
+        // still answers. Try it once before counting the 403 toward the breaker.
+        const alt = fallbackUrl(url)
+        if (alt) {
+          const altRes = await fetch(alt, { headers, signal: ctl.signal }).catch(() => null)
+          if (altRes && altRes.ok) {
+            breaker.delete(host)
+            return altRes
+          }
+        }
+      }
       if (res.status === 403) {
         const s = breaker.get(host) ?? { consecutive403: 0, openUntil: 0 }
         s.consecutive403++

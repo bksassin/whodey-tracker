@@ -3,8 +3,8 @@ import type { LiveGame } from '@/lib/types'
 import { fieldPosition, ordinal, teamAbbr } from './field'
 import { fieldPositionLabel } from '@/components/ui/FieldGraphic'
 
-/** "1st & Goal · Ball on KC 1 · CIN ball". Renders nothing unless the game is in progress. */
-export function SituationLine({ live, className }: { live: LiveGame; className?: string }) {
+/** Down & distance ("2nd & 6"), ball spot ("KC 34") and possession abbr, or null when not in progress. */
+export function situationParts(live: LiveGame): { dd: string | null; ballOn: string | null; who: string } | null {
   const s = live.situation
   if (live.state !== 'in' || !s) return null
   const fp = fieldPosition(live)
@@ -18,6 +18,14 @@ export function SituationLine({ live, className }: { live: LiveGame; className?:
   const ballOn = s.possessionText ?? (fp.ballOn != null ? fieldPositionLabel(fp.ballOn, live.away.abbr, live.home.abbr) : null)
   const who = teamAbbr(live, s.possessionTeamId)
   if (!dd && !ballOn) return null
+  return { dd, ballOn, who }
+}
+
+/** "1st & Goal · Ball on KC 1 · CIN ball". Renders nothing unless the game is in progress. */
+export function SituationLine({ live, className }: { live: LiveGame; className?: string }) {
+  const parts = situationParts(live)
+  if (!parts) return null
+  const { dd, ballOn, who } = parts
   return (
     <p className={cn('flex flex-wrap items-baseline gap-x-3 gap-y-1 text-ink-0', className)}>
       {dd ? <span className="font-display text-2xl font-bold uppercase tabular">{dd}</span> : null}
