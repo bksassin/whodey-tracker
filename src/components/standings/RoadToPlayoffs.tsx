@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, Check } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown } from 'lucide-react'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
@@ -210,9 +210,12 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
             <ThisWeek road={road} />
             <RootForList road={road} games={gamesById} />
             {road.notes.length ? (
-              <details className="text-xs text-ink-2">
-                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-ink-1 hover:text-ink-0">How these numbers work</summary>
-                <ul className="list-disc space-y-0.5 pl-4">
+              <details className="group rounded-lg border border-line bg-bg-2/40 px-3 text-xs text-ink-2">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-1 hover:text-ink-0 [&::-webkit-details-marker]:hidden">
+                  <span>How these numbers work</span>
+                  <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="list-disc space-y-1 pb-3 pl-4">
                   {road.notes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
