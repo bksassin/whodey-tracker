@@ -113,13 +113,66 @@ export interface StandingRow {
   pointsFor: number | null
   pointsAgainst: number | null
   clincher: { code: string; description: string } | null
+  /** ESPN `eliminatedDate` (YYYY-MM-DD) once a team is out of playoff contention, else null. */
+  eliminatedDate: string | null
+}
+
+/** ESPN Football Power Index for one team (credit "ESPN FPI"). Percentages are 0-100. */
+export interface TeamFpi {
+  fpi: number
+  fpiRank: number | null
+  projectedWins: number | null
+  projectedLosses: number | null
+  /** Make the playoffs. */
+  playoffPct: number | null
+  /** Win the division. */
+  divisionPct: number | null
+  /** First-round bye. ESPN publishes no such field, so this is always null for now. */
+  byePct: number | null
+  /** Reach the conference championship game (ESPN `probmakeconfchamp`). */
+  confChampPct: number | null
+  /** Win the Super Bowl (ESPN `probwintitle`). */
+  titlePct: number | null
+  /** When ESPN last ran FPI (ISO), if given. */
+  lastUpdated: string | null
 }
 
 export interface Standings {
   season: number
   division: StandingRow[] // AFC North in rank order
   conference: StandingRow[] // AFC in seed/rank order
+  /** NFC in seed/rank order; [] when the NFC request failed. */
+  nfc: StandingRow[]
+  /** All rows (AFC then NFC), each with its conference and division. */
+  league: StandingRow[]
+  /** ESPN FPI keyed by ESPN team id; null when FPI is unavailable. */
+  fpi: Record<string, TeamFpi> | null
   fetchedAt: string
+}
+
+export type LeagueSeasonType = 'pre' | 'regular' | 'post'
+
+/** One NFL game from nflverse games.csv, with ESPN team abbreviations. */
+export interface LeagueGame {
+  /** ESPN event id when nflverse lists one, else the nflverse game_id. */
+  id: string
+  /** Regular season 1-18; postseason 1-4 (WC, DIV, CON, SB). */
+  week: number
+  seasonType: LeagueSeasonType
+  /** UTC ISO kickoff (gameday + gametime as America/New_York); null when no date is set. */
+  kickoff: string | null
+  homeAbbr: string
+  awayAbbr: string
+  homeScore: number | null
+  awayScore: number | null
+  final: boolean
+}
+
+export interface LeagueGames {
+  season: number
+  games: LeagueGame[]
+  fetchedAt: string
+  source: 'nflverse'
 }
 
 export interface ScoringPlay {

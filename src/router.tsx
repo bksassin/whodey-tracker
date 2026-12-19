@@ -105,7 +105,17 @@ const gameRoute = createRoute({
   component: page(Game),
 })
 
-const standingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/standings', component: page(Standings) })
+export const STANDINGS_VIEWS = ['afc-north', 'afc', 'nfc', 'league'] as const
+export interface StandingsSearch {
+  view?: (typeof STANDINGS_VIEWS)[number]
+}
+
+const standingsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/standings',
+  validateSearch: (s: Record<string, unknown>): StandingsSearch => ({ view: oneOf(s.view, STANDINGS_VIEWS) }),
+  component: page(Standings),
+})
 const moreRoute = createRoute({ getParentRoute: () => rootRoute, path: '/more', component: page(More) })
 const settingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings', component: page(Settings) })
 

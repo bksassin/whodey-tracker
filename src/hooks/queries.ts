@@ -16,6 +16,7 @@ export const qk = {
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
   odds: (season: number) => ['odds', season, sim()] as const,
+  leagueGames: (season: number) => ['league-games', season, sim()] as const,
 }
 
 export function useSeason() {
@@ -33,6 +34,16 @@ export function useSchedule(season: number) {
 
 export function useStandings() {
   return useQuery({ queryKey: qk.standings(), queryFn: ({ signal }) => api.standings(signal), staleTime: 15 * MS.minute })
+}
+
+/** Every NFL game of `season` (results for the whole league). Disabled until a season is known. */
+export function useLeagueGames(season: number | undefined) {
+  return useQuery({
+    queryKey: qk.leagueGames(season ?? 0),
+    queryFn: ({ signal }) => api.leagueGames(season!, signal),
+    enabled: !!season,
+    staleTime: 30 * MS.minute,
+  })
 }
 
 // Live game polling lives in useLiveFor (src/hooks/useLiveFor.ts).

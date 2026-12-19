@@ -1,4 +1,4 @@
-// Regenerates fixtures/<name>/{season,schedule,standings,live,news,injuries,odds}.json and
+// Regenerates fixtures/<name>/{season,schedule,standings,live,news,injuries,odds,league-games}.json and
 // fixtures/index.ts from the REAL research samples in docs/research/samples, by running the
 // Worker's own adapters over them (so fixtures stay honest to the adapters' output).
 //
@@ -22,6 +22,7 @@ try {
   const espnA = await vite.ssrLoadModule('/worker/adapters/espn.ts')
   const rssA = await vite.ssrLoadModule('/worker/adapters/rss.ts')
   const oddsA = await vite.ssrLoadModule('/worker/adapters/odds.ts')
+  const nflverseA = await vite.ssrLoadModule('/worker/adapters/nflverse.ts')
   const schemas = await vite.ssrLoadModule('/src/lib/schemas.ts')
 
   // ------------------------------------------------------------ real bases
@@ -48,7 +49,16 @@ try {
     source: 'fixture',
     fetchedAt: FETCHED,
   }
-  const standings = espnA.standingsFromEspn(S('espn-standings-group8.json'), FETCHED)
+  // Real AFC + NFC captures (Dec 19, 2026) and the real FPI pages (Dec 18 run).
+  const fpi = espnA.fpiFromEspn([S('espn-core-powerindex.json'), S('espn-core-powerindex-page2.json')])
+  const standings = espnA.standingsFromEspn(S('espn-siteweb-standings-afc-2026-12-19.json'), FETCHED, {
+    nfc: S('espn-siteweb-standings-nfc-2026-12-19.json'),
+    fpi,
+  })
+  // Every 2026 NFL game (real nflverse rows, trimmed to 2026), ESPN abbreviations.
+  const leagueGames = nflverseA.leagueGamesFromNflverse(T('nflverse-games-2026.csv'), 2026, FETCHED)
+  // The 2025 season for the offseason fixture (real rows from the 2025-2026 capture).
+  const leagueGames2025 = nflverseA.leagueGamesFromNflverse(T('nflverse-games-2025-2026.csv'), 2025, '2026-03-15T14:00:00.000Z')
   const news = rssA.mergeNews([rssA.newsFromRss(T('rss-bengals-rss-news.xml')), espnA.newsFromEspn(S('espn-news.json'))], 30)
   const injuries = espnA.injuriesFromEspn(S('espn-injuries-team4.json'))
   const livePre = espnA.liveGameFromSummary(summaryPre, null, FETCHED)
@@ -200,12 +210,12 @@ try {
     'regular-week': {
       description: 'Tuesday of Week 15 (2026). Real ESPN samples: Bengals 9-4, next game CIN @ CAR Sun 1:00 PM ET.',
       now: '2026-12-15T17:00:00.000Z',
-      data: { season: baseSeason, schedule: baseSchedule, standings, live: livePre, news, injuries, odds: baseOdds },
+      data: { season: baseSeason, schedule: baseSchedule, standings, live: livePre, news, injuries, odds: baseOdds, 'league-games': leagueGames },
     },
     'gameday-pregame': {
       description: 'Sunday Dec 20, 10:00 AM ET, three hours before CIN @ CAR kickoff. Real pregame summary.',
       now: '2026-12-20T15:00:00.000Z',
-      data: { season: baseSeason, schedule: baseSchedule, standings, live: livePre, news, injuries, odds: baseOdds },
+      data: { season: baseSeason, schedule: baseSchedule, standings, live: livePre, news, injuries, odds: baseOdds, 'league-games': leagueGames },
     },
     'gameday-live-q2-redzone': {
       description:
@@ -218,6 +228,7 @@ try {
         live: liveRedZone,
         news,
         injuries,
+        'league-games': leagueGames,
       },
     },
     'gameday-live-halftime': {
@@ -230,6 +241,7 @@ try {
         live: liveHalftime,
         news,
         injuries,
+        'league-games': leagueGames,
       },
     },
     'gameday-final-ot': {
@@ -242,6 +254,7 @@ try {
         live: liveFinalOt,
         news,
         injuries,
+        'league-games': leagueGames,
       },
     },
     postponed: {
@@ -254,12 +267,13 @@ try {
         live: livePostponed,
         news,
         injuries,
+        'league-games': leagueGames,
       },
     },
     'offseason-march': {
       description: 'March 15, 2026 (offseason). Real 2025 Bengals regular season (all final, no playoffs); season calendar shifted to 2025 with currentType off.',
       now: '2026-03-15T14:00:00.000Z',
-      data: { season: offSeason, schedule: offSchedule, standings, live: liveFinal, news, injuries },
+      data: { season: offSeason, schedule: offSchedule, standings, live: liveFinal, news, injuries, 'league-games': leagueGames2025 },
     },
     'tbd-kickoff': {
       description: 'Tuesday of Week 15 with CIN @ CAR kickoff simulated as not yet set (timeValid false, midnight-ET placeholder date) — mirrors the real Week 18 TBD shape.',
@@ -271,6 +285,7 @@ try {
         live: livePre,
         news,
         injuries,
+        'league-games': leagueGames,
       },
     },
   }
@@ -284,6 +299,7 @@ try {
     news: schemas.newsListSchema,
     injuries: schemas.injuryListSchema,
     odds: schemas.oddsResponseSchema,
+    'league-games': schemas.leagueGamesSchema,
   }
   const fxDir = join(root, 'fixtures')
   if (existsSync(fxDir)) rmSync(fxDir, { recursive: true, force: true })
@@ -291,6 +307,8 @@ try {
   const imports = []
   const entries = []
   let n = 0
+  // league-games is large and identical across most fixtures: write it once and share the import.
+  const shared = new Map()
   for (const [name, fx] of Object.entries(fixtures)) {
     const dir = join(fxDir, name)
     mkdirSync(dir, { recursive: true })
@@ -300,10 +318,16 @@ try {
     for (const [route, body] of Object.entries(fx.data)) {
       const r = check[route].safeParse(body)
       if (!r.success) throw new Error(`${name}/${route} failed schema: ${r.error.message}`)
-      writeFileSync(join(dir, `${route}.json`), JSON.stringify(body, null, 1) + '\n')
-      const v = `f${n++}`
-      imports.push(`import ${v} from './${name}/${route}.json'`)
-      routeVars.push(`${route}: ${v}`)
+      const key = route === 'league-games' ? JSON.stringify(body) : null
+      const prev = key ? shared.get(key) : undefined
+      let v = prev
+      if (!v) {
+        writeFileSync(join(dir, `${route}.json`), (key ?? JSON.stringify(body, null, 1)) + '\n')
+        v = `f${n++}`
+        imports.push(`import ${v} from './${name}/${route}.json'`)
+        if (key) shared.set(key, v)
+      }
+      routeVars.push(`${/^[a-z]+$/.test(route) ? route : `'${route}'`}: ${v}`)
     }
     const mv = `m${n++}`
     imports.push(`import ${mv} from './${name}/meta.json'`)
@@ -313,7 +337,7 @@ try {
 // TEST FIXTURES ONLY (served via ?sim=<name>); never production data.
 ${imports.join('\n')}
 
-export type FixtureRoute = 'season' | 'schedule' | 'standings' | 'live' | 'news' | 'injuries' | 'odds'
+export type FixtureRoute = 'season' | 'schedule' | 'standings' | 'live' | 'news' | 'injuries' | 'odds' | 'league-games'
 export interface FixtureMeta { name: string; description: string; label: 'TEST FIXTURE' | string; now: string; generatedFrom: string }
 export interface Fixture { meta: FixtureMeta; data: Partial<Record<FixtureRoute, unknown>> }
 
@@ -324,7 +348,7 @@ ${entries.join('\n')}
   writeFileSync(join(fxDir, 'index.ts'), index)
   writeFileSync(
     join(fxDir, 'README.md'),
-    "# Test fixtures (TEST DATA ONLY)\n\nGenerated by `node scripts/make-fixtures.mjs` from the real samples in `docs/research/samples/`. Served only when a request carries `?sim=<name>` (local hosts, or `ALLOW_FIXTURES=true`). See each `meta.json` for what was simulated. Never used as production data.\n\nOpen one from the app: Settings > \"Test data & replay\" (shown on localhost / 127.0.0.1 / [::1] / *.local only), or add `?sim=<name>` to any URL.\n\n## Replay instead of fixtures\nTo watch a real finished game play out as if live (real ESPN data, time-shifted, labelled REPLAY), use the \"Replay a finished game\" section of the same card, or open\n`/game-center?replay=<eventId>&replayStart=<ms epoch>&replaySpeed=<seconds per play>`. Add `replayAt=<n>` (instead of `replayStart`) to freeze at play n. The Worker side is `GET /api/live/:id?replayStart=...&replaySpeed=...` / `?replayAt=n`; details in `docs/DATA-LAYER.md` (\"Replay\").\n\n## Odds\n`regular-week` and `gameday-pregame` include `odds.json` built from the two real ESPN odds captures (KC @ CIN final with a closing line, CIN @ CAR upcoming). Other games have no line. Fixtures without `odds.json` answer `/api/odds` with an empty season.\n",
+    "# Test fixtures (TEST DATA ONLY)\n\nGenerated by `node scripts/make-fixtures.mjs` from the real samples in `docs/research/samples/`. Served only when a request carries `?sim=<name>` (local hosts, or `ALLOW_FIXTURES=true`). See each `meta.json` for what was simulated. Never used as production data.\n\nOpen one from the app: Settings > \"Test data & replay\" (shown on localhost / 127.0.0.1 / [::1] / *.local only), or add `?sim=<name>` to any URL.\n\n## Replay instead of fixtures\nTo watch a real finished game play out as if live (real ESPN data, time-shifted, labelled REPLAY), use the \"Replay a finished game\" section of the same card, or open\n`/game-center?replay=<eventId>&replayStart=<ms epoch>&replaySpeed=<seconds per play>`. Add `replayAt=<n>` (instead of `replayStart`) to freeze at play n. The Worker side is `GET /api/live/:id?replayStart=...&replaySpeed=...` / `?replayAt=n`; details in `docs/DATA-LAYER.md` (\"Replay\").\n\n## Odds\n`regular-week` and `gameday-pregame` include `odds.json` built from the two real ESPN odds captures (KC @ CIN final with a closing line, CIN @ CAR upcoming). Other games have no line. Fixtures without `odds.json` answer `/api/odds` with an empty season.\n\n## League games and standings\nEvery fixture serves `/api/league-games` (real nflverse 2026 rows, written once in `regular-week/league-games.json` and shared; `offseason-march` has its own 2025 file) and `standings.json` with AFC, NFC (real Dec 19, 2026 captures) and ESPN FPI (real Dec 18 run).\n",
   )
   console.log(`wrote ${Object.keys(fixtures).length} fixtures to fixtures/`)
 } finally {

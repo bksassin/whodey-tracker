@@ -1,13 +1,15 @@
 import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
-import type { StandingRow } from '@/lib/types'
-import { fmtPct, fmtRecord, isBengals, isEliminated } from './format'
+import type { StandingRow, TeamFpi } from '@/lib/types'
+import { fmtOdds, fmtPct, fmtRecord, isBengals, isEliminated } from './format'
 
 export interface StandingsTableProps {
   rows: StandingRow[]
   caption: string
   /** Draw a "playoff line" after this many rows (conference view). */
   cutLineAfter?: number
+  /** ESPN FPI by team id: adds a "Playoff %" column. Omit or null to hide it. */
+  fpi?: Record<string, TeamFpi> | null
   className?: string
 }
 
@@ -15,7 +17,8 @@ const th = 'py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2
 const td = 'py-2 tabular whitespace-nowrap'
 const R = 'px-1.5 text-right sm:px-2'
 
-export function StandingsTable({ rows, caption, cutLineAfter, className }: StandingsTableProps) {
+export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: StandingsTableProps) {
+  const showOdds = !!fpi
   return (
     <div className={cn('overflow-x-auto rounded-card border border-line bg-bg-1', className)}>
       <table className="w-full border-collapse text-[13px] sm:text-sm">
@@ -35,17 +38,17 @@ export function StandingsTable({ rows, caption, cutLineAfter, className }: Stand
                 W-L-T
               </abbr>
             </th>
-            <th scope="col" className={cn(th, R)}>
+            <th scope="col" className={cn(th, R, showOdds && 'hidden sm:table-cell')}>
               <abbr title="Winning percentage" className="no-underline">
                 Pct
               </abbr>
             </th>
-            <th scope="col" className={cn(th, R)}>
+            <th scope="col" className={cn(th, R, showOdds && 'hidden min-[400px]:table-cell')}>
               <abbr title="Division record" className="no-underline">
                 Div
               </abbr>
             </th>
-            <th scope="col" className={cn(th, R, 'hidden min-[400px]:table-cell')}>
+            <th scope="col" className={cn(th, R, showOdds ? 'hidden sm:table-cell' : 'hidden min-[400px]:table-cell')}>
               <abbr title="Conference record" className="no-underline">
                 Conf
               </abbr>
@@ -65,6 +68,14 @@ export function StandingsTable({ rows, caption, cutLineAfter, className }: Stand
                 PA
               </abbr>
             </th>
+            {showOdds ? (
+              <th scope="col" className={cn(th, R)}>
+                <abbr title="Chance to make the playoffs (ESPN FPI)" className="no-underline">
+                  <span className="sm:hidden">Playoff</span>
+                  <span className="hidden sm:inline">Playoff %</span>
+                </abbr>
+              </th>
+            ) : null}
             <th scope="col" className={cn(th, 'pr-3 pl-2 text-right')}>
               Seed
             </th>
@@ -109,12 +120,13 @@ export function StandingsTable({ rows, caption, cutLineAfter, className }: Stand
                   </span>
                 </th>
                 <td className={cn(td, R, !out && 'text-ink-0 font-semibold')}>{fmtRecord(r)}</td>
-                <td className={cn(td, R)}>{fmtPct(r.winPct)}</td>
-                <td className={cn(td, R)}>{r.divisionRecord ?? '—'}</td>
-                <td className={cn(td, R, 'hidden min-[400px]:table-cell')}>{r.conferenceRecord ?? '—'}</td>
+                <td className={cn(td, R, showOdds && 'hidden sm:table-cell')}>{fmtPct(r.winPct)}</td>
+                <td className={cn(td, R, showOdds && 'hidden min-[400px]:table-cell')}>{r.divisionRecord ?? '—'}</td>
+                <td className={cn(td, R, showOdds ? 'hidden sm:table-cell' : 'hidden min-[400px]:table-cell')}>{r.conferenceRecord ?? '—'}</td>
                 <td className={cn(td, R, 'hidden sm:table-cell')}>{r.streak ?? '—'}</td>
                 <td className={cn(td, R, 'hidden lg:table-cell')}>{r.pointsFor ?? '—'}</td>
                 <td className={cn(td, R, 'hidden lg:table-cell')}>{r.pointsAgainst ?? '—'}</td>
+                {showOdds ? <td className={cn(td, R, !out && 'text-ink-0')}>{fmtOdds(fpi?.[r.team.id]?.playoffPct)}</td> : null}
                 <td
                   className={cn(
                     td,

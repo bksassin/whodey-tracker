@@ -1,8 +1,9 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, GameOdds, LiveGame, NewsItem, InjuryItem, OddsResponse, Schedule, SeasonInfo, Standings } from '../src/lib/types'
+import type { Game, GameOdds, LeagueGames, LiveGame, NewsItem, InjuryItem, OddsResponse, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
 import {
   gameOddsSchema,
   injuryListSchema,
+  leagueGamesSchema,
   oddsResponseSchema,
   liveGameSchema,
   newsListSchema,
@@ -23,8 +24,9 @@ import {
   recordFromEspn,
   seasonFromScoreboard,
   standingsFromEspn,
+  fpiFromEspn,
 } from './adapters/espn'
-import { scheduleFromNflverse } from './adapters/nflverse'
+import { leagueGamesFromNflverse, scheduleFromNflverse } from './adapters/nflverse'
 import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { arr, type Raw } from './adapters/util'
@@ -33,6 +35,9 @@ export const TTL = {
   season: 3600,
   schedule: 900,
   standings: 600,
+  /** ESPN FPI (own cache entry; a failure only nulls `fpi` in /api/standings). */
+  fpi: 6 * 3600,
+  leagueGames: 3600,
   news: 900,
   injuries: 3600,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
@@ -115,10 +120,46 @@ export function getSchedule(env: UpstreamEnv, season: number): Promise<CacheResu
   })
 }
 
+/** ESPN FPI by team id for `season` (1-2 core calls), cached 6 h on its own. */
+export function getFpi(env: UpstreamEnv, season: number): Promise<CacheResult<Record<string, TeamFpi>>> {
+  return cached(`fpi:${season}`, TTL.fpi, async () => {
+    const first = (await espn.powerIndex(env, season)) as Raw
+    const pages: Raw[] = [first]
+    const count = Number(first?.pageCount) || 1
+    if (count > 1) pages.push(await espn.powerIndex(env, season, 2))
+    const fpi = fpiFromEspn(pages)
+    if (!Object.keys(fpi).length) throw new UpstreamError('espn fpi empty', 502, 'fpi')
+    return fpi
+  })
+}
+
 export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Standings>>> {
-  return cached('standings', TTL.standings, async () => {
-    const raw = await espn.standingsAfc(env)
-    return { data: validate(standingsSchema, standingsFromEspn(raw, nowIso()), 'standings'), source: 'espn' }
+  // A partial copy (NFC or FPI missing) is kept only 2 min so the gap heals quickly.
+  return cached('standings', (v: Sourced<Standings>) => (v.data.nfc.length && v.data.fpi ? TTL.standings : 120), async () => {
+    const [afc, nfc] = await Promise.allSettled([espn.standingsAfc(env), espn.standingsNfc(env)])
+    if (afc.status === 'rejected') throw afc.reason
+    if (nfc.status === 'rejected') console.warn('[standings] NFC failed', nfc.reason)
+    const base = standingsFromEspn(afc.value, nowIso())
+    const fpi = await getFpi(env, base.season).then(
+      (r) => r.value,
+      (e) => {
+        console.warn('[standings] FPI failed', e)
+        return null
+      },
+    )
+    const s = standingsFromEspn(afc.value, base.fetchedAt, { nfc: nfc.status === 'fulfilled' ? nfc.value : null, fpi })
+    const source = ['espn', nfc.status === 'rejected' ? '(no nfc)' : '', fpi ? '+fpi' : ''].join('')
+    return { data: validate(standingsSchema, s, 'standings'), source }
+  })
+}
+
+/** Every NFL game of `season` from nflverse games.csv (results for the whole league). */
+export function getLeagueGames(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<LeagueGames>>> {
+  return cached(`league-games:${season}`, TTL.leagueGames, async () => {
+    const csv = await nflverse.gamesCsv(env)
+    const lg = leagueGamesFromNflverse(csv, season, nowIso())
+    if (!lg.games.length) throw new UpstreamError(`nflverse has no games for ${season}`, 502, 'league-games')
+    return { data: validate(leagueGamesSchema, lg, 'league-games'), source: 'nflverse' }
   })
 }
 

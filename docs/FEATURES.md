@@ -92,11 +92,15 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 
 | Feature | Status | Notes |
 | --- | --- | --- |
+| View switcher: AFC North · AFC · NFC · League | Done | Radio group with arrow keys; `?view=` in the URL (replace, not push), last choice kept in sessionStorage. |
 | AFC North: W-L-T, pct, division record, streak, seed, Bengals highlighted | Done | |
-| Full AFC by seed with playoff cut line | Done | |
-| Playoff picture | Done | Seeds and clinch markers from ESPN. |
-| Clincher legend | Done | Only the codes that appear. |
-| Playoff scenarios ("Bengals clinch if…") | Deferred | |
+| AFC and NFC by seed with playoff cut line, or by division (four tables) | Done | "By seed / By division" toggle; eliminated rows dimmed. |
+| Playoff % column (ESPN FPI) | Done | Hidden when FPI is unavailable; "—" per team when null. |
+| League view: all eight divisions | Done | 1 / 2 / 4 columns (phone / md / xl), AFC North outlined, abbr + record + playoff %, letter legend. |
+| Playoff picture, AFC and NFC | Done | Two columns (stacked on phones): seeds 1–7 (bye tag on 1), "In the hunt", eliminated. Seeds from ESPN. |
+| Road to the playoffs (Bengals only) | Done | `RoadToPlayoffs.tsx` + `useRoadToPlayoffs`: status chip, magic numbers (playoffs, division, bye) with rival and exact / at-most hint, this week's clinch scenarios, who to root for (6, then "Show all"), remaining games, ESPN FPI projection and odds. Computed in the browser by `src/lib/playoffs` (docs/PLAYOFF-ENGINE.md), once per data refresh. |
+| Bengals path line on Home | Done | One line in the record strip (and the post-game hero) during the regular season, e.g. "4 seed · 1 up on Browns in the North · magic number 3 for a playoff spot"; links to Standings. |
+| Clincher legend | Done | Only the codes that appear, plus Playoff %. |
 
 ## Where to watch
 

@@ -111,13 +111,49 @@ export const standingRowSchema = z.object({
   pointsFor: z.nullable(z.number()),
   pointsAgainst: z.nullable(z.number()),
   clincher: z.nullable(z.object({ code: z.string(), description: z.string() })),
+  eliminatedDate: nstr,
+})
+
+export const teamFpiSchema = z.object({
+  fpi: z.number(),
+  fpiRank: z.nullable(z.number()),
+  projectedWins: z.nullable(z.number()),
+  projectedLosses: z.nullable(z.number()),
+  playoffPct: z.nullable(z.number()),
+  divisionPct: z.nullable(z.number()),
+  byePct: z.nullable(z.number()),
+  confChampPct: z.nullable(z.number()),
+  titlePct: z.nullable(z.number()),
+  lastUpdated: nstr,
 })
 
 export const standingsSchema = z.object({
   season: z.int(),
   division: z.array(standingRowSchema),
   conference: z.array(standingRowSchema),
+  nfc: z.array(standingRowSchema),
+  league: z.array(standingRowSchema),
+  fpi: z.nullable(z.record(z.string(), teamFpiSchema)),
   fetchedAt: z.string(),
+})
+
+export const leagueGameSchema = z.object({
+  id: z.string(),
+  week: z.int(),
+  seasonType: z.enum(['pre', 'regular', 'post']),
+  kickoff: nstr,
+  homeAbbr: z.string(),
+  awayAbbr: z.string(),
+  homeScore: z.nullable(z.number()),
+  awayScore: z.nullable(z.number()),
+  final: z.boolean(),
+})
+
+export const leagueGamesSchema = z.object({
+  season: z.int(),
+  games: z.array(leagueGameSchema),
+  fetchedAt: z.string(),
+  source: z.literal('nflverse'),
 })
 
 export const scoringPlaySchema = z.object({
@@ -297,6 +333,8 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof scheduleSchema>, T.Schedule>>,
   Assert<Same<z.infer<typeof seasonInfoSchema>, T.SeasonInfo>>,
   Assert<Same<z.infer<typeof standingsSchema>, T.Standings>>,
+  Assert<Same<z.infer<typeof teamFpiSchema>, T.TeamFpi>>,
+  Assert<Same<z.infer<typeof leagueGamesSchema>, T.LeagueGames>>,
   Assert<Same<z.infer<typeof liveGameSchema>, T.LiveGame>>,
   Assert<Same<z.infer<typeof newsItemSchema>, T.NewsItem>>,
   Assert<Same<z.infer<typeof injuryItemSchema>, T.InjuryItem>>,

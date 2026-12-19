@@ -3,73 +3,101 @@ import { cn } from '@/lib/cn'
 import type { StandingRow } from '@/lib/types'
 import { fmtRecord, isBengals, isEliminated } from './format'
 
-function TeamLine({ r, seed, note }: { r: StandingRow; seed?: number | null; note?: string }) {
+function SeedLine({ r }: { r: StandingRow }) {
   const cin = isBengals(r)
+  const seed = r.playoffSeed!
   return (
     <li
-      className={cn(
-        'flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5',
-        cin && 'bg-stripe/12 shadow-[inset_3px_0_0_var(--color-stripe)]',
-        isEliminated(r) && 'text-ink-2',
-      )}
+      aria-current={cin ? 'true' : undefined}
+      className={cn('flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5', cin && 'bg-stripe/12 shadow-[inset_3px_0_0_var(--color-stripe)]')}
     >
-      <span className="w-5 text-right font-display text-lg font-black tabular text-ink-1">{seed ?? ''}</span>
+      <span className="w-5 text-right font-display text-lg font-black tabular text-ink-1">{seed}</span>
       <TeamMark abbr={r.team.abbr} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className={cn('block truncate font-semibold', isEliminated(r) ? 'text-ink-2' : 'text-ink-0')}>
-          {r.team.displayName}
-          {r.clincher ? <sup className="ml-0.5 font-bold text-tie">{r.clincher.code}</sup> : null}
+        <span className="flex items-center gap-1.5">
+          <span className="truncate font-semibold text-ink-0">
+            <span className="sm:hidden">{r.team.name}</span>
+            <span className="hidden sm:inline">{r.team.displayName}</span>
+          </span>
+          {r.clincher ? (
+            <sup className="font-bold text-tie" title={r.clincher.description}>
+              {r.clincher.code}
+            </sup>
+          ) : null}
+          {seed === 1 ? (
+            <span className="rounded-full border border-stripe/40 bg-stripe/10 px-1.5 text-[10px] font-bold uppercase tracking-wide text-stripe">
+              Bye
+            </span>
+          ) : null}
         </span>
-        {note ? <span className="block text-[11px] text-ink-2">{note}</span> : null}
+        <span className="block text-[11px] text-ink-2">{seed === 1 ? 'First-round bye' : seed <= 4 ? 'Division leader' : 'Wild card'}</span>
       </span>
       <span className="tabular text-sm text-ink-1">{fmtRecord(r)}</span>
     </li>
   )
 }
 
-/** Seeds 1-7 (1 = first-round bye), then teams still alive, then eliminated teams. */
-export function PlayoffPicture({ rows }: { rows: StandingRow[] }) {
+function AbbrList({ title, rows, dim }: { title: string; rows: StandingRow[]; dim?: boolean }) {
+  if (!rows.length) return null
+  return (
+    <div className={cn('mt-3 border-t border-line px-2 pt-3', dim && 'opacity-80')}>
+      <h4 className={cn('mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]', dim ? 'text-ink-2' : 'text-ink-1')}>{title}</h4>
+      <ul className="flex flex-wrap gap-1.5">
+        {rows.map((r) => {
+          const cin = isBengals(r)
+          return (
+            <li
+              key={r.team.id}
+              title={`${r.team.displayName} ${fmtRecord(r)}`}
+              aria-current={cin ? 'true' : undefined}
+              className={cn(
+                'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs tabular',
+                cin ? 'border-stripe/60 bg-stripe/12 text-ink-0' : 'border-line bg-bg-2/40',
+                dim ? 'text-ink-2' : 'text-ink-1',
+              )}
+            >
+              <span className={cn('font-bold', !dim && 'text-ink-0')}>{r.team.abbr}</span>
+              <span>{fmtRecord(r)}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+function ConferenceColumn({ title, rows }: { title: string; rows: StandingRow[] }) {
   const seeded = rows.filter((r) => r.playoffSeed !== null && r.playoffSeed <= 7).sort((a, b) => a.playoffSeed! - b.playoffSeed!)
   const rest = rows.filter((r) => !seeded.includes(r))
-  const hunt = rest.filter((r) => !isEliminated(r))
-  const out = rest.filter(isEliminated)
+  return (
+    <div className="min-w-0 rounded-card border border-line bg-bg-1 p-3">
+      <h3 className="mb-1 flex items-baseline justify-between px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-1">
+        <span className="font-display text-base font-bold tracking-wide text-ink-0">{title}</span>
+        <span>If the season ended today</span>
+      </h3>
+      {rows.length ? (
+        <>
+          <ol aria-label={`${title} seeds 1 to 7`}>
+            {seeded.map((r) => (
+              <SeedLine key={r.team.id} r={r} />
+            ))}
+          </ol>
+          <AbbrList title="In the hunt" rows={rest.filter((r) => !isEliminated(r))} />
+          <AbbrList title="Eliminated" rows={rest.filter(isEliminated)} dim />
+        </>
+      ) : (
+        <p className="px-2 py-3 text-sm text-ink-2">{title} standings are not available right now.</p>
+      )}
+    </div>
+  )
+}
+
+/** AFC | NFC: seeds 1-7 (seed 1 = bye), then teams still alive, then eliminated teams. Seeds are ESPN's. */
+export function PlayoffPicture({ afc, nfc }: { afc: StandingRow[]; nfc: StandingRow[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div className="min-w-0 rounded-card border border-line bg-bg-1 p-3">
-        <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-1">If the season ended today</h3>
-        <ol>
-          {seeded.map((r) => (
-            <TeamLine
-              key={r.team.id}
-              r={r}
-              seed={r.playoffSeed}
-              note={r.playoffSeed === 1 ? 'First-round bye' : r.playoffSeed! <= 4 ? 'Division leader' : 'Wild card'}
-            />
-          ))}
-        </ol>
-      </div>
-      <div className="min-w-0 space-y-4">
-        {hunt.length ? (
-          <div className="min-w-0 rounded-card border border-line bg-bg-1 p-3">
-            <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-1">In the hunt</h3>
-            <ul>
-              {hunt.map((r) => (
-                <TeamLine key={r.team.id} r={r} />
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        {out.length ? (
-          <div className="rounded-card border border-line bg-bg-1 p-3 opacity-80">
-            <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-2">Eliminated</h3>
-            <ul>
-              {out.map((r) => (
-                <TeamLine key={r.team.id} r={r} />
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </div>
+      <ConferenceColumn title="AFC" rows={afc} />
+      <ConferenceColumn title="NFC" rows={nfc} />
     </div>
   )
 }

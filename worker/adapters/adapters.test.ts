@@ -2,10 +2,11 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { gamesFromSchedule, injuriesFromEspn, liveGameFromSummary, scoringPlaysFrom, recordFromEspn, seasonFromScoreboard, standingsFromEspn } from './espn'
-import { scheduleFromNflverse, parseCsv } from './nflverse'
+import { fpiFromEspn, gamesFromSchedule, injuriesFromEspn, liveGameFromSummary, scoringPlaysFrom, recordFromEspn, seasonFromScoreboard, standingsFromEspn } from './espn'
+import { espnAbbr, leagueGamesFromNflverse, scheduleFromNflverse, parseCsv } from './nflverse'
 import { newsFromRss, mergeNews } from './rss'
-import { scheduleSchema, liveGameSchema, standingsSchema } from '../../src/lib/schemas'
+import { scheduleSchema, liveGameSchema, standingsSchema, leagueGamesSchema, teamFpiSchema } from '../../src/lib/schemas'
+import { TEAMS } from '../../src/lib/teams'
 
 const dir = join(__dirname, '../../docs/research/samples')
 const J = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'))
@@ -96,6 +97,104 @@ describe('ESPN adapters', () => {
     expect(inj.length).toBe(4)
     expect(inj.every((i) => i.status !== 'Active')).toBe(true)
     expect(JSON.stringify(inj)).not.toMatch(/Comment/)
+  })
+})
+
+describe('standings: NFC, league and FPI', () => {
+  const fpiPages = () => [J('espn-core-powerindex.json'), J('espn-core-powerindex-page2.json')]
+
+  it('FPI from the two powerindex pages: 32 teams, 0-100 percentages, no bye field', () => {
+    const fpi = fpiFromEspn(fpiPages())
+    expect(Object.keys(fpi)).toHaveLength(32)
+    expect(fpi['25']).toMatchObject({ fpi: 8.677, fpiRank: 1, projectedWins: 15.491, projectedLosses: 1.505, playoffPct: 100, divisionPct: 100, confChampPct: 76, titlePct: 39.8, byePct: null, lastUpdated: '2026-12-18T16:06:00.000Z' })
+    const cin = fpi['4']!
+    expect(cin.playoffPct).toBe(99)
+    expect(cin.divisionPct).toBe(74.9)
+    for (const v of Object.values(fpi)) expect(teamFpiSchema.safeParse(v).success).toBe(true)
+  })
+
+  it('FPI probabilities given as 0-1 are scaled to 0-100', () => {
+    const page = { items: [{ team: { $ref: 'http://x/teams/4?lang=en' }, predictives: [{ name: 'fpi', value: 1 }, { name: 'probmakeplayoffs', value: 0.5 }, { name: 'probwintitle', value: 0.012 }] }] }
+    expect(fpiFromEspn([page])['4']).toMatchObject({ playoffPct: 50, titlePct: 1.2, fpiRank: null, lastUpdated: null })
+  })
+
+  it('AFC + NFC + FPI: 16 + 16 by seed, 32 league rows, clinchers and eliminated dates', () => {
+    const fpi = fpiFromEspn(fpiPages())
+    const s = standingsFromEspn(J('espn-siteweb-standings-afc-2026-12-19.json'), 'x', { nfc: J('espn-siteweb-standings-nfc-2026-12-19.json'), fpi })
+    expect(s.conference).toHaveLength(16)
+    expect(s.nfc).toHaveLength(16)
+    expect(s.nfc.map((r) => r.playoffSeed)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1))
+    expect(s.nfc.every((r) => r.conference === 'NFC')).toBe(true)
+    expect(s.league).toHaveLength(32)
+    expect(new Set(s.league.map((r) => r.team.id)).size).toBe(32)
+    for (const r of s.league) expect(TEAMS.find((t) => t.id === r.team.id)).toMatchObject({ conference: r.conference, division: r.division })
+    expect(s.division.map((r) => r.team.abbr)).toHaveLength(4)
+    for (const abbr of ['MIA', 'TEN', 'LAC']) {
+      const r = s.conference.find((x) => x.team.abbr === abbr)!
+      expect(r.clincher).toEqual({ code: 'e', description: 'Eliminated from Playoff Contention' })
+    }
+    expect(s.conference.find((r) => r.team.abbr === 'MIA')!.eliminatedDate).toBe('2026-12-06')
+    expect(s.nfc.find((r) => r.team.abbr === 'SF')).toMatchObject({ playoffSeed: 1, clincher: { code: 'z' }, eliminatedDate: null })
+    expect(s.nfc.find((r) => r.team.abbr === 'ARI')!.eliminatedDate).toBe('2026-12-07')
+    expect(s.conference.find((r) => r.team.abbr === 'CIN')!.playoffSeed).toBe(4)
+    expect(s.fpi?.['4']?.playoffPct).toBe(99)
+    expect(standingsSchema.safeParse(s).success).toBe(true)
+  })
+
+  it('NFC failure keeps the AFC response working (nfc [], league = AFC, fpi null)', () => {
+    const s = standingsFromEspn(J('espn-siteweb-standings-afc-2026-12-19.json'), 'x', { nfc: null })
+    expect(s.nfc).toEqual([])
+    expect(s.league).toHaveLength(16)
+    expect(s.fpi).toBeNull()
+    expect(standingsSchema.safeParse(s).success).toBe(true)
+  })
+})
+
+describe('nflverse league games', () => {
+  it('maps nflverse abbreviations to ESPN', () => {
+    expect(['LA', 'WAS', 'JAX', 'LV', 'CIN', 'OAK'].map(espnAbbr)).toEqual(['LAR', 'WSH', 'JAX', 'LV', 'CIN', 'OAK'])
+  })
+
+  it('2026 season: 272 regular games, ESPN abbreviations, finals, kickoffs', () => {
+    const lg = leagueGamesFromNflverse(T('nflverse-games-2026.csv'), 2026, 'x')
+    expect(lg).toMatchObject({ season: 2026, source: 'nflverse' })
+    expect(lg.games).toHaveLength(272)
+    expect(lg.games.every((g) => g.seasonType === 'regular')).toBe(true)
+    const espnAbbrs = new Set(TEAMS.map((t) => t.abbr))
+    for (const g of lg.games) {
+      expect(espnAbbrs.has(g.homeAbbr)).toBe(true)
+      expect(espnAbbrs.has(g.awayAbbr)).toBe(true)
+      expect(g.final).toBe(g.homeScore !== null && g.awayScore !== null)
+    }
+    const abbrs = new Set(lg.games.flatMap((g) => [g.homeAbbr, g.awayAbbr]))
+    expect(abbrs.has('LAR') && abbrs.has('WSH') && !abbrs.has('LA') && !abbrs.has('WAS')).toBe(true)
+    const kc = lg.games.find((g) => g.id === '401873119')!
+    expect(kc).toMatchObject({ homeAbbr: 'CIN', awayAbbr: 'KC', final: true, homeScore: 30, awayScore: 20 })
+    const car = lg.games.find((g) => g.id === '401873129')!
+    expect(car).toMatchObject({ week: 15, homeAbbr: 'CAR', awayAbbr: 'CIN', final: false, homeScore: null, kickoff: '2026-12-20T18:00:00.000Z' })
+    // Weeks ascend; each team plays 17 games.
+    expect(lg.games.map((g) => g.week)).toEqual([...lg.games.map((g) => g.week)].sort((a, b) => a - b))
+    for (const t of TEAMS) expect(lg.games.filter((g) => g.homeAbbr === t.abbr || g.awayAbbr === t.abbr)).toHaveLength(17)
+    expect(leagueGamesSchema.safeParse(lg).success).toBe(true)
+  })
+
+  it('postseason game types map to post weeks 1-4 and EDT kickoffs convert', () => {
+    const csv = [
+      'game_id,season,game_type,week,gameday,gametime,away_team,away_score,home_team,home_score,espn',
+      '2025_19_LA_WAS,2025,WC,19,2026-01-10,16:30,LA,27,WAS,24,111',
+      '2025_22_JAX_SF,2025,SB,22,2026-02-08,18:30,JAX,,SF,,',
+      '2025_01_LV_NE,2025,REG,1,2025-09-07,13:00,LV,20,NE,13,222',
+      '2024_01_X_Y,2024,REG,1,2024-09-07,13:00,KC,1,BAL,2,333',
+    ].join('\n')
+    const lg = leagueGamesFromNflverse(csv, 2025, 'x')
+    expect(lg.games.map((g) => [g.id, g.seasonType, g.week, g.awayAbbr, g.homeAbbr, g.final])).toEqual([
+      ['222', 'regular', 1, 'LV', 'NE', true],
+      ['111', 'post', 1, 'LAR', 'WSH', true],
+      ['2025_22_JAX_SF', 'post', 4, 'JAX', 'SF', false],
+    ])
+    expect(lg.games[0]!.kickoff).toBe('2025-09-07T17:00:00.000Z')
+    expect(lg.games[1]!.kickoff).toBe('2026-01-10T21:30:00.000Z')
+    expect(leagueGamesSchema.safeParse(lg).success).toBe(true)
   })
 })
 

@@ -1,7 +1,7 @@
 // nflverse games.csv → Schedule (fallback when ESPN fails). Pure, no network.
 // Columns verified in docs/research/alternative-data-sources.md §2.2. gameday+gametime are
 // Eastern wall clock. No TV column and no preseason rows exist in this file.
-import type { Game, GameStatus, RecordSummary, Schedule, SeasonType } from '../../src/lib/types'
+import type { Game, GameStatus, LeagueGame, LeagueGames, LeagueSeasonType, RecordSummary, Schedule, SeasonType } from '../../src/lib/types'
 import { BENGALS, teamByAbbr, teamRef } from '../../src/lib/teams'
 import { easternToUtcIso } from '../../src/lib/eastern'
 import { weekLabel } from './common'
@@ -153,4 +153,72 @@ function recordFromGames(games: Game[]): RecordSummary | null {
     divisionRecord: null,
     standingSummary: null,
   }
+}
+
+// ---------------------------------------------------------------- whole-league games
+
+/** nflverse abbreviations that differ from ESPN's (current franchises only; OAK/SD/STL are left as-is). */
+const NFLVERSE_TO_ESPN: Record<string, string> = { LA: 'LAR', WAS: 'WSH', JAC: 'JAX', LVR: 'LV' }
+
+export function espnAbbr(nflverseAbbr: string): string {
+  const a = nflverseAbbr.trim().toUpperCase()
+  return NFLVERSE_TO_ESPN[a] ?? a
+}
+
+/**
+ * nflverse games.csv → every game of `season` (all 32 teams), ESPN abbreviations.
+ * Only the season's lines are parsed (game_id starts with "<season>_"), so a fill of the
+ * ~2 MB file stays cheap. Postseason weeks are 1-4 (WC, DIV, CON, SB) like the schedule.
+ */
+export function leagueGamesFromNflverse(csv: string, season: number, fetchedAt: string): LeagueGames {
+  const nl = csv.indexOf('\n')
+  const headerLine = (nl >= 0 ? csv.slice(0, nl) : csv).replace(/\r$/, '')
+  const prefix = `${season}_`
+  const body = csv
+    .slice(nl + 1)
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith(prefix))
+  const rows = parseCsv([headerLine, ...body].join('\n'))
+  const header = rows[0] ?? []
+  const col = (name: string) => header.indexOf(name)
+  const idx = {
+    gameId: col('game_id'),
+    season: col('season'),
+    type: col('game_type'),
+    week: col('week'),
+    gameday: col('gameday'),
+    gametime: col('gametime'),
+    away: col('away_team'),
+    awayScore: col('away_score'),
+    home: col('home_team'),
+    homeScore: col('home_score'),
+    espn: col('espn'),
+  }
+  const get = (r: string[], i: number) => (i >= 0 ? (r[i] ?? '').trim() : '')
+  const games: LeagueGame[] = []
+  for (const r of rows.slice(1)) {
+    if (get(r, idx.season) !== String(season)) continue
+    const gt = get(r, idx.type)
+    const seasonType: LeagueSeasonType = gt === 'REG' ? 'regular' : gt in POST_WEEK ? 'post' : 'pre'
+    const week = seasonType === 'post' ? POST_WEEK[gt]! : Number(get(r, idx.week)) || 0
+    const gameday = get(r, idx.gameday)
+    const gametime = get(r, idx.gametime)
+    const hs = get(r, idx.homeScore)
+    const as = get(r, idx.awayScore)
+    const final = hs !== '' && as !== '' && Number.isFinite(Number(hs)) && Number.isFinite(Number(as))
+    games.push({
+      id: get(r, idx.espn) || get(r, idx.gameId),
+      week,
+      seasonType,
+      kickoff: /^\d{4}-\d{2}-\d{2}$/.test(gameday) ? easternToUtcIso(gameday, gametime || null) : null,
+      homeAbbr: espnAbbr(get(r, idx.home)),
+      awayAbbr: espnAbbr(get(r, idx.away)),
+      homeScore: final ? Number(hs) : null,
+      awayScore: final ? Number(as) : null,
+      final,
+    })
+  }
+  const order = { pre: 0, regular: 1, post: 2 } as const
+  games.sort((a, b) => order[a.seasonType] - order[b.seasonType] || a.week - b.week || (a.kickoff ?? '').localeCompare(b.kickoff ?? ''))
+  return { season, games, fetchedAt, source: 'nflverse' }
 }

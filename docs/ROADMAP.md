@@ -35,7 +35,7 @@ Every item below works with no account, no paid source and no new licensing expo
 
 | Order | Feature | Effort | Value | Why now | Status |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Playoff odds card (ESPN FPI) + "games that matter this week" out-of-town scoreboard | S-M | 5 | It is December; FPI already publishes the odds (CIN 99% playoffs, 74.9% division on 2026-12-18), one cached call. | idea |
+| B1 | Playoff odds card (ESPN FPI) + "games that matter this week" out-of-town scoreboard | S-M | 5 | It is December; FPI already publishes the odds (CIN 99% playoffs, 74.9% division on 2026-12-18), one cached call. | done 2026-12-19 (FPI playoff % in the standings tables and the road card; the "games that matter" scoreboard is the road card's Root for list) |
 | B2 | Kickoff weather in the pre-game hero (Open-Meteo, free, no key; curated stadium table with roof type) | S | 4 | Already credited on More, not built. | idea |
 | B3 | Win-probability chart after the game + pre-game win % (ESPN predictor) | M | 4 | The per-play series is already in the summary we fetch (189 points per game). | idea |
 | B4 | Play filters: scoring plays, 20+ yard plays, turnovers, Bengals only | S | 4 | Pure UI on fields we already have; makes the Plays tab usable on a phone. | idea |
@@ -46,7 +46,7 @@ Every item below works with no account, no paid source and no new licensing expo
 | B9 | Transactions feed + offseason countdown chips (tag window, free agency, draft, schedule release, camp) | S | 3 | Keeps the app alive January to August. | idea |
 | B10 | Web Push, opt-in, three presets: kickoff in 1 h, Bengals score, final | L | 5 | Highest retention value; no account needed (one anonymous subscription per device); iPhone needs Home Screen install. Needs a privacy page and a delete-my-subscription button. | idea |
 | B11 | Share card for finals (original graphic drawn in the browser, Web Share API) | M | 3 | Free reach; no logos. | idea |
-| B12 | Clinching scenarios for this week, narrow and labelled | L | 5 | Only worth it if correct; port nflseedR (MIT) tiebreaker logic and test against NFL.com's weekly scenarios. | idea |
+| B12 | Clinching scenarios for this week, narrow and labelled | L | 5 | Only worth it if correct; port nflseedR (MIT) tiebreaker logic and test against NFL.com's weekly scenarios. | done 2026-12-19 (own engine, src/lib/playoffs, tested against published Week 15 scenarios) |
 
 Lower: team stat ranks (S), player pages (M-L), draft hub (M, spring only), podcasts list (S), game-day checklist card (S), radio guide upgrade (S), 1999-onwards season history (M).
 
@@ -78,5 +78,7 @@ Three bundles, each a day or two, that keep the app recognisably the same:
 1. **Game-day polish before more Sundays pass:** A1, A2, A3, A4, A6, A8, the small fixes list, plus the ESPN fallback-host reliability item. No new data, mostly UI.
 2. **Cheap high-value adds on data we already have or that is free:** B1 playoff odds and games that matter, B2 kickoff weather, B4 play filters, B5 webcal, B3 win-probability chart, A7 upcoming page, A9 titles and share, A10 manifest, A5 sponsor slot decision.
 3. **Week and offseason depth:** B6 head-to-head, B7 injuries by day, B8 depth chart and roster, B9 transactions and countdowns, then B11 share card.
+
+Shipped 2026-12-19: the Bengals-only "Road to the playoffs" card on Standings (magic numbers, this week's scenarios, who to root for), with AFC / NFC / League views and a two-conference playoff picture.
 
 Then decide on B10 Web Push (the first thing that touches Firestore and needs a privacy page), and only after that the accounts stages in section C, each gated by its trigger.

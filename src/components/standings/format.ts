@@ -14,3 +14,11 @@ export function fmtRecord(r: Pick<StandingRow, 'wins' | 'losses' | 'ties'>): str
 
 export const isBengals = (r: StandingRow) => r.team.id === BENGALS_ID
 export const isEliminated = (r: StandingRow) => r.clincher?.code === 'e'
+
+/** FPI percentage (0-100) as "87%"; "<1%" / ">99%" at the edges; "—" when unknown. */
+export function fmtOdds(p: number | null | undefined): string {
+  if (p == null || !Number.isFinite(p)) return '—'
+  if (p > 0 && p < 0.5) return '<1%'
+  if (p < 100 && p > 99.5) return '>99%'
+  return `${Math.round(p)}%`
+}

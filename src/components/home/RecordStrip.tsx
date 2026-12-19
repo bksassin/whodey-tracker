@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
 import type { Schedule } from '@/lib/types'
 import { completed, recordFromGames } from './util'
+import { BengalsPath } from './BengalsPath'
 
 /** "W1" / "L2" / "T1" -> "Won 1" / "Lost 2" / "Tied 1" (a bare "W1" next to a schedule reads like Week 1). */
 export function streakText(streak: string): string {
@@ -65,6 +66,7 @@ export function RecordStrip({ schedule }: { schedule: Schedule }) {
           </div>
         ) : null}
       </div>
+      <BengalsPath className="mt-3 border-t border-line pt-1" />
     </Card>
   )
 }

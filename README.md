@@ -18,7 +18,7 @@ _Placeholder. Add phone and desktop screenshots of Home (regular season, game da
 | Home dashboard | Switches itself between Regular Season, Game Day (pre-game, live, post-game) and Offseason modes based on the schedule and live game status. |
 | Schedule | Current and two previous seasons; preseason, regular season and postseason; bye row; status chips (final, live, TBD time, postponed, canceled); add one game or the whole season to your calendar (.ics download). |
 | Game Center and game pages | Score, clock, possession, down and distance, an original field graphic, timeouts, last play, scoring plays, drives and plays, line score, leaders, team and player stats, win probability (while live), and a "last updated" freshness indicator. |
-| Standings | AFC North and full AFC tables, playoff picture by seed, clincher legend. |
+| Standings | AFC North, AFC, NFC (by seed or by division) and all-league views with ESPN FPI playoff odds, AFC and NFC playoff picture, and a Bengals "Road to the playoffs" card: magic numbers, this week's clinch scenarios and who to root for. |
 | Where to watch | National network, your local station for your TV market, streaming options and radio, with honest labels: National, Confirmed local, Regional (not confirmed), Likely out of market. |
 | Betting lines (information only) | Spread and total for upcoming games (current and opening line), the closing ("kickoff") line for past games with whether the Bengals covered and whether the total went over or under, and the season's ATS and over/under record. Via ESPN (DraftKings). No sportsbook links. Can be turned off in Settings. |
 | News and injuries | Headlines from Bengals.com RSS and ESPN (headline, source, time and link only). Injury report status on game week. |

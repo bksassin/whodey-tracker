@@ -21,7 +21,8 @@
    "playoffSeed": 4,
    "pointsFor": 357,
    "pointsAgainst": 271,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -43,7 +44,8 @@
    "playoffSeed": 6,
    "pointsFor": 255,
    "pointsAgainst": 259,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -65,7 +67,8 @@
    "playoffSeed": 7,
    "pointsFor": 263,
    "pointsAgainst": 243,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -87,7 +90,8 @@
    "playoffSeed": 12,
    "pointsFor": 297,
    "pointsAgainst": 353,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   }
  ],
  "conference": [
@@ -111,7 +115,8 @@
    "playoffSeed": 1,
    "pointsFor": 390,
    "pointsAgainst": 281,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -133,7 +138,8 @@
    "playoffSeed": 2,
    "pointsFor": 306,
    "pointsAgainst": 269,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -155,7 +161,8 @@
    "playoffSeed": 3,
    "pointsFor": 360,
    "pointsAgainst": 223,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -177,7 +184,8 @@
    "playoffSeed": 4,
    "pointsFor": 357,
    "pointsAgainst": 271,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -199,7 +207,8 @@
    "playoffSeed": 5,
    "pointsFor": 318,
    "pointsAgainst": 216,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -221,7 +230,8 @@
    "playoffSeed": 6,
    "pointsFor": 255,
    "pointsAgainst": 259,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -243,7 +253,8 @@
    "playoffSeed": 7,
    "pointsFor": 263,
    "pointsAgainst": 243,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -265,7 +276,8 @@
    "playoffSeed": 8,
    "pointsFor": 291,
    "pointsAgainst": 286,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -287,7 +299,8 @@
    "playoffSeed": 9,
    "pointsFor": 314,
    "pointsAgainst": 280,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -309,7 +322,8 @@
    "playoffSeed": 10,
    "pointsFor": 309,
    "pointsAgainst": 381,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -331,7 +345,8 @@
    "playoffSeed": 11,
    "pointsFor": 266,
    "pointsAgainst": 314,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -353,7 +368,8 @@
    "playoffSeed": 12,
    "pointsFor": 297,
    "pointsAgainst": 353,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -375,7 +391,8 @@
    "playoffSeed": 13,
    "pointsFor": 268,
    "pointsAgainst": 331,
-   "clincher": null
+   "clincher": null,
+   "eliminatedDate": null
   },
   {
    "team": {
@@ -400,7 +417,8 @@
    "clincher": {
     "code": "e",
     "description": "Eliminated from Playoff Contention"
-   }
+   },
+   "eliminatedDate": "2026-12-06"
   },
   {
    "team": {
@@ -425,7 +443,8 @@
    "clincher": {
     "code": "e",
     "description": "Eliminated from Playoff Contention"
-   }
+   },
+   "eliminatedDate": "2026-12-06"
   },
   {
    "team": {
@@ -450,8 +469,1536 @@
    "clincher": {
     "code": "e",
     "description": "Eliminated from Playoff Contention"
-   }
+   },
+   "eliminatedDate": "2026-12-06"
   }
  ],
+ "nfc": [
+  {
+   "team": {
+    "id": "25",
+    "abbr": "SF",
+    "name": "49ers",
+    "location": "San Francisco",
+    "displayName": "San Francisco 49ers"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 13,
+   "losses": 1,
+   "ties": 0,
+   "winPct": 0.9285714,
+   "divisionRecord": "5-0",
+   "conferenceRecord": "9-1",
+   "streak": "W7",
+   "playoffSeed": 1,
+   "pointsFor": 427,
+   "pointsAgainst": 279,
+   "clincher": {
+    "code": "z",
+    "description": "Clinched Division"
+   },
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 11,
+   "losses": 2,
+   "ties": 0,
+   "winPct": 0.84615386,
+   "divisionRecord": "1-2",
+   "conferenceRecord": "7-2",
+   "streak": "W8",
+   "playoffSeed": 2,
+   "pointsFor": 357,
+   "pointsAgainst": 264,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "19",
+    "abbr": "NYG",
+    "name": "Giants",
+    "location": "New York",
+    "displayName": "New York Giants"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 7,
+   "losses": 5,
+   "ties": 1,
+   "winPct": 0.5769231,
+   "divisionRecord": "2-1-1",
+   "conferenceRecord": "3-5-1",
+   "streak": "L2",
+   "playoffSeed": 3,
+   "pointsFor": 293,
+   "pointsAgainst": 315,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "29",
+    "abbr": "CAR",
+    "name": "Panthers",
+    "location": "Carolina",
+    "displayName": "Carolina Panthers"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "4-1",
+   "conferenceRecord": "6-4",
+   "streak": "W1",
+   "playoffSeed": 4,
+   "pointsFor": 361,
+   "pointsAgainst": 354,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "2-1",
+   "conferenceRecord": "6-2",
+   "streak": "W2",
+   "playoffSeed": 5,
+   "pointsFor": 374,
+   "pointsAgainst": 295,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "location": "Minnesota",
+    "displayName": "Minnesota Vikings"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "7-2",
+   "streak": "W3",
+   "playoffSeed": 6,
+   "pointsFor": 254,
+   "pointsAgainst": 201,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "26",
+    "abbr": "SEA",
+    "name": "Seahawks",
+    "location": "Seattle",
+    "displayName": "Seattle Seahawks"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "4-4",
+   "streak": "W2",
+   "playoffSeed": 7,
+   "pointsFor": 314,
+   "pointsAgainst": 215,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "14",
+    "abbr": "LAR",
+    "name": "Rams",
+    "location": "Los Angeles",
+    "displayName": "Los Angeles Rams"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "5-3",
+   "streak": "L2",
+   "playoffSeed": 8,
+   "pointsFor": 296,
+   "pointsAgainst": 244,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "location": "Green Bay",
+    "displayName": "Green Bay Packers"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "5-5",
+   "streak": "L1",
+   "playoffSeed": 9,
+   "pointsFor": 309,
+   "pointsAgainst": 307,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "28",
+    "abbr": "WSH",
+    "name": "Commanders",
+    "location": "Washington",
+    "displayName": "Washington Commanders"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 6,
+   "losses": 6,
+   "ties": 1,
+   "winPct": 0.5,
+   "divisionRecord": "2-2-1",
+   "conferenceRecord": "4-4-1",
+   "streak": "W1",
+   "playoffSeed": 10,
+   "pointsFor": 287,
+   "pointsAgainst": 306,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "27",
+    "abbr": "TB",
+    "name": "Buccaneers",
+    "location": "Tampa Bay",
+    "displayName": "Tampa Bay Buccaneers"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "2-1",
+   "conferenceRecord": "3-5",
+   "streak": "W2",
+   "playoffSeed": 11,
+   "pointsFor": 296,
+   "pointsAgainst": 291,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "6",
+    "abbr": "DAL",
+    "name": "Cowboys",
+    "location": "Dallas",
+    "displayName": "Dallas Cowboys"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "2-7",
+   "streak": "L2",
+   "playoffSeed": 12,
+   "pointsFor": 385,
+   "pointsAgainst": 387,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "22",
+    "abbr": "ARI",
+    "name": "Cardinals",
+    "location": "Arizona",
+    "displayName": "Arizona Cardinals"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-4",
+   "conferenceRecord": "3-7",
+   "streak": "W1",
+   "playoffSeed": 13,
+   "pointsFor": 247,
+   "pointsAgainst": 388,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-07"
+  },
+  {
+   "team": {
+    "id": "21",
+    "abbr": "PHI",
+    "name": "Eagles",
+    "location": "Philadelphia",
+    "displayName": "Philadelphia Eagles"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "2-3",
+   "conferenceRecord": "2-7",
+   "streak": "L2",
+   "playoffSeed": 14,
+   "pointsFor": 244,
+   "pointsAgainst": 341,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "1",
+    "abbr": "ATL",
+    "name": "Falcons",
+    "location": "Atlanta",
+    "displayName": "Atlanta Falcons"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 3,
+   "losses": 10,
+   "ties": 0,
+   "winPct": 0.23076923,
+   "divisionRecord": "1-2",
+   "conferenceRecord": "3-5",
+   "streak": "L6",
+   "playoffSeed": 15,
+   "pointsFor": 240,
+   "pointsAgainst": 333,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-13"
+  },
+  {
+   "team": {
+    "id": "18",
+    "abbr": "NO",
+    "name": "Saints",
+    "location": "New Orleans",
+    "displayName": "New Orleans Saints"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 3,
+   "losses": 10,
+   "ties": 0,
+   "winPct": 0.23076923,
+   "divisionRecord": "0-3",
+   "conferenceRecord": "1-7",
+   "streak": "L5",
+   "playoffSeed": 16,
+   "pointsFor": 279,
+   "pointsAgainst": 361,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-13"
+  }
+ ],
+ "league": [
+  {
+   "team": {
+    "id": "2",
+    "abbr": "BUF",
+    "name": "Bills",
+    "location": "Buffalo",
+    "displayName": "Buffalo Bills"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 11,
+   "losses": 2,
+   "ties": 0,
+   "winPct": 0.84615386,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "7-2",
+   "streak": "W1",
+   "playoffSeed": 1,
+   "pointsFor": 390,
+   "pointsAgainst": 281,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "7",
+    "abbr": "DEN",
+    "name": "Broncos",
+    "location": "Denver",
+    "displayName": "Denver Broncos"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "6-2",
+   "streak": "W2",
+   "playoffSeed": 2,
+   "pointsFor": 306,
+   "pointsAgainst": 269,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "30",
+    "abbr": "JAX",
+    "name": "Jaguars",
+    "location": "Jacksonville",
+    "displayName": "Jacksonville Jaguars"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "8-2",
+   "streak": "W1",
+   "playoffSeed": 3,
+   "pointsFor": 360,
+   "pointsAgainst": 223,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "4",
+    "abbr": "CIN",
+    "name": "Bengals",
+    "location": "Cincinnati",
+    "displayName": "Cincinnati Bengals"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "6-3",
+   "streak": "W1",
+   "playoffSeed": 4,
+   "pointsFor": 357,
+   "pointsAgainst": 271,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "12",
+    "abbr": "KC",
+    "name": "Chiefs",
+    "location": "Kansas City",
+    "displayName": "Kansas City Chiefs"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 9,
+   "losses": 4,
+   "ties": 0,
+   "winPct": 0.6923077,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "6-3",
+   "streak": "L1",
+   "playoffSeed": 5,
+   "pointsFor": 318,
+   "pointsAgainst": 216,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "5",
+    "abbr": "CLE",
+    "name": "Browns",
+    "location": "Cleveland",
+    "displayName": "Cleveland Browns"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "5-4",
+   "streak": "W2",
+   "playoffSeed": 6,
+   "pointsFor": 255,
+   "pointsAgainst": 259,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "23",
+    "abbr": "PIT",
+    "name": "Steelers",
+    "location": "Pittsburgh",
+    "displayName": "Pittsburgh Steelers"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "5-4",
+   "streak": "L1",
+   "playoffSeed": 7,
+   "pointsFor": 263,
+   "pointsAgainst": 243,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "17",
+    "abbr": "NE",
+    "name": "Patriots",
+    "location": "New England",
+    "displayName": "New England Patriots"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "4-0",
+   "conferenceRecord": "7-1",
+   "streak": "L1",
+   "playoffSeed": 8,
+   "pointsFor": 291,
+   "pointsAgainst": 286,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "34",
+    "abbr": "HOU",
+    "name": "Texans",
+    "location": "Houston",
+    "displayName": "Houston Texans"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "5-5",
+   "streak": "L2",
+   "playoffSeed": 9,
+   "pointsFor": 314,
+   "pointsAgainst": 280,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "13",
+    "abbr": "LV",
+    "name": "Raiders",
+    "location": "Las Vegas",
+    "displayName": "Las Vegas Raiders"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "4-5",
+   "streak": "L1",
+   "playoffSeed": 10,
+   "pointsFor": 309,
+   "pointsAgainst": 381,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "20",
+    "abbr": "NYJ",
+    "name": "Jets",
+    "location": "New York",
+    "displayName": "New York Jets"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "4-6",
+   "streak": "L1",
+   "playoffSeed": 11,
+   "pointsFor": 266,
+   "pointsAgainst": 314,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "33",
+    "abbr": "BAL",
+    "name": "Ravens",
+    "location": "Baltimore",
+    "displayName": "Baltimore Ravens"
+   },
+   "conference": "AFC",
+   "division": "North",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "0-2",
+   "conferenceRecord": "2-6",
+   "streak": "L8",
+   "playoffSeed": 12,
+   "pointsFor": 297,
+   "pointsAgainst": 353,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "11",
+    "abbr": "IND",
+    "name": "Colts",
+    "location": "Indianapolis",
+    "displayName": "Indianapolis Colts"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "2-6",
+   "streak": "W1",
+   "playoffSeed": 13,
+   "pointsFor": 268,
+   "pointsAgainst": 331,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "10",
+    "abbr": "TEN",
+    "name": "Titans",
+    "location": "Tennessee",
+    "displayName": "Tennessee Titans"
+   },
+   "conference": "AFC",
+   "division": "South",
+   "wins": 2,
+   "losses": 11,
+   "ties": 0,
+   "winPct": 0.15384616,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "1-7",
+   "streak": "L1",
+   "playoffSeed": 14,
+   "pointsFor": 268,
+   "pointsAgainst": 378,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-06"
+  },
+  {
+   "team": {
+    "id": "24",
+    "abbr": "LAC",
+    "name": "Chargers",
+    "location": "Los Angeles",
+    "displayName": "Los Angeles Chargers"
+   },
+   "conference": "AFC",
+   "division": "West",
+   "wins": 2,
+   "losses": 12,
+   "ties": 0,
+   "winPct": 0.14285715,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "2-7",
+   "streak": "L1",
+   "playoffSeed": 15,
+   "pointsFor": 252,
+   "pointsAgainst": 370,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-06"
+  },
+  {
+   "team": {
+    "id": "15",
+    "abbr": "MIA",
+    "name": "Dolphins",
+    "location": "Miami",
+    "displayName": "Miami Dolphins"
+   },
+   "conference": "AFC",
+   "division": "East",
+   "wins": 1,
+   "losses": 12,
+   "ties": 0,
+   "winPct": 0.07692308,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "1-8",
+   "streak": "L7",
+   "playoffSeed": 16,
+   "pointsFor": 202,
+   "pointsAgainst": 343,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-06"
+  },
+  {
+   "team": {
+    "id": "25",
+    "abbr": "SF",
+    "name": "49ers",
+    "location": "San Francisco",
+    "displayName": "San Francisco 49ers"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 13,
+   "losses": 1,
+   "ties": 0,
+   "winPct": 0.9285714,
+   "divisionRecord": "5-0",
+   "conferenceRecord": "9-1",
+   "streak": "W7",
+   "playoffSeed": 1,
+   "pointsFor": 427,
+   "pointsAgainst": 279,
+   "clincher": {
+    "code": "z",
+    "description": "Clinched Division"
+   },
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "3",
+    "abbr": "CHI",
+    "name": "Bears",
+    "location": "Chicago",
+    "displayName": "Chicago Bears"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 11,
+   "losses": 2,
+   "ties": 0,
+   "winPct": 0.84615386,
+   "divisionRecord": "1-2",
+   "conferenceRecord": "7-2",
+   "streak": "W8",
+   "playoffSeed": 2,
+   "pointsFor": 357,
+   "pointsAgainst": 264,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "19",
+    "abbr": "NYG",
+    "name": "Giants",
+    "location": "New York",
+    "displayName": "New York Giants"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 7,
+   "losses": 5,
+   "ties": 1,
+   "winPct": 0.5769231,
+   "divisionRecord": "2-1-1",
+   "conferenceRecord": "3-5-1",
+   "streak": "L2",
+   "playoffSeed": 3,
+   "pointsFor": 293,
+   "pointsAgainst": 315,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "29",
+    "abbr": "CAR",
+    "name": "Panthers",
+    "location": "Carolina",
+    "displayName": "Carolina Panthers"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "4-1",
+   "conferenceRecord": "6-4",
+   "streak": "W1",
+   "playoffSeed": 4,
+   "pointsFor": 361,
+   "pointsAgainst": 354,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "8",
+    "abbr": "DET",
+    "name": "Lions",
+    "location": "Detroit",
+    "displayName": "Detroit Lions"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "2-1",
+   "conferenceRecord": "6-2",
+   "streak": "W2",
+   "playoffSeed": 5,
+   "pointsFor": 374,
+   "pointsAgainst": 295,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "16",
+    "abbr": "MIN",
+    "name": "Vikings",
+    "location": "Minnesota",
+    "displayName": "Minnesota Vikings"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 10,
+   "losses": 3,
+   "ties": 0,
+   "winPct": 0.7692308,
+   "divisionRecord": "3-1",
+   "conferenceRecord": "7-2",
+   "streak": "W3",
+   "playoffSeed": 6,
+   "pointsFor": 254,
+   "pointsAgainst": 201,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "26",
+    "abbr": "SEA",
+    "name": "Seahawks",
+    "location": "Seattle",
+    "displayName": "Seattle Seahawks"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 8,
+   "losses": 5,
+   "ties": 0,
+   "winPct": 0.61538464,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "4-4",
+   "streak": "W2",
+   "playoffSeed": 7,
+   "pointsFor": 314,
+   "pointsAgainst": 215,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "14",
+    "abbr": "LAR",
+    "name": "Rams",
+    "location": "Los Angeles",
+    "displayName": "Los Angeles Rams"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "5-3",
+   "streak": "L2",
+   "playoffSeed": 8,
+   "pointsFor": 296,
+   "pointsAgainst": 244,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "9",
+    "abbr": "GB",
+    "name": "Packers",
+    "location": "Green Bay",
+    "displayName": "Green Bay Packers"
+   },
+   "conference": "NFC",
+   "division": "North",
+   "wins": 7,
+   "losses": 6,
+   "ties": 0,
+   "winPct": 0.53846157,
+   "divisionRecord": "1-3",
+   "conferenceRecord": "5-5",
+   "streak": "L1",
+   "playoffSeed": 9,
+   "pointsFor": 309,
+   "pointsAgainst": 307,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "28",
+    "abbr": "WSH",
+    "name": "Commanders",
+    "location": "Washington",
+    "displayName": "Washington Commanders"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 6,
+   "losses": 6,
+   "ties": 1,
+   "winPct": 0.5,
+   "divisionRecord": "2-2-1",
+   "conferenceRecord": "4-4-1",
+   "streak": "W1",
+   "playoffSeed": 10,
+   "pointsFor": 287,
+   "pointsAgainst": 306,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "27",
+    "abbr": "TB",
+    "name": "Buccaneers",
+    "location": "Tampa Bay",
+    "displayName": "Tampa Bay Buccaneers"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "2-1",
+   "conferenceRecord": "3-5",
+   "streak": "W2",
+   "playoffSeed": 11,
+   "pointsFor": 296,
+   "pointsAgainst": 291,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "6",
+    "abbr": "DAL",
+    "name": "Cowboys",
+    "location": "Dallas",
+    "displayName": "Dallas Cowboys"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 5,
+   "losses": 8,
+   "ties": 0,
+   "winPct": 0.3846154,
+   "divisionRecord": "2-2",
+   "conferenceRecord": "2-7",
+   "streak": "L2",
+   "playoffSeed": 12,
+   "pointsFor": 385,
+   "pointsAgainst": 387,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "22",
+    "abbr": "ARI",
+    "name": "Cardinals",
+    "location": "Arizona",
+    "displayName": "Arizona Cardinals"
+   },
+   "conference": "NFC",
+   "division": "West",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "1-4",
+   "conferenceRecord": "3-7",
+   "streak": "W1",
+   "playoffSeed": 13,
+   "pointsFor": 247,
+   "pointsAgainst": 388,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-07"
+  },
+  {
+   "team": {
+    "id": "21",
+    "abbr": "PHI",
+    "name": "Eagles",
+    "location": "Philadelphia",
+    "displayName": "Philadelphia Eagles"
+   },
+   "conference": "NFC",
+   "division": "East",
+   "wins": 4,
+   "losses": 9,
+   "ties": 0,
+   "winPct": 0.30769232,
+   "divisionRecord": "2-3",
+   "conferenceRecord": "2-7",
+   "streak": "L2",
+   "playoffSeed": 14,
+   "pointsFor": 244,
+   "pointsAgainst": 341,
+   "clincher": null,
+   "eliminatedDate": null
+  },
+  {
+   "team": {
+    "id": "1",
+    "abbr": "ATL",
+    "name": "Falcons",
+    "location": "Atlanta",
+    "displayName": "Atlanta Falcons"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 3,
+   "losses": 10,
+   "ties": 0,
+   "winPct": 0.23076923,
+   "divisionRecord": "1-2",
+   "conferenceRecord": "3-5",
+   "streak": "L6",
+   "playoffSeed": 15,
+   "pointsFor": 240,
+   "pointsAgainst": 333,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-13"
+  },
+  {
+   "team": {
+    "id": "18",
+    "abbr": "NO",
+    "name": "Saints",
+    "location": "New Orleans",
+    "displayName": "New Orleans Saints"
+   },
+   "conference": "NFC",
+   "division": "South",
+   "wins": 3,
+   "losses": 10,
+   "ties": 0,
+   "winPct": 0.23076923,
+   "divisionRecord": "0-3",
+   "conferenceRecord": "1-7",
+   "streak": "L5",
+   "playoffSeed": 16,
+   "pointsFor": 279,
+   "pointsAgainst": 361,
+   "clincher": {
+    "code": "e",
+    "description": "Eliminated from Playoff Contention"
+   },
+   "eliminatedDate": "2026-12-13"
+  }
+ ],
+ "fpi": {
+  "1": {
+   "fpi": -8.314,
+   "fpiRank": 28,
+   "projectedWins": 4.105,
+   "projectedLosses": 12.887,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "2": {
+   "fpi": 5.35,
+   "fpiRank": 3,
+   "projectedWins": 13.938,
+   "projectedLosses": 3.053,
+   "playoffPct": 100,
+   "divisionPct": 100,
+   "byePct": null,
+   "confChampPct": 60.2,
+   "titlePct": 15.2,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "3": {
+   "fpi": 4.075,
+   "fpiRank": 6,
+   "projectedWins": 13.098,
+   "projectedLosses": 3.886,
+   "playoffPct": 99.8,
+   "divisionPct": 45.6,
+   "byePct": null,
+   "confChampPct": 33.1,
+   "titlePct": 5.4,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "4": {
+   "fpi": 3.493,
+   "fpiRank": 7,
+   "projectedWins": 11.9,
+   "projectedLosses": 5.09,
+   "playoffPct": 99,
+   "divisionPct": 74.9,
+   "byePct": null,
+   "confChampPct": 28.2,
+   "titlePct": 4.5,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "5": {
+   "fpi": -4.74,
+   "fpiRank": 25,
+   "projectedWins": 9.429,
+   "projectedLosses": 7.559,
+   "playoffPct": 59.4,
+   "divisionPct": 6.6,
+   "byePct": null,
+   "confChampPct": 2,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "6": {
+   "fpi": 1.037,
+   "fpiRank": 14,
+   "projectedWins": 7.027,
+   "projectedLosses": 9.957,
+   "playoffPct": 3.3,
+   "divisionPct": 3.2,
+   "byePct": null,
+   "confChampPct": 0.6,
+   "titlePct": 0.1,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "7": {
+   "fpi": 2.13,
+   "fpiRank": 10,
+   "projectedWins": 12.597,
+   "projectedLosses": 4.392,
+   "playoffPct": 99.9,
+   "divisionPct": 66.6,
+   "byePct": null,
+   "confChampPct": 30.7,
+   "titlePct": 3.9,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "8": {
+   "fpi": 3.296,
+   "fpiRank": 8,
+   "projectedWins": 12.186,
+   "projectedLosses": 4.798,
+   "playoffPct": 96.1,
+   "divisionPct": 22.7,
+   "byePct": null,
+   "confChampPct": 24.2,
+   "titlePct": 3.6,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "9": {
+   "fpi": 1.552,
+   "fpiRank": 12,
+   "projectedWins": 9.25,
+   "projectedLosses": 7.735,
+   "playoffPct": 15.5,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 1.8,
+   "titlePct": 0.3,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "10": {
+   "fpi": -5.907,
+   "fpiRank": 27,
+   "projectedWins": 3.509,
+   "projectedLosses": 13.478,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "11": {
+   "fpi": -2.496,
+   "fpiRank": 19,
+   "projectedWins": 5.663,
+   "projectedLosses": 11.323,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "12": {
+   "fpi": 5.532,
+   "fpiRank": 2,
+   "projectedWins": 11.982,
+   "projectedLosses": 5.01,
+   "playoffPct": 99.7,
+   "divisionPct": 33.4,
+   "byePct": null,
+   "confChampPct": 35.4,
+   "titlePct": 9.1,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "13": {
+   "fpi": -8.538,
+   "fpiRank": 30,
+   "projectedWins": 6.171,
+   "projectedLosses": 10.819,
+   "playoffPct": 0.1,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "14": {
+   "fpi": 4.323,
+   "fpiRank": 5,
+   "projectedWins": 9.305,
+   "projectedLosses": 7.68,
+   "playoffPct": 23.5,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 4.5,
+   "titlePct": 1.2,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "15": {
+   "fpi": -9.433,
+   "fpiRank": 32,
+   "projectedWins": 1.809,
+   "projectedLosses": 15.184,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "16": {
+   "fpi": 2.149,
+   "fpiRank": 9,
+   "projectedWins": 12.359,
+   "projectedLosses": 4.627,
+   "playoffPct": 99.6,
+   "divisionPct": 31.6,
+   "byePct": null,
+   "confChampPct": 22.6,
+   "titlePct": 2.5,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "17": {
+   "fpi": -3.617,
+   "fpiRank": 23,
+   "projectedWins": 8.826,
+   "projectedLosses": 8.164,
+   "playoffPct": 50.4,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 3.7,
+   "titlePct": 0.3,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "18": {
+   "fpi": -5.597,
+   "fpiRank": 26,
+   "projectedWins": 4.807,
+   "projectedLosses": 12.183,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "19": {
+   "fpi": -2.591,
+   "fpiRank": 20,
+   "projectedWins": 8.942,
+   "projectedLosses": 7.047,
+   "playoffPct": 70.7,
+   "divisionPct": 70.4,
+   "byePct": null,
+   "confChampPct": 7.1,
+   "titlePct": 0.3,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "20": {
+   "fpi": -4.394,
+   "fpiRank": 24,
+   "projectedWins": 5.517,
+   "projectedLosses": 11.471,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "21": {
+   "fpi": -8.349,
+   "fpiRank": 29,
+   "projectedWins": 4.574,
+   "projectedLosses": 12.421,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "22": {
+   "fpi": -8.955,
+   "fpiRank": 31,
+   "projectedWins": 5.195,
+   "projectedLosses": 11.795,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "23": {
+   "fpi": -0.022,
+   "fpiRank": 15,
+   "projectedWins": 10.491,
+   "projectedLosses": 6.496,
+   "playoffPct": 89.8,
+   "divisionPct": 18.5,
+   "byePct": null,
+   "confChampPct": 2.5,
+   "titlePct": 0.1,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "24": {
+   "fpi": -3.481,
+   "fpiRank": 22,
+   "projectedWins": 3.141,
+   "projectedLosses": 13.852,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "25": {
+   "fpi": 8.677,
+   "fpiRank": 1,
+   "projectedWins": 15.491,
+   "projectedLosses": 1.505,
+   "playoffPct": 100,
+   "divisionPct": 100,
+   "byePct": null,
+   "confChampPct": 76,
+   "titlePct": 39.8,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "26": {
+   "fpi": 4.99,
+   "fpiRank": 4,
+   "projectedWins": 10.533,
+   "projectedLosses": 6.454,
+   "playoffPct": 64.7,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 12.5,
+   "titlePct": 3.3,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "27": {
+   "fpi": 1.091,
+   "fpiRank": 13,
+   "projectedWins": 7.645,
+   "projectedLosses": 9.344,
+   "playoffPct": 12.1,
+   "divisionPct": 11.8,
+   "byePct": null,
+   "confChampPct": 2.2,
+   "titlePct": 0.3,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "28": {
+   "fpi": -2.245,
+   "fpiRank": 18,
+   "projectedWins": 7.719,
+   "projectedLosses": 8.269,
+   "playoffPct": 26.5,
+   "divisionPct": 26.3,
+   "byePct": null,
+   "confChampPct": 3.1,
+   "titlePct": 0.2,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "29": {
+   "fpi": -0.835,
+   "fpiRank": 17,
+   "projectedWins": 8.895,
+   "projectedLosses": 8.093,
+   "playoffPct": 88.2,
+   "divisionPct": 88.2,
+   "byePct": null,
+   "confChampPct": 12.2,
+   "titlePct": 0.8,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "30": {
+   "fpi": -0.474,
+   "fpiRank": 16,
+   "projectedWins": 11.395,
+   "projectedLosses": 5.591,
+   "playoffPct": 99.8,
+   "divisionPct": 99.6,
+   "byePct": null,
+   "confChampPct": 37.1,
+   "titlePct": 9.2,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "33": {
+   "fpi": -3.446,
+   "fpiRank": 21,
+   "projectedWins": 5.562,
+   "projectedLosses": 11.427,
+   "playoffPct": 0,
+   "divisionPct": 0,
+   "byePct": null,
+   "confChampPct": 0,
+   "titlePct": 0,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  },
+  "34": {
+   "fpi": 1.968,
+   "fpiRank": 11,
+   "projectedWins": 7.758,
+   "projectedLosses": 9.23,
+   "playoffPct": 1.8,
+   "divisionPct": 0.4,
+   "byePct": null,
+   "confChampPct": 0.3,
+   "titlePct": 0.1,
+   "lastUpdated": "2026-12-18T16:06:00.000Z"
+  }
+ },
  "fetchedAt": "2026-12-18T06:00:00.000Z"
 }

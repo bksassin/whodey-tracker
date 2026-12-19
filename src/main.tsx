@@ -46,7 +46,7 @@ createRoot(document.getElementById('root')!).render(
       persistOptions={{
         persister: idbPersister(),
         maxAge: 7 * 24 * 60 * 60 * 1000,
-        buster: sim ? `sim:${sim}` : 'live:v1',
+        buster: sim ? `sim:${sim}` : 'live:v2',
         dehydrateOptions: {
           // Never persist live data (which includes every REPLAY response), nor anything fetched in
           // fixture mode (key ends with the sim name), nor anything tagged with a replay setting.

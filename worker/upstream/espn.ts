@@ -14,6 +14,11 @@ export const espn = {
   summary: (env: UpstreamEnv, eventId: string) => fetchJson(`${SITE}/summary?event=${encodeURIComponent(eventId)}`, env),
   /** group 8 = AFC (children = 4 divisions) */
   standingsAfc: (env: UpstreamEnv) => fetchJson(`${SITE_V2}/standings?group=8`, env),
+  /** group 7 = NFC (children = 4 divisions). Note: group 9 is the whole league (2 conference children). */
+  standingsNfc: (env: UpstreamEnv) => fetchJson(`${SITE_V2}/standings?group=7`, env),
+  /** ESPN FPI for every team (core API, paged; 32 teams fit in limit=50 but pageCount is honoured). */
+  powerIndex: (env: UpstreamEnv, season: number, page = 1) =>
+    fetchJson(`${CORE}/seasons/${season}/powerindex?limit=50${page > 1 ? `&page=${page}` : ''}`, env),
   news: (env: UpstreamEnv) => fetchJson(`${SITE}/news?team=4&limit=20`, env),
   injuries: (env: UpstreamEnv) => fetchJson(`${SITE}/injuries?team=4`, env),
   /** Tiny live resource: down, distance, yardLine, isRedZone, home/awayTimeouts, lastPlay.$ref */

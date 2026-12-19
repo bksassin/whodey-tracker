@@ -1,7 +1,7 @@
 import type { StandingRow } from '@/lib/types'
 
 /** Explains the clincher letters that actually appear, plus column abbreviations. */
-export function StandingsLegend({ rows }: { rows: StandingRow[] }) {
+export function StandingsLegend({ rows, odds = false }: { rows: StandingRow[]; odds?: boolean }) {
   const codes = new Map<string, string>()
   for (const r of rows) if (r.clincher && !codes.has(r.clincher.code)) codes.set(r.clincher.code, r.clincher.description)
   return (
@@ -15,11 +15,17 @@ export function StandingsLegend({ rows }: { rows: StandingRow[] }) {
           </div>
         ))}
         <dt className="font-semibold text-ink-0">Seed</dt>
-        <dd>Current AFC playoff seed; seeds 1–7 make the playoffs, seed 1 gets the only first-round bye.</dd>
+        <dd>Current conference playoff seed; seeds 1–7 make the playoffs, seed 1 gets the only first-round bye.</dd>
         <dt className="font-semibold text-ink-0">Div / Conf</dt>
         <dd>Record against division / conference opponents.</dd>
         <dt className="font-semibold text-ink-0">Strk</dt>
         <dd>Current streak (W = wins, L = losses, T = ties).</dd>
+        {odds ? (
+          <>
+            <dt className="font-semibold text-ink-0">Playoff %</dt>
+            <dd>Chance to make the playoffs, by ESPN FPI (ESPN's projection, not this app's).</dd>
+          </>
+        ) : null}
       </dl>
     </div>
   )

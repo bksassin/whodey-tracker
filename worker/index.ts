@@ -8,7 +8,7 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
-import { getInjuries, getLive, getNews, getOdds, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { getInjuries, getLeagueGames, getLive, getNews, getOdds, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import { emptyOddsResponse } from './adapters/odds'
 import type { CacheResult } from './cache'
 import { liveGameSchema } from '../src/lib/schemas'
@@ -115,6 +115,17 @@ app.get('/api/odds', async (c) => {
 })
 
 app.get('/api/standings', async (c) => sim(c, 'standings') ?? getStandings(c.env ?? {}).then((r) => ok(r, TTL.standings), errorResponse))
+
+// Every NFL game of a season (nflverse games.csv, ESPN abbreviations). Season defaults to the current one.
+app.get('/api/league-games', async (c) => {
+  const s = sim(c, 'league-games')
+  if (s) return s
+  const env = c.env ?? {}
+  const q = c.req.query('season')
+  const season = q ? Number(q) : await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
+  if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
+  return getLeagueGames(env, season).then((r) => ok(r, TTL.leagueGames), errorResponse)
+})
 
 app.get('/api/live/:eventId', async (c) => {
   const s = sim(c, 'live')

@@ -4,9 +4,9 @@
 // response becomes a query error (last good data is kept) instead of a render crash.
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
-import type { InjuryItem, LiveGame, NewsItem, OddsResponse, Schedule, SeasonInfo, Standings } from './types'
+import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsResponse, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
-import { injuryListSchema, liveGameSchema, newsListSchema, oddsResponseSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
+import { injuryListSchema, leagueGamesSchema, liveGameSchema, newsListSchema, oddsResponseSchema, scheduleSchema, seasonInfoSchema, standingsSchema } from './schemas'
 
 export class ApiRequestError extends Error {
   constructor(
@@ -73,7 +73,11 @@ export const api = {
   season: (signal?: AbortSignal) => getJson<SeasonInfo>(withSim('/api/season'), seasonInfoSchema, signal),
   schedule: (season: number, signal?: AbortSignal) =>
     getJson<Schedule>(withSim(`/api/schedule?season=${season}`), scheduleSchema, signal),
+  /** AFC North, AFC, NFC, all 32 teams, and ESPN FPI (null when unavailable). */
   standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), standingsSchema, signal),
+  /** Every NFL game of the season (nflverse; ESPN team abbreviations). */
+  leagueGames: (season: number, signal?: AbortSignal) =>
+    getJson<LeagueGames>(withSim(`/api/league-games?season=${season}`), leagueGamesSchema, signal),
   /** `replay` applies only when it targets this game (REPLAY mode, src/lib/replay.ts). */
   live: (gameId: string, signal?: AbortSignal, replay?: ReplayState | null) => {
     const path = `/api/live/${encodeURIComponent(gameId)}`

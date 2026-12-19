@@ -19,6 +19,7 @@ import type {
   Situation,
   StandingRow,
   Standings,
+  TeamFpi,
   StatLine,
   Venue,
 } from '../../src/lib/types'
@@ -174,7 +175,7 @@ export function recordFromEspn(scheduleRaw: Raw, teamRaw: Raw | null): RecordSum
 
 // ---------------------------------------------------------------- standings
 
-function standingRow(entry: Raw, divisionName: string | null): StandingRow | null {
+function standingRow(entry: Raw, divisionName: string | null, conferenceHint: StandingRow['conference']): StandingRow | null {
   const team = teamFromEspn(entry?.team)
   const info = teamById(team.id)
   const stats = arr(entry?.stats)
@@ -185,10 +186,11 @@ function standingRow(entry: Raw, divisionName: string | null): StandingRow | nul
     info?.division ?? (['East', 'North', 'South', 'West'].find((d) => divisionName?.includes(d)) as StandingRow['division'] | undefined)
   if (!division) return null
   const clincher = byName('clincher')
-  const seed = v('playoffSeed')
+  const seed = v('playoffSeed') ?? v('playoffSeat')
+  const elim = str(byName('eliminatedDate')?.displayValue)
   return {
     team,
-    conference: info?.conference ?? 'AFC',
+    conference: info?.conference ?? conferenceHint,
     division,
     wins: int(v('wins')) ?? 0,
     losses: int(v('losses')) ?? 0,
@@ -204,32 +206,101 @@ function standingRow(entry: Raw, divisionName: string | null): StandingRow | nul
       clincher && str(clincher.displayValue)
         ? { code: str(clincher.displayValue)!, description: str(clincher.description) ?? str(clincher.displayValue)! }
         : null,
+    eliminatedDate: elim && /^\d{4}-\d{2}-\d{2}/.test(elim) ? elim.slice(0, 10) : null,
   }
 }
 
-/** `standings?group=8` (AFC with 4 division children; id "12" = AFC North). */
-export function standingsFromEspn(raw: Raw, fetchedAt: string): Standings {
+/** One conference response (`standings?group=8` AFC, `group=7` NFC; children = 4 divisions). */
+function conferenceFromEspn(raw: Raw, hint: StandingRow['conference']) {
   const children = arr(raw?.children)
   const rowsByDiv = children.map((c) => ({
     id: str(c?.id),
     rows: arr(c?.standings?.entries)
-      .map((e) => standingRow(e, str(c?.name)))
+      .map((e) => standingRow(e, str(c?.name), hint))
       .filter((r): r is StandingRow => r !== null),
     season: int(c?.standings?.season),
   }))
   const all = rowsByDiv.flatMap((d) => d.rows)
-  const conference = [...all].sort((a, b) => {
+  const bySeed = [...all].sort((a, b) => {
     const sa = a.playoffSeed ?? 99
     const sb = b.playoffSeed ?? 99
     return sa !== sb ? sa - sb : b.winPct - a.winPct
   })
-  const north = rowsByDiv.find((d) => d.id === '12')?.rows ?? all.filter((r) => r.division === 'North')
+  return { rowsByDiv, all, bySeed }
+}
+
+export interface StandingsExtras {
+  /** Raw `standings?group=7` (NFC); null/undefined when that request failed. */
+  nfc?: Raw | null
+  /** Parsed FPI (see fpiFromEspn); null when unavailable. */
+  fpi?: Record<string, TeamFpi> | null
+}
+
+/**
+ * `standings?group=8` (AFC with 4 division children; id "12" = AFC North), plus optionally the
+ * NFC (`group=7`) and ESPN FPI. `league` is AFC then NFC, both in seed/rank order.
+ */
+export function standingsFromEspn(raw: Raw, fetchedAt: string, extras: StandingsExtras = {}): Standings {
+  const afc = conferenceFromEspn(raw, 'AFC')
+  const nfc = extras.nfc ? conferenceFromEspn(extras.nfc, 'NFC') : null
+  const north = afc.rowsByDiv.find((d) => d.id === '12')?.rows ?? afc.all.filter((r) => r.division === 'North')
+  const nfcRows = nfc ? nfc.bySeed.filter((r) => r.conference === 'NFC') : []
   return {
-    season: rowsByDiv.find((d) => d.season !== null)?.season ?? int(raw?.season?.year) ?? new Date(fetchedAt).getUTCFullYear(),
+    season: afc.rowsByDiv.find((d) => d.season !== null)?.season ?? int(raw?.season?.year) ?? new Date(fetchedAt).getUTCFullYear(),
     division: north,
-    conference,
+    conference: afc.bySeed,
+    nfc: nfcRows,
+    league: [...afc.bySeed, ...nfcRows],
+    fpi: extras.fpi ?? null,
     fetchedAt,
   }
+}
+
+// ---------------------------------------------------------------- FPI (core powerindex)
+
+const PROB_KEYS = ['probmakeplayoffs', 'probwindiv', 'probmakeconfchamp', 'probwintitle'] as const
+
+const round1 = (x: number) => Math.round(Math.min(100, Math.max(0, x)) * 10) / 10
+
+/**
+ * Core `seasons/{y}/powerindex` pages → FPI by ESPN team id. Teams come from
+ * `items[].team.$ref` (".../teams/{id}?..."); values from `items[].predictives[]` by name.
+ * Probabilities are 0-100 in the feed ("52.8%"); if every probability across the league is
+ * <= 1 the feed switched to 0-1 and is scaled. There is no first-round-bye probability in the
+ * feed, so `byePct` is null.
+ */
+export function fpiFromEspn(pages: Raw[]): Record<string, TeamFpi> {
+  const rows: { id: string; it: Raw; v: (n: string) => number | null }[] = []
+  for (const page of pages) {
+    for (const it of arr(page?.items)) {
+      const id = /\/teams\/(\d+)/.exec(str(it?.team?.$ref) ?? '')?.[1]
+      if (!id) continue
+      const preds = arr(it?.predictives)
+      rows.push({ id, it, v: (n: string) => num(preds.find((p) => p?.name === n)?.value) })
+    }
+  }
+  const probs = rows.flatMap((r) => PROB_KEYS.map((k) => r.v(k)).filter((x): x is number => x !== null))
+  const scale = probs.length > 0 && Math.max(...probs) <= 1 ? 100 : 1
+  const pct = (x: number | null) => (x === null ? null : round1(x * scale))
+  const out: Record<string, TeamFpi> = {}
+  for (const { id, it, v } of rows) {
+    const fpi = v('fpi')
+    if (fpi === null) continue
+    const rank = v('fpirank')
+    out[id] = {
+      fpi,
+      fpiRank: rank !== null && rank > 0 ? Math.trunc(rank) : null,
+      projectedWins: v('projectedw'),
+      projectedLosses: v('projectedl'),
+      playoffPct: pct(v('probmakeplayoffs')),
+      divisionPct: pct(v('probwindiv')),
+      byePct: null,
+      confChampPct: pct(v('probmakeconfchamp')),
+      titlePct: pct(v('probwintitle')),
+      lastUpdated: iso(it?.lastUpdated),
+    }
+  }
+  return out
 }
 
 // ---------------------------------------------------------------- live game
