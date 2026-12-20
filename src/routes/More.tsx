@@ -1,5 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { ChevronRight, FlaskConical, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
+import { ChevronRight, FlaskConical, Heart, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
+import { useTipSheet } from '@/store/ui'
+import { tipsVisible } from '@/components/tips/tips'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
@@ -64,6 +66,18 @@ function NavRow({ to, label, Icon, hash }: { to: '/settings' | '/more' | '/odds'
   )
 }
 
+function SupportRow() {
+  const show = useTipSheet((s) => s.show)
+  if (!tipsVisible()) return null
+  return (
+    <button type="button" onClick={show} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-sm font-medium text-ink-0 hover:bg-bg-2">
+      <Heart aria-hidden="true" className="size-5 text-ink-1" />
+      <span className="flex-1">Support the app</span>
+      <ChevronRight aria-hidden="true" className="size-4 text-ink-2" />
+    </button>
+  )
+}
+
 export default function More() {
   useDocumentTitle(pageTitle('More'))
   return (
@@ -73,6 +87,7 @@ export default function More() {
         <NavRow to="/odds" label="Odds history" Icon={LineChart} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
+        <SupportRow />
       </Card>
 
       {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (

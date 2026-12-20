@@ -1,12 +1,13 @@
 import { lazy, Suspense, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { MapPin } from 'lucide-react'
+import { Heart, MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { AdSlot, ConsentBanner } from '@/ads'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
-import { useMarketSheet } from '@/store/ui'
+import { useMarketSheet, useTipSheet } from '@/store/ui'
+import { tipsVisible } from '@/components/tips/tips'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
@@ -16,6 +17,30 @@ import { UnofficialFooter } from './UnofficialFooter'
 
 // Loaded the first time something asks for it (Where to Watch card, header pill); it never opens by itself.
 const MarketSheet = lazy(() => import('@/components/settings/OnboardingPrompt'))
+
+const TipSheet = lazy(() => import('@/components/tips/TipSheet'))
+
+function TipSheetHost() {
+  const requested = useTipSheet((s) => s.requested)
+  if (!requested) return null
+  return (
+    <Suspense fallback={null}>
+      <TipSheet />
+    </Suspense>
+  )
+}
+
+/** Header heart: opens the Support the app sheet. Hidden until a Stripe link is set (shown on local dev). */
+function TipButton() {
+  const show = useTipSheet((s) => s.show)
+  if (!tipsVisible()) return null
+  return (
+    <button type="button" onClick={show} className={PILL} aria-label="Support the app">
+      <Heart aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
+      <span aria-hidden="true" className="hidden sm:inline">Support</span>
+    </button>
+  )
+}
 
 function MarketSheetHost() {
   const requested = useMarketSheet((s) => s.requested)
@@ -202,7 +227,8 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6">
           <Wordmark className="lg:hidden" />
-          <div className="ml-auto shrink-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <TipButton />
             <MarketPill />
           </div>
         </div>
@@ -259,6 +285,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       </nav>
       <ConsentBanner />
       <MarketSheetHost />
+      <TipSheetHost />
     </RightRailContext.Provider>
   )
 }

@@ -25,3 +25,22 @@ export const LINKS = {
   openMeteo: 'https://open-meteo.com/',
   lucide: 'https://lucide.dev/',
 } as const
+
+/**
+ * Optional tips through Stripe Payment Links (one-time, no account). Paste each link's
+ * https://buy.stripe.com/... URL here. A tier with no URL is shown as not set; with none set
+ * the tip button is hidden everywhere except local development. Set each link's
+ * after-payment redirect to https://whodey-tracker.web.app/thanks.
+ */
+export interface TipTier {
+  amount: number
+  name: string
+  blurb: string
+  url: string
+}
+
+export const TIP_TIERS: TipTier[] = [
+  { amount: 3, name: 'First Down', blurb: 'A quick thank-you', url: '' },
+  { amount: 5, name: 'Touchdown', blurb: 'Helps keep it free and ad-free', url: '' },
+  { amount: 10, name: 'Game Ball', blurb: 'A big thank-you for the season', url: '' },
+]
