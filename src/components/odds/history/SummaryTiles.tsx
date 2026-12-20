@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+import { Term } from '@/components/ui/Term'
 import { pctText, rec2, rec3, share, type Summary } from './splits'
 
-function Tile({ label, value, sub }: { label: string; value: string; sub: string }) {
+function Tile({ label, value, sub }: { label: ReactNode; value: string; sub: string }) {
   return (
     <div className="rounded-card border border-line bg-bg-1 p-4 shadow-card">
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">{label}</p>
@@ -18,10 +20,10 @@ export function SummaryTiles({ s }: { s: Summary }) {
   const dogN = s.dog.w + s.dog.l + s.dog.t
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <Tile label="ATS record" value={rec3(s.ats)} sub={`Covered ${pctText(s.ats)} · pushes not counted`} />
-      <Tile label="Over / under" value={rec2(s.ou)} sub={`Overs-unders${s.ou.t ? '-pushes' : ''} · ${pct(share(s.ou))} over`} />
-      <Tile label="As favorite" value={rec2(s.fav)} sub={favN ? `Won ${pct(share(s.fav))} of ${favN} straight up` : 'Not favored in this range'} />
-      <Tile label="As underdog" value={rec2(s.dog)} sub={dogN ? `Won ${pct(share(s.dog))} of ${dogN} straight up` : 'Not an underdog in this range'} />
+      <Tile label={<><Term id="ats">ATS</Term> record</>} value={rec3(s.ats)} sub={`Covered ${pctText(s.ats)} · pushes not counted`} />
+      <Tile label={<Term id="over-under">Over / under</Term>} value={rec2(s.ou)} sub={`Overs-unders${s.ou.t ? '-pushes' : ''} · ${pct(share(s.ou))} over`} />
+      <Tile label={<>As <Term id="favorite">favorite</Term></>} value={rec2(s.fav)} sub={favN ? `Won ${pct(share(s.fav))} of ${favN} straight up` : 'Not favored in this range'} />
+      <Tile label={<>As <Term id="underdog">underdog</Term></>} value={rec2(s.dog)} sub={dogN ? `Won ${pct(share(s.dog))} of ${dogN} straight up` : 'Not an underdog in this range'} />
     </div>
   )
 }

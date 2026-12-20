@@ -5,7 +5,7 @@ import type { PushStore, PushSubscriptionInput } from './store'
 
 /** JSON the service worker receives in the `push` event. */
 export interface PushPayload {
-  kind: 'pregame' | 'score' | 'final' | 'test'
+  kind: 'pregame' | 'score' | 'halftime' | 'close' | 'final' | 'test'
   title: string
   body: string
   /** `game-<eventId>` for game alerts so each one replaces the previous card; `test` for the test. */

@@ -23,6 +23,15 @@ export const DATA_ATTRIBUTION: Attribution[] = [
   { name: 'FCC and Wikipedia', use: 'Local TV stations', license: 'Public domain / CC BY-SA', url: 'https://www.fcc.gov/media/engineering/dtvmaps' },
 ]
 
+/**
+ * Where "Send feedback" goes (More page row and About card link): a form URL (https://...) or a
+ * mailto: address. Empty hides both. Opens in a new tab.
+ */
+export const FEEDBACK_URL = ''
+
+/** The privacy policy's effective date (also the Google Play privacy policy URL: /privacy). */
+export const PRIVACY_EFFECTIVE = 'December 20, 2026'
+
 export const LINKS = {
   officialWhereToWatch: 'https://www.nfl.com/schedules/',
   openMeteo: 'https://open-meteo.com/',

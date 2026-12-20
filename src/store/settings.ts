@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { deviceTimeZone } from '@/lib/time'
 import { resolveRegion, resolveUnits, type Region, type RegionSetting, type Units, type UnitsSetting } from '@/lib/region'
 import type { PushPrefs } from '@/lib/types'
+import { hadServiceWorkerAtStart, resolveWelcomed } from '@/lib/welcome'
 
 export type MarketConfidence = 'exact' | 'approximate' | 'user'
 
@@ -33,6 +34,10 @@ export interface SettingsState {
   alertsToken: string | null
   /** When the server last got this device's subscription (ISO), for a weekly refresh. */
   alertsSyncedAt: string | null
+  /** "New to football": explains football terms and plays in plain English (src/lib/plain.ts, <Term>). */
+  simpleMode: boolean
+  /** The first-open welcome sheet was shown and answered (or this device used the app before it existed). */
+  welcomed: boolean
 }
 
 export interface SettingsActions {
@@ -55,11 +60,26 @@ export const DEFAULT_SETTINGS: SettingsState = {
   showNewsImages: true,
   region: 'auto',
   units: 'auto',
-  alerts: { pregame: true, scores: true, final: true },
+  alerts: { pregame: true, scores: true, halftime: true, close: true, final: true },
   alertsEndpoint: null,
   alertsToken: null,
   alertsSyncedAt: null,
+  simpleMode: false,
+  welcomed: false,
 }
+
+/**
+ * Stored settings over the defaults. `alerts` is merged key by key, so settings saved before an
+ * alert kind existed (halftime, close) get it with its default (on) instead of losing it.
+ */
+export function mergeStoredSettings(persisted: Partial<SettingsState> | undefined): Partial<SettingsState> {
+  if (!persisted || typeof persisted !== 'object') return {}
+  const alerts = persisted.alerts && typeof persisted.alerts === 'object' ? { ...DEFAULT_SETTINGS.alerts, ...persisted.alerts } : DEFAULT_SETTINGS.alerts
+  return { ...persisted, alerts }
+}
+
+/** Set while hydrating when `welcomed` had to be worked out (not in storage yet), so it gets saved once. */
+let welcomedDerived = false
 
 export const useSettings = create<SettingsState & SettingsActions>()(
   persist(
@@ -67,13 +87,28 @@ export const useSettings = create<SettingsState & SettingsActions>()(
       ...DEFAULT_SETTINGS,
       set: (patch) => set(patch),
       clearMarket: () => set({ marketId: null, marketConfidence: null, marketLabel: null, zip: null }),
-      reset: () => set({ ...DEFAULT_SETTINGS }),
+      // Keeps `welcomed`: clearing saved data should not pop the welcome up before the reload.
+      reset: () => set((s) => ({ ...DEFAULT_SETTINGS, welcomed: s.welcomed })),
     }),
     {
       name: 'cg.settings.v1',
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: ({ set: _s, clearMarket: _c, reset: _r, ...state }) => state,
+      // Alerts merge key by key (new alert kinds default on); settings saved by a version before the
+      // welcome sheet count as already welcomed (src/lib/welcome.ts).
+      merge: (persisted, current) => {
+        const p = persisted && typeof persisted === 'object' ? (persisted as Partial<SettingsState>) : {}
+        welcomedDerived = typeof p.welcomed !== 'boolean'
+        return { ...current, ...mergeStoredSettings(p), welcomed: resolveWelcomed(persisted, hadServiceWorkerAtStart()) }
+      },
+      // Save that decision right away, so a later visit (with a service worker by then) can't flip it.
+      onRehydrateStorage: () => (state) => {
+        if (state && welcomedDerived) {
+          welcomedDerived = false
+          state.set({ welcomed: state.welcomed })
+        }
+      },
     },
   ),
 )
@@ -86,6 +121,11 @@ export function resolveTimeZone(tz: string): string {
 export function useResolvedTimeZone(): string {
   const tz = useSettings((s) => s.timeZone)
   return resolveTimeZone(tz)
+}
+
+/** True when "New to football" is on: plain-English labels, tap-to-explain terms. */
+export function useSimpleMode(): boolean {
+  return useSettings((s) => s.simpleMode === true)
 }
 
 /** 'us' or 'intl' after applying the Region setting (auto detects from the device time zone). */

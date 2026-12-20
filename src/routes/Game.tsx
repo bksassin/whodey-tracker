@@ -13,8 +13,10 @@ import { InjuryList, KickoffLine, NetworkChips } from '@/components/home'
 import {
   DriveList,
   FieldPanel,
+  GameStory,
   LastPlay,
   Leaders,
+  LiveStatusLine,
   LineScore,
   MiniScoreBar,
   PlayerStats,
@@ -219,6 +221,7 @@ export default function GameDetails() {
             <span aria-hidden="true" className="font-display text-2xl text-ink-2">{showScore ? '–' : '@'}</span>
             <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} />
           </div>
+          {live && showScore ? <LiveStatusLine live={live} className="mt-3" /> : null}
           {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}
           {game && state === 'pre' ? (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -293,6 +296,8 @@ export default function GameDetails() {
                   <LastPlay live={live} className="mt-3" />
                 </Card>
               ) : null}
+              <GameStory live={live} />
+              {live.state === 'in' ? <WinProbability live={live} /> : null}
               <LineScore live={live} />
               {live.state === 'post' ? <FinalConditions eventId={gameId} home={live.home} away={live.away} /> : null}
               {/* Finals: the story of the game first, betting context last. */}
@@ -300,7 +305,6 @@ export default function GameDetails() {
               <ScoringPlays live={live} />
               <Leaders live={live} />
               <TeamStats live={live} compact />
-              {live.state === 'in' ? <WinProbability live={live} /> : null}
               {game && live.state === 'post' ? <OddsCard game={game} /> : null}
             </>
           ) : showScore && q.isLoading ? (

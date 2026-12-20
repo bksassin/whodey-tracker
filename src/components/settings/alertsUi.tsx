@@ -8,6 +8,8 @@ import { Toggle } from './Toggle'
 export const PREF_ROWS: { key: keyof PushPrefs; label: string; description?: string }[] = [
   { key: 'pregame', label: 'Kickoff reminder', description: '30 minutes before' },
   { key: 'scores', label: 'Every score', description: 'Kickoff, then each score in one updating notification' },
+  { key: 'halftime', label: 'Halftime score' },
+  { key: 'close', label: 'Close game', description: 'Last 2 minutes, one score apart' },
   { key: 'final', label: 'Final score' },
 ]
 
@@ -27,7 +29,7 @@ export function AlertsOnControls(p: {
     <>
       <div className="space-y-1">
         {PREF_ROWS.map((r) => (
-          <Toggle key={r.key} label={r.label} description={r.description} checked={prefs[r.key]} onChange={(v) => p.onPref(r.key, v)} />
+          <Toggle key={r.key} label={r.label} description={r.description} checked={prefs[r.key] !== false} onChange={(v) => p.onPref(r.key, v)} />
         ))}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">

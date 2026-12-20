@@ -6,6 +6,7 @@ import { simFixture } from '@/lib/api'
 import { clockLabel } from '@/lib/time'
 import type { LiveGame, TeamRef } from '@/lib/types'
 import { OddsChip } from '@/components/odds'
+import { Term } from '@/components/ui/Term'
 import { resultVariant, resultWord } from '@/components/home/util'
 import { bengalsResultOf, loserSide } from './field'
 
@@ -133,7 +134,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
             </Chip>
           ) : null}
         </div>
-        {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe">Red zone</Chip> : null}
+        {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe"><Term id="red-zone">Red zone</Term></Chip> : null}
       </div>
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
         <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} />

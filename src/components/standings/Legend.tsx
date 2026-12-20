@@ -1,4 +1,5 @@
 import type { StandingRow } from '@/lib/types'
+import { Term } from '@/components/ui/Term'
 
 /** Explains the clincher letters that actually appear, plus column abbreviations. */
 export function StandingsLegend({ rows, odds = false }: { rows: StandingRow[]; odds?: boolean }) {
@@ -14,7 +15,9 @@ export function StandingsLegend({ rows, odds = false }: { rows: StandingRow[]; o
             <dd>{desc}</dd>
           </div>
         ))}
-        <dt className="font-semibold text-ink-0">Seed</dt>
+        <dt className="font-semibold text-ink-0">
+          <Term id="seed">Seed</Term>
+        </dt>
         <dd>Current conference playoff seed; seeds 1–7 make the playoffs, seed 1 gets the only first-round bye.</dd>
         <dt className="font-semibold text-ink-0">Div / Conf</dt>
         <dd>Record against division / conference opponents.</dd>

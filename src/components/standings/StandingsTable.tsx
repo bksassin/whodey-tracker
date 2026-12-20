@@ -1,5 +1,6 @@
 import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
+import { Term } from '@/components/ui/Term'
 import type { StandingRow, TeamFpi } from '@/lib/types'
 import { fmtOdds, fmtPct, fmtRecord, isBengals, isEliminated } from './format'
 
@@ -45,12 +46,12 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
             </th>
             <th scope="col" className={cn(th, R, showOdds && 'hidden min-[400px]:table-cell')}>
               <abbr title="Division record" className="no-underline">
-                Div
+                <Term id="division">Div</Term>
               </abbr>
             </th>
             <th scope="col" className={cn(th, R, showOdds ? 'hidden sm:table-cell' : 'hidden min-[400px]:table-cell')}>
               <abbr title="Conference record" className="no-underline">
-                Conf
+                <Term id="conference">Conf</Term>
               </abbr>
             </th>
             <th scope="col" className={cn(th, R, 'hidden sm:table-cell')}>

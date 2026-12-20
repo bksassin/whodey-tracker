@@ -511,6 +511,13 @@ export interface PushPrefs {
   pregame: boolean
   /** Kickoff and every scoring play (one notification per change, replacing the previous one). */
   scores: boolean
+  /**
+   * Halftime score. Optional, like `close`: app versions before these alerts send only the three
+   * other prefs, and the server treats a missing pref as on.
+   */
+  halftime?: boolean
+  /** Close game: 2:00 or less left in the 4th or overtime, within 8 points. Optional (see `halftime`). */
+  close?: boolean
   /** Final score. */
   final: boolean
 }

@@ -4,6 +4,8 @@
 // written BEFORE sending (at-most-once beats duplicate spam if a send or the function dies).
 // Each alert goes to both channels: Web Push subscriptions (env PUSH) and, when the host injects
 // it, the Android app's FCM tokens (env NATIVE_PUSH). The alert state lives in the web store.
+// Alerts: pregame, kickoff, each score, halftime, close game (last 2:00 of the 4th/OT within one
+// score), final. Wording (plain English, for fans who don't follow every detail) is in ./text.ts.
 import { BENGALS_ID } from '../../src/lib/teams'
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
@@ -11,6 +13,7 @@ import { getLive, getSchedule, getSeason, mapLimit } from '../services'
 import type { PushEnv, PushKind, PushPayload, SendOpts } from './sender'
 import type { AlertState } from './store'
 import type { NativePushEnv } from './native'
+import { closeBody, describeScoringPlay, finalTitle, halftimeBody, leadNote, parseClock, scoreBody, scoreLine, whenText, type Score } from './text'
 
 const MIN = 60_000
 const HOUR = 60 * MIN
@@ -86,32 +89,31 @@ export function relevantGame(games: Game[], state: AlertState | null, now: numbe
   return best?.g ?? null
 }
 
-function periodLabel(period: number): string {
-  return period <= 4 ? `Q${Math.max(1, period)}` : period === 5 ? 'OT' : `${period - 4}OT`
-}
-
-function trimText(s: string, max = 110): string {
-  const t = s.replace(/\s+/g, ' ').trim()
-  return t.length <= max ? t : `${t.slice(0, max - 1).trimEnd()}…`
-}
-
 function network(g: Game): string | null {
   const b = g.broadcasts.find((x) => x.kind === 'tv') ?? g.broadcasts.find((x) => x.kind === 'streaming') ?? g.broadcasts[0]
   return b?.network || null
 }
 
-/** "CIN 17, CAR 10": Bengals first. */
-function scoreTitle(live: LiveGame): string {
+/** Bengals and opponent from the live game, with their scores. */
+function sides(live: LiveGame): { us: LiveGame['home']; them: LiveGame['home']; score: Score } {
   const bengalsHome = live.home.id === BENGALS_ID
-  const [us, them] = bengalsHome ? [live.home, live.away] : [live.away, live.home]
-  const [a, b] = bengalsHome ? [live.homeScore, live.awayScore] : [live.awayScore, live.homeScore]
-  return `${us.abbr} ${a}, ${them.abbr} ${b}`
+  return bengalsHome
+    ? { us: live.home, them: live.away, score: { us: live.homeScore, them: live.awayScore } }
+    : { us: live.away, them: live.home, score: { us: live.awayScore, them: live.homeScore } }
+}
+
+/** "Bengals 14, Panthers 10": Bengals first, current score. */
+function liveScoreLine(live: LiveGame): string {
+  const { us, them, score } = sides(live)
+  return scoreLine(us.name, score.us, them.name, score.them)
 }
 
 const gameTag = (id: string) => `game-${id}`
 const gameUrl = (id: string) => `/game/${id}`
 /** Push-service collapse key: a newer undelivered game alert replaces an older one. */
 const gameTopic = (id: string) => `g${id}`.slice(0, 32)
+const vsAt = (g: Game) => (g.isHome ? 'vs' : 'at')
+const LIVE_OPTS = (g: Game): SendOpts => ({ ttl: 600, urgency: 'high', topic: gameTopic(g.id) })
 
 export function pregameAlert(g: Game): Outgoing {
   const net = network(g)
@@ -119,7 +121,7 @@ export function pregameAlert(g: Game): Outgoing {
     pref: 'pregame',
     payload: {
       kind: 'pregame',
-      title: `Bengals ${g.isHome ? 'vs' : 'at'} ${g.opponent.name}`,
+      title: `Bengals ${vsAt(g)} ${g.opponent.name}`,
       body: `Kickoff in 30 minutes${net ? ` · ${net}` : ''}`,
       tag: gameTag(g.id),
       url: gameUrl(g.id),
@@ -129,39 +131,126 @@ export function pregameAlert(g: Game): Outgoing {
   }
 }
 
+/**
+ * First live sighting with nobody on the board. In the 1st quarter it's the kickoff card; later
+ * (the watcher started mid-game) it says so plainly instead of claiming a kickoff.
+ */
 export function kickoffAlert(g: Game, live: LiveGame): Outgoing {
+  const early = (live.period || 1) <= 1
+  const when = whenText(live.period, live.clock)
+  const title = early ? `Bengals ${vsAt(g)} ${g.opponent.name} is underway` : liveScoreLine(live)
+  const body = early ? 'Kickoff! Follow along in the app.' : `No score yet${when ? ` · ${when}` : ''}`
   return {
     pref: 'scores',
-    payload: { kind: 'score', title: scoreTitle(live), body: `Kickoff · ${periodLabel(live.period || 1)}`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
-    opts: { ttl: 600, urgency: 'high', topic: gameTopic(g.id) },
+    payload: { kind: 'score', title, body, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    opts: LIVE_OPTS(g),
   }
 }
 
-export function scoreAlert(g: Game, live: LiveGame, play: LiveGame['scoringPlays'][number]): Outgoing {
-  const when = `${periodLabel(play.period)}${play.clock ? ` ${play.clock}` : ''}`
-  const text = trimText(play.text)
+type Play = LiveGame['scoringPlays'][number]
+
+/** The score before `play` (the previous scoring play's score, 0-0 for the first). */
+function scoreBefore(live: LiveGame, play: Play): Score {
+  const i = live.scoringPlays.findIndex((p) => p.id === play.id)
+  const prev = i > 0 ? live.scoringPlays[i - 1] : null
+  const bengalsHome = live.home.id === BENGALS_ID
+  const h = prev?.homeScore ?? 0
+  const a = prev?.awayScore ?? 0
+  return bengalsHome ? { us: h, them: a } : { us: a, them: h }
+}
+
+/** The score right after `play` (its own score; the live score if ESPN left it at 0-0). */
+function scoreAfter(live: LiveGame, play: Play): Score {
+  if (!play.homeScore && !play.awayScore) return sides(live).score
+  return live.home.id === BENGALS_ID ? { us: play.homeScore, them: play.awayScore } : { us: play.awayScore, them: play.homeScore }
+}
+
+/**
+ * "Bengals 14, Panthers 10" / "Touchdown Bengals! Joe Burrow to Ja'Marr Chase, 22 yards. Bengals
+ * take the lead! · 2nd quarter, 4:12". `before` is the score before this alert's news (defaults
+ * to the score before `play`), so a lead change hidden in a batch of plays is still told.
+ */
+export function scoreAlert(g: Game, live: LiveGame, play: Play, before: Score = scoreBefore(live, play)): Outgoing {
+  const { us, them } = sides(live)
+  const team = play.teamId === us.id ? us.name : play.teamId === them.id ? them.name : null
+  const what = describeScoringPlay(play, team, play.teamId === BENGALS_ID)
+  const lead = leadNote(before, scoreAfter(live, play), us.name, them.name)
   return {
     pref: 'scores',
-    payload: { kind: 'score', title: scoreTitle(live), body: text ? `${when} · ${text}` : when, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
-    opts: { ttl: 600, urgency: 'high', topic: gameTopic(g.id) },
+    payload: { kind: 'score', title: liveScoreLine(live), body: scoreBody(what, lead, whenText(play.period, play.clock)), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    opts: LIVE_OPTS(g),
   }
 }
 
+/** "Halftime: Bengals 14, Panthers 10" / "Bengals lead by 4 at the break." */
+export function halftimeAlert(g: Game, live: LiveGame): Outgoing {
+  const { us, score } = sides(live)
+  return {
+    pref: 'halftime',
+    payload: { kind: 'halftime', title: `Halftime: ${liveScoreLine(live)}`, body: halftimeBody(us.name, score), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    opts: { ttl: 15 * 60, urgency: 'high', topic: gameTopic(g.id) },
+  }
+}
+
+/** "Close game! Bengals 20, Panthers 17" / "Bengals up 3 with 1:58 left in the 4th." */
+export function closeAlert(g: Game, live: LiveGame, secsLeft: number): Outgoing {
+  const { us, score } = sides(live)
+  return {
+    pref: 'close',
+    payload: { kind: 'close', title: `Close game! ${liveScoreLine(live)}`, body: closeBody(us.name, score, secsLeft, live.period), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    opts: { ttl: 5 * 60, urgency: 'high', topic: gameTopic(g.id) },
+  }
+}
+
+/** "Bengals win! 27-20" / "Bengals lose 20-27" / "Tie 20-20", "vs Panthers · Tap for the game story". */
 export function finalAlert(g: Game, live: LiveGame | null): Outgoing {
   const bengalsHome = (live?.home.id ?? g.home.id) === BENGALS_ID
   const hs = live?.homeScore ?? g.homeScore ?? 0
   const as = live?.awayScore ?? g.awayScore ?? 0
-  const [us, them] = bengalsHome ? [hs, as] : [as, hs]
-  const title = us > them ? `Final: Bengals win ${us}-${them}` : us < them ? `Final: Bengals lose ${us}-${them}` : `Final: tie ${us}-${them}`
+  const score = bengalsHome ? { us: hs, them: as } : { us: as, them: hs }
   return {
     pref: 'final',
-    payload: { kind: 'final', title, body: `${g.isHome ? 'vs' : 'at'} ${g.opponent.name} · Tap for the recap`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    payload: { kind: 'final', title: finalTitle('Bengals', score), body: `${vsAt(g)} ${g.opponent.name} · Tap for the game story`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
     opts: { ttl: 6 * 3600, urgency: 'normal', topic: gameTopic(g.id) },
   }
 }
 
+/** True while ESPN says it's halftime (status, its detail text, or the 2nd quarter ended at 0:00). */
+export function isHalftime(live: LiveGame): boolean {
+  if (live.state !== 'in') return false
+  if (live.status === 'halftime' || /^\s*half\s*time\s*$/i.test(live.statusDetail)) return true
+  return live.period === 2 && live.status === 'end_period' && parseClock(live.clock) === 0
+}
+
+/** Close game: 2:00 or less left in the 4th quarter or overtime. */
+export const CLOSE_SECONDS = 120
+/** Close game: within one score (a touchdown and a 2-point conversion). */
+export const CLOSE_MARGIN = 8
+
+/**
+ * Seconds left when the game is close right now, else null. Only while the clock is really
+ * running in the 4th or overtime (not at an end-of-period 0:00, a delay, or a clock that won't
+ * parse), so a watcher that starts late never sends a stale one.
+ */
+export function closeGameSecs(live: LiveGame): number | null {
+  if (live.state !== 'in' || live.status !== 'in_progress' || live.period < 4) return null
+  const secs = parseClock(live.clock)
+  if (secs === null || secs <= 0 || secs > CLOSE_SECONDS) return null
+  return Math.abs(live.homeScore - live.awayScore) <= CLOSE_MARGIN ? secs : null
+}
+
 function freshState(eventId: string): AlertState {
-  return { eventId, pregameSent: false, kickoffSent: false, scoringIds: [], finalSent: false, updatedAt: '' }
+  return { eventId, pregameSent: false, kickoffSent: false, scoringIds: [], halftimeSent: false, closeSent: false, finalSent: false, updatedAt: '' }
+}
+
+/** A stored state as a full one: docs written before halftime/close existed lack those flags (= not sent). */
+export function normalizeState(s: AlertState): AlertState {
+  return {
+    ...s,
+    scoringIds: Array.isArray(s.scoringIds) ? [...s.scoringIds] : [],
+    halftimeSent: s.halftimeSent === true,
+    closeSent: s.closeSent === true,
+  }
 }
 
 /**
@@ -170,7 +259,7 @@ function freshState(eventId: string): AlertState {
  */
 export function decide(g: Game, live: LiveGame | null, prev: AlertState | null, now: number): { state: AlertState; out: Outgoing[] } {
   const firstSight = !prev || prev.eventId !== g.id
-  const st: AlertState = firstSight ? freshState(g.id) : { ...prev, scoringIds: [...prev.scoringIds] }
+  const st: AlertState = firstSight ? freshState(g.id) : normalizeState(prev)
   const out: Outgoing[] = []
   const k = Date.parse(g.date)
   const phase = live?.state ?? g.state
@@ -185,21 +274,48 @@ export function decide(g: Game, live: LiveGame | null, prev: AlertState | null, 
     const ids = live.scoringPlays.map((p) => p.id)
     const seen = new Set(st.scoringIds)
     const fresh = live.scoringPlays.filter((p) => !seen.has(p.id))
-    if (!st.kickoffSent) {
+    let scoreOut: Outgoing | null = null
+    const catchUp = !st.kickoffSent
+    if (catchUp) {
       // First live sighting (real kickoff, or the watcher started mid-game): one current-score
       // card, never a backlog of every score so far.
       st.kickoffSent = true
       const newest = live.scoringPlays[live.scoringPlays.length - 1]
-      out.push(newest ? scoreAlert(g, live, newest) : kickoffAlert(g, live))
+      scoreOut = newest ? scoreAlert(g, live, newest) : kickoffAlert(g, live)
     } else if (fresh.length) {
-      out.push(scoreAlert(g, live, fresh[fresh.length - 1]!))
+      // Several new plays in one tick: tell the newest, with the lead change since before the batch.
+      const first = fresh[0]!
+      scoreOut = scoreAlert(g, live, fresh[fresh.length - 1]!, scoreBefore(live, first))
     }
     st.scoringIds = [...new Set([...st.scoringIds, ...ids])]
+
+    // Halftime and close game: at most once each, only while true right now. A new score this tick
+    // goes first and these wait a tick (all game alerts share one card, so sending both at once
+    // would hide the score); on a catch-up sighting they replace the current-score card instead.
+    let moment: Outgoing | null = null
+    if (!st.halftimeSent && isHalftime(live)) {
+      if (!scoreOut || catchUp) {
+        st.halftimeSent = true
+        moment = halftimeAlert(g, live)
+      }
+    } else if (!st.closeSent) {
+      const secs = closeGameSecs(live)
+      if (secs !== null && (!scoreOut || catchUp)) {
+        st.closeSent = true
+        moment = closeAlert(g, live, secs)
+      }
+    }
+    if (moment) {
+      if (catchUp) scoreOut = null
+      out.push(...(scoreOut ? [scoreOut] : []), moment)
+    } else if (scoreOut) out.push(scoreOut)
   } else if (phase === 'post') {
     if (!st.finalSent) {
       st.finalSent = true
       st.pregameSent = true
       st.kickoffSent = true
+      st.halftimeSent = true
+      st.closeSent = true
       if (live) st.scoringIds = [...new Set([...st.scoringIds, ...live.scoringPlays.map((p) => p.id)])]
       const status = live?.status ?? g.status
       if (!SKIP_STATUSES.has(status)) out.push(finalAlert(g, live))
@@ -214,7 +330,10 @@ function sameState(a: AlertState | null, b: AlertState): boolean {
     a.eventId === b.eventId &&
     a.pregameSent === b.pregameSent &&
     a.kickoffSent === b.kickoffSent &&
+    !!a.halftimeSent === !!b.halftimeSent &&
+    !!a.closeSent === !!b.closeSent &&
     a.finalSent === b.finalSent &&
+    Array.isArray(a.scoringIds) &&
     a.scoringIds.length === b.scoringIds.length &&
     a.scoringIds.every((id, i) => id === b.scoringIds[i])
   )

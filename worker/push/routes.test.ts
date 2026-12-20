@@ -48,6 +48,21 @@ describe('push routes', () => {
     expect(off.headers.get('cache-control')).toBe('no-store')
   })
 
+  it('prefs: older apps send three (halftime/close saved as on), newer ones five; wrong types are rejected', async () => {
+    const { post: postAny, store } = setup()
+    // Own visitor address: the per-visitor POST limit is shared across tests.
+    const post = (path: string, body: unknown) => postAny(path, body, { 'content-type': 'application/json', 'x-forwarded-for': '192.0.2.61' })
+    const sub = goodSub()
+    expect((await post('subscribe', { subscription: sub, prefs })).status).toBe(200)
+    expect((await store.get(sub.endpoint))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
+    expect((await post('subscribe', { subscription: sub, prefs: { ...prefs, halftime: false, close: true } })).status).toBe(200)
+    expect((await store.get(sub.endpoint))?.prefs).toEqual({ pregame: true, scores: true, halftime: false, close: true, final: true })
+    expect((await store.listFor('halftime')).length).toBe(0)
+    expect((await store.listFor('close')).length).toBe(1)
+    expect((await post('subscribe', { subscription: sub, prefs: { ...prefs, halftime: 'yes' } })).status).toBe(400)
+    expect((await post('subscribe', { subscription: sub, prefs: { pregame: true, scores: true, halftime: true, close: true } })).status).toBe(400)
+  })
+
   it('POST routes answer 503 without PUSH', async () => {
     const { app } = setup()
     const r = await app.request('/api/push/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }, {})

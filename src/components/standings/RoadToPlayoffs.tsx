@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { AlertTriangle, Check, ChevronDown } from 'lucide-react'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
-import type { Prize, PrizeStatus, RoadStatus, RoadToPlayoffs as Road, Scenario } from '@/lib/playoffs'
+import { Term } from '@/components/ui/Term'
+import { playoffHeadline, type Prize, type PrizeStatus, type RoadStatus, type RoadToPlayoffs as Road, type Scenario } from '@/lib/playoffs'
 import { BENGALS_ID, teamByAbbr, teamById } from '@/lib/teams'
 import type { LeagueGame, StandingRow, TeamFpi } from '@/lib/types'
 import type { RoadState } from '@/hooks/useRoadToPlayoffs'
@@ -60,7 +61,7 @@ export function goalSentence(n: number, rival: string | null, left: number, exac
   return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
 }
 
-function GoalRow({ label, prize, road }: { label: string; prize: Prize; road: Road }) {
+function GoalRow({ label, prize, road }: { label: ReactNode; prize: Prize; road: Road }) {
   const status: PrizeStatus = prize === 'playoffs' ? road.playoffStatus : prize === 'division' ? road.divisionStatus : road.byeStatus
   const n = road.magic[prize]
   const rival = nick(road.magicRival[prize])
@@ -85,7 +86,9 @@ function GoalRow({ label, prize, road }: { label: string; prize: Prize; road: Ro
         ) : (
           <span className="inline-flex items-baseline gap-1">
             <span className="font-display text-2xl leading-none font-black tabular text-stripe">{n}</span>
-            <span className="text-[11px] text-ink-2">to go</span>
+            <span className="text-[11px] text-ink-2">
+              <Term id="magic-number">to go</Term>
+            </span>
           </span>
         )}
       </div>
@@ -214,10 +217,11 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
 
       {road ? (
         <>
+          <p className="mt-2 text-base leading-snug font-semibold text-ink-0">{playoffHeadline(road).text}</p>
           <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-bg-2/40" aria-label="What the Bengals still need">
             <GoalRow label="A playoff spot" prize="playoffs" road={road} />
             <GoalRow label="The AFC North" prize="division" road={road} />
-            <GoalRow label="A first-round bye" prize="bye" road={road} />
+            <GoalRow label={<>A <Term id="first-round-bye">first-round bye</Term></>} prize="bye" road={road} />
           </ul>
           <div className="mt-4 space-y-4">
             <ThisWeek road={road} />

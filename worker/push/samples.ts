@@ -1,12 +1,13 @@
 // "Send a test": three sample alerts in the exact formats a real game uses (kickoff reminder, a
 // score update, the final), so a fan sees what game day looks like. They use the Bengals' next
 // opponent when the schedule is at hand, and each says it's a sample so nobody mistakes it for a
-// real score. Each sample has its own tag so all three stay visible (in a real game the score and
+// real score (at the start of the body, so a cut-off body still shows it). Each sample has its own tag so all three stay visible (in a real game the score and
 // final cards replace each other in one notification).
 import type { Game } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
 import { defaultDeps } from './watcher'
 import type { PushPayload, SendOpts, SendResult } from './sender'
+import { describeScoringPlay, finalTitle, leadNote, scoreBody, scoreLine, whenText } from './text'
 
 export const SAMPLE_OPTS: SendOpts = { ttl: 120, urgency: 'normal' }
 
@@ -41,10 +42,13 @@ export function samplePayloads(g: Game | null): PushPayload[] {
   const vsAt = g ? (g.isHome ? 'vs' : 'at') : 'vs'
   const url = g ? `/game/${g.id}` : '/settings#alerts'
   const net = networkOf(g)
+  // Built with the same text helpers as real alerts (worker/push/text.ts).
+  const td = describeScoringPlay({ type: 'TD', text: "Ja'Marr Chase 22 Yd pass from Joe Burrow (Evan McPherson Kick)" }, 'Bengals', true)
+  const score = scoreBody(td, leadNote({ us: 7, them: 10 }, { us: 14, them: 10 }, 'Bengals', opp.name), whenText(2, '4:12'))
   return [
-    { kind: 'pregame', title: `Bengals ${vsAt} ${opp.name}`, body: `Kickoff in 30 minutes${net ? ` · ${net}` : ''} · Sample alert`, tag: 'sample-pregame', url, renotify: true },
-    { kind: 'score', title: `CIN 14, ${opp.abbr} 10`, body: 'Q2 4:12 · Sample alert: 22-yard touchdown pass', tag: 'sample-score', url, renotify: true },
-    { kind: 'final', title: 'Final: Bengals win 27-20', body: `${vsAt} ${opp.name} · Sample alert · Tap for the recap`, tag: 'sample-final', url, renotify: true },
+    { kind: 'pregame', title: `Bengals ${vsAt} ${opp.name}`, body: `Sample alert · Kickoff in 30 minutes${net ? ` · ${net}` : ''}`, tag: 'sample-pregame', url, renotify: true },
+    { kind: 'score', title: scoreLine('Bengals', 14, opp.name, 10), body: `Sample alert · ${score}`, tag: 'sample-score', url, renotify: true },
+    { kind: 'final', title: finalTitle('Bengals', { us: 27, them: 20 }), body: `Sample alert · ${vsAt} ${opp.name} · Tap for the game story`, tag: 'sample-final', url, renotify: true },
   ]
 }
 

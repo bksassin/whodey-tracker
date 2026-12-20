@@ -2,8 +2,11 @@ import type { LiveGame } from '@/lib/types'
 import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
 import { periodLabel } from './field'
+import { Term } from '@/components/ui/Term'
+import { useSimpleMode } from '@/store/settings'
 
 export function LineScore({ live, className }: { live: LiveGame; className?: string }) {
+  const simple = useSimpleMode()
   const n = Math.max(4, live.homeLinescores.length, live.awayLinescores.length)
   const cols = Array.from({ length: n }, (_, i) => i + 1)
   const rows = [
@@ -48,6 +51,11 @@ export function LineScore({ live, className }: { live: LiveGame; className?: str
           </tbody>
         </table>
       </div>
+      {simple ? (
+        <p className="mt-2 text-xs text-ink-2">
+          Points scored in each <Term id="quarter">quarter</Term> (Q1 to Q4{n > 4 ? ', OT = overtime' : ''}). T is the total.
+        </p>
+      ) : null}
     </Card>
   )
 }
