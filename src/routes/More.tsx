@@ -77,7 +77,7 @@ function SupportRow() {
   return (
     <button type="button" onClick={show} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-sm font-medium text-ink-0 hover:bg-bg-2">
       <Heart aria-hidden="true" className="size-5 text-ink-1" />
-      <span className="flex-1">Support the app</span>
+      <span className="flex-1">Tip the developer</span>
       <ChevronRight aria-hidden="true" className="size-4 text-ink-2" />
     </button>
   )

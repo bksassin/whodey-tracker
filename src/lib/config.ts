@@ -32,6 +32,12 @@ export const FEEDBACK_URL = ''
 /** The privacy policy's effective date (also the Google Play privacy policy URL: /privacy). */
 export const PRIVACY_EFFECTIVE = 'December 20, 2026'
 
+export const SITE_URL = 'https://whodey-tracker.web.app'
+/** The website's tip page. The Android app links here (opened in the phone's browser), never to Stripe. */
+export const TIP_PAGE_URL = `${SITE_URL}/tip`
+/** Said next to every tip option. Matches Google Play's wording for tips: all to the developer, nothing unlocked. */
+export const TIP_NOTE = "Tips go straight to the developer and don't unlock anything. The app is the same for everyone."
+
 export const LINKS = {
   officialWhereToWatch: 'https://www.nfl.com/schedules/',
   openMeteo: 'https://open-meteo.com/',
@@ -55,7 +61,7 @@ export interface TipTier {
 }
 
 export const TIP_TIERS: TipTier[] = [
-  { amount: 5, name: 'First Down', blurb: 'Keeps the app free', url: 'https://buy.stripe.com/7sYaEX0NG7R03tzgPv2kw03' },
-  { amount: 10, name: 'Red Zone', blurb: 'Helps cover the season', url: 'https://buy.stripe.com/dRmbJ153Wdbk9RXfLr2kw04' },
+  { amount: 5, name: 'First Down', blurb: 'A quick thank-you', url: 'https://buy.stripe.com/7sYaEX0NG7R03tzgPv2kw03' },
+  { amount: 10, name: 'Red Zone', blurb: 'A bigger thank-you', url: 'https://buy.stripe.com/dRmbJ153Wdbk9RXfLr2kw04' },
   { amount: 20, name: 'Touchdown', blurb: 'The biggest thank-you', url: 'https://buy.stripe.com/14A4gz7c43AKc057eV2kw05' },
 ]
