@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Game, LiveGame, ScoringPlay } from '../../src/lib/types'
-import { memoryStore } from './store'
+import { memoryStore, wantsAlert, type AlertState } from './store'
 import { memoryNativeStore, type NativePushEnv } from './native'
 import type { PushEnv, PushPayload, SendResult } from './sender'
-import { runAlertsTick, type WatcherDeps } from './watcher'
+import { closeGameSecs, decide, isHalftime, runAlertsTick, type WatcherDeps } from './watcher'
 
 const MIN = 60_000
 const KICK = Date.parse('2026-12-20T18:00:00.000Z')
@@ -103,7 +103,7 @@ describe('alerts watcher', () => {
     t.setLive(live())
     const k = await t.tick(KICK + 2 * MIN)
     expect(k.active).toBe(true)
-    expect(t.sent.at(-1)?.payload).toMatchObject({ kind: 'score', title: 'CIN 0, CAR 0', body: 'Kickoff · Q1', renotify: true })
+    expect(t.sent.at(-1)?.payload).toMatchObject({ kind: 'score', title: 'Bengals at Panthers is underway', body: 'Kickoff! Follow along in the app.', renotify: true })
     expect(t.sent.at(-1)?.urgency).toBe('high')
     expect(t.sent.at(-1)?.ttl).toBe(600)
     await t.tick(KICK + 3 * MIN) // nothing new
@@ -114,10 +114,13 @@ describe('alerts watcher', () => {
     await t.tick(KICK + 90 * MIN)
     expect(t.sent).toHaveLength(3) // one notification for three unseen plays
     const s = t.sent.at(-1)!.payload
-    expect(s.title).toBe('CIN 17, CAR 10')
-    expect(s.body.startsWith('Q3 4:12 · Joe Burrow pass')).toBe(true)
-    expect(s.body.length).toBeLessThanOrEqual('Q3 4:12 · '.length + 110)
-    expect(s.body.endsWith('…')).toBe(true)
+    expect(s.title).toBe('Bengals 17, Panthers 10')
+    // ESPN text that doesn't parse is passed on (trimmed) after the plain-English lead-in; the lead
+    // change is counted from before the batch (0-0), and the time comes last.
+    expect(s.body.startsWith('Touchdown Bengals! Joe Burrow pass short right')).toBe(true)
+    expect(s.body).toContain('…')
+    expect(s.body.endsWith('Bengals take the lead! · 3rd quarter, 4:12')).toBe(true)
+    expect(s.body.length).toBeLessThanOrEqual(160)
     await t.tick(KICK + 91 * MIN)
     expect(t.sent).toHaveLength(3)
 
@@ -128,7 +131,7 @@ describe('alerts watcher', () => {
     await t.tick(KICK + 201 * MIN)
     expect(t.sent).toHaveLength(4)
     expect(t.sent.at(-1)?.payload).toEqual({
-      kind: 'final', title: 'Final: Bengals win 27-20', body: 'at Panthers · Tap for the recap', tag: 'game-401873129', url: '/game/401873129', renotify: true,
+      kind: 'final', title: 'Bengals win! 27-20', body: 'at Panthers · Tap for the game story', tag: 'game-401873129', url: '/game/401873129', renotify: true,
     })
     expect(t.sent.at(-1)?.ttl).toBe(6 * 3600)
   })
@@ -139,7 +142,7 @@ describe('alerts watcher', () => {
     t.setLive(live({ period: 2, homeScore: 3, awayScore: 14, scoringPlays: [play('a', 1, '9:00', 0, 7), play('b', 1, '2:00', 3, 7), play('c', 2, '5:55', 3, 14, 'Chase 12 yd pass')] }))
     await t.tick(KICK + 60 * MIN)
     expect(t.sent).toHaveLength(1)
-    expect(t.sent[0]?.payload).toMatchObject({ title: 'CIN 14, CAR 3', body: 'Q2 5:55 · Chase 12 yd pass' })
+    expect(t.sent[0]?.payload).toMatchObject({ title: 'Bengals 14, Panthers 3', body: 'Touchdown Bengals! Chase 12 yd pass · 2nd quarter, 5:55' })
     expect((await t.store.getState())?.scoringIds).toEqual(['a', 'b', 'c'])
     await t.tick(KICK + 61 * MIN)
     expect(t.sent).toHaveLength(1)
@@ -150,13 +153,13 @@ describe('alerts watcher', () => {
     loss.setGame({ state: 'post', status: 'final' })
     loss.setLive(live({ state: 'post', status: 'final', homeScore: 27, awayScore: 20 }))
     await loss.tick(KICK + 4 * 3600_000)
-    expect(loss.sent[0]?.payload.title).toBe('Final: Bengals lose 20-27')
+    expect(loss.sent[0]?.payload.title).toBe('Bengals lose 20-27')
 
     const tie = await setup()
     tie.setGame({ state: 'post', status: 'final' })
     tie.setLive(live({ state: 'post', status: 'final', homeScore: 20, awayScore: 20, period: 5 }))
     await tie.tick(KICK + 4 * 3600_000)
-    expect(tie.sent[0]?.payload.title).toBe('Final: tie 20-20')
+    expect(tie.sent[0]?.payload.title).toBe('Tie 20-20')
 
     const pp = await setup()
     pp.setGame({ state: 'post', status: 'postponed' })
@@ -177,7 +180,7 @@ describe('alerts watcher', () => {
     const t = await setup()
     t.setLive(live())
     await t.tick(KICK + 4 * MIN)
-    expect(t.sent.map((s) => s.payload.body)).toEqual(['Kickoff · Q1'])
+    expect(t.sent.map((s) => s.payload.body)).toEqual(['Kickoff! Follow along in the app.'])
   })
 
   it('filters by prefs and removes gone subscriptions', async () => {
@@ -252,7 +255,7 @@ describe('alerts watcher', () => {
     t.setLive(live())
     await t.tickWith(KICK + 1 * MIN, native)
     await t.tickWith(KICK + 2 * MIN, native)
-    expect(nsent.slice(3).map((s) => `${s.token} ${s.payload.body}`).sort()).toEqual(['tok-error-ddddddddddddddd Kickoff · Q1', 'tok-scores-bbbbbbbbbbbbb Kickoff · Q1'])
+    expect(nsent.slice(3).map((s) => `${s.token} ${s.payload.body}`).sort()).toEqual(['tok-error-ddddddddddddddd Kickoff! Follow along in the app.', 'tok-scores-bbbbbbbbbbbbb Kickoff! Follow along in the app.'])
   })
 
   it('a native store failure is logged and does not stop web alerts', async () => {
@@ -281,5 +284,136 @@ describe('alerts watcher', () => {
     const r = await t.tick(KICK + 10 * MIN)
     expect(r).toMatchObject({ eventId: '401873129', active: true, sent: [] })
     expect(await t.store.getState()).toBeNull()
+  })
+})
+
+describe('halftime and close-game alerts', () => {
+  const NOW = KICK + 90 * MIN
+  const g = game({ state: 'in', status: 'in_progress' })
+  // Mid-game state: kickoff already told, plays a and b seen.
+  const seen = (over: Partial<AlertState> = {}): AlertState => ({
+    eventId: g.id, pregameSent: true, kickoffSent: true, scoringIds: ['a', 'b'], halftimeSent: false, closeSent: false, finalSent: false, updatedAt: '', ...over,
+  })
+  const plays = [play('a', 1, '9:00', 0, 7), play('b', 2, '2:00', 10, 14)]
+  const half = (over: Partial<LiveGame> = {}) =>
+    live({ status: 'halftime', statusDetail: 'Halftime', period: 2, clock: '0:00', homeScore: 10, awayScore: 14, scoringPlays: plays, ...over })
+  const late = (over: Partial<LiveGame> = {}) => live({ period: 4, clock: '1:58', homeScore: 17, awayScore: 20, scoringPlays: plays, ...over })
+
+  it('halftime: once, with the score and who leads', () => {
+    const r = decide(g, half(), seen(), NOW)
+    expect(r.out.map((o) => o.pref)).toEqual(['halftime'])
+    expect(r.out[0]!.payload).toMatchObject({ kind: 'halftime', title: 'Halftime: Bengals 14, Panthers 10', body: 'Bengals lead by 4 at the break.', tag: 'game-401873129', renotify: true })
+    expect(r.state.halftimeSent).toBe(true)
+    expect(decide(g, half(), r.state, NOW + MIN).out).toEqual([])
+    expect(decide(g, half({ homeScore: 17 }), seen(), NOW).out[0]!.payload.body).toBe('Bengals trail by 3 at the break.')
+  })
+
+  it('halftime is detected from the status, its detail text, or the 2nd quarter ending at 0:00', () => {
+    expect(isHalftime(half())).toBe(true)
+    expect(isHalftime(half({ status: 'in_progress', statusDetail: 'Halftime' }))).toBe(true)
+    expect(isHalftime(half({ status: 'end_period', statusDetail: 'End of 2nd Quarter' }))).toBe(true)
+    expect(isHalftime(half({ status: 'end_period', statusDetail: 'End of 1st Quarter', period: 1 }))).toBe(false)
+    expect(isHalftime(half({ status: 'in_progress', statusDetail: '0:42 - 2nd', clock: '0:42' }))).toBe(false)
+    expect(isHalftime(half({ status: 'in_progress', statusDetail: '14:10 - 3rd', period: 3, clock: '14:10' }))).toBe(false)
+    expect(isHalftime(half({ state: 'post', status: 'final' }))).toBe(false)
+  })
+
+  it('a missed halftime (watcher down) is never sent later', () => {
+    expect(decide(g, live({ period: 3, clock: '12:00', homeScore: 10, awayScore: 14, scoringPlays: plays }), seen(), NOW).out).toEqual([])
+  })
+
+  it('close game: 4th quarter or OT, 2:00 or less, within 8 points, once', () => {
+    const r = decide(g, late(), seen(), NOW)
+    expect(r.out.map((o) => o.payload)).toEqual([
+      { kind: 'close', title: 'Close game! Bengals 20, Panthers 17', body: 'Bengals up 3 with 1:58 left in the 4th.', tag: 'game-401873129', url: '/game/401873129', renotify: true },
+    ])
+    expect(r.state.closeSent).toBe(true)
+    expect(decide(g, late({ clock: '0:30' }), r.state, NOW + MIN).out).toEqual([])
+    expect(decide(g, late({ clock: '2:00' }), seen(), NOW).out).toHaveLength(1)
+    expect(decide(g, late({ homeScore: 20, awayScore: 20, period: 5, clock: '1:10' }), seen(), NOW).out[0]!.payload.body).toBe('Tied with 1:10 left in overtime.')
+    expect(decide(g, late({ homeScore: 24, awayScore: 16 }), seen(), NOW).out[0]!.payload.body).toBe('Bengals down 8 with 1:58 left in the 4th.')
+  })
+
+  it('close game: not when it is not close, not yet late, between periods, delayed, or over', () => {
+    const none = (l: LiveGame) => expect(decide(g, l, seen(), NOW).out).toEqual([])
+    none(late({ homeScore: 11, awayScore: 20 })) // 9 points
+    none(late({ clock: '2:01' }))
+    none(late({ period: 3, clock: '1:00' }))
+    none(late({ status: 'end_period', clock: '0:00' })) // end of regulation, heading to OT
+    none(late({ clock: '0:00' }))
+    none(late({ status: 'delayed' }))
+    none(late({ clock: '' })) // clock that does not parse
+    expect(closeGameSecs(late({ clock: '45.0' }))).toBe(45)
+    // Game already over when the watcher looks: only the final.
+    const fin = decide(g, late({ state: 'post', status: 'final', clock: '0:00' }), seen(), NOW)
+    expect(fin.out.map((o) => o.pref)).toEqual(['final'])
+    expect(fin.state).toMatchObject({ halftimeSent: true, closeSent: true, finalSent: true })
+  })
+
+  it('a new score goes first; halftime / close wait one tick (they share the card)', () => {
+    // Tying field goal with 1:58 left: score now, close next tick.
+    const tie = [...plays, { ...play('c', 4, '1:58', 20, 20, 'Eddy Pineiro 41 Yd Field Goal'), teamId: '29', type: 'FG' }]
+    const r1 = decide(g, late({ homeScore: 20, awayScore: 20, scoringPlays: tie }), seen(), NOW)
+    expect(r1.out.map((o) => o.payload.body)).toEqual(['Panthers field goal, 41 yards. Tie game. · 4th quarter, 1:58'])
+    expect(r1.state.closeSent).toBe(false)
+    const r2 = decide(g, late({ homeScore: 20, awayScore: 20, clock: '1:40', scoringPlays: tie }), r1.state, NOW + 20_000)
+    expect(r2.out.map((o) => o.payload.body)).toEqual(['Tied with 1:40 left in the 4th.'])
+
+    // Field goal as the half ends: score now, halftime next tick.
+    const fg = [...plays, { ...play('c', 2, '0:00', 10, 17, 'Evan McPherson 52 Yd Field Goal'), type: 'FG' }]
+    const h1 = decide(g, half({ awayScore: 17, scoringPlays: fg }), seen(), NOW)
+    expect(h1.out.map((o) => o.pref)).toEqual(['scores'])
+    expect(h1.out[0]!.payload.body).toBe('Bengals field goal! Evan McPherson from 52 yards. · 2nd quarter, 0:00')
+    const h2 = decide(g, half({ awayScore: 17, scoringPlays: fg }), h1.state, NOW + 20_000)
+    expect(h2.out.map((o) => o.payload.title)).toEqual(['Halftime: Bengals 17, Panthers 10'])
+  })
+
+  it('first sight at halftime or in a close finish: that alert instead of the catch-up score card', () => {
+    const h = decide(g, half(), null, NOW)
+    expect(h.out.map((o) => o.pref)).toEqual(['halftime'])
+    expect(h.state).toMatchObject({ kickoffSent: true, halftimeSent: true, scoringIds: ['a', 'b'] })
+    const c = decide(g, late(), null, NOW)
+    expect(c.out.map((o) => o.pref)).toEqual(['close'])
+    // Not close any more: just the catch-up card, and no close alert later for a stale moment.
+    const n = decide(g, late({ homeScore: 3 }), null, NOW)
+    expect(n.out.map((o) => o.pref)).toEqual(['scores'])
+    expect(n.out[0]!.payload.title).toBe('Bengals 20, Panthers 3')
+  })
+
+  it('kickoff card mid-game with no score says so instead of "Kickoff!"', () => {
+    const r = decide(g, live({ period: 2, clock: '6:30' }), null, NOW)
+    expect(r.out[0]!.payload).toMatchObject({ title: 'Bengals 0, Panthers 0', body: 'No score yet · 2nd quarter, 6:30' })
+  })
+
+  it('state saved before these alerts existed (no halftimeSent / closeSent) still gets them, and is saved complete', async () => {
+    const old = { eventId: g.id, pregameSent: true, kickoffSent: true, scoringIds: ['a', 'b'], finalSent: false, updatedAt: '' } as AlertState
+    const r = decide(g, half(), old, NOW)
+    expect(r.out.map((o) => o.pref)).toEqual(['halftime'])
+    expect(r.state).toMatchObject({ halftimeSent: true, closeSent: false })
+
+    const t = await setup()
+    await t.store.setState(old)
+    t.setGame({ state: 'in', status: 'in_progress' })
+    t.setLive(late())
+    await t.tick(NOW)
+    expect(t.sent.map((s) => s.payload.kind)).toEqual(['close'])
+    const saved = await t.store.getState()
+    expect(saved).toMatchObject({ halftimeSent: false, closeSent: true })
+  })
+
+  it('subscriptions saved with only the three base prefs get halftime and close; an explicit false opts out', async () => {
+    expect(wantsAlert({ pregame: true, scores: true, final: true }, 'halftime')).toBe(true)
+    expect(wantsAlert({ pregame: true, scores: true, final: true, close: false }, 'close')).toBe(false)
+    expect(wantsAlert(null, 'final')).toBe(false)
+    const t = await setup([
+      { endpoint: 'https://fcm.googleapis.com/fcm/send/old', prefs: { pregame: true, scores: true, final: true } },
+      { endpoint: 'https://fcm.googleapis.com/fcm/send/no-close', prefs: { pregame: true, scores: true, final: true, close: false } as Sub['prefs'] },
+    ])
+    expect((await t.store.get('https://fcm.googleapis.com/fcm/send/old'))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
+    t.setGame({ state: 'in', status: 'in_progress' })
+    await t.store.setState(seen())
+    t.setLive(late())
+    await t.tick(NOW)
+    expect(t.sent.map((s) => `${s.endpoint.split('/').pop()} ${s.payload.kind}`)).toEqual(['old close'])
   })
 })

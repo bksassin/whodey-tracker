@@ -413,6 +413,9 @@ export const pregameInfoSchema = z.object({
 export const pushPrefsSchema = z.object({
   pregame: z.boolean(),
   scores: z.boolean(),
+  // Optional: older app versions send only pregame/scores/final.
+  halftime: z.optional(z.boolean()),
+  close: z.optional(z.boolean()),
   final: z.boolean(),
 })
 export const pushConfigSchema = z.object({

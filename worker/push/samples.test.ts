@@ -15,11 +15,15 @@ const game = {
 describe('samplePayloads', () => {
   it('uses the next opponent, the real formats and separate tags, and says it is a sample', () => {
     const [pre, score, fin] = samplePayloads(game)
-    expect(pre).toMatchObject({ kind: 'pregame', title: 'Bengals at Panthers', body: 'Kickoff in 30 minutes · FOX · Sample alert', url: '/game/401873129' })
-    expect(score).toMatchObject({ kind: 'score', title: 'CIN 14, CAR 10' })
-    expect(fin).toMatchObject({ kind: 'final', title: 'Final: Bengals win 27-20', body: 'at Panthers · Sample alert · Tap for the recap' })
+    expect(pre).toMatchObject({ kind: 'pregame', title: 'Bengals at Panthers', body: 'Sample alert · Kickoff in 30 minutes · FOX', url: '/game/401873129' })
+    expect(score).toMatchObject({
+      kind: 'score',
+      title: 'Bengals 14, Panthers 10',
+      body: "Sample alert · Touchdown Bengals! Joe Burrow to Ja'Marr Chase, 22 yards. Bengals take the lead! · 2nd quarter, 4:12",
+    })
+    expect(fin).toMatchObject({ kind: 'final', title: 'Bengals win! 27-20', body: 'Sample alert · at Panthers · Tap for the game story' })
     expect(new Set([pre!.tag, score!.tag, fin!.tag]).size).toBe(3)
-    for (const p of [pre, score, fin]) expect(p!.body).toContain('Sample alert')
+    for (const p of [pre, score, fin]) expect(p!.body.startsWith('Sample alert · ')).toBe(true)
   })
   it('falls back to a stand-in game without a schedule', () => {
     expect(samplePayloads(null)[0]!.title).toBe('Bengals vs Steelers')

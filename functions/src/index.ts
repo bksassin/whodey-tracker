@@ -11,7 +11,7 @@ import { getMessaging } from 'firebase-admin/messaging'
 import { getRequestListener } from '@hono/node-server'
 import app from '../../worker/index'
 import { DEFAULT_UA } from '../../worker/upstream/http'
-import { subscriptionId, type AlertState, type PushStore, type StoredSubscription } from '../../worker/push/store'
+import { listWanting, normalizePrefs, subscriptionId, type AlertState, type PushStore, type StoredSubscription } from '../../worker/push/store'
 import type { PushEnv } from '../../worker/push/sender'
 import { runAlertsTick } from '../../worker/push/watcher'
 import { vapidFrom, webPushSender } from '../../worker/push/webpush'
@@ -37,7 +37,10 @@ function firestore(): Firestore {
   return db
 }
 
-/** Collection `pushSubs` (doc id = sha256(endpoint)) and doc `alerts/state`. */
+/**
+ * Collection `pushSubs` (doc id = sha256(endpoint)) and doc `alerts/state`. listFor: listWanting
+ * (an equality query for the base prefs, a full read filtered in memory for halftime/close).
+ */
 export function firestoreStore(): PushStore {
   const subs = () => firestore().collection('pushSubs')
   const stateDoc = () => firestore().doc('alerts/state')
@@ -50,7 +53,7 @@ export function firestoreStore(): PushStore {
         const next: StoredSubscription = {
           endpoint: sub.endpoint,
           keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
-          prefs: { pregame: prefs.pregame, scores: prefs.scores, final: prefs.final },
+          prefs: normalizePrefs(prefs),
           createdAt: prev?.createdAt ?? at,
           updatedAt: at,
           lastTestAt: prev?.lastTestAt ?? null,
@@ -70,8 +73,7 @@ export function firestoreStore(): PushStore {
       return snap.exists ? (snap.data() as StoredSubscription) : null
     },
     async listFor(kind) {
-      const snap = await subs().where(`prefs.${kind}`, '==', true).get()
-      return snap.docs.map((d) => d.data() as StoredSubscription)
+      return listWanting<StoredSubscription>(subs(), kind)
     },
     async markTested(endpoint, at) {
       await subs().doc(await subscriptionId(endpoint)).set({ lastTestAt: at }, { merge: true })
@@ -97,7 +99,7 @@ export function firestoreNativeStore(): NativeStore {
         const prev = (await tx.get(ref)).data() as StoredToken | undefined
         const next: StoredToken = {
           token,
-          prefs: { pregame: prefs.pregame, scores: prefs.scores, final: prefs.final },
+          prefs: normalizePrefs(prefs),
           createdAt: prev?.createdAt ?? at,
           updatedAt: at,
           lastTestAt: prev?.lastTestAt ?? null,
@@ -117,8 +119,7 @@ export function firestoreNativeStore(): NativeStore {
       return snap.exists ? (snap.data() as StoredToken) : null
     },
     async listFor(kind) {
-      const snap = await tokens().where(`prefs.${kind}`, '==', true).get()
-      return snap.docs.map((d) => d.data() as StoredToken)
+      return listWanting<StoredToken>(tokens(), kind)
     },
     async markTested(token, at) {
       await tokens().doc(await tokenId(token)).set({ lastTestAt: at }, { merge: true })
