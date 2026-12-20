@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import type { LiveGame } from '@/lib/types'
 import { MiniScoreBar, useScrolledPast } from './MiniScoreBar'
 import { DriveList } from './DriveList'
+import { GameStory } from './GameStory'
 import { Leaders } from './Leaders'
 import { LineScore } from './LineScore'
 import { PlayerStats } from './PlayerStats'
@@ -28,11 +29,12 @@ export function FullGame({ live, fetchedAt, freshness, staleAfterSec }: { live: 
       <div ref={heroRef} className="scroll-mt-[calc(56px+env(safe-area-inset-top)+16px)]">
         <LiveHero live={live} fetchedAt={fetchedAt} freshness={freshness} staleAfterSec={staleAfterSec} showLink={false} />
       </div>
+      <GameStory live={live} />
+      {isIn ? <WinProbability live={live} /> : null}
       <div className="space-y-4 xl:hidden">
         <LineScore live={live} />
       </div>
       <ScoringPlays live={live} />
-      {isIn ? <WinProbability live={live} /> : null}
       <div className="xl:hidden">
         <Leaders live={live} />
       </div>

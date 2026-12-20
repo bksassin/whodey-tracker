@@ -31,6 +31,9 @@ import {
 import { A, ANY, H, T, minimize, pointValues, type Cube } from './dnf'
 import { seedConference as seedConf } from './tiebreakers'
 
+/** "Any k more wins clinch" is checked over every k-subset of the games left up to this many (2^6 = 64); beyond it only "win out". */
+const MAX_OWN_WIN_GAMES = 6
+
 /** With more games than this, ties are not enumerated this week (3^n gets large). */
 const MAX_GAMES_WITH_TIES = 9
 /** Hard cap on enumerated games (2^14 = 16k outcomes). */
@@ -258,6 +261,8 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     .sort((a, b) => a.week - b.week)
     .map((g) => ({ gameId: g.id, week: g.week, opponentId: opponent(g, F), home: g.homeId === F }))
 
+  const ownWins = ownWinsToClinch(m, res, F, playoffStatus)
+
   // ---- seed if the season ended today ---------------------------------------
   const seeding = seedConf({ m, res, requireComplete: false }, focus.conference)
   const pos = seeding.order.indexOf(F)
@@ -296,9 +301,52 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     },
     rootFor,
     remaining,
+    ownWins,
     seedIfEndedToday,
     notes,
   }
+}
+
+/**
+ * Playoff spot on the focus team's own wins: mark k of its unplayed games as wins (every other
+ * game, its own other games included, stays unplayed) and run the strict clinch test. The answer
+ * is the smallest k for which EVERY choice of k games clinches; k = games left means "win out".
+ */
+function ownWinsToClinch(m: Model, res: Res[], F: string, playoffStatus: PrizeStatus): RoadToPlayoffs['ownWins'] {
+  const none = { playoffs: null, winOutNeedsTiebreakers: false }
+  if (playoffStatus !== 'alive') return none
+  const left = (m.gamesOf.get(F) ?? []).filter((i) => res[i] == null)
+  if (!left.length) return none
+  const winsIn = (idx: number[]) => {
+    const b = [...res]
+    for (const gi of idx) b[gi] = m.games[gi]!.homeId === F ? 'H' : 'A'
+    return makeCtx(m, b, F)
+  }
+  // The wild-card-only test (floor given, no exact division race) is cheap and never claims more
+  // than the full test, so try it first; the full test enumerates a two-team division race.
+  const clinches = (idx: number[]) => {
+    const c = winsIn(idx)
+    return playoffClinched(c, 'strict', c.b.min.get(F)!) || playoffClinched(c, 'strict')
+  }
+  const all = winsIn(left)
+  if (!clinches(left)) return { playoffs: null, winOutNeedsTiebreakers: playoffClinched(all, 'lenient') }
+  const n = left.length
+  if (n > MAX_OWN_WIN_GAMES) return { playoffs: n, winOutNeedsTiebreakers: false }
+  for (let k = 1; k < n; k++) {
+    let every = true
+    for (let mask = 1; mask < 1 << n && every; mask++) {
+      if (popcount(mask) !== k) continue
+      if (!clinches(left.filter((_, j) => mask & (1 << j)))) every = false
+    }
+    if (every) return { playoffs: k, winOutNeedsTiebreakers: false }
+  }
+  return { playoffs: n, winOutNeedsTiebreakers: false }
+}
+
+function popcount(x: number): number {
+  let c = 0
+  for (; x; x &= x - 1) c++
+  return c
 }
 
 function branchMax(m: Model, res: Res[], gi: number, loserId: string | null): number | null {
