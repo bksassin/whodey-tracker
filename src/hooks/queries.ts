@@ -16,6 +16,7 @@ export const qk = {
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
   odds: (season: number) => ['odds', season, sim()] as const,
+  oddsHistory: () => ['odds-history', sim()] as const,
   leagueGames: (season: number) => ['league-games', season, sim()] as const,
   pregame: (eventId: string) => ['pregame', eventId, sim()] as const,
 }
@@ -79,6 +80,14 @@ export function useOdds(season: number | undefined, enabled = true) {
     enabled: enabled && show && !!season,
     staleTime: 10 * MS.minute,
   })
+}
+
+/**
+ * Bengals closing lines since 1999 (nflverse, information only). Not gated on the
+ * "Show betting lines" setting: the page that uses it decides whether to render.
+ */
+export function useOddsHistory(enabled = true) {
+  return useQuery({ queryKey: qk.oddsHistory(), queryFn: ({ signal }) => api.oddsHistory(signal), staleTime: 6 * MS.hour, enabled })
 }
 
 /** One game's line, or null (setting off, preseason, not loaded, or no line listed). */

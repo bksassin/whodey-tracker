@@ -8,7 +8,7 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
-import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getPregame, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getOddsHistory, getPregame, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import { emptyOddsResponse } from './adapters/odds'
 import { emptyPregame } from './adapters/pregame'
 import type { CacheResult } from './cache'
@@ -135,6 +135,9 @@ app.get('/api/league-games', async (c) => {
   if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
   return getLeagueGames(env, season).then((r) => ok(r, TTL.leagueGames), errorResponse)
 })
+
+// Bengals closing lines since 1999 (nflverse games.csv; information only). Parsed once per 12 h fill.
+app.get('/api/odds-history', async (c) => sim(c, 'odds-history') ?? getOddsHistory(c.env ?? {}).then((r) => ok(r, TTL.oddsHistoryHttp), errorResponse))
 
 app.get('/api/live/:eventId', async (c) => {
   const s = sim(c, 'live')

@@ -16,3 +16,6 @@ To watch a real finished game play out as if live (real ESPN data, time-shifted,
 
 ## League games and standings
 Every fixture serves `/api/league-games` (real nflverse 2026 rows, written once in `regular-week/league-games.json` and shared; `offseason-march` has its own 2025 file) and `standings.json` with AFC, NFC (real Dec 19, 2026 captures) and ESPN FPI (real Dec 18 run).
+
+## Odds history
+Every fixture serves `/api/odds-history` from ONE shared file, `regular-week/odds-history.json`: the real nflverse Bengals rows (`docs/research/samples/nflverse-games-CIN-2019-2026.csv`, captured Dec 19, 2026) trimmed to seasons 2019-2026 for size (the live route goes back to 1999). Kickoffs are day-shifted like every fixture timestamp; add `&simShift=0` for the real dates.

@@ -13,12 +13,14 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
 import { parseScheduleSearch, type ScheduleSearch } from '@/lib/scheduleSearch'
+import { RANGES as ODDS_RANGES, SPLITS as ODDS_SPLITS, type OddsRange, type SplitKey } from '@/components/odds/history/splits'
 
 const Home = lazy(() => import('./routes/Home'))
 const Schedule = lazy(() => import('./routes/Schedule'))
 const GameCenter = lazy(() => import('./routes/GameCenter'))
 const Game = lazy(() => import('./routes/Game'))
 const Standings = lazy(() => import('./routes/Standings'))
+const Odds = lazy(() => import('./routes/Odds'))
 const More = lazy(() => import('./routes/More'))
 const Settings = lazy(() => import('./routes/Settings'))
 const NotFound = lazy(() => import('./routes/NotFound'))
@@ -116,6 +118,17 @@ const standingsRoute = createRoute({
   validateSearch: (s: Record<string, unknown>): StandingsSearch => ({ view: oneOf(s.view, STANDINGS_VIEWS) }),
   component: page(Standings),
 })
+export interface OddsSearch {
+  range?: OddsRange
+  split?: SplitKey
+}
+
+const oddsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/odds',
+  validateSearch: (s: Record<string, unknown>): OddsSearch => ({ range: oneOf(s.range, ODDS_RANGES), split: oneOf(s.split, ODDS_SPLITS) }),
+  component: page(Odds),
+})
 const moreRoute = createRoute({ getParentRoute: () => rootRoute, path: '/more', component: page(More) })
 const settingsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings', component: page(Settings) })
 
@@ -125,6 +138,7 @@ const routeTree = rootRoute.addChildren([
   gameCenterRoute,
   gameRoute,
   standingsRoute,
+  oddsRoute,
   moreRoute,
   settingsRoute,
 ])

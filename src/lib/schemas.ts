@@ -156,6 +156,50 @@ export const leagueGamesSchema = z.object({
   source: z.literal('nflverse'),
 })
 
+const nnumber = z.nullable(z.number())
+export const roofKindSchema = z.enum(['outdoors', 'dome', 'closed', 'open'])
+export const oddsHistoryGameSchema = z.object({
+  id: z.string(),
+  season: z.int(),
+  seasonType: z.enum(['regular', 'post']),
+  week: z.int(),
+  kickoff: nstr,
+  opponentAbbr: z.string(),
+  opponentName: nstr,
+  home: z.boolean(),
+  neutral: z.boolean(),
+  bengalsScore: nnumber,
+  oppScore: nnumber,
+  result: z.nullable(z.enum(['W', 'L', 'T'])),
+  margin: nnumber,
+  spread: nnumber,
+  total: nnumber,
+  moneyline: nnumber,
+  ats: z.nullable(z.enum(['cover', 'miss', 'push'])),
+  ou: z.nullable(z.enum(['over', 'under', 'push'])),
+  favorite: z.nullable(z.enum(['bengals', 'opponent', 'pick'])),
+  roof: z.nullable(roofKindSchema),
+  surface: nstr,
+  tempF: nnumber,
+  windMph: nnumber,
+  stadium: nstr,
+  stadiumId: nstr,
+  qb: nstr,
+  oppQb: nstr,
+  coach: nstr,
+  oppCoach: nstr,
+  referee: nstr,
+  divisionGame: z.boolean(),
+  overtime: z.boolean(),
+})
+export const oddsHistorySchema = z.object({
+  team: z.literal('CIN'),
+  seasons: z.object({ from: z.int(), to: z.int() }),
+  games: z.array(oddsHistoryGameSchema),
+  fetchedAt: z.string(),
+  source: z.literal('nflverse'),
+})
+
 export const scoringPlaySchema = z.object({
   id: z.string(),
   period: z.int(),
@@ -376,6 +420,8 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof standingsSchema>, T.Standings>>,
   Assert<Same<z.infer<typeof teamFpiSchema>, T.TeamFpi>>,
   Assert<Same<z.infer<typeof leagueGamesSchema>, T.LeagueGames>>,
+  Assert<Same<z.infer<typeof oddsHistoryGameSchema>, T.OddsHistoryGame>>,
+  Assert<Same<z.infer<typeof oddsHistorySchema>, T.OddsHistory>>,
   Assert<Same<z.infer<typeof liveGameSchema>, T.LiveGame>>,
   Assert<Same<z.infer<typeof newsItemSchema>, T.NewsItem>>,
   Assert<Same<z.infer<typeof injuryItemSchema>, T.InjuryItem>>,

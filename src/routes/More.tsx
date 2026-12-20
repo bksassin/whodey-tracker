@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { ChevronRight, FlaskConical, History, Info, Settings as SettingsIcon } from 'lucide-react'
+import { ChevronRight, FlaskConical, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
@@ -54,7 +54,7 @@ function DevFixtures() {
   )
 }
 
-function NavRow({ to, label, Icon, hash }: { to: '/settings' | '/more'; label: string; Icon: typeof Info; hash?: string }) {
+function NavRow({ to, label, Icon, hash }: { to: '/settings' | '/more' | '/odds'; label: string; Icon: typeof Info; hash?: string }) {
   return (
     <Link to={to} hash={hash} className="flex min-h-14 items-center gap-3 px-4 text-sm font-medium text-ink-0 hover:bg-bg-2">
       <Icon aria-hidden="true" className="size-5 text-ink-1" />
@@ -70,6 +70,7 @@ export default function More() {
     <>
       <PageHeader title="More" />
       <Card padded={false} as="nav" aria-label="More" className="divide-y divide-line overflow-hidden">
+        <NavRow to="/odds" label="Odds history" Icon={LineChart} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
       </Card>

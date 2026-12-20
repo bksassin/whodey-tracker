@@ -1,9 +1,10 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, GameOdds, KickoffWeather, LeagueGames, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
+import type { Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
 import {
   gameOddsSchema,
   injuryListSchema,
   leagueGamesSchema,
+  oddsHistorySchema,
   oddsResponseSchema,
   pregameInfoSchema,
   liveGameSchema,
@@ -27,7 +28,7 @@ import {
   standingsFromEspn,
   fpiFromEspn,
 } from './adapters/espn'
-import { leagueGamesFromNflverse, scheduleFromNflverse } from './adapters/nflverse'
+import { leagueGamesFromNflverse, oddsHistoryFromNflverse, scheduleFromNflverse } from './adapters/nflverse'
 import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
@@ -41,6 +42,10 @@ export const TTL = {
   /** ESPN FPI (own cache entry; a failure only nulls `fpi` in /api/standings). */
   fpi: 6 * 3600,
   leagueGames: 3600,
+  /** Bengals closing-line history since 1999 (nflverse; one parse per fill). */
+  oddsHistory: 12 * 3600,
+  /** Browser/CDN max-age for /api/odds-history. */
+  oddsHistoryHttp: 3600,
   news: 900,
   injuries: 3600,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
@@ -169,6 +174,16 @@ export function getLeagueGames(env: UpstreamEnv, season: number): Promise<CacheR
     const lg = leagueGamesFromNflverse(csv, season, nowIso())
     if (!lg.games.length) throw new UpstreamError(`nflverse has no games for ${season}`, 502, 'league-games')
     return { data: validate(leagueGamesSchema, lg, 'league-games'), source: 'nflverse' }
+  })
+}
+
+/** Every Bengals regular-season and playoff game since 1999 with nflverse closing lines. */
+export function getOddsHistory(env: UpstreamEnv): Promise<CacheResult<Sourced<OddsHistory>>> {
+  return cached('odds-history', TTL.oddsHistory, async () => {
+    const csv = await nflverse.gamesCsv(env)
+    const h = oddsHistoryFromNflverse(csv, nowIso())
+    if (!h.games.length) throw new UpstreamError('nflverse has no Bengals games', 502, 'odds-history')
+    return { data: validate(oddsHistorySchema, h, 'odds-history'), source: 'nflverse' }
   })
 }
 

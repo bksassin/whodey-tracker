@@ -1,7 +1,7 @@
 // nflverse games.csv → Schedule (fallback when ESPN fails). Pure, no network.
 // Columns verified in docs/research/alternative-data-sources.md §2.2. gameday+gametime are
 // Eastern wall clock. No TV column and no preseason rows exist in this file.
-import type { Game, GameStatus, LeagueGame, LeagueGames, LeagueSeasonType, RecordSummary, Schedule, SeasonType } from '../../src/lib/types'
+import type { Game, GameStatus, LeagueGame, LeagueGames, LeagueSeasonType, OddsHistory, OddsHistoryGame, RecordSummary, RoofKind, Schedule, SeasonType } from '../../src/lib/types'
 import { BENGALS, teamByAbbr, teamRef } from '../../src/lib/teams'
 import { easternToUtcIso } from '../../src/lib/eastern'
 import { weekLabel } from './common'
@@ -221,4 +221,169 @@ export function leagueGamesFromNflverse(csv: string, season: number, fetchedAt: 
   const order = { pre: 0, regular: 1, post: 2 } as const
   games.sort((a, b) => order[a.seasonType] - order[b.seasonType] || a.week - b.week || (a.kickoff ?? '').localeCompare(b.kickoff ?? ''))
   return { season, games, fetchedAt, source: 'nflverse' }
+}
+
+// ---------------------------------------------------------------- Bengals betting-line history
+
+/** First season nflverse games.csv covers. */
+export const ODDS_HISTORY_FROM = 1999
+
+const ROOFS: readonly RoofKind[] = ['outdoors', 'dome', 'closed', 'open']
+
+/**
+ * The Bengals' spread from nflverse `spread_line`. nflverse defines spread_line as the home team's
+ * expected margin (positive = home favored; checked against ESPN closing lines and the moneylines),
+ * so the Bengals' line is -spread_line at home and +spread_line away. Negative = Bengals favored.
+ */
+export function bengalsSpread(spreadLine: number | null, bengalsHome: boolean): number | null {
+  if (spreadLine == null) return null
+  const v = bengalsHome ? -spreadLine : spreadLine
+  return v === 0 ? 0 : v // no -0
+}
+
+/** Against the spread: margin + spread > 0 cover, = 0 push, < 0 miss. */
+export function atsResult(margin: number | null, spread: number | null): OddsHistoryGame['ats'] {
+  if (margin == null || spread == null) return null
+  const d = margin + spread
+  return d > 0 ? 'cover' : d < 0 ? 'miss' : 'push'
+}
+
+export function ouResult(combined: number | null, total: number | null): OddsHistoryGame['ou'] {
+  if (combined == null || total == null) return null
+  return combined > total ? 'over' : combined < total ? 'under' : 'push'
+}
+
+export function favoriteOf(spread: number | null): OddsHistoryGame['favorite'] {
+  if (spread == null) return null
+  return spread < 0 ? 'bengals' : spread > 0 ? 'opponent' : 'pick'
+}
+
+/**
+ * nflverse games.csv → every Bengals regular-season and playoff game (closing lines, venue,
+ * weather, QBs, coaches, referee). Keeps finals, plus the latest season's unplayed games
+ * (scores and results null). Only lines whose game_id names CIN are parsed. Pure.
+ */
+export function oddsHistoryFromNflverse(csv: string, fetchedAt: string): OddsHistory {
+  const cin = BENGALS.nflverseAbbr
+  const nl = csv.indexOf('\n')
+  const headerLine = (nl >= 0 ? csv.slice(0, nl) : csv).replace(/\r$/, '')
+  const idRe = new RegExp(`^\\d{4}_\\d{2}_(${cin}_[A-Z]+|[A-Z]+_${cin}),`)
+  const body = csv
+    .slice(nl + 1)
+    .split(/\r?\n/)
+    .filter((l) => idRe.test(l))
+  const rows = parseCsv([headerLine, ...body].join('\n'))
+  const header = rows[0] ?? []
+  const col = (name: string) => header.indexOf(name)
+  const c = {
+    gameId: col('game_id'),
+    season: col('season'),
+    type: col('game_type'),
+    week: col('week'),
+    gameday: col('gameday'),
+    gametime: col('gametime'),
+    away: col('away_team'),
+    awayScore: col('away_score'),
+    home: col('home_team'),
+    homeScore: col('home_score'),
+    location: col('location'),
+    overtime: col('overtime'),
+    espn: col('espn'),
+    awayMl: col('away_moneyline'),
+    homeMl: col('home_moneyline'),
+    spread: col('spread_line'),
+    total: col('total_line'),
+    div: col('div_game'),
+    roof: col('roof'),
+    surface: col('surface'),
+    temp: col('temp'),
+    wind: col('wind'),
+    awayQb: col('away_qb_name'),
+    homeQb: col('home_qb_name'),
+    awayCoach: col('away_coach'),
+    homeCoach: col('home_coach'),
+    referee: col('referee'),
+    stadiumId: col('stadium_id'),
+    stadium: col('stadium'),
+  }
+  const get = (r: string[], i: number) => (i >= 0 ? (r[i] ?? '').trim() : '')
+  const str = (r: string[], i: number) => get(r, i) || null
+  const num = (r: string[], i: number) => {
+    const s = get(r, i)
+    if (s === '' || s.toUpperCase() === 'NA') return null
+    const n = Number(s)
+    return Number.isFinite(n) ? n : null
+  }
+
+  type Row = OddsHistoryGame & { _final: boolean }
+  const all: Row[] = []
+  for (const r of rows.slice(1)) {
+    const homeRaw = get(r, c.home)
+    const awayRaw = get(r, c.away)
+    const home = homeRaw === cin
+    if (!home && awayRaw !== cin) continue
+    const gt = get(r, c.type)
+    if (gt !== 'REG' && !(gt in POST_WEEK)) continue // preseason (and anything unknown)
+    const season = Number(get(r, c.season))
+    if (!Number.isInteger(season) || season < ODDS_HISTORY_FROM) continue
+    const seasonType = gt === 'REG' ? 'regular' : 'post'
+    const week = seasonType === 'post' ? POST_WEEK[gt]! : Number(get(r, c.week)) || 0
+    const gameday = get(r, c.gameday)
+    const gametime = get(r, c.gametime)
+    const hs = num(r, c.homeScore)
+    const as = num(r, c.awayScore)
+    const final = hs != null && as != null
+    const bengalsScore = final ? (home ? hs : as) : null
+    const oppScore = final ? (home ? as : hs) : null
+    const margin = bengalsScore != null && oppScore != null ? bengalsScore - oppScore : null
+    const spread = bengalsSpread(num(r, c.spread), home)
+    const total = num(r, c.total)
+    const oppRaw = home ? awayRaw : homeRaw
+    const roof = get(r, c.roof).toLowerCase()
+    const surface = get(r, c.surface).toLowerCase()
+    all.push({
+      _final: final,
+      id: get(r, c.espn) || get(r, c.gameId),
+      season,
+      seasonType,
+      week,
+      kickoff: /^\d{4}-\d{2}-\d{2}$/.test(gameday) && /^\d{1,2}:\d{2}$/.test(gametime) ? easternToUtcIso(gameday, gametime) : null,
+      opponentAbbr: espnAbbr(oppRaw),
+      opponentName: teamByAbbr(oppRaw)?.name ?? null,
+      home,
+      neutral: get(r, c.location) === 'Neutral',
+      bengalsScore,
+      oppScore,
+      result: margin == null ? null : margin > 0 ? 'W' : margin < 0 ? 'L' : 'T',
+      margin,
+      spread,
+      total,
+      moneyline: num(r, home ? c.homeMl : c.awayMl),
+      ats: atsResult(margin, spread),
+      ou: ouResult(final ? hs + as : null, total),
+      favorite: favoriteOf(spread),
+      roof: (ROOFS as readonly string[]).includes(roof) ? (roof as RoofKind) : null,
+      surface: surface || null,
+      tempF: num(r, c.temp),
+      windMph: num(r, c.wind),
+      stadium: str(r, c.stadium),
+      stadiumId: str(r, c.stadiumId),
+      qb: str(r, home ? c.homeQb : c.awayQb),
+      oppQb: str(r, home ? c.awayQb : c.homeQb),
+      coach: str(r, home ? c.homeCoach : c.awayCoach),
+      oppCoach: str(r, home ? c.awayCoach : c.homeCoach),
+      referee: str(r, c.referee),
+      divisionGame: get(r, c.div) === '1',
+      overtime: final && get(r, c.overtime) === '1',
+    })
+  }
+  // The latest season in the file is "current": its unplayed games stay (scores null).
+  const latest = all.reduce((m, g) => Math.max(m, g.season), 0)
+  const games: OddsHistoryGame[] = all
+    .filter((g) => g._final || g.season === latest)
+    .map(({ _final, ...g }) => g)
+  const order = { regular: 0, post: 1 } as const
+  games.sort((a, b) => a.season - b.season || order[a.seasonType] - order[b.seasonType] || a.week - b.week)
+  const from = games.length ? games[0]!.season : ODDS_HISTORY_FROM
+  return { team: 'CIN', seasons: { from, to: latest || from }, games, fetchedAt, source: 'nflverse' }
 }

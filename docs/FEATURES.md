@@ -149,6 +149,17 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Roster changes, trades, signings | Deferred | |
 | Training camp dates | Partial | Only as a key-dates row (currently "Not announced"). |
 
+## Odds history (`/odds`)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Range chips (this season, last 5 seasons, since 2019, since 1999, playoffs only) | Done | `?range=` in the URL. Defaults to this season once it has 4 played games with a line, else the last 5 seasons. Only games with a closing line count. |
+| Summary tiles: ATS, over/under, straight up as favorite and as underdog | Done | Pushes are not counted in percentages. |
+| Splits (16 dimensions) | Done | `?split=`: home/away, favorite/underdog, spread size, division, overtime, opponent (AFC North first), stadium (2+ games), roof, surface, kickoff temperature and wind (domes count as indoors), month, day/time and primetime (Eastern), Bengals QB, head coach. Pure helper `src/components/odds/history/splits.ts` with tests. |
+| Game log | Done | Newest first, 25 at a time with Show more; two-line rows on phones, a table on wider screens; More opens QBs, coaches, referee, stadium, surface, moneyline. |
+| Links and setting | Done | More page row; "History since 1999" link in the Schedule ATS strip. With Show betting lines off the page still works and says so, with a link to Settings. |
+| Source | Done | `/api/odds-history` (nflverse games.csv, CC-BY 4.0). Information only, no sportsbook links. |
+
 ## More (`/more`)
 
 | Feature | Status | Notes |

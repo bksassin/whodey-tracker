@@ -47,6 +47,7 @@ Every item below works with no account, no paid source and no new licensing expo
 | B10 | Web Push, opt-in, three presets: kickoff in 1 h, Bengals score, final | L | 5 | Highest retention value; no account needed (one anonymous subscription per device); iPhone needs Home Screen install. Needs a privacy page and a delete-my-subscription button. | idea |
 | B11 | Share card for finals (original graphic drawn in the browser, Web Share API) | M | 3 | Free reach; no logos. | idea |
 | B12 | Clinching scenarios for this week, narrow and labelled | L | 5 | Only worth it if correct; port nflseedR (MIT) tiebreaker logic and test against NFL.com's weekly scenarios. | done 2026-12-19 (own engine, src/lib/playoffs, tested against published Week 15 scenarios) |
+| B13 | Odds history page | M | 4 | nflverse closing lines since 1999 were already in reach (B6); fans asked for home/away, stadium, weather and opponent splits. | done 2026-12-19 (`/odds`: range chips, ATS / O/U / favorite / underdog tiles, 16 splits, game log with details; linked from More and the Schedule record strip) |
 
 Lower: team stat ranks (S), player pages (M-L), draft hub (M, spring only), podcasts list (S), game-day checklist card (S), radio guide upgrade (S), 1999-onwards season history (M).
 

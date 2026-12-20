@@ -175,6 +175,71 @@ export interface LeagueGames {
   source: 'nflverse'
 }
 
+/** nflverse `roof`: retractable roofs are 'closed' or 'open' for that game. */
+export type RoofKind = 'outdoors' | 'dome' | 'closed' | 'open'
+
+/**
+ * One Bengals game with its closing betting line (nflverse games.csv; information only).
+ * Lines are from the Bengals' side: `spread` is negative when the Bengals were favored.
+ */
+export interface OddsHistoryGame {
+  /** ESPN event id when nflverse lists one, else the nflverse game_id. */
+  id: string
+  season: number
+  seasonType: 'regular' | 'post'
+  /** Regular season 1-18; postseason 1-4 (WC, DIV, CON, SB). */
+  week: number
+  /** UTC ISO kickoff (gameday + gametime as America/New_York); null when no time is set. */
+  kickoff: string | null
+  /** ESPN abbreviation (LA→LAR, WAS→WSH); historical OAK/SD/STL kept as-is. */
+  opponentAbbr: string
+  /** Team nickname from src/lib/teams.ts (current franchise name), null when unknown. */
+  opponentName: string | null
+  home: boolean
+  neutral: boolean
+  bengalsScore: number | null
+  oppScore: number | null
+  result: 'W' | 'L' | 'T' | null
+  /** Bengals minus opponent. */
+  margin: number | null
+  /** Bengals' closing spread: negative = Bengals favored, 0 = pick'em. */
+  spread: number | null
+  /** Closing total (over/under). */
+  total: number | null
+  /** Bengals' closing moneyline (American odds). */
+  moneyline: number | null
+  /** margin + spread > 0 cover, = 0 push, < 0 miss. */
+  ats: 'cover' | 'miss' | 'push' | null
+  ou: 'over' | 'under' | 'push' | null
+  favorite: 'bengals' | 'opponent' | 'pick' | null
+  roof: RoofKind | null
+  /** nflverse surface as-is, lowercase (e.g. 'grass', 'fieldturf', 'a_turf'). */
+  surface: string | null
+  tempF: number | null
+  windMph: number | null
+  stadium: string | null
+  stadiumId: string | null
+  /** Bengals starting QB. */
+  qb: string | null
+  oppQb: string | null
+  /** Bengals head coach. */
+  coach: string | null
+  oppCoach: string | null
+  referee: string | null
+  divisionGame: boolean
+  overtime: boolean
+}
+
+/** GET /api/odds-history: every Bengals regular-season and playoff game since 1999 with closing lines. */
+export interface OddsHistory {
+  team: 'CIN'
+  seasons: { from: number; to: number }
+  /** Chronological. Finals, plus the current season's games not yet played (scores null). */
+  games: OddsHistoryGame[]
+  fetchedAt: string
+  source: 'nflverse'
+}
+
 export interface ScoringPlay {
   id: string
   period: number

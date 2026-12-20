@@ -1,7 +1,8 @@
 // Betting lines shown as INFORMATION ONLY (ESPN core odds, DraftKings). No sportsbook links,
 // no calls to action. Everything here renders nothing when Settings > "Show betting lines" is off.
 import type { ReactNode } from 'react'
-import { ArrowDown, ArrowUp, Minus } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowDown, ArrowUp, ChevronRight, Minus } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { useGameOdds, useSeason } from '@/hooks/queries'
@@ -25,7 +26,7 @@ import { useSettings } from '@/store/settings'
 
 const ATS_VARIANT: Record<AtsResult, 'win' | 'loss' | 'tie'> = { cover: 'win', loss: 'loss', push: 'tie' }
 
-function AtsBadge({ ats }: { ats: AtsResult }) {
+export function AtsBadge({ ats }: { ats: AtsResult }) {
   return (
     <Chip variant={ATS_VARIANT[ats]} className="h-5 px-1.5 text-[10px]" title={`Against the spread: ${ATS_WORD[ats]}`}>
       {ATS_WORD[ats]}
@@ -37,7 +38,7 @@ function AtsBadge({ ats }: { ats: AtsResult }) {
  * Over/under result as a neutral chip: an arrow for the direction and the points actually
  * scored, e.g. "▲ Over 53". Neither outcome is good or bad for the Bengals, so no win/loss colours.
  */
-function TotalBadge({ total, points, line }: { total: TotalResult; points: number | null; line: number | null }) {
+export function TotalBadge({ total, points, line }: { total: TotalResult; points: number | null; line: number | null }) {
   const Icon = total === 'over' ? ArrowUp : total === 'under' ? ArrowDown : Minus
   const tone = total === 'over' ? 'text-stripe' : total === 'under' ? 'text-ink-1' : 'text-tie'
   const label = `${TOTAL_WORD[total]}${points != null ? ` ${points}` : ''}`
@@ -103,7 +104,13 @@ export function OddsRecordStrip({ data, className }: { data: OddsResponse | unde
           <span className="text-ink-2"> · {data.season}</span>
         </p>
       ) : null}
-      <p className="mt-0.5">{ODDS_ATTRIBUTION}</p>
+      <p className="mt-0.5">
+        {ODDS_ATTRIBUTION}{' '}
+        <Link to="/odds" className="inline-flex items-center font-semibold text-stripe hover:underline">
+          History since 1999
+          <ChevronRight aria-hidden="true" className="size-3.5" />
+        </Link>
+      </p>
     </div>
   )
 }
