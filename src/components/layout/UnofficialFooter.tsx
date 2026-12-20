@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { cn } from '@/lib/cn'
 
-/** Short footer: the unofficial notice, links to Sources and About, and the developer credit. */
+/** Short footer: the unofficial notice, links to Sources, About and Privacy, and the developer credit. */
 export function UnofficialFooter({ className }: { compact?: boolean; className?: string }) {
   const link = 'underline underline-offset-4 hover:text-ink-0'
   return (
@@ -15,6 +15,10 @@ export function UnofficialFooter({ className }: { compact?: boolean; className?:
         ·{' '}
         <Link to="/more" hash="about" className={link}>
           About
+        </Link>{' '}
+        ·{' '}
+        <Link to="/privacy" className={link}>
+          Privacy
         </Link>{' '}
         · Made by{' '}
         <a href={DEVELOPER.url} target="_blank" rel="noopener noreferrer" className={link}>

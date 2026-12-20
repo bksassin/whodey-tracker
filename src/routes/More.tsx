@@ -1,10 +1,11 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { Bell, ChevronRight, FlaskConical, GraduationCap, Heart, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
+import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
+import { feedbackHref } from '@/lib/feedback'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
@@ -82,7 +83,27 @@ function SupportRow() {
   )
 }
 
+/** "Send feedback": hidden until FEEDBACK_URL is set (src/lib/config.ts). Opens in a new tab. */
+function FeedbackRow() {
+  const href = feedbackHref()
+  if (!href) return null
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-h-14 items-center gap-3 px-4 text-sm font-medium text-ink-0 hover:bg-bg-2"
+    >
+      <MessageSquare aria-hidden="true" className="size-5 text-ink-1" />
+      <span className="flex-1">Send feedback</span>
+      <ExternalIcon aria-hidden="true" className="size-4 text-ink-2" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
 export default function More() {
+  const feedback = feedbackHref()
   useDocumentTitle(pageTitle('More'))
   return (
     <>
@@ -93,6 +114,7 @@ export default function More() {
         <NavRow to="/settings" hash="alerts" label="Game alerts" Icon={Bell} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
+        <FeedbackRow />
         <SupportRow />
       </Card>
 
@@ -115,6 +137,19 @@ export default function More() {
           <p className="mt-3 text-sm text-ink-0">{UNOFFICIAL_NOTICE}</p>
           <p className="mt-2 text-sm text-ink-1">
             Made by <ExternalLink href={DEVELOPER.url}>{DEVELOPER.name}</ExternalLink>
+          </p>
+          <p className="mt-1 flex flex-wrap gap-x-5 text-sm">
+            <Link
+              to="/privacy"
+              className="inline-flex min-h-11 items-center text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe"
+            >
+              Privacy policy
+            </Link>
+            {feedback ? (
+              <ExternalLink href={feedback} className="min-h-11">
+                Send feedback
+              </ExternalLink>
+            ) : null}
           </p>
           <div id="install" className="mt-4 scroll-mt-24 border-t border-line pt-4">
             <h4 className="font-display text-lg font-bold uppercase tracking-wide">Get the app</h4>
