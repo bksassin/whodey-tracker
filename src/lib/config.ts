@@ -46,7 +46,6 @@ export interface TipTier {
 }
 
 export const TIP_TIERS: TipTier[] = [
-  { amount: 3, name: 'First Down', blurb: 'A quick thank-you', url: 'https://buy.stripe.com/fZucN5eEwdbk2pv56N2kw02' },
   { amount: 5, name: 'Touchdown', blurb: 'Helps keep it free and ad-free', url: 'https://buy.stripe.com/7sYaEX0NG7R03tzgPv2kw03' },
   { amount: 10, name: 'Game Ball', blurb: 'A big thank-you for the season', url: 'https://buy.stripe.com/dRmbJ153Wdbk9RXfLr2kw04' },
 ]
