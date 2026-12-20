@@ -1,0 +1,132 @@
+// Team colors (publicly known hex values) for the Home matchup panel. Colors only: never logos,
+// helmets or wordmarks. Text on a team color is picked by computed WCAG contrast, not by eye.
+import { BENGALS, teamByAbbr } from './teams'
+
+export interface TeamColors {
+  primary: string
+  secondary: string
+}
+
+/** Keyed by the abbreviations src/lib/teams.ts uses (aliases such as WAS / LA resolve through teamByAbbr). */
+export const TEAM_COLORS: Record<string, TeamColors> = {
+  ARI: { primary: '#97233F', secondary: '#000000' },
+  ATL: { primary: '#A71930', secondary: '#000000' },
+  BAL: { primary: '#241773', secondary: '#9E7C0C' },
+  BUF: { primary: '#00338D', secondary: '#C60C30' },
+  CAR: { primary: '#0085CA', secondary: '#101820' },
+  CHI: { primary: '#0B162A', secondary: '#C83803' },
+  CIN: { primary: '#FB4F14', secondary: '#000000' },
+  CLE: { primary: '#311D00', secondary: '#FF3C00' },
+  DAL: { primary: '#003594', secondary: '#869397' },
+  DEN: { primary: '#FB4F14', secondary: '#002244' },
+  DET: { primary: '#0076B6', secondary: '#B0B7BC' },
+  GB: { primary: '#203731', secondary: '#FFB612' },
+  HOU: { primary: '#03202F', secondary: '#A71930' },
+  IND: { primary: '#002C5F', secondary: '#A2AAAD' },
+  JAX: { primary: '#006778', secondary: '#D7A22A' },
+  KC: { primary: '#E31837', secondary: '#FFB81C' },
+  LAC: { primary: '#0080C6', secondary: '#FFC20E' },
+  LAR: { primary: '#003594', secondary: '#FFA300' },
+  LV: { primary: '#000000', secondary: '#A5ACAF' },
+  MIA: { primary: '#008E97', secondary: '#FC4C02' },
+  MIN: { primary: '#4F2683', secondary: '#FFC62F' },
+  NE: { primary: '#002244', secondary: '#C60C30' },
+  NO: { primary: '#D3BC8D', secondary: '#101820' },
+  NYG: { primary: '#0B2265', secondary: '#A71930' },
+  NYJ: { primary: '#125740', secondary: '#000000' },
+  PHI: { primary: '#004C54', secondary: '#A5ACAF' },
+  PIT: { primary: '#FFB612', secondary: '#101820' },
+  SEA: { primary: '#002244', secondary: '#69BE28' },
+  SF: { primary: '#AA0000', secondary: '#B3995D' },
+  TB: { primary: '#D50A0A', secondary: '#34302B' },
+  TEN: { primary: '#0C2340', secondary: '#4B92DB' },
+  WSH: { primary: '#5A1414', secondary: '#FFB612' },
+}
+
+/** Unknown / TBD team: the app's neutral surface (bg-2) and line colors. */
+export const FALLBACK_COLORS: TeamColors = { primary: '#1E1E22', secondary: '#2A2A2F' }
+
+export const TEXT_DARK = '#000000'
+export const TEXT_LIGHT = '#FFFFFF'
+
+function rgb(hex: string): [number, number, number] {
+  const h = hex.replace('#', '')
+  const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+/** WCAG 2.x relative luminance (0 black .. 1 white). */
+export function relativeLuminance(hex: string): number {
+  const lin = (v: number) => {
+    const c = v / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  }
+  const [r, g, b] = rgb(hex)
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+
+/** WCAG contrast ratio, 1..21. */
+export function contrastRatio(a: string, b: string): number {
+  const la = relativeLuminance(a)
+  const lb = relativeLuminance(b)
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+}
+
+/**
+ * Black or white, whichever contrasts more with `bg`. Pure black/white guarantee at least
+ * sqrt(21) ≈ 4.58:1 on any background, so the pick always meets WCAG AA for small text.
+ */
+export function readableText(bg: string): { color: string; ratio: number } {
+  const dark = contrastRatio(bg, TEXT_DARK)
+  const light = contrastRatio(bg, TEXT_LIGHT)
+  return dark >= light ? { color: TEXT_DARK, ratio: dark } : { color: TEXT_LIGHT, ratio: light }
+}
+
+/** "Redmean" color distance (0..~765): a cheap perceptual approximation. */
+export function colorDistance(a: string, b: string): number {
+  const [r1, g1, b1] = rgb(a)
+  const [r2, g2, b2] = rgb(b)
+  const rm = (r1 + r2) / 2
+  const dr = r1 - r2
+  const dg = g1 - g2
+  const db = b1 - b2
+  return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db)
+}
+
+/** Two fills closer than this read as the same color side by side (DEN orange next to CIN orange). */
+export const CLASH_DISTANCE = 64
+
+export function teamColors(abbr: string | null | undefined): TeamColors {
+  if (!abbr) return FALLBACK_COLORS
+  const canonical = teamByAbbr(abbr)?.abbr ?? abbr.toUpperCase()
+  return TEAM_COLORS[canonical] ?? FALLBACK_COLORS
+}
+
+export interface TeamFill {
+  /** Background hex. */
+  bg: string
+  /** Readable text hex on `bg`. */
+  fg: string
+  /** Contrast of fg on bg. */
+  ratio: number
+}
+
+export function teamFill(abbr: string | null | undefined, which: keyof TeamColors = 'primary'): TeamFill {
+  const bg = teamColors(abbr)[which]
+  const t = readableText(bg)
+  return { bg, fg: t.color, ratio: t.ratio }
+}
+
+/**
+ * Fills for a matchup panel. Each side uses its primary color; when the two clash, the
+ * non-Bengals side (else the home side) switches to its secondary color.
+ */
+export function matchupFills(awayAbbr: string, homeAbbr: string): { away: TeamFill; home: TeamFill } {
+  let away = teamFill(awayAbbr)
+  let home = teamFill(homeAbbr)
+  if (colorDistance(away.bg, home.bg) < CLASH_DISTANCE) {
+    if (homeAbbr.toUpperCase() === BENGALS.abbr) away = teamFill(awayAbbr, 'secondary')
+    else home = teamFill(homeAbbr, 'secondary')
+  }
+  return { away, home }
+}

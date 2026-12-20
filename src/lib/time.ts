@@ -86,3 +86,21 @@ export function clockLabel(period: number, clock: string, status: string): strin
 }
 
 export const MS = { second: 1000, minute: 60_000, hour: 3_600_000, day: 86_400_000 } as const
+
+/** Whole calendar days from `now` to `iso` in `tz` (0 = same day; negative = past). */
+export function calendarDaysUntil(iso: string | Date, now: number | Date, tz: string): number {
+  const key = (d: string | Date) => {
+    const [y = 0, m = 1, dd = 1] = dayKey(d, tz).split('-').map(Number)
+    return Date.UTC(y, m - 1, dd)
+  }
+  return Math.round((key(iso) - key(typeof now === 'number' ? new Date(now) : now)) / MS.day)
+}
+
+/** "Today", "Tomorrow", "In 5 days" (calendar days in `tz`); null once the day has passed. */
+export function relativeDayText(iso: string | Date, now: number | Date, tz: string): string | null {
+  const n = calendarDaysUntil(iso, now, tz)
+  if (n < 0) return null
+  if (n === 0) return 'Today'
+  if (n === 1) return 'Tomorrow'
+  return `In ${n} days`
+}

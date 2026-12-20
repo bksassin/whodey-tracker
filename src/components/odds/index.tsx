@@ -171,6 +171,31 @@ export function OddsHomeLine({ game, className }: { game: Game; className?: stri
   )
 }
 
+/** Home matchup hero chip: "Line CIN -3 · O/U 55.5" (information only; nothing when odds are off or unknown). */
+export function OddsLineChip({ game }: { game: Game }) {
+  const odds = useGameOdds(game.seasonType === 'pre' ? null : game.id, game.season)
+  const head = odds ? headlineLine(odds) : null
+  if (!head || !lineSummary(head.line)) return null
+  return (
+    <Chip variant="info" className="normal-case tracking-normal" title={ODDS_DISCLAIMER}>
+      <span className="text-ink-2">{head.kind === 'close' ? 'Kickoff line' : 'Line'}</span>
+      <span className="text-ink-0">
+        <LineText line={head.line} />
+      </span>
+    </Chip>
+  )
+}
+
+/** "New to football": the headline line in words, under the Home matchup hero. Nothing when the mode is off. */
+export function OddsPlainNote({ game, className }: { game: Game; className?: string }) {
+  const simple = useSimpleMode()
+  const odds = useGameOdds(simple && game.seasonType !== 'pre' ? game.id : null, game.season)
+  const head = odds ? headlineLine(odds) : null
+  const plain = head ? plainOddsSentence(head.line) : null
+  if (!plain) return null
+  return <p className={cn('text-xs text-ink-2', className)}>{plain}</p>
+}
+
 /** Small chip near the live scoreboard status: "Line CIN -3.5". */
 export function OddsChip({ gameId }: { gameId: string }) {
   const seasonQ = useSeason()

@@ -100,7 +100,7 @@ function Regular({ d }: { d: Dashboard }) {
   const game: Game | null = s.game
   return (
     <div className="space-y-4">
-      {s.playoffPending ? <PlayoffPendingHero record={d.schedule?.record ?? null} /> : <RegularSeasonHero game={game} reason={s.reason} />}
+      {s.playoffPending ? <PlayoffPendingHero record={d.schedule?.record ?? null} /> : <RegularSeasonHero game={game} reason={s.reason} record={d.schedule?.record ?? null} />}
       {game && !s.playoffPending ? <WatchCard game={game} /> : null}
       {d.schedule ? <RecordStrip schedule={d.schedule} /> : null}
       {s.lastGame ? <LastResultCard game={s.lastGame} /> : null}
