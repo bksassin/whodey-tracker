@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { MapPin } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
+import { Chip } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { usePregame } from '@/hooks/queries'
@@ -185,6 +186,44 @@ export function PregameTeaser({ eventId, home, away, className }: { eventId: str
       ) : null}
       {p.predictor ? <span className="tabular">{w ? '· ' : ''}{fpiText(p.predictor, home, away)}</span> : null}
     </Link>
+  )
+}
+
+/**
+ * Home matchup hero chips: weather at kickoff ("51° Clear · Wind 9 mph") and the ESPN FPI
+ * number ("ESPN FPI: CIN 62%"). Same data and wording as PregameTeaser, as chips.
+ */
+export function PregameChips({ eventId, home, away }: { eventId: string; home: TeamRef; away: TeamRef }) {
+  const q = usePregame(eventId)
+  const units = useUnits()
+  const p = q.data
+  if (!p || q.isError || (!p.weather && !p.predictor)) return null
+  const w = p.weather
+  const Icon = w ? weatherIcon(w) : null
+  const wind = w?.windMph != null && Math.round(w.windMph) > 0 ? `Wind ${windText(w.windMph, units)}` : null
+  const chip = 'normal-case tracking-normal'
+  return (
+    <>
+      {w ? (
+        <Chip variant="info" className={chip} title={w.isForecast ? 'Forecast for kickoff' : 'Conditions at kickoff'}>
+          {Icon ? <Icon aria-hidden="true" className="size-3.5 shrink-0 text-stripe" /> : null}
+          <span>
+            {w.tempF != null ? (
+              <>
+                <Temp f={w.tempF} className="text-ink-0" />{' '}
+              </>
+            ) : null}
+            {w.summary}
+            {wind ? ` · ${wind}` : ''}
+          </span>
+        </Chip>
+      ) : null}
+      {p.predictor ? (
+        <Chip variant="info" className={chip} title={FPI_CAPTION}>
+          {fpiText(p.predictor, home, away)}
+        </Chip>
+      ) : null}
+    </>
   )
 }
 

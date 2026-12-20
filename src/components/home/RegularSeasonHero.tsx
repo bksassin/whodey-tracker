@@ -1,18 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, Trophy } from 'lucide-react'
-import { Chip } from '@/components/ui/Chip'
-import { Countdown } from '@/components/ui/Countdown'
-import { TeamMark } from '@/components/ui/TeamMark'
-import { isKickoffTBD } from '@/lib/season'
 import type { Game, RecordSummary } from '@/lib/types'
-import { HeroShell, NetworkChips } from './HeroShell'
-import { KickoffLine } from './Kickoff'
-import { OddsHomeLine } from '@/components/odds'
-import { vsAt } from './util'
-import { HomeAwayNote } from './HomeAwayNote'
-import { Term } from '@/components/ui/Term'
+import { HeroShell } from './HeroShell'
+import { MatchupHero } from './MatchupHero'
 
-export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?: string }) {
+export function RegularSeasonHero({ game, reason, record = null }: { game: Game | null; reason?: string; record?: RecordSummary | null }) {
   if (!game) {
     return (
       <HeroShell eyebrow="Next game" label="Next game">
@@ -21,33 +13,13 @@ export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?
       </HeroShell>
     )
   }
-  const tbd = isKickoffTBD(game)
   return (
-    <HeroShell
-      eyebrow={reason === 'Bye week' ? 'Bye week · next game' : 'Next game'}
-      label="Next game"
-      aside={<Chip variant="info">{game.weekLabel}</Chip>}
-    >
-      <div className="mt-4 flex items-center gap-3">
-        <TeamMark abbr={game.opponent.abbr} size="xl" />
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-ink-1 uppercase">
-            <Term id="home-away">{game.isHome ? 'Home' : game.neutralSite ? 'Neutral site' : 'Away'}</Term> · {vsAt(game)}
-          </p>
-          <p className="font-display text-3xl leading-none font-black uppercase tracking-tight sm:text-4xl">{game.opponent.displayName}</p>
-          {game.venue ? <p className="mt-1 truncate text-sm text-ink-2">{game.venue.name}{game.venue.city ? `, ${game.venue.city}` : ''}</p> : null}
-          <HomeAwayNote game={game} className="mt-0.5" />
-        </div>
-      </div>
-      <KickoffLine game={game} long className="mt-4" />
-      <OddsHomeLine game={game} className="mt-1" />
-      {tbd ? (
-        <p className="mt-4 text-sm text-ink-1">Kickoff time not announced yet. The countdown starts once it is set.</p>
-      ) : (
-        <Countdown to={game.date} timeValid={game.timeValid} className="mt-5" />
-      )}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <NetworkChips networks={game.broadcasts.filter((b) => b.kind !== 'radio').map((b) => b.network)} />
+    <MatchupHero
+      game={game}
+      mode="next"
+      pill={reason === 'Bye week' ? `Bye week · Next: ${game.weekLabel}` : `Next game · ${game.weekLabel}`}
+      record={record}
+      action={
         <Link
           to="/game/$gameId"
           params={{ gameId: game.id }}
@@ -55,8 +27,8 @@ export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?
         >
           Game details <ChevronRight aria-hidden="true" className="size-4" />
         </Link>
-      </div>
-    </HeroShell>
+      }
+    />
   )
 }
 

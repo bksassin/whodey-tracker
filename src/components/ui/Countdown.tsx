@@ -23,12 +23,14 @@ export interface CountdownProps {
   timeValid?: boolean
   prefix?: string
   size?: 'md' | 'lg'
+  /** 'units': "02h 14m 33s" blocks. 'clock': "02:14:33" (days, if any, as a "1d" prefix). */
+  format?: 'units' | 'clock'
   className?: string
   /** Rendered once the target has passed. */
   onElapsed?: () => void
 }
 
-export function Countdown({ to, timeValid = true, prefix = 'Kickoff in', size = 'lg', className, onElapsed }: CountdownProps) {
+export function Countdown({ to, timeValid = true, prefix = 'Kickoff in', size = 'lg', format = 'units', className, onElapsed }: CountdownProps) {
   const [now, setNow] = useState(() => Date.now())
   const hidden = !to || !timeValid
 
@@ -45,6 +47,26 @@ export function Countdown({ to, timeValid = true, prefix = 'Kickoff in', size = 
   }, [elapsed, onElapsed])
 
   if (hidden || !c || elapsed) return null
+
+  if (format === 'clock') {
+    const pad = (n: number) => n.toString().padStart(2, '0')
+    const sep = <span className="text-stripe">:</span>
+    return (
+      <div role="timer" aria-live="off" aria-label={countdownLabel(c, prefix)} className={cn('font-display font-black leading-none tabular text-ink-0', className)}>
+        <span aria-hidden="true">
+          {c.days > 0 ? <span className="mr-1.5">{c.days}d</span> : null}
+          {pad(c.hours)}
+          {sep}
+          {pad(c.minutes)}
+          {sep}
+          {/* Re-key only the seconds so they tick (the global reduced-motion rule turns the animation off). */}
+          <span key={c.seconds} className="inline-block animate-tick">
+            {pad(c.seconds)}
+          </span>
+        </span>
+      </div>
+    )
+  }
 
   const units: Array<[number, string]> = c.days > 0
     ? [[c.days, 'd'], [c.hours, 'h'], [c.minutes, 'm'], [c.seconds, 's']]
