@@ -1,7 +1,7 @@
 // "New to football" mode: plain-English text built only from data the app already has
 // (ESPN situation, plays, scoring plays). Deterministic, no network, no guessing beyond the data:
 // ESPN's own play text is always shown next to anything produced here.
-import type { LiveGame, OddsLine, Play, ScoringPlay, Situation, TeamRef } from './types'
+import type { AtsResult, LiveGame, OddsLine, Play, ScoringPlay, Situation, TeamRef, TotalResult } from './types'
 import { BENGALS_ID, teamByAbbr, teamById as leagueTeamById } from './teams'
 import { penaltyByName, type GlossaryId } from './glossary'
 
@@ -650,4 +650,47 @@ export function plainOddsSentence(line: Pick<OddsLine, 'favoriteTeamId' | 'sprea
   if (lead) return `${lead}${total ? `, with ${total}` : ''}.`
   if (total) return `The experts ${past ? 'expected' : 'expect'} ${total}.`
   return null
+}
+
+const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`)
+
+/**
+ * A finished game's result against the line, in words: "Did better than the experts expected;
+ * more points than expected." Null when neither result is known. Information only.
+ */
+export function plainOddsResult(ats: AtsResult | null | undefined, total: TotalResult | null | undefined): string | null {
+  const a = ats === 'cover' ? 'Did better than the experts expected' : ats === 'loss' ? 'Did worse than the experts expected' : ats === 'push' ? 'Landed right on the expected margin' : null
+  const t =
+    total === 'over' ? 'more points than expected' : total === 'under' ? 'fewer points than expected' : total === 'push' ? 'points right on the expected total' : null
+  if (a && t) return `${a}; ${t}.`
+  if (a) return `${a}.`
+  if (t) return `${t.charAt(0).toUpperCase()}${t.slice(1)}.`
+  return null
+}
+
+/** "7-5-1 against the spread: they did better than the experts’ expected margin 7 times, worse 5 times and matched it once." */
+export function plainAtsRecord(r: { w: number; l: number; t: number }): string | null {
+  if (r.w + r.l + r.t === 0) return null
+  const parts = [`did better than the experts’ expected margin ${times(r.w)}`, `worse ${times(r.l)}`]
+  if (r.t) parts.push(`matched it exactly ${times(r.t)}`)
+  const list = parts.length === 2 ? parts.join(' and ') : `${parts[0]}, ${parts[1]} and ${parts[2]}`
+  return `${r.w}-${r.l}-${r.t} against the spread: they ${list}.`
+}
+
+/** "6-7 on the over/under: more points than expected 6 times, fewer 7 times." */
+export function plainOuRecord(r: { w: number; l: number; t: number }): string | null {
+  if (r.w + r.l + r.t === 0) return null
+  const parts = [`more points than expected ${times(r.w)}`, `fewer ${times(r.l)}`]
+  if (r.t) parts.push(`right on it ${times(r.t)}`)
+  const list = parts.length === 2 ? parts.join(', ') : `${parts[0]}, ${parts[1]}, ${parts[2]}`
+  return `${r.w}-${r.l}${r.t ? `-${r.t}` : ''} on the over/under: ${list}.`
+}
+
+// ---------------------------------------------------------------- home / away
+
+/** "Away game: the Bengals travel to Kansas City." for the next-game cards. */
+export function plainHomeAway(g: { isHome: boolean; neutralSite: boolean; opponent: Pick<TeamRef, 'name'>; venue: { city?: string } | null }): string {
+  if (g.neutralSite) return 'Neutral site: neither team’s home stadium.'
+  if (g.isHome) return 'Home game: played in Cincinnati, in front of Bengals fans.'
+  return `Away game: the Bengals travel to ${g.venue?.city ? g.venue.city : `the ${g.opponent.name}`}.`
 }

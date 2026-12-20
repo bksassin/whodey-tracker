@@ -6,10 +6,11 @@ import { TeamMark } from '@/components/ui/TeamMark'
 import { Chip } from '@/components/ui/Chip'
 import { Term } from '@/components/ui/Term'
 import { cn } from '@/lib/cn'
+import { useSimpleMode } from '@/store/settings'
 import { AddToCalendarButton } from './AddToCalendarButton'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
 import { NetworkChips } from './NetworkChips'
-import type { ScheduleItem } from './items'
+import { BYE_PLAIN, type ScheduleItem } from './items'
 
 interface ListProps {
   items: ScheduleItem[]
@@ -93,6 +94,7 @@ function MobileGameRow({
 }
 
 export function ByeRow({ week }: { week: number }) {
+  const simple = useSimpleMode()
   return (
     <div className="flex items-center gap-3 rounded-card border border-dashed border-line px-3 py-3 text-ink-1">
       <span className="inline-flex size-10 items-center justify-center rounded-[10px] bg-bg-2">
@@ -102,7 +104,7 @@ export function ByeRow({ week }: { week: number }) {
         <Chip variant="info">
           <Term id="bye-week">BYE</Term>
         </Chip>
-        <p className="mt-1 text-[13px]">No game in Week {week}.</p>
+        <p className="mt-1 text-[13px]">{simple ? BYE_PLAIN : `No game in Week ${week}.`}</p>
       </div>
     </div>
   )

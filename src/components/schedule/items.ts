@@ -13,3 +13,6 @@ export function scheduleItems(schedule: Schedule, phase: SeasonType): ScheduleIt
   }
   return items
 }
+
+/** "New to football" wording for a bye week row (next to the BYE chip). */
+export const BYE_PLAIN = 'No game this week: every team gets one week off during the season to rest.'

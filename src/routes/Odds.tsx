@@ -27,7 +27,11 @@ import {
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useOddsHistory } from '@/hooks/queries'
 import { cn } from '@/lib/cn'
-import { useSettings } from '@/store/settings'
+import { plainAtsRecord, plainOuRecord } from '@/lib/plain'
+import { useSettings, useSimpleMode } from '@/store/settings'
+
+/** "New to football": what the lines are, then the range's records in words. */
+const ODDS_INTRO = 'The spread is the experts’ expected winning margin; the over/under is their expected total points for both teams.'
 
 const SPLIT_GROUPS: { label: string; keys: SplitKey[] }[] = [
   { label: 'Game', keys: ['venue', 'role', 'spread', 'division', 'overtime'] },
@@ -76,6 +80,7 @@ export default function Odds() {
   useDocumentTitle(pageTitle('Odds history'))
   const q = useOddsHistory()
   const showOdds = useSettings((s) => s.showOdds)
+  const simple = useSimpleMode()
   const search = useSearch({ from: '/odds' })
   const navigate = useNavigate({ from: '/odds' })
   const selectId = useId()
@@ -149,6 +154,11 @@ export default function Odds() {
             </EmptyState>
           ) : (
             <>
+              {simple ? (
+                <p className="mb-3 text-sm leading-snug text-ink-1">
+                  {[ODDS_INTRO, plainAtsRecord(summary.ats), plainOuRecord(summary.ou)].filter(Boolean).join(' ')}
+                </p>
+              ) : null}
               <SummaryTiles s={summary} />
 
               <Section title="Splits">

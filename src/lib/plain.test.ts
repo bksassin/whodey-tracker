@@ -12,7 +12,11 @@ import {
   plainDriveResult,
   plainFieldPosition,
   plainPlay,
+  plainAtsRecord,
+  plainHomeAway,
+  plainOddsResult,
   plainOddsSentence,
+  plainOuRecord,
   plainPossession,
   plainScoringPlay,
   plainStatLabel,
@@ -521,5 +525,37 @@ describe('plainOddsSentence', () => {
     expect(plainOddsSentence({ favoriteTeamId: null, spread: null, total: 44 }, true)).toBe('The experts expected about 44 points scored in all.')
     expect(plainOddsSentence({ favoriteTeamId: null, spread: null, total: null })).toBeNull()
     expect(plainOddsSentence(null)).toBeNull()
+  })
+})
+
+describe('odds in words (information only)', () => {
+  it('plainOddsResult', () => {
+    expect(plainOddsResult('cover', 'over')).toBe('Did better than the experts expected; more points than expected.')
+    expect(plainOddsResult('loss', 'under')).toBe('Did worse than the experts expected; fewer points than expected.')
+    expect(plainOddsResult('push', null)).toBe('Landed right on the expected margin.')
+    expect(plainOddsResult(null, 'push')).toBe('Points right on the expected total.')
+    expect(plainOddsResult(null, null)).toBeNull()
+  })
+  it('plainAtsRecord', () => {
+    expect(plainAtsRecord({ w: 7, l: 5, t: 1 })).toBe(
+      '7-5-1 against the spread: they did better than the experts’ expected margin 7 times, worse 5 times and matched it exactly once.',
+    )
+    expect(plainAtsRecord({ w: 1, l: 2, t: 0 })).toBe('1-2-0 against the spread: they did better than the experts’ expected margin once and worse twice.')
+    expect(plainAtsRecord({ w: 0, l: 0, t: 0 })).toBeNull()
+  })
+  it('plainOuRecord', () => {
+    expect(plainOuRecord({ w: 6, l: 7, t: 0 })).toBe('6-7 on the over/under: more points than expected 6 times, fewer 7 times.')
+    expect(plainOuRecord({ w: 6, l: 7, t: 1 })).toBe('6-7-1 on the over/under: more points than expected 6 times, fewer 7 times, right on it once.')
+    expect(plainOuRecord({ w: 0, l: 0, t: 0 })).toBeNull()
+  })
+})
+
+describe('plainHomeAway', () => {
+  const opponent = { name: 'Chiefs' }
+  it('home, away, neutral', () => {
+    expect(plainHomeAway({ isHome: true, neutralSite: false, opponent, venue: null })).toBe('Home game: played in Cincinnati, in front of Bengals fans.')
+    expect(plainHomeAway({ isHome: false, neutralSite: false, opponent, venue: { city: 'Kansas City' } })).toBe('Away game: the Bengals travel to Kansas City.')
+    expect(plainHomeAway({ isHome: false, neutralSite: false, opponent, venue: null })).toBe('Away game: the Bengals travel to the Chiefs.')
+    expect(plainHomeAway({ isHome: true, neutralSite: true, opponent, venue: { city: 'London' } })).toBe('Neutral site: neither team’s home stadium.')
   })
 })
