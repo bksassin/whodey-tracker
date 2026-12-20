@@ -9,6 +9,8 @@ import type { PushSubscriptionInput } from './store'
 
 export const MAX_BODY_BYTES = 4096
 export const TEST_COOLDOWN_MS = 60_000
+/** The test alert goes out this long after the tap, so the fan can leave the app and see it pop up. */
+export const testTiming = { delayMs: 10_000 }
 const MAX_ENDPOINT_LEN = 2048
 
 /** Hosts of the browser push services we accept endpoints for. */
@@ -172,6 +174,8 @@ pushRoutes.post('/test', async (c) => {
   }
   // Count the attempt before sending, so failures are rate limited too.
   await push.store.markTested(endpoint, new Date(now).toISOString())
+  // Hold the request open while waiting: work after the response may be throttled on Cloud Functions.
+  if (testTiming.delayMs > 0) await new Promise((r) => setTimeout(r, testTiming.delayMs))
   const result = await push.sender.send(sub, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
   if (result === 'gone') {
     await push.store.remove(endpoint)

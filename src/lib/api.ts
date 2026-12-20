@@ -72,9 +72,9 @@ async function getJson<T>(path: string, schema: Schema<T>, signal?: AbortSignal)
 }
 
 /** POST a JSON body; non-2xx throws ApiRequestError with the status (e.g. 404, 429, 503). */
-async function postJson<T>(path: string, payload: unknown, schema: Schema<T>, signal?: AbortSignal): Promise<T> {
+async function postJson<T>(path: string, payload: unknown, schema: Schema<T>, signal?: AbortSignal, timeoutMs = REQUEST_TIMEOUT_MS): Promise<T> {
   const timeout = new AbortController()
-  const timer = setTimeout(() => timeout.abort(new DOMException('timeout', 'TimeoutError')), REQUEST_TIMEOUT_MS)
+  const timer = setTimeout(() => timeout.abort(new DOMException('timeout', 'TimeoutError')), timeoutMs)
   let res: Response
   let body: unknown
   try {
@@ -141,5 +141,6 @@ export const api = {
   /** Forget a subscription (idempotent). */
   pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
   /** Send a test notification. 404 when not subscribed, 429 within 60 s of the last test. */
-  pushTest: (endpoint: string) => postJson('/api/push/test', { endpoint }, pushOkSchema),
+  /** The server waits TEST_DELAY_S before sending, so this request gets a longer limit. */
+  pushTest: (endpoint: string) => postJson('/api/push/test', { endpoint }, pushOkSchema, undefined, 25_000),
 }

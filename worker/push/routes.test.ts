@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
 import { generateKeyPairSync, randomBytes } from 'node:crypto'
-import { pushRoutes, isPushServiceHost, TEST_PAYLOAD } from './routes'
+import { pushRoutes, isPushServiceHost, TEST_PAYLOAD, testTiming } from './routes'
+
+testTiming.delayMs = 0
 import { memoryStore } from './store'
 import type { PushEnv, PushPayload, PushSender, SendResult } from './sender'
 
