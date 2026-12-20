@@ -35,7 +35,7 @@ import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
 import { openMeteo } from './upstream/openmeteo'
-import { joinLeaders, leaderFromAthlete, rawLeadersFromEspn, rosterFromEspn, type LeaderAthlete, type RawLeader } from './adapters/roster'
+import { depthFromEspn, joinLeaders, leaderFromAthlete, rawLeadersFromEspn, rosterFromEspn, type LeaderAthlete, type RawLeader } from './adapters/roster'
 import { arr, type Raw } from './adapters/util'
 
 export const TTL = {
@@ -470,7 +470,7 @@ export function getRosterLeaders(env: UpstreamEnv, season: number, rosterIds: Se
 
 /** Bengals roster (ESPN, 6 h) with regular-season team leaders. A leaders failure keeps the roster (leaders []) for 30 min. */
 export function getRoster(env: UpstreamEnv): Promise<CacheResult<Sourced<Roster>>> {
-  return cached('roster', (v: Sourced<Roster>) => (v.data.leaders.length ? TTL.roster : TTL.rosterPartial), async () => {
+  return cached('roster:v2', (v: Sourced<Roster>) => (v.data.leaders.length ? TTL.roster : TTL.rosterPartial), async () => {
     const raw = await espn.roster(env)
     const fetchedAt = nowIso()
     const base = rosterFromEspn(raw, fetchedAt)
@@ -483,7 +483,15 @@ export function getRoster(env: UpstreamEnv): Promise<CacheResult<Sourced<Roster>
       },
     )
     const leaders = entry ? joinLeaders(entry.leaders, base.players, entry.athletes) : []
-    const roster = rosterFromEspn(raw, fetchedAt, { leaders, leadersSeason: entry?.season ?? null, source: 'espn' })
+    // Depth chart orders each position (starter first). Optional: without it players sort by number.
+    const depth = await cached(`roster-depth:${base.season}`, TTL.roster, async () => depthFromEspn(await espn.depthChart(env, base.season))).then(
+      (r) => r.value,
+      (e) => {
+        console.warn('[roster] depth chart failed', e)
+        return undefined
+      },
+    )
+    const roster = rosterFromEspn(raw, fetchedAt, { leaders, leadersSeason: entry?.season ?? null, source: 'espn', depth })
     return { data: validate(rosterSchema, roster, 'roster'), source: leaders.length ? 'espn' : 'espn(no leaders)' }
   })
 }

@@ -65,7 +65,7 @@ try {
   const oddsHistory = nflverseA.oddsHistoryFromNflverse(T('nflverse-games-CIN-2019-2026.csv'), FETCHED)
   const news = rssA.mergeNews([rssA.newsFromRss(T('rss-bengals-rss-news.xml')), espnA.newsFromEspn(S('espn-news.json'))], 30)
   const injuries = espnA.injuriesFromEspn(S('espn-injuries-team4.json'))
-  // Real roster + regular-season team leaders (Dec 20, 2026 captures, trimmed). One shared file for every fixture.
+  // Real roster + regular-season team leaders + depth chart (Dec 20, 2026 captures, trimmed). One shared file for every fixture.
   const ROSTER_FETCHED = '2026-12-20T07:48:24.000Z'
   const rosterRaw = S('espn-roster-team4-2026-12-20.json')
   const rosterPlayers = rosterA.playersFromEspn(rosterRaw)
@@ -73,6 +73,7 @@ try {
     leaders: rosterA.joinLeaders(rosterA.rawLeadersFromEspn(S('espn-core-team-leaders-2026-12-20.json')), rosterPlayers),
     leadersSeason: 2026,
     source: 'fixture',
+    depth: rosterA.depthFromEspn(S('espn-core-depthcharts-team4-2026-12-20.json')),
   })
   const livePre = espnA.liveGameFromSummary(summaryPre, null, FETCHED)
   const liveFinal = espnA.liveGameFromSummary(summaryFinal, null, FETCHED)

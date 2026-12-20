@@ -56,13 +56,17 @@ describe('position groups', () => {
     expect(['K', 'PK', 'P', 'LS', 'XYZ'].map(groupKeyFor)).toEqual(['K', 'K', 'P', 'LS', 'other'])
   })
 
-  it('offense in order QB, RB, WR, TE, OL; each group by number', () => {
+  it('offense in order QB, RB, WR, TE, OL; each group by depth chart, then number', () => {
     const v = groupRoster(players, 'offense')
     expect(v.groups.map((g) => g.key)).toEqual(['QB', 'RB', 'WR', 'TE', 'OL'])
-    expect(v.groups[0]!.players.map((x) => `${x.jersey} ${x.name}`)).toEqual(['4 Sean Clifford', '9 Joe Burrow', '16 Joe Flacco'])
+    expect(v.groups[0]!.players.map((x) => `${x.jersey} ${x.name}`)).toEqual(['9 Joe Burrow', '16 Joe Flacco', '4 Sean Clifford'])
     for (const g of v.groups) {
-      const nums = g.players.map((x) => Number(x.jersey))
-      expect(nums).toEqual([...nums].sort((a, b) => a - b))
+      // Ranked players first (in rank order); anyone not on the depth chart follows, by number.
+      const ranked = g.players.filter((x) => x.depth != null).map((x) => x.depth!)
+      expect(ranked).toEqual([...ranked].sort((a, b) => a - b))
+      const rest = g.players.filter((x) => x.depth == null).map((x) => Number(x.jersey))
+      expect(rest).toEqual([...rest].sort((a, b) => a - b))
+      expect(g.players.slice(0, ranked.length).every((x) => x.depth != null)).toBe(true)
     }
     expect(v.groups.find((g) => g.key === 'OL')!.players.map((x) => x.position).sort()).toEqual(['C', 'C', 'C', 'G', 'G', 'G', 'OT', 'OT', 'OT', 'OT'])
     // IR and practice squad are listed apart from the active groups.
@@ -157,5 +161,20 @@ describe('leaders', () => {
     expect(roster.leaders).toHaveLength(6)
     expect(leadsFor('3915511', roster.leaders).map((l) => l.label)).toEqual(['Passing yards'])
     expect(leadsFor(byName('Samaje Perine').id, roster.leaders)).toEqual([])
+  })
+})
+
+describe('depth chart order', () => {
+  it('lists QBs starter first (fixture from the real depth chart), not by jersey number', () => {
+    const roster = rosterSchema.parse(rosterFixture)
+    const qbs = groupRoster(roster.players, 'offense').groups.find((g) => g.key === 'QB')
+    expect(qbs?.players.map((p) => p.name)).toEqual(['Joe Burrow', 'Joe Flacco', 'Sean Clifford'])
+  })
+
+  it('falls back to jersey number for players not on the depth chart', () => {
+    const roster = rosterSchema.parse(rosterFixture)
+    const noDepth = roster.players.map((p) => ({ ...p, depth: null }))
+    const qbs = groupRoster(noDepth, 'offense').groups.find((g) => g.key === 'QB')
+    expect(qbs?.players.map((p) => p.jersey)).toEqual(['4', '9', '16'])
   })
 })

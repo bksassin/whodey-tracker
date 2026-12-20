@@ -61,6 +61,14 @@ export function byNumber(a: RosterPlayer, b: RosterPlayer): number {
   return (a.lastName ?? a.name).localeCompare(b.lastName ?? b.name)
 }
 
+/** Depth chart order (starter, backup, third string…), then players not on the chart by number. */
+export function byDepth(a: RosterPlayer, b: RosterPlayer): number {
+  const da = a.depth ?? Number.POSITIVE_INFINITY
+  const db = b.depth ?? Number.POSITIVE_INFINITY
+  if (da !== db) return da < db ? -1 : 1
+  return byNumber(a, b)
+}
+
 /** By position group order, then number. */
 export function byPosition(a: RosterPlayer, b: RosterPlayer): number {
   return groupIndex(a.position) - groupIndex(b.position) || byNumber(a, b)
@@ -73,7 +81,7 @@ export interface PlayerGroup {
 }
 
 export interface UnitView {
-  /** Active roster by position group, in display order, each sorted by number. Empty groups are left out. */
+  /** Active roster by position group, in display order, each in depth chart order (then by number). Empty groups are left out. */
   groups: PlayerGroup[]
   /** Injured reserve / out and suspended players of this unit, by position then number. */
   reserve: RosterPlayer[]
@@ -87,10 +95,10 @@ export function groupRoster(players: readonly RosterPlayer[], unit: RosterUnit):
   const groups: PlayerGroup[] = []
   for (const def of POSITION_GROUPS) {
     if (def.unit !== unit) continue
-    const list = active.filter((p) => groupKeyFor(p.position) === def.key).sort(byNumber)
+    const list = active.filter((p) => groupKeyFor(p.position) === def.key).sort(byDepth)
     if (list.length) groups.push({ key: def.key, title: def.title, players: list })
   }
-  const other = active.filter((p) => groupKeyFor(p.position) === 'other').sort(byNumber)
+  const other = active.filter((p) => groupKeyFor(p.position) === 'other').sort(byDepth)
   if (other.length) groups.push({ key: 'other', title: 'Other', players: other })
   return {
     groups,

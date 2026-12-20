@@ -26,6 +26,8 @@ export const espn = {
   /** Team statistical leaders (14 categories, athletes as $ref). seasontype 2 = regular season. 404 for a season not started. */
   teamLeaders: (env: UpstreamEnv, season: number, seasontype: 2 | 3 = 2) =>
     fetchJson(`${CORE}/seasons/${season}/types/${seasontype}/teams/4/leaders`, env),
+  /** Team depth chart (core API): formations → positions → athletes with rank (1 = starter). */
+  depthChart: (env: UpstreamEnv, season: number) => fetchJson(`${CORE}/seasons/${season}/teams/4/depthcharts`, env),
   /** One athlete (core API): name, jersey, position. Only used for a stat leader no longer on the roster. */
   coreAthlete: (env: UpstreamEnv, season: number, athleteId: string) =>
     fetchJson(`${CORE}/seasons/${season}/athletes/${encodeURIComponent(athleteId)}`, env),
