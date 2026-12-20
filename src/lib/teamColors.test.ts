@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TEAMS } from './teams'
 import {
+  needsPanelOutline,
   CLASH_DISTANCE,
   FALLBACK_COLORS,
   TEAM_COLORS,
@@ -84,5 +85,15 @@ describe('team colors', () => {
       .filter(([abbr, c]) => abbr !== 'CIN' && colorDistance(c.primary, '#FB4F14') < CLASH_DISTANCE)
       .map(([abbr]) => abbr)
     expect(clashes).toEqual(['DEN'])
+  })
+})
+
+describe('needsPanelOutline', () => {
+  it('outlines panels with a very dark side (Browns, Bears, Broncos navy), not bright ones (Panthers, Chiefs)', () => {
+    expect(needsPanelOutline(matchupFills('CLE', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('CHI', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('DEN', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('CIN', 'CAR'))).toBe(false)
+    expect(needsPanelOutline(matchupFills('KC', 'CIN'))).toBe(false)
   })
 })

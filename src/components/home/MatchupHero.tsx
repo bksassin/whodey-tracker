@@ -6,7 +6,7 @@ import { Countdown } from '@/components/ui/Countdown'
 import { OddsLineChip, OddsPlainNote } from '@/components/odds'
 import { PregameChips } from '@/components/live/PregameCard'
 import { useStandings } from '@/hooks/queries'
-import { matchupFills, type TeamFill } from '@/lib/teamColors'
+import { matchupFills, type TeamFill, needsPanelOutline } from '@/lib/teamColors'
 import { BENGALS_ID } from '@/lib/teams'
 import { EASTERN, relativeDayText } from '@/lib/time'
 import type { Game, LiveGame, RecordSummary, StandingRow, TeamRef } from '@/lib/types'
@@ -27,6 +27,8 @@ export function SplitBackdrop({ away, home }: { away: TeamFill; home: TeamFill }
       <div className="absolute inset-0" style={{ backgroundColor: away.bg }} />
       <div className="absolute inset-0 bg-black" style={{ clipPath: SEAM_CLIP }} />
       <div className="absolute inset-0" style={{ backgroundColor: home.bg, clipPath: HOME_CLIP }} />
+      {/* Very dark team colors sit close to the page background: a thin light outline keeps the panel's shape. */}
+      {needsPanelOutline({ away, home }) ? <div className="absolute inset-0 rounded-t-card ring-1 ring-white/25 ring-inset" /> : null}
     </div>
   )
 }
