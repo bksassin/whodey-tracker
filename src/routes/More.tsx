@@ -2,7 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { ChevronRight, FlaskConical, Heart, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
-import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
 import { Card } from '@/components/ui/Card'
@@ -107,6 +107,9 @@ export default function More() {
           <h3 className="font-display text-2xl font-black uppercase tracking-tight">{APP_NAME}</h3>
           <p className="mt-2 text-sm text-ink-1">{APP_TAGLINE}</p>
           <p className="mt-3 text-sm text-ink-0">{UNOFFICIAL_NOTICE}</p>
+          <p className="mt-2 text-sm text-ink-1">
+            Made by <ExternalLink href={DEVELOPER.url}>{DEVELOPER.name}</ExternalLink>
+          </p>
         </Card>
       </Section>
 

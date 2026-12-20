@@ -3,6 +3,9 @@ export const APP_NAME = 'Who Dey Tracker'
 export const APP_TAGLINE = 'Schedule, live scores, standings and where to watch. Free, no ads, no account.'
 export const UNOFFICIAL_NOTICE = 'Independent fan app. Not affiliated with the Cincinnati Bengals or the NFL.'
 
+/** Who makes the app (footer and About credit). */
+export const DEVELOPER = { name: 'Sassin Solutions', url: 'https://brandonsassin.com/' } as const
+
 export interface Attribution {
   name: string
   use: string
