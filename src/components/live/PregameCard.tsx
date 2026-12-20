@@ -4,7 +4,8 @@ import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { usePregame } from '@/hooks/queries'
-import { useResolvedTimeZone } from '@/store/settings'
+import { useResolvedTimeZone, useUnits } from '@/store/settings'
+import { tempUnitWords, tempValue, windText } from '@/lib/region'
 import { LINKS } from '@/lib/config'
 import { fmtTime } from '@/lib/time'
 import { cn } from '@/lib/cn'
@@ -15,11 +16,12 @@ const BENGALS = 'CIN'
 const FPI_CAPTION = 'ESPN FPI model estimate. Not a prediction from this app.'
 
 function Temp({ f, className }: { f: number; className?: string }) {
+  const units = useUnits()
   return (
     <span className={className}>
-      {Math.round(f)}
+      {tempValue(f, units)}
       <span aria-hidden="true">°</span>
-      <span className="sr-only"> degrees Fahrenheit</span>
+      <span className="sr-only"> {tempUnitWords(units)}</span>
     </span>
   )
 }
@@ -38,7 +40,8 @@ function OpenMeteoCredit({ className }: { className?: string }) {
 function WeatherPart({ weather, kickoff }: { weather: KickoffWeather; kickoff: string | null }) {
   const tz = useResolvedTimeZone()
   const Icon = weatherIcon(weather)
-  const details = weatherDetails(weather)
+  const units = useUnits()
+  const details = weatherDetails(weather, units)
   const when = kickoff ?? weather.at
   return (
     <div>
@@ -160,7 +163,8 @@ export function PregameTeaser({ eventId, home, away, className }: { eventId: str
   if (!p || q.isError || (!p.weather && !p.predictor)) return null
   const w = p.weather
   const Icon = w ? weatherIcon(w) : null
-  const wind = w?.windMph != null && Math.round(w.windMph) > 0 ? `Wind ${Math.round(w.windMph)} mph` : null
+  const units = useUnits()
+  const wind = w?.windMph != null && Math.round(w.windMph) > 0 ? `Wind ${windText(w.windMph, units)}` : null
   return (
     <Link
       to="/game/$gameId"
@@ -212,7 +216,8 @@ export function FinalConditions({ eventId, home, away, className }: { eventId: s
   if (!p || q.isError || (!p.weather && !p.predictor && !p.weatherNote)) return null
   const w = p.weather
   const Icon = w ? weatherIcon(w) : null
-  const details = w ? weatherDetails(w) : []
+  const units = useUnits()
+  const details = w ? weatherDetails(w, units) : []
   return (
     <Card aria-labelledby="conditions-title" className={className}>
       <h2 id="conditions-title" className="font-display text-lg font-bold uppercase tracking-wide">

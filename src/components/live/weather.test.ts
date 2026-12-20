@@ -92,3 +92,10 @@ describe('venueLine / winSplit', () => {
     expect(s.awayShare).toBeCloseTo(62.19, 1)
   })
 })
+
+describe('weatherDetails in metric', () => {
+  it('converts feels-like, wind, gusts and rain', () => {
+    const w = { at: '2026-12-20T18:00:00Z', isForecast: false, code: 61, summary: 'Rain', tempF: 50, feelsLikeF: 43, windMph: 9, gustMph: 18, precipPct: null, precipIn: 0.12, humidityPct: null } as Parameters<typeof weatherDetails>[0]
+    expect(weatherDetails(w, 'metric')).toEqual(['Feels like 6°', 'Wind 14 km/h, gusts 29', '3 mm rain'])
+  })
+})

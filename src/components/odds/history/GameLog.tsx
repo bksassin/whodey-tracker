@@ -8,6 +8,8 @@ import { moneylineText, signedLine } from '@/lib/odds'
 import { EASTERN, fmtDate } from '@/lib/time'
 import type { AtsResult, OddsHistoryGame } from '@/lib/types'
 import { isIndoors, surfaceLabel } from './splits'
+import { tempValue, windText, type Units } from '@/lib/region'
+import { useUnits } from '@/store/settings'
 
 const PAGE = 25
 const POST_WEEK = ['Wild Card', 'Divisional', 'Conference', 'Super Bowl']
@@ -17,9 +19,9 @@ export function weekLabel(g: Pick<OddsHistoryGame, 'seasonType' | 'week'>): stri
   return g.seasonType === 'post' ? (POST_WEEK[g.week - 1] ?? 'Playoffs') : `Wk ${g.week}`
 }
 
-export function weatherText(g: OddsHistoryGame): string {
+export function weatherText(g: OddsHistoryGame, units: Units = 'imperial'): string {
   if (isIndoors(g)) return 'Indoors'
-  const parts = [g.tempF != null ? `${g.tempF}°` : null, g.windMph != null ? `${g.windMph} mph` : null].filter(Boolean)
+  const parts = [g.tempF != null ? `${tempValue(g.tempF, units)}°` : null, g.windMph != null ? windText(g.windMph, units) : null].filter(Boolean)
   return parts.length ? parts.join(' · ') : '–'
 }
 
@@ -59,6 +61,7 @@ function TotalCell({ g }: { g: OddsHistoryGame }) {
 }
 
 function Details({ g }: { g: OddsHistoryGame }) {
+  const units = useUnits()
   const items: Array<[string, ReactNode]> = [
     ['Bengals QB', g.qb],
     ['Opponent QB', g.oppQb],
@@ -68,7 +71,7 @@ function Details({ g }: { g: OddsHistoryGame }) {
     ['Stadium', g.stadium],
     ['Surface', surfaceLabel(g.surface)],
     ['Moneyline', moneylineText(g.moneyline) ? `CIN ${moneylineText(g.moneyline)}` : null],
-    ['Weather', weatherText(g) === '–' ? null : weatherText(g)],
+    ['Weather', weatherText(g, units) === '–' ? null : weatherText(g, units)],
   ]
   return (
     <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
@@ -105,6 +108,7 @@ const td = 'py-2 px-1.5 align-middle whitespace-nowrap'
 
 /** Games in range, newest first: 25 at a time. Phone: two-line rows; md+: a table. */
 export function GameLog({ games }: { games: OddsHistoryGame[] }) {
+  const units = useUnits()
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
   const list = games.slice().reverse().slice(0, shown)
@@ -139,7 +143,7 @@ export function GameLog({ games }: { games: OddsHistoryGame[] }) {
                   <p className="mt-0.5 truncate text-xs text-ink-2 tabular">
                     {g.season} · {weekLabel(g)}
                     {dateText(g) ? ` · ${dateText(g)}` : ''}
-                    {weatherText(g) !== '–' ? ` · ${weatherText(g)}` : ''}
+                    {weatherText(g, units) !== '–' ? ` · ${weatherText(g, units)}` : ''}
                   </p>
                 </div>
               </div>
@@ -217,7 +221,7 @@ export function GameLog({ games }: { games: OddsHistoryGame[] }) {
                         <TotalCell g={g} />
                       </span>
                     </td>
-                    <td className={cn(td, 'whitespace-normal text-ink-1 tabular')}>{weatherText(g)}</td>
+                    <td className={cn(td, 'whitespace-normal text-ink-1 tabular')}>{weatherText(g, units)}</td>
                     <td className={cn(td, 'hidden text-ink-1 xl:table-cell')}>{g.qb ?? '–'}</td>
                     <td className={cn(td, 'pr-3 text-right')}>
                       <MoreButton open={isOpen} onClick={() => toggle(g.id)} id={did} label={`${g.season} ${weekLabel(g)} ${where(g)} ${g.opponentName ?? g.opponentAbbr}`} compact />

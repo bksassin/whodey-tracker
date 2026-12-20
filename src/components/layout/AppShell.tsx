@@ -1,11 +1,11 @@
 import { lazy, Suspense, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Heart, MapPin } from 'lucide-react'
+import { Globe, Heart, MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
 import { AdSlot, ConsentBanner } from '@/ads'
-import { useResolvedTimeZone, useSettings } from '@/store/settings'
+import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
 import { useMarketSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { StatusBanner } from '@/components/ui/StatusBanner'
@@ -119,6 +119,16 @@ function MarketPill() {
   const showSheet = useMarketSheet((s) => s.show)
   const tz = useResolvedTimeZone()
   const tzLabel = tzShort(tz)
+  const region = useRegion()
+  if (region === 'intl') {
+    // Outside the US there is no TV market to set: show the time zone, open Settings.
+    return (
+      <Link to="/settings" className={PILL} aria-label={`Outside the US; time zone ${tz}. Open settings`}>
+        <Globe aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
+        <span aria-hidden="true" className="tabular">{tzLabel}</span>
+      </Link>
+    )
+  }
   if (!label) {
     // Not set: the pill opens the "Where do you watch?" sheet instead of sending you to Settings.
     return (

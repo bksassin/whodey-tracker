@@ -245,6 +245,21 @@ export function spreadBucket(spread: number | null): string | null {
   return 'Dog by 7+'
 }
 
+/** Weather bucket labels in metric (buckets are cut in °F and mph; boundaries rounded). */
+const METRIC_LABEL: Record<string, string> = {
+  'Below 32°': 'Below 0°',
+  '32–49°': '0–9°',
+  '50–69°': '10–20°',
+  '70° and up': '21° and up',
+  'Calm (under 10 mph)': 'Calm (under 16 km/h)',
+  'Breezy (10–14 mph)': 'Breezy (16–23 km/h)',
+  'Windy (15+ mph)': 'Windy (24+ km/h)',
+}
+
+export function bucketLabel(label: string, units: 'imperial' | 'metric'): string {
+  return units === 'metric' ? (METRIC_LABEL[label] ?? label) : label
+}
+
 export function tempBucket(g: OddsHistoryGame): string | null {
   if (isIndoors(g)) return 'Indoors'
   if (g.tempF == null) return null

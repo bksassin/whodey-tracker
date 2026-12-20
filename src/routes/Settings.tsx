@@ -1,18 +1,22 @@
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { LocationCard } from '@/components/settings/LocationCard'
+import { RegionCard } from '@/components/settings/RegionCard'
+import { useRegion } from '@/store/settings'
 import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
 import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
 import { TestDataCard, isFixtureHost } from '@/components/settings/TestDataCard'
 
 export default function Settings() {
   useDocumentTitle(pageTitle('Settings'))
+  const region = useRegion()
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader eyebrow="Your preferences" title="Settings" description="Everything here is saved only in this browser." />
       <div className="space-y-4">
-        <LocationCard />
+        {region === 'us' ? <LocationCard /> : null}
         <TimeZoneCard />
+        <RegionCard />
         <DataPrivacyCard />
         {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? <TestDataCard /> : null}
       </div>

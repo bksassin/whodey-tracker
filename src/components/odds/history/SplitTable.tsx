@@ -1,6 +1,7 @@
 import { signedLine } from '@/lib/odds'
 import { cn } from '@/lib/cn'
-import { pctText, rec2, rec3, share, type SplitRow } from './splits'
+import { bucketLabel, pctText, rec2, rec3, share, type SplitRow } from './splits'
+import { useUnits } from '@/store/settings'
 
 const th = 'py-2 px-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2 whitespace-nowrap sm:px-2'
 const td = 'py-2 px-1.5 tabular whitespace-nowrap sm:px-2'
@@ -8,6 +9,7 @@ const R = 'text-right'
 
 /** value · G · SU · ATS · cover % · O/U · avg line · avg total. */
 export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column: string; caption: string }) {
+  const units = useUnits()
   return (
     <div className="relative overflow-x-auto rounded-card border border-line bg-bg-1">
       <table className="w-full border-collapse text-[13px] sm:text-sm">
@@ -59,8 +61,8 @@ export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column
             const cover = share(r.ats)
             return (
               <tr key={r.key} className="border-b border-line last:border-0">
-                <th scope="row" className={cn(td, 'sticky left-0 z-10 max-w-44 truncate bg-bg-1 pl-3 text-left font-semibold text-ink-0 sm:max-w-none')} title={r.label}>
-                  {r.label}
+                <th scope="row" className={cn(td, 'sticky left-0 z-10 max-w-44 truncate bg-bg-1 pl-3 text-left font-semibold text-ink-0 sm:max-w-none')} title={bucketLabel(r.label, units)}>
+                  {bucketLabel(r.label, units)}
                 </th>
                 <td className={cn(td, R, 'text-ink-1')}>{r.games}</td>
                 <td className={cn(td, R)}>{rec2(r.su)}</td>

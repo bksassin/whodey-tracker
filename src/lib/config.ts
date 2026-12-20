@@ -26,6 +26,9 @@ export const DATA_ATTRIBUTION: Attribution[] = [
 export const LINKS = {
   officialWhereToWatch: 'https://www.nfl.com/schedules/',
   openMeteo: 'https://open-meteo.com/',
+  /** Redirects to DAZN's NFL Game Pass page for the visitor's country. */
+  nflGamePass: 'https://www.nflgamepass.com/',
+  nflInternational: 'https://www.nfl.com/international',
   lucide: 'https://lucide.dev/',
 } as const
 

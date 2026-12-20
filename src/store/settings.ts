@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { deviceTimeZone } from '@/lib/time'
+import { resolveRegion, resolveUnits, type Region, type RegionSetting, type Units, type UnitsSetting } from '@/lib/region'
 
 export type MarketConfidence = 'exact' | 'approximate' | 'user'
 
@@ -19,6 +20,10 @@ export interface SettingsState {
   /** Show betting lines (information only, via ESPN/DraftKings). */
   showOdds: boolean
   showNewsImages: boolean
+  /** 'auto' detects from the device time zone; outside the US shows international watch info. */
+  region: RegionSetting
+  /** 'auto' follows the region: °F and mph in the US, °C and km/h elsewhere. */
+  units: UnitsSetting
 }
 
 export interface SettingsActions {
@@ -39,6 +44,8 @@ export const DEFAULT_SETTINGS: SettingsState = {
   showSponsorSlot: true,
   showOdds: true,
   showNewsImages: true,
+  region: 'auto',
+  units: 'auto',
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(
@@ -66,4 +73,16 @@ export function resolveTimeZone(tz: string): string {
 export function useResolvedTimeZone(): string {
   const tz = useSettings((s) => s.timeZone)
   return resolveTimeZone(tz)
+}
+
+/** 'us' or 'intl' after applying the Region setting (auto detects from the device time zone). */
+export function useRegion(): Region {
+  const region = useSettings((s) => s.region)
+  return resolveRegion(region)
+}
+
+/** 'imperial' or 'metric' after applying the Units setting (auto follows the region). */
+export function useUnits(): Units {
+  const units = useSettings((s) => s.units)
+  return resolveUnits(units, useRegion())
 }

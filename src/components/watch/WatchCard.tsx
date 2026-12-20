@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { MapPin, Radio, Smartphone, Tv } from 'lucide-react'
+import { Globe, MapPin, Radio, Smartphone, Tv } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
@@ -7,7 +7,8 @@ import { KickoffLine } from '@/components/home/Kickoff'
 import { cn } from '@/lib/cn'
 import { resolveWatch, type WatchInfo, type WatchKind } from '@/lib/watch'
 import type { Game } from '@/lib/types'
-import { useSettings } from '@/store/settings'
+import { useRegion, useSettings } from '@/store/settings'
+import { LINKS } from '@/lib/config'
 import { useMarketSheet } from '@/store/ui'
 import { buttonStyles } from '@/components/ui/Button'
 
@@ -45,7 +46,48 @@ function Note({ text }: { text: string }) {
   )
 }
 
-export function WatchCard({ game, compact }: WatchCardProps) {
+/** Outside the US: NFL Game Pass on DAZN, plus the NFL's per-country TV guide. */
+function IntlWatchCard({ game, compact }: WatchCardProps) {
+  return (
+    <Card aria-label="Where to watch">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-display text-lg font-bold uppercase tracking-wide">Where to watch</h3>
+        <Chip variant="info">Outside the US</Chip>
+      </div>
+      <div className="mt-3 flex items-start gap-3">
+        <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-bg-2 text-ink-1">
+          <Globe aria-hidden="true" className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="font-display text-2xl leading-tight font-bold uppercase">NFL Game Pass</p>
+          <p className="text-sm text-ink-0">Every game live on DAZN in most countries</p>
+          <KickoffLine game={game} className="mt-1" />
+        </div>
+      </div>
+      {!compact ? <p className="mt-3 text-sm text-ink-1">Some countries also show games on local TV. The NFL lists the partners for each country.</p> : null}
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <ExternalLink href={LINKS.nflGamePass} className="min-h-11">
+          NFL Game Pass on DAZN
+        </ExternalLink>
+        <ExternalLink href={LINKS.nflInternational} className="min-h-11">
+          NFL international
+        </ExternalLink>
+        {!compact ? (
+          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline">
+            In the US? Change region
+          </Link>
+        ) : null}
+      </div>
+    </Card>
+  )
+}
+
+export function WatchCard(props: WatchCardProps) {
+  const region = useRegion()
+  return region === 'intl' ? <IntlWatchCard {...props} /> : <UsWatchCard {...props} />
+}
+
+function UsWatchCard({ game, compact }: WatchCardProps) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
   const marketLabel = useSettings((s) => s.marketLabel)
@@ -171,7 +213,23 @@ export function WatchCard({ game, compact }: WatchCardProps) {
  * One-line "where to watch" for live Home (UX audit C6): TV network (+ local station) and the radio flagship,
  * so a fan who tunes in late can find the channel without the full card.
  */
-export function WatchLine({ game, className }: { game: Game; className?: string }) {
+export function WatchLine(props: { game: Game; className?: string }) {
+  const region = useRegion()
+  if (region === 'intl') {
+    return (
+      <Card aria-label="Where to watch" padded={false} className={cn('px-4 py-3 sm:px-5', props.className)}>
+        <p className="flex items-center gap-1.5 text-sm">
+          <Globe aria-hidden="true" className="size-4 shrink-0 text-ink-1" />
+          <span className="font-semibold text-ink-0">NFL Game Pass</span>
+          <span className="text-ink-1">on DAZN</span>
+        </p>
+      </Card>
+    )
+  }
+  return <UsWatchLine {...props} />
+}
+
+function UsWatchLine({ game, className }: { game: Game; className?: string }) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
   const w = resolveWatch(game, { marketId, marketConfidence })

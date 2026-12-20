@@ -1,5 +1,6 @@
 import { Cloud, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Sun, Wind, type LucideIcon } from 'lucide-react'
 import type { KickoffWeather, Predictor, RoofType, VenueInfo } from '@/lib/types'
+import { precipText, tempValue, windValue, type Units } from '@/lib/region'
 
 export type WeatherKind = 'clear' | 'partly' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm' | 'wind'
 
@@ -56,18 +57,20 @@ export function weatherSummary(code: number | null): string {
 const r = (n: number) => Math.round(n)
 
 /** "Feels like 43° · Wind 9 mph, gusts 18 · 0% rain" (null parts left out; humidity only when 70% or more). */
-export function weatherDetails(w: KickoffWeather): string[] {
+export function weatherDetails(w: KickoffWeather, units: Units = 'imperial'): string[] {
   const parts: string[] = []
   const snow = weatherKind(w.code) === 'snow'
   const precipWord = snow ? 'snow' : 'rain'
-  if (w.feelsLikeF != null && (w.tempF == null || r(w.feelsLikeF) !== r(w.tempF))) parts.push(`Feels like ${r(w.feelsLikeF)}°`)
+  if (w.feelsLikeF != null && (w.tempF == null || tempValue(w.feelsLikeF, units) !== tempValue(w.tempF, units))) parts.push(`Feels like ${tempValue(w.feelsLikeF, units)}°`)
   if (w.windMph != null) {
-    const wind = r(w.windMph)
+    const wind = windValue(w.windMph, units)
+    const unit = units === 'metric' ? 'km/h' : 'mph'
+    const gust = w.gustMph != null ? windValue(w.gustMph, units) : null
     if (wind === 0) parts.push('Calm')
-    else parts.push(`Wind ${wind} mph${w.gustMph != null && r(w.gustMph) > wind ? `, gusts ${r(w.gustMph)}` : ''}`)
+    else parts.push(`Wind ${wind} ${unit}${gust != null && gust > wind ? `, gusts ${gust}` : ''}`)
   }
   if (w.precipPct != null) parts.push(`${r(w.precipPct)}% ${precipWord}`)
-  else if (w.precipIn != null && w.precipIn > 0) parts.push(`${w.precipIn < 0.01 ? 'Trace of' : `${w.precipIn.toFixed(2)} in`} ${precipWord}`)
+  else if (w.precipIn != null && w.precipIn > 0) parts.push(`${w.precipIn < 0.01 ? 'Trace of' : precipText(w.precipIn, units)} ${precipWord}`)
   if (w.humidityPct != null && w.humidityPct >= 70) parts.push(`${r(w.humidityPct)}% humidity`)
   return parts
 }
