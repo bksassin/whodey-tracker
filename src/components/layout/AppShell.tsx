@@ -4,6 +4,8 @@ import { Globe, Heart, MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
 import { cn } from '@/lib/cn'
+import { haptic } from '@/lib/haptics'
+import { tabIndexFor } from '@/lib/motion'
 import { AdSlot, ConsentBanner } from '@/ads'
 import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
 import { useMarketSheet, useTipSheet } from '@/store/ui'
@@ -134,7 +136,7 @@ function Wordmark({ className, compact = false }: { className?: string; compact?
 }
 
 const PILL =
-  'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-chip border border-line bg-bg-1 px-2.5 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0 sm:gap-1.5 sm:px-3'
+  'press inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-chip border border-line bg-bg-1 px-2.5 text-xs text-ink-1 hover:border-ink-2 hover:text-ink-0 sm:gap-1.5 sm:px-3'
 
 function MarketPill() {
   const label = useSettings((s) => s.marketLabel)
@@ -188,26 +190,49 @@ function LiveDot({ className }: { className?: string }) {
   )
 }
 
+function onTabClick(e: MouseEvent<HTMLAnchorElement>) {
+  haptic('tap')
+  scrollTopIfActive(e)
+}
+
 function TabLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
   const { Icon } = item
   return (
     <Link
       to={item.to}
       activeOptions={{ exact: item.to === '/' }}
-      onClick={scrollTopIfActive}
+      onClick={onTabClick}
       aria-label={item.live && liveDot ? `${item.label} (live game)` : item.label}
-      className="group relative flex min-h-11 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 select-none focus-visible:bg-bg-2 focus-visible:-outline-offset-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
+      className="group relative flex min-h-11 min-w-11 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 text-[11px] leading-none font-medium text-ink-1 transition-colors duration-200 select-none focus-visible:bg-bg-2 focus-visible:-outline-offset-2 aria-[current=page]:text-stripe [-webkit-tap-highlight-color:transparent]"
     >
-      <span
-        aria-hidden="true"
-        className="absolute top-0 left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-b-full bg-stripe opacity-0 group-aria-[current=page]:opacity-100"
-      />
-      <span className="relative">
+      {/* Pressed: the icon dips (opacity only under reduced motion). */}
+      <span className="relative transition-transform duration-150 ease-out group-active:scale-[0.86] group-active:duration-75 motion-reduce:group-active:scale-100 motion-reduce:group-active:opacity-70">
         <Icon aria-hidden="true" className="size-[22px]" strokeWidth={2} />
         {item.live && liveDot ? <LiveDot className="-top-0.5 -right-1" /> : null}
       </span>
       <span aria-hidden="true">{item.short ?? item.label}</span>
     </Link>
+  )
+}
+
+const TAB_PATHS = PRIMARY_NAV.map((n) => n.to)
+
+/** One active-tab bar that slides between tabs (instant under reduced motion); hidden off-tab (e.g. a game page). */
+function TabIndicator() {
+  const { pathname } = useLocation()
+  const i = tabIndexFor(pathname, TAB_PATHS)
+  const [last, setLast] = useState(i)
+  // Off-tab it fades out where it was, so coming back slides from the last tab.
+  if (i >= 0 && i !== last) setLast(i)
+  const at = i >= 0 ? i : Math.max(0, last)
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 left-0 h-[3px] transition-[transform,opacity] duration-300 ease-(--ease-spring)"
+      style={{ width: `${100 / TAB_PATHS.length}%`, transform: `translateX(${at * 100}%)`, opacity: i >= 0 ? 1 : 0 }}
+    >
+      <span className="mx-auto block h-full w-7 rounded-b-full bg-stripe" />
+    </span>
   )
 }
 
@@ -219,7 +244,7 @@ function RailLink({ item, liveDot }: { item: NavItem; liveDot: boolean }) {
       activeOptions={{ exact: item.to === '/' }}
       onClick={scrollTopIfActive}
       className={cn(
-        'group relative flex min-h-11 items-center gap-3 rounded-card px-3 text-sm font-medium text-ink-1 hover:bg-bg-1 hover:text-ink-0',
+        'press group relative flex min-h-11 items-center gap-3 rounded-card px-3 text-sm font-medium text-ink-1 hover:bg-bg-1 hover:text-ink-0',
         'aria-[current=page]:bg-bg-1 aria-[current=page]:text-ink-0 aria-[current=page]:ring-1 aria-[current=page]:ring-line',
       )}
     >
@@ -257,7 +282,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line bg-bg-0/85 pt-safe backdrop-blur-md [view-transition-name:app-header]">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6">
           <Wordmark className="lg:hidden" />
           <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -269,7 +294,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
 
       <div className="mx-auto max-w-[1360px] lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:px-6 xl:grid-cols-[240px_minmax(0,760px)_320px]">
         <nav aria-label="Primary" className="hidden lg:block">
-          <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-1 py-4">
+          <div className="sticky top-[calc(56px+env(safe-area-inset-top)+16px)] flex flex-col gap-1 py-4 [view-transition-name:app-rail]">
             <Wordmark className="mb-3 px-3" />
             {PRIMARY_NAV.map((item) => (
               <RailLink key={item.to} item={item} liveDot={liveDot} />
@@ -308,12 +333,15 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
 
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg-1/95 pb-safe backdrop-blur-md [transform:translateZ(0)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg-1/95 pb-safe backdrop-blur-md [transform:translateZ(0)] [view-transition-name:app-tabbar] lg:hidden"
       >
-        <div className="mx-auto flex h-14 max-w-xl items-stretch pl-safe pr-safe">
-          {PRIMARY_NAV.map((item) => (
-            <TabLink key={item.to} item={item} liveDot={liveDot} />
-          ))}
+        <div className="mx-auto max-w-xl pl-safe pr-safe">
+          <div className="relative flex h-14 items-stretch">
+            {PRIMARY_NAV.map((item) => (
+              <TabLink key={item.to} item={item} liveDot={liveDot} />
+            ))}
+            <TabIndicator />
+          </div>
         </div>
       </nav>
       <ConsentBanner />

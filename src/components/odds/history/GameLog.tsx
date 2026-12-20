@@ -94,7 +94,7 @@ function MoreButton({ open, onClick, id, label, compact }: { open: boolean; onCl
       aria-expanded={open}
       aria-controls={id}
       aria-label={`${open ? 'Hide' : 'Show'} details: ${label}`}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-card px-2 text-xs font-semibold text-stripe hover:bg-bg-2"
+      className="press inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-card px-2 text-xs font-semibold text-stripe hover:bg-bg-2"
     >
       <span className={cn(compact && 'sr-only 2xl:not-sr-only')}>{open ? 'Less' : 'More'}</span>
       <ChevronDown aria-hidden="true" className={cn('size-4 transition-transform', open && 'rotate-180')} />
@@ -248,7 +248,7 @@ export function GameLog({ games }: { games: OddsHistoryGame[] }) {
           <button
             type="button"
             onClick={() => setShown((n) => n + PAGE)}
-            className="min-h-11 rounded-card border border-line bg-bg-1 px-4 font-semibold text-ink-0 hover:border-stripe"
+            className="press min-h-11 rounded-card border border-line bg-bg-1 px-4 font-semibold text-ink-0 hover:border-stripe"
           >
             Show {Math.min(PAGE, games.length - shown)} more
           </button>

@@ -13,7 +13,7 @@ export function LastResultCard({ game, title = 'Last game' }: { game: Game; titl
   const tz = useResolvedTimeZone()
   return (
     <Card aria-label={title} padded={false}>
-      <Link to="/game/$gameId" params={{ gameId: game.id }} className="flex min-h-11 items-center gap-3 rounded-card p-4 hover:bg-bg-2/40 sm:p-5">
+      <Link to="/game/$gameId" params={{ gameId: game.id }} className="press-row flex min-h-11 items-center gap-3 rounded-card p-4 hover:bg-bg-2/40 sm:p-5">
         <TeamMark abbr={game.opponent.abbr} size="md" />
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">

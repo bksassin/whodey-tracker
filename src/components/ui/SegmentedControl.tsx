@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent } from 'react'
 import { cn } from '@/lib/cn'
+import { haptic } from '@/lib/haptics'
 
 export interface SegmentOption<T extends string | number> {
   value: T
@@ -43,10 +44,13 @@ export function SegmentedControl<T extends string | number>({ label, options, va
             name={name}
             aria-checked={selected}
             tabIndex={selected ? 0 : -1}
-            onClick={() => onChange(o.value)}
+            onClick={() => {
+              if (!selected) haptic('tap')
+              onChange(o.value)
+            }}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              'min-h-11 min-w-11 flex-1 rounded-[9px] px-3 text-sm font-semibold tabular transition-colors',
+              'press min-h-11 min-w-11 flex-1 rounded-[9px] px-3 text-sm font-semibold tabular',
               selected ? 'bg-bg-2 text-ink-0 shadow-card ring-1 ring-stripe/40' : 'text-ink-1 hover:text-ink-0',
             )}
           >

@@ -12,7 +12,7 @@ export function GameDayPregameHero({ game, live, record }: { game: Game; live?: 
       record={record}
       live={live}
       action={
-        <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+        <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
           Game Center <ChevronRight aria-hidden="true" className="size-4" />
         </Link>
       }

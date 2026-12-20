@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { AlertTriangle, Check, ChevronDown } from 'lucide-react'
+import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
@@ -88,7 +89,7 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
           <span className="text-xs font-semibold text-ink-2">Out of reach</span>
         ) : (
           <span className="inline-flex items-baseline gap-1">
-            <span className="font-display text-2xl leading-none font-black tabular text-stripe">{n}</span>
+            <AnimatedNumber value={n} className="font-display text-2xl leading-none font-black text-stripe" />
             <span className="text-[11px] text-ink-2">
               <Term id="magic-number">to go</Term>
             </span>
@@ -173,7 +174,7 @@ function RootForList({ road, games, simple }: { road: Road; games: Map<string, L
         ))}
       </ul>
       {rows.length > 6 ? (
-        <button type="button" onClick={() => setAll((v) => !v)} className="mt-1 min-h-11 text-sm font-semibold text-stripe hover:underline" aria-expanded={all}>
+        <button type="button" onClick={() => setAll((v) => !v)} className="mt-1 min-h-11 text-sm font-semibold text-stripe hover:underline press-fade" aria-expanded={all}>
           {all ? 'Show fewer' : `Show all ${rows.length}`}
         </button>
       ) : null}
@@ -253,7 +254,7 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
             <RootForList road={road} games={gamesById} simple={simple} />
             {road.notes.length ? (
               <details className="group rounded-lg border border-line bg-bg-2/40 px-3 text-xs text-ink-2">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-1 hover:text-ink-0 [&::-webkit-details-marker]:hidden">
+                <summary className="press-fade flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-1 hover:text-ink-0 [&::-webkit-details-marker]:hidden">
                   <span>How these numbers work</span>
                   <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>

@@ -170,7 +170,7 @@ export function PregameTeaser({ eventId, home, away, className }: { eventId: str
     <Link
       to="/game/$gameId"
       params={{ gameId: eventId }}
-      className={cn('inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 text-sm text-ink-1 hover:text-ink-0', className)}
+      className={cn('press-fade inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 text-sm text-ink-1 hover:text-ink-0', className)}
     >
       {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-stripe" /> : null}
       {w ? (

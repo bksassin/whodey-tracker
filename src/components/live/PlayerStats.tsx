@@ -56,7 +56,7 @@ export function PlayerStats({ live, className }: { live: LiveGame; className?: s
             aria-selected={c === cat}
             onClick={() => setCat(c)}
             className={cn(
-              'min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold whitespace-nowrap',
+              'press min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold whitespace-nowrap',
               c === cat ? 'bg-bg-2 text-ink-0 ring-1 ring-stripe/40' : 'text-ink-1 hover:text-ink-0',
             )}
           >

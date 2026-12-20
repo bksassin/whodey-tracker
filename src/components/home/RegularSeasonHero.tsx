@@ -23,7 +23,7 @@ export function RegularSeasonHero({ game, reason, record = null }: { game: Game 
         <Link
           to="/game/$gameId"
           params={{ gameId: game.id }}
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade"
         >
           Game details <ChevronRight aria-hidden="true" className="size-4" />
         </Link>

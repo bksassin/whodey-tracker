@@ -1,5 +1,7 @@
 import { Radio } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { PullToRefresh } from '@/components/layout/PullToRefresh'
+import { useFadeInAfterLoad } from '@/hooks/useFadeInAfterLoad'
 import { Section } from '@/components/layout/Section'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
@@ -23,7 +25,17 @@ function ErrorLine({ q }: { q: LiveFor }) {
   )
 }
 
+/** Pull down (touch) refetches everything on the page, live feed included. */
 export default function GameCenter() {
+  return (
+    <>
+      <PullToRefresh />
+      <GameCenterPage />
+    </>
+  )
+}
+
+function GameCenterPage() {
   const d = useDashboard()
   const s = d.state
   const followed = s?.mode === 'gameday' ? s.game : null
@@ -36,6 +48,7 @@ export default function GameCenter() {
   const score = l ? scoreTitle(l) : null
   useDocumentTitle(pageTitle(score ?? 'Game Center'))
   useLiveAppBadge(l?.state === 'in')
+  const liveFade = useFadeInAfterLoad(!d.live)
 
   if (!s) {
     return (
@@ -60,7 +73,9 @@ export default function GameCenter() {
         <div className="space-y-4">
           <ErrorLine q={q} />
           {d.live ? (
-            <FullGame live={d.live} fetchedAt={q.fetchedAt} freshness={q.freshness} staleAfterSec={q.staleAfterSec} />
+            <div className={liveFade}>
+              <FullGame live={d.live} fetchedAt={q.fetchedAt} freshness={q.freshness} staleAfterSec={q.staleAfterSec} />
+            </div>
           ) : (
             <SkeletonBlock shape="hero" label="Loading live game" />
           )}

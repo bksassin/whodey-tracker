@@ -64,7 +64,7 @@ function RangeChips({ value, onChange }: { value: OddsRange; onChange: (r: OddsR
             aria-checked={on}
             onClick={() => onChange(r)}
             className={cn(
-              'inline-flex min-h-11 shrink-0 items-center rounded-chip border px-3.5 text-sm font-semibold whitespace-nowrap transition-colors',
+              'press inline-flex min-h-11 shrink-0 items-center rounded-chip border px-3.5 text-sm font-semibold whitespace-nowrap',
               on ? 'border-stripe bg-stripe/15 text-ink-0' : 'border-line bg-bg-1 text-ink-1 hover:text-ink-0',
             )}
           >
@@ -125,7 +125,7 @@ export default function Odds() {
       {!showOdds ? (
         <p className="mb-4 rounded-card border border-line bg-bg-1 px-4 py-3 text-sm text-ink-1">
           Betting lines are turned off elsewhere in the app. This page still shows the history.{' '}
-          <Link to="/settings" className="font-semibold text-stripe hover:underline">
+          <Link to="/settings" className="font-semibold text-stripe hover:underline press-fade">
             Change in Settings
           </Link>
         </p>

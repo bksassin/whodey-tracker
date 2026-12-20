@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { cn } from '@/lib/cn'
+import { haptic } from '@/lib/haptics'
 
 export interface ToggleProps {
   label: string
@@ -29,15 +30,21 @@ export function Toggle({ label, description, checked, onChange }: ToggleProps) {
         role="switch"
         aria-checked={checked}
         aria-describedby={description ? `${id}-d` : undefined}
-        onClick={() => onChange(!checked)}
-        className="inline-flex min-h-11 min-w-14 shrink-0 items-center justify-center rounded-full"
+        onClick={() => {
+          haptic('tap')
+          onChange(!checked)
+        }}
+        className="press inline-flex min-h-11 min-w-14 shrink-0 items-center justify-center rounded-full"
       >
         <span
           aria-hidden="true"
           className={cn('relative inline-block h-7 w-12 rounded-full border transition-colors', checked ? 'border-stripe bg-stripe' : 'border-line bg-bg-2')}
         >
           <span
-            className={cn('absolute top-0.5 size-[22px] rounded-full bg-ink-0 shadow transition-[left]', checked ? 'left-[22px]' : 'left-0.5')}
+            className={cn(
+              'absolute top-0.5 left-0.5 size-[22px] rounded-full bg-ink-0 shadow transition-transform duration-200 ease-(--ease-spring)',
+              checked ? 'translate-x-5' : 'translate-x-0',
+            )}
           />
         </span>
       </button>

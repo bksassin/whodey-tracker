@@ -91,7 +91,7 @@ export function FreshnessIndicator({ fetchedAt, status, staleAfterSec = 90, clas
       aria-describedby={textId}
       aria-busy={refreshing || undefined}
       className={cn(
-        "relative inline-flex items-center gap-1.5 rounded text-xs tabular before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-[''] hover:text-ink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stripe",
+        "press-fade relative inline-flex items-center gap-1.5 rounded text-xs tabular before:absolute before:-inset-x-2 before:-inset-y-3.5 before:content-[''] hover:text-ink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stripe",
         color,
         className,
       )}

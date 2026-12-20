@@ -5,6 +5,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { buttonStyles } from '@/components/ui/Button'
 import { RightRail } from '@/components/layout/RightRail'
+import { PullToRefresh } from '@/components/layout/PullToRefresh'
 import {
   GameDayPregameHero,
   InjuryList,
@@ -25,6 +26,7 @@ import {
 import { LineScore, Leaders, ScoringPlays, TeamStats } from '@/components/live'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useDashboard, type Dashboard } from '@/hooks/useDashboard'
+import { useFadeInAfterLoad } from '@/hooks/useFadeInAfterLoad'
 import { RATE_LIMIT_TEXT } from '@/hooks/useLiveFor'
 import { dayKey, fmtAgo, MS } from '@/lib/time'
 import type { Game } from '@/lib/types'
@@ -126,6 +128,7 @@ function Pregame({ d }: { d: Dashboard }) {
 function Live({ d }: { d: Dashboard }) {
   const game = d.state!.game!
   const live = d.live
+  const liveFade = useFadeInAfterLoad(!live)
   return (
     <div className="space-y-4">
       {d.liveQuery.rateLimited ? (
@@ -136,13 +139,15 @@ function Live({ d }: { d: Dashboard }) {
         </StatusBanner>
       ) : null}
       {live ? (
-        <HomeLiveHero
-          live={live}
-          fetchedAt={d.liveQuery.fetchedAt}
-          freshness={d.liveQuery.freshness}
-          staleAfterSec={d.liveQuery.staleAfterSec}
-          neutral={game.neutralSite}
-        />
+        <div className={liveFade}>
+          <HomeLiveHero
+            live={live}
+            fetchedAt={d.liveQuery.fetchedAt}
+            freshness={d.liveQuery.freshness}
+            staleAfterSec={d.liveQuery.staleAfterSec}
+            neutral={game.neutralSite}
+          />
+        </div>
       ) : d.liveQuery.isLoading ? (
         <SkeletonBlock shape="hero" label="Loading live game" />
       ) : (
@@ -195,6 +200,7 @@ export default function Home() {
   const d = useDashboard()
   useDocumentTitle(pageTitle())
   const s = d.state
+  const fade = useFadeInAfterLoad(!s)
   let body
   if (!s) {
     body = d.isLoading ? (
@@ -210,9 +216,10 @@ export default function Home() {
 
   return (
     <>
+      <PullToRefresh />
       <h1 className="sr-only">Home{s ? ` · ${s.reason}` : ''}</h1>
       <Banners d={d} />
-      {body}
+      {s ? <div className={fade}>{body}</div> : body}
     </>
   )
 }

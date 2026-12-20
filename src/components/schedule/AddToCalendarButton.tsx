@@ -16,7 +16,7 @@ export function AddToCalendarButton({ game, className }: { game: Game; className
       aria-label={label}
       title="Add to calendar (.ics)"
       className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-2 hover:text-ink-0',
+        'press inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-2 hover:text-ink-0',
         className,
       )}
     >

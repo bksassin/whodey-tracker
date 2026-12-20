@@ -89,7 +89,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, od
                   <Link
                     to="/game/$gameId"
                     params={{ gameId: g.id }}
-                    className="-mx-2 inline-flex min-h-11 items-center gap-2.5 rounded-lg px-2 font-semibold text-ink-0 hover:bg-bg-2"
+                    className="press-row -mx-2 inline-flex min-h-11 items-center gap-2.5 rounded-lg px-2 font-semibold text-ink-0 hover:bg-bg-2"
                   >
                     <TeamMark abbr={g.opponent.abbr} size="sm" />
                     <span className="flex min-w-0 flex-col">

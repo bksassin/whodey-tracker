@@ -169,7 +169,7 @@ export default function GameDetails() {
   // a direct or shared link → Schedule.
   const router = useRouter()
   const canGoBack = useCanGoBack()
-  const linkCls = 'mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-1 hover:text-ink-0'
+  const linkCls = 'press-fade mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-1 hover:text-ink-0'
   const back = canGoBack ? (
     <button type="button" onClick={() => router.history.back()} className={linkCls}>
       <ArrowLeft aria-hidden="true" className="size-4" /> Back
@@ -270,7 +270,7 @@ export default function GameDetails() {
               replace
               aria-current={t.value === tab ? 'page' : undefined}
               className={cn(
-                'inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-sm font-semibold whitespace-nowrap',
+                'press-fade inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-sm font-semibold whitespace-nowrap',
                 t.value === tab ? 'border-stripe text-ink-0' : 'border-transparent text-ink-1 hover:text-ink-0',
               )}
             >

@@ -45,7 +45,7 @@ export function BengalsPath({ className }: { className?: string }) {
   return (
     <Link
       to="/standings"
-      className={cn('group flex min-h-11 min-w-0 items-center gap-1 text-sm text-ink-1 hover:text-ink-0', className)}
+      className={cn('press-fade group flex min-h-11 min-w-0 items-center gap-1 text-sm text-ink-1 hover:text-ink-0', className)}
       aria-label={`Bengals path: ${text}. Open standings.`}
     >
       <span className="shrink-0 font-semibold text-stripe">Path:</span>

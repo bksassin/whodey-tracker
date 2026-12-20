@@ -23,7 +23,7 @@ export function MiniStandings({ className }: { className?: string }) {
     <Card className={className} aria-label="AFC North standings" padded={false}>
       <div className="flex items-center justify-between px-4 pt-4 sm:px-5">
         <h3 className="font-display text-lg font-bold uppercase tracking-wide">AFC North</h3>
-        <Link to="/standings" className="inline-flex min-h-11 items-center text-sm font-semibold text-stripe hover:underline">
+        <Link to="/standings" className="inline-flex min-h-11 items-center text-sm font-semibold text-stripe hover:underline press-fade">
           Full standings
         </Link>
       </div>
