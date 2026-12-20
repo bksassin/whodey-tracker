@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Who Dey Tracker</string>
+    <string name="title_activity_main">Who Dey Tracker</string>
+    <string name="package_name">com.sassinsolutions.whodeytracker</string>
+    <string name="custom_url_scheme">com.sassinsolutions.whodeytracker</string>
+</resources>
