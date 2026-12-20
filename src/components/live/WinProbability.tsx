@@ -1,27 +1,60 @@
 import type { LiveGame } from '@/lib/types'
 import { Card } from '@/components/ui/Card'
+import { cn } from '@/lib/cn'
+import { winChance, type WinChance } from '@/lib/winChance'
 
-export function WinProbability({ live, className }: { live: LiveGame; className?: string }) {
-  const p = live.winProbabilityHome
-  if (p == null) return null
-  const home = Math.round(p * 1000) / 10
-  const away = Math.round((100 - home) * 10) / 10
+const share = (w: WinChance) => (w.pct != null ? `${w.pct}%` : w.p >= 0.99 ? 'over 99%' : 'under 1%')
+const otherShare = (w: WinChance) => (w.pct != null ? `${100 - w.pct}%` : w.p >= 0.99 ? 'under 1%' : 'over 99%')
+
+/** Slim two-part bar: the sentence's team on the left (Bengals orange), the other side in grey. */
+function WinChanceBar({ w, className }: { w: WinChance; className?: string }) {
+  const width = Math.min(100, Math.max(0, w.p * 100))
   return (
-    <Card className={className} aria-label="Win probability">
-      <h3 className="font-display text-lg font-bold uppercase tracking-wide">Win probability</h3>
-      <div className="mt-3 flex items-baseline justify-between text-sm tabular">
+    <div className={className}>
+      <div
+        role="img"
+        aria-label={`Win chance: ${w.team.name} ${share(w)}, ${w.other.name} ${otherShare(w)}`}
+        className="flex h-2 overflow-hidden rounded-full bg-bg-2"
+      >
+        <div className={w.isBengals ? 'bg-stripe' : 'bg-ink-1'} style={{ width: `${width}%` }} />
+        <div className="flex-1 bg-ink-2/40" />
+      </div>
+      <div aria-hidden="true" className="mt-1 flex justify-between text-xs tabular text-ink-2">
         <span>
-          <span className="font-semibold">{live.away.abbr}</span> <span className="text-ink-1">{away.toFixed(1)}%</span>
+          <span className="font-semibold text-ink-1">{w.team.abbr}</span> {w.pct != null ? `${w.pct}%` : w.p >= 0.99 ? '>99%' : '<1%'}
         </span>
         <span>
-          <span className="text-ink-1">{home.toFixed(1)}%</span> <span className="font-semibold">{live.home.abbr}</span>
+          {w.pct != null ? `${100 - w.pct}%` : w.p >= 0.99 ? '<1%' : '>99%'} <span className="font-semibold text-ink-1">{w.other.abbr}</span>
         </span>
       </div>
-      <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-bg-2" aria-hidden="true">
-        <div className={live.away.abbr === 'CIN' ? 'bg-stripe' : 'bg-ink-2'} style={{ width: `${away}%` }} />
-        <div className={live.home.abbr === 'CIN' ? 'bg-stripe' : 'bg-ink-2'} style={{ width: `${home}%` }} />
+    </div>
+  )
+}
+
+const CREDIT = 'Win chance via ESPN. Not a prediction from this app.'
+
+/**
+ * "Bengals have a 72% chance to win" with a slim bar. Live games only; hidden when ESPN has no
+ * win probability for the game. `compact` drops the card (for the Home live hero).
+ */
+export function WinProbability({ live, className, compact = false }: { live: LiveGame; className?: string; compact?: boolean }) {
+  const w = winChance(live)
+  if (!w) return null
+  if (compact) {
+    return (
+      <div className={cn('rounded-lg border border-line bg-bg-2/40 px-3 py-2.5', className)}>
+        <p className="text-sm font-semibold text-ink-0">{w.text}.</p>
+        <WinChanceBar w={w} className="mt-2" />
+        <p className="mt-1 text-[11px] text-ink-2">Win chance via ESPN</p>
       </div>
-      <p className="mt-2 text-xs text-ink-2">ESPN model estimate. Not a prediction from this app.</p>
+    )
+  }
+  return (
+    <Card className={className} aria-label="Win chance">
+      <h3 className="font-display text-lg font-bold uppercase tracking-wide">Win chance</h3>
+      <p className="mt-2 text-base font-semibold text-ink-0">{w.text}.</p>
+      <WinChanceBar w={w} className="mt-3" />
+      <p className="mt-2 text-xs text-ink-2">{CREDIT}</p>
     </Card>
   )
 }

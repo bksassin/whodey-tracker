@@ -108,6 +108,19 @@ export interface RoadToPlayoffs {
   }
   rootFor: RootFor[]
   remaining: RemainingGame[]
+  /**
+   * A playoff spot on the focus team's own wins (every other result left open), from the same
+   * strict clinch test. Filled in only while the playoff race is 'alive'.
+   */
+  ownWins: {
+    /**
+     * Fewest further wins that clinch a spot whichever remaining games they come from (equals the
+     * games left for "win out"). null when even winning out is not proven to be enough.
+     */
+    playoffs: number | null
+    /** Winning out is not proven enough, but would be if ties in wins broke their way (lenient test). */
+    winOutNeedsTiebreakers: boolean
+  }
   /** Seed if the season ended today (implemented tiebreakers), null if outside the top 7. */
   seedIfEndedToday: number | null
   notes: string[]

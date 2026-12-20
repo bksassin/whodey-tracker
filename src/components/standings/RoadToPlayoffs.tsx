@@ -4,7 +4,7 @@ import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
 import { Term } from '@/components/ui/Term'
-import type { Prize, PrizeStatus, RoadStatus, RoadToPlayoffs as Road, Scenario } from '@/lib/playoffs'
+import { playoffHeadline, type Prize, type PrizeStatus, type RoadStatus, type RoadToPlayoffs as Road, type Scenario } from '@/lib/playoffs'
 import { BENGALS_ID, teamByAbbr, teamById } from '@/lib/teams'
 import type { LeagueGame, StandingRow, TeamFpi } from '@/lib/types'
 import type { RoadState } from '@/hooks/useRoadToPlayoffs'
@@ -217,6 +217,7 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
 
       {road ? (
         <>
+          <p className="mt-2 text-base leading-snug font-semibold text-ink-0">{playoffHeadline(road).text}</p>
           <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-bg-2/40" aria-label="What the Bengals still need">
             <GoalRow label="A playoff spot" prize="playoffs" road={road} />
             <GoalRow label="The AFC North" prize="division" road={road} />

@@ -8,6 +8,7 @@ import { FieldPanel } from '@/components/live/FieldPanel'
 import { SituationLine } from '@/components/live/SituationLine'
 import { LastPlay } from '@/components/live/LastPlay'
 import { LiveStatusLine } from '@/components/live/Plain'
+import { WinProbability } from '@/components/live/WinProbability'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import type { LiveGame } from '@/lib/types'
 
@@ -36,6 +37,8 @@ export function LiveHero({
           <SituationLine live={live} className="mt-4" />
           <FieldPanel live={live} className="mt-3" />
           <LastPlay live={live} className="mt-3" />
+          {/* Home only: the Game Center and game page show the full win-chance card. */}
+          {showLink ? <WinProbability live={live} compact className="mt-3" /> : null}
         </>
       ) : null}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
