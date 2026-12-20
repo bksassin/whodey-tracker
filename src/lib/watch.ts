@@ -270,3 +270,27 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
   }
   return done({ kind: 'regional_unconfirmed', network, notes: ['Your market is approximate.', ...regionalNotes] })
 }
+
+/**
+ * The notes worth showing on the Where to watch card: only what the card doesn't already say.
+ * The chip covers "national" / "out of market" / "confirmed local", the market line names the ZIP's
+ * market, the Stream and Radio rows cover Sunday Ticket and radio, and the links cover the official
+ * lookup and the coverage map.
+ */
+export function cardNotes(info: Pick<WatchInfo, 'notes'>): string[] {
+  const repeats = [
+    /^Streaming table:/,
+    /506sports/,
+    /NFL\.com Ways to Watch/,
+    /decides midweek/,
+    /^Out-of-market Sunday games:/,
+    /^Radio:/,
+    /^Likely not on local TV/,
+    /^Based on the nearest market/,
+    /^National broadcast:/,
+    /^Bengals home market:/,
+    /^Network not announced yet\.$/,
+    /^Pick your TV market/,
+  ]
+  return info.notes.filter((n) => !repeats.some((re) => re.test(n)))
+}
