@@ -77,7 +77,7 @@ export default function GameCenter() {
         <PageHeader title="Game Center" eyebrow="Game day" description={<FreshnessIndicator fetchedAt={d.liveQuery.fetchedAt} status={d.liveQuery.freshness} staleAfterSec={d.liveQuery.staleAfterSec} onRefresh={refreshFollowed} />} />
         <div className="space-y-4">
           <StatusBanner variant="info">Live tracking starts at kickoff. This page updates on its own.</StatusBanner>
-          <GameDayPregameHero game={followed} live={d.live} record={d.schedule?.record ?? null} />
+          <GameDayPregameHero game={followed} live={d.live} record={d.schedule?.record ?? null} inGameCenter />
           <WatchCard game={followed} compact />
         </div>
       </>
