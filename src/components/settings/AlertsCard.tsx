@@ -251,7 +251,7 @@ export function AlertsCard() {
   }
 
   const testNote: Record<TestResult, string> = { sent: 'Test sent.', 'too-soon': 'Try again in a minute.', failed: "Couldn't send the test. Try again." }
-  const waitNote = 'Leave the app now (go to your home screen) to see how alerts pop up.'
+  const waitNote = 'Three sample alerts are coming: the kickoff reminder, a score and the final. Go to your home screen now to see how they show up.'
   const message = error ?? (status === 'on' && testing ? waitNote : status === 'on' && testResult ? testNote[testResult] : '')
   // "Sent" already shows on the button; announce it without repeating it on screen.
   const showMessage = !!message && (error != null || testing || testResult !== 'sent')
