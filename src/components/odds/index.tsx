@@ -5,6 +5,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowDown, ArrowUp, ChevronRight, Minus } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
+import { Term } from '@/components/ui/Term'
 import { useGameOdds, useSeason } from '@/hooks/queries'
 import { cn } from '@/lib/cn'
 import {
@@ -19,10 +20,12 @@ import {
   recordText,
   signedLine,
   spreadText,
+  totalText,
 } from '@/lib/odds'
-import type { AtsResult, Game, GameOdds, OddsResponse, TotalResult } from '@/lib/types'
+import { plainOddsSentence } from '@/lib/plain'
+import type { AtsResult, Game, GameOdds, OddsLine, OddsResponse, TotalResult } from '@/lib/types'
 import { BENGALS } from '@/lib/teams'
-import { useSettings } from '@/store/settings'
+import { useSettings, useSimpleMode } from '@/store/settings'
 
 const ATS_VARIANT: Record<AtsResult, 'win' | 'loss' | 'tie'> = { cover: 'win', loss: 'loss', push: 'tie' }
 
@@ -51,6 +54,23 @@ export function TotalBadge({ total, points, line }: { total: TotalResult; points
       <Icon aria-hidden="true" className={cn('size-3', tone)} strokeWidth={2.5} />
       {label}
     </span>
+  )
+}
+
+/**
+ * "CIN -3.5 · O/U 55.5" with tap-to-explain on each part in "New to football" mode (same text as
+ * lineSummary otherwise). Do not use inside a link.
+ */
+export function LineText({ line }: { line: OddsLine | null | undefined }) {
+  const spread = spreadText(line)
+  const total = totalText(line?.total)
+  if (!spread && !total) return null
+  return (
+    <>
+      {spread ? <Term id="spread">{spread}</Term> : null}
+      {spread && total ? ' · ' : null}
+      {total ? <Term id="over-under">{total}</Term> : null}
+    </>
   )
 }
 
@@ -93,12 +113,12 @@ export function OddsRecordStrip({ data, className }: { data: OddsResponse | unde
       {hasFinalWithOdds(data) ? (
         <p className="text-sm text-ink-1 tabular">
           <abbr title="Against the spread (wins-losses-pushes)" className="no-underline">
-            ATS
+            <Term id="ats">ATS</Term>
           </abbr>{' '}
           <span className="font-semibold text-ink-0">{r.ats}</span>
           <span aria-hidden="true"> · </span>
           <abbr title="Over/under (overs-unders)" className="no-underline">
-            O/U
+            <Term id="over-under">O/U</Term>
           </abbr>{' '}
           <span className="font-semibold text-ink-0">{r.ou}</span>
           <span className="text-ink-2"> · {data.season}</span>
@@ -124,7 +144,7 @@ export function OddsHomeLine({ game, className }: { game: Game; className?: stri
   if (!head || !text) return null
   return (
     <p className={cn('text-sm text-ink-1 tabular', className)} title={ODDS_DISCLAIMER}>
-      <span className="text-ink-2">{head.kind === 'close' ? 'Kickoff line' : 'Line'}:</span> {text}
+      <span className="text-ink-2">{head.kind === 'close' ? 'Kickoff line' : 'Line'}:</span> <LineText line={head.line} />
     </p>
   )
 }
@@ -138,12 +158,12 @@ export function OddsChip({ gameId }: { gameId: string }) {
   if (!head || !text) return null
   return (
     <Chip variant="info" className="normal-case tracking-normal" title={`${head.kind === 'close' ? 'Closing' : 'Current'} line. ${ODDS_DISCLAIMER}`}>
-      Line {text}
+      Line <Term id="spread">{text}</Term>
     </Chip>
   )
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <div className="flex gap-3">
       <dt className="w-24 shrink-0 text-ink-2">{label}</dt>
@@ -154,11 +174,14 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /** Game details: open / close (or current) / moneylines and, for finals, the result vs the line. */
 export function OddsCard({ game }: { game: Game }) {
+  const simple = useSimpleMode()
   const odds = useGameOdds(game.seasonType === 'pre' ? null : game.id, game.season)
   if (!odds) return null
   const settle = odds.close ?? odds.current
   const settleLabel = odds.close ? 'Close' : 'Current'
   const { ats, total, finalMargin } = odds.result
+  // "New to football": what the line means in words (information only).
+  const plain = simple ? plainOddsSentence(settle ?? odds.open, game.state === 'post') : null
   const bl = odds.bengalsLine
   const awayMl = moneylineText(odds.awayMoneyline)
   const homeMl = moneylineText(odds.homeMoneyline)
@@ -167,15 +190,15 @@ export function OddsCard({ game }: { game: Game }) {
     <Card aria-label="Odds">
       <h2 className="font-display text-lg font-bold uppercase tracking-wide">Odds</h2>
       <dl className="mt-2 space-y-2 text-sm">
-        {odds.open ? <Row label="Open">{lineSummary(odds.open) ?? '–'}</Row> : null}
-        {settle ? <Row label={settleLabel}>{lineSummary(settle) ?? '–'}</Row> : null}
+        {odds.open ? <Row label={<Term id="opening-closing">Open</Term>}>{lineSummary(odds.open) ? <LineText line={odds.open} /> : '–'}</Row> : null}
+        {settle ? <Row label={<Term id="opening-closing">{settleLabel}</Term>}>{lineSummary(settle) ? <LineText line={settle} /> : '–'}</Row> : null}
         {awayMl || homeMl ? (
-          <Row label="Moneyline">
+          <Row label={<Term id="moneyline">Moneyline</Term>}>
             {[awayMl ? `${game.away.abbr} ${awayMl}` : null, homeMl ? `${game.home.abbr} ${homeMl}` : null].filter(Boolean).join(' · ')}
           </Row>
         ) : null}
         {finalMargin != null && ats && bl != null ? (
-          <Row label="Vs spread">
+          <Row label={<Term id="ats">Vs spread</Term>}>
             <span>
               {finalMargin > 0 ? 'Won' : finalMargin < 0 ? 'Lost' : 'Tied'}
               {finalMargin ? ` by ${Math.abs(finalMargin)}` : ''} with {BENGALS.abbr} {signedLine(bl)}
@@ -184,7 +207,7 @@ export function OddsCard({ game }: { game: Game }) {
           </Row>
         ) : null}
         {total && sum != null && settle?.total != null ? (
-          <Row label="Total">
+          <Row label={<Term id="over-under">Total</Term>}>
             <span>
               {sum} points vs {settle.total}
             </span>
@@ -192,6 +215,7 @@ export function OddsCard({ game }: { game: Game }) {
           </Row>
         ) : null}
       </dl>
+      {plain ? <p className="mt-3 text-sm text-ink-1">{plain}</p> : null}
       <p className="mt-3 text-xs text-ink-2">{ODDS_DISCLAIMER}</p>
     </Card>
   )

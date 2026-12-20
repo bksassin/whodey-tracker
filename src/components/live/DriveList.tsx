@@ -5,10 +5,14 @@ import { Chip } from '@/components/ui/Chip'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { BENGALS_ID } from '@/lib/teams'
+import { plainDownText, plainDriveResult } from '@/lib/plain'
+import { useSimpleMode } from '@/store/settings'
 import { periodLabel, scoringTeamByPlay, teamAbbr } from './field'
+import { PlainPlayLine } from './Plain'
 
 /** Drives most recent first; the current drive starts open. */
 export function DriveList({ live, className }: { live: LiveGame; className?: string }) {
+  const simple = useSimpleMode()
   if (live.drives.length === 0) {
     return <EmptyState className={className} title="Play-by-play not available">Drives show here once the game is under way and the source publishes them.</EmptyState>
   }
@@ -31,7 +35,7 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
                   <TeamMark abbr={abbr || '?'} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-                      <span>{d.result ?? (d.current ? 'In progress' : 'Drive')}</span>
+                      <span>{(simple ? plainDriveResult(d.result) : d.result) ?? (d.current ? 'In progress' : 'Drive')}</span>
                       {d.current && live.state === 'in' ? <Chip variant="info">Current</Chip> : null}
                       {d.isScore ? (
                         scoredBy === BENGALS_ID ? <Chip variant="win">{scoreLabel}</Chip> : <Chip variant="info">{scoreLabel}</Chip>
@@ -52,8 +56,9 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
                       <li key={p.id} className="rounded-lg bg-bg-2/50 px-3 py-2">
                         <p className="text-xs text-ink-2 tabular">
                           {periodLabel(p.period)} {p.clock}
-                          {p.downDistanceText ? ` · ${p.downDistanceText}` : ''}
+                          {p.downDistanceText ? ` · ${simple ? plainDownText(p.downDistanceText) : p.downDistanceText}` : ''}
                         </p>
+                        <PlainPlayLine play={p} teams={[live.home, live.away]} className="mt-1" />
                         <p className="mt-0.5 text-sm text-ink-0">
                           {p.scoringPlay ? (
                             <span className="mr-1 font-semibold text-stripe">{teamAbbr(live, scorer.get(p.id)) ? `${teamAbbr(live, scorer.get(p.id))} score.` : 'Score.'}</span>

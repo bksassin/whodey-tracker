@@ -4,6 +4,7 @@ import type { Game, GameOdds } from '@/lib/types'
 import { OddsInline } from '@/components/odds'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { Chip } from '@/components/ui/Chip'
+import { Term } from '@/components/ui/Term'
 import { cn } from '@/lib/cn'
 import { AddToCalendarButton } from './AddToCalendarButton'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
@@ -98,7 +99,9 @@ export function ByeRow({ week }: { week: number }) {
         <Coffee aria-hidden="true" className="size-5" />
       </span>
       <div>
-        <Chip variant="info">BYE</Chip>
+        <Chip variant="info">
+          <Term id="bye-week">BYE</Term>
+        </Chip>
         <p className="mt-1 text-[13px]">No game in Week {week}.</p>
       </div>
     </div>

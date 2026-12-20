@@ -17,6 +17,7 @@ import { lastCompletedGame, nextGame } from '@/lib/season'
 import { weekAt } from '@/lib/scheduleSearch'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
+import { Term } from '@/components/ui/Term'
 import type { Schedule as ScheduleData, SeasonType } from '@/lib/types'
 
 const PHASES: { value: SeasonType; label: string }[] = [
@@ -155,7 +156,12 @@ export default function Schedule() {
             <span className="tabular">
               {data.record.summary}
               {data.record.standingSummary ? ` · ${data.record.standingSummary}` : ''}
-              {data.byeWeek ? ` · Bye: Week ${data.byeWeek}` : ''}
+              {data.byeWeek ? (
+                <>
+                  {' · '}
+                  <Term id="bye-week">Bye</Term>: Week {data.byeWeek}
+                </>
+              ) : null}
             </span>
           ) : null
         }

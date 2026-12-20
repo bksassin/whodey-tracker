@@ -31,6 +31,8 @@ export interface SettingsState {
   alertsEndpoint: string | null
   /** When the server last got this device's subscription (ISO), for a weekly refresh. */
   alertsSyncedAt: string | null
+  /** "New to football": explains football terms and plays in plain English (src/lib/plain.ts, <Term>). */
+  simpleMode: boolean
 }
 
 export interface SettingsActions {
@@ -56,6 +58,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   alerts: { pregame: true, scores: true, final: true },
   alertsEndpoint: null,
   alertsSyncedAt: null,
+  simpleMode: false,
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(
@@ -83,6 +86,11 @@ export function resolveTimeZone(tz: string): string {
 export function useResolvedTimeZone(): string {
   const tz = useSettings((s) => s.timeZone)
   return resolveTimeZone(tz)
+}
+
+/** True when "New to football" is on: plain-English labels, tap-to-explain terms. */
+export function useSimpleMode(): boolean {
+  return useSettings((s) => s.simpleMode === true)
 }
 
 /** 'us' or 'intl' after applying the Region setting (auto detects from the device time zone). */

@@ -1,5 +1,6 @@
 import { signedLine } from '@/lib/odds'
 import { cn } from '@/lib/cn'
+import { Term } from '@/components/ui/Term'
 import { bucketLabel, pctText, rec2, rec3, share, type SplitRow } from './splits'
 import { useUnits } from '@/store/settings'
 
@@ -31,7 +32,7 @@ export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column
             </th>
             <th scope="col" className={cn(th, R)}>
               <abbr title="Against the spread (covers-misses-pushes)" className="no-underline">
-                ATS
+                <Term id="ats">ATS</Term>
               </abbr>
             </th>
             <th scope="col" className={cn(th, R)}>
@@ -41,7 +42,7 @@ export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column
             </th>
             <th scope="col" className={cn(th, R)}>
               <abbr title="Over/under (overs-unders-pushes)" className="no-underline">
-                O/U
+                <Term id="over-under">O/U</Term>
               </abbr>
             </th>
             <th scope="col" className={cn(th, R)}>

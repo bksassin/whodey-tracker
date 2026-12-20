@@ -7,6 +7,7 @@ import { Scoreboard, withTeams } from '@/components/live/Scoreboard'
 import { FieldPanel } from '@/components/live/FieldPanel'
 import { SituationLine } from '@/components/live/SituationLine'
 import { LastPlay } from '@/components/live/LastPlay'
+import { LiveStatusLine } from '@/components/live/Plain'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import type { LiveGame } from '@/lib/types'
 
@@ -29,6 +30,7 @@ export function LiveHero({
     <Card variant="hero" aria-label="Live game">
       <StripeTexture seed={5} opacity={0.04} />
       <Scoreboard live={live} />
+      <LiveStatusLine live={live} className="mt-3" />
       {live.state === 'in' ? (
         <>
           <SituationLine live={live} className="mt-4" />

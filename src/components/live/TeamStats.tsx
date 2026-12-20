@@ -1,6 +1,8 @@
 import type { LiveGame, StatLine } from '@/lib/types'
 import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
+import { plainStatLabel } from '@/lib/plain'
+import { useSimpleMode } from '@/store/settings'
 
 const COMPACT = ['totalYards', 'netPassingYards', 'rushingYards', 'firstDowns', 'thirdDownEff', 'turnovers', 'possessionTime']
 const FULL = [
@@ -35,7 +37,7 @@ const num = (s: string): number | null => {
   return Number.isFinite(n) ? n : null
 }
 
-function Row({ s, live }: { s: StatLine; live: LiveGame }) {
+function Row({ s, live, simple }: { s: StatLine; live: LiveGame; simple: boolean }) {
   const a = num(s.away)
   const h = num(s.home)
   const total = (a ?? 0) + (h ?? 0)
@@ -45,7 +47,7 @@ function Row({ s, live }: { s: StatLine; live: LiveGame }) {
     <div className="py-2">
       <div className="flex items-baseline justify-between gap-2 text-sm tabular">
         <span className="w-16 font-semibold text-ink-0">{s.away}</span>
-        <span className="min-w-0 flex-1 truncate text-center text-xs text-ink-1">{s.label}</span>
+        <span className={cn('min-w-0 flex-1 text-center text-xs text-ink-1', !simple && 'truncate')}>{simple ? plainStatLabel(s.name, s.label) : s.label}</span>
         <span className="w-16 text-right font-semibold text-ink-0">{s.home}</span>
       </div>
       {a != null && h != null ? (
@@ -59,6 +61,7 @@ function Row({ s, live }: { s: StatLine; live: LiveGame }) {
 }
 
 export function TeamStats({ live, compact, className }: { live: LiveGame; compact?: boolean; className?: string }) {
+  const simple = useSimpleMode()
   const order = compact ? COMPACT : FULL
   const byName = new Map(live.teamStats.map((s) => [s.name, s]))
   let rows = order.map((n) => byName.get(n)).filter((s): s is StatLine => !!s)
@@ -76,7 +79,7 @@ export function TeamStats({ live, compact, className }: { live: LiveGame; compac
       ) : (
         <div className="mt-1 divide-y divide-line">
           {rows.map((s) => (
-            <Row key={s.name} s={s} live={live} />
+            <Row key={s.name} s={s} live={live} simple={simple} />
           ))}
         </div>
       )}
