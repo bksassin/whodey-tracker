@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Broadcast, Game, TeamRef } from './types'
-import { canonicalNetwork, isOutsideFootprint, primaryNetwork, resolveWatch } from './watch'
+import { canonicalNetwork, cardNotes, isOutsideFootprint, primaryNetwork, resolveWatch } from './watch'
 
 const CIN: TeamRef = { id: '4', abbr: 'CIN', name: 'Bengals', location: 'Cincinnati', displayName: 'Cincinnati Bengals' }
 const OPP: TeamRef = { id: '33', abbr: 'BAL', name: 'Ravens', location: 'Baltimore', displayName: 'Baltimore Ravens' }
@@ -166,5 +166,24 @@ describe('resolveWatch', () => {
     const w = resolveWatch(game([]), { marketId: 'cincinnati', marketConfidence: 'user' })
     expect(w.kind).toBe('unknown')
     expect(w.notes).toContain('Network not announced yet.')
+  })
+})
+
+describe('cardNotes', () => {
+  it('drops everything the chip, market line, rows and links already say', () => {
+    const notes = [
+      'Likely not on local TV in your market.',
+      'Based on the nearest market to your ZIP.',
+      'Out-of-market Sunday games: NFL Sunday Ticket (YouTube / YouTube TV).',
+      'Radio: NFL+ audio; desktop nationwide.',
+      'FOX decides midweek which game each local station carries.',
+      'Check NFL.com Ways to Watch with your ZIP for the official listing.',
+      '506sports coverage map: https://www.506sports.com/nfl.php?yr=2026&wk=15',
+    ]
+    expect(cardNotes({ notes })).toEqual([])
+  })
+  it('keeps notes that add something (a subchannel to confirm)', () => {
+    const n = 'WXYZ 9.2 is a subchannel or low-power listing; confirm locally.'
+    expect(cardNotes({ notes: [n, 'Bengals home market: local carriage is guaranteed.'] })).toEqual([n])
   })
 })

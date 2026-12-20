@@ -8,6 +8,7 @@ import { KickoffLine } from './Kickoff'
 import { OddsHomeLine } from '@/components/odds'
 import { NetworkChips } from './HeroShell'
 import { vsAt } from './util'
+import { HomeAwayNote } from './HomeAwayNote'
 import { KickoffWeatherLine } from '@/components/live/PregameCard'
 import { MS } from '@/lib/time'
 
@@ -25,6 +26,7 @@ export function NextUpCard({ game, title = 'Next up', countdown = false }: { gam
           <p className="mt-0.5 font-display text-2xl leading-tight font-bold uppercase">
             {vsAt(game)} {game.opponent.displayName}
           </p>
+          <HomeAwayNote game={game} className="mt-0.5" />
           <KickoffLine game={game} className="mt-1" />
           <OddsHomeLine game={game} className="mt-1" />
           <KickoffWeatherLine eventId={weatherSoon ? game.id : undefined} className="mt-1" />

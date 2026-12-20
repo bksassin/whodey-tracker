@@ -5,9 +5,10 @@ import { cn } from '@/lib/cn'
 import { AddToCalendarButton } from './AddToCalendarButton'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
 import { NetworkChips } from './NetworkChips'
-import type { ScheduleItem } from './items'
+import { BYE_PLAIN, type ScheduleItem } from './items'
 import type { GameOdds } from '@/lib/types'
 import { OddsInline } from '@/components/odds'
+import { useSimpleMode } from '@/store/settings'
 
 interface TableProps {
   items: ScheduleItem[]
@@ -24,6 +25,7 @@ const th = 'px-2.5 py-2 text-left text-[11px] font-semibold uppercase tracking-[
 
 /** Dense desktop table (lg+). */
 export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, odds, className }: TableProps) {
+  const simple = useSimpleMode()
   return (
     <div className={cn('overflow-x-auto rounded-card border border-line bg-bg-1', className)}>
       <table className="w-full border-collapse text-sm">
@@ -59,7 +61,7 @@ export function ScheduleTable({ items, caption, tz, showEastern, now, nextId, od
                     Week {it.week}
                   </th>
                   <td colSpan={5} className="px-3 py-3 text-ink-1">
-                    <Chip variant="info">BYE</Chip> <span className="ml-2 text-[13px]">No game this week</span>
+                    <Chip variant="info">BYE</Chip> <span className="ml-2 text-[13px]">{simple ? BYE_PLAIN : 'No game this week'}</span>
                   </td>
                 </tr>
               )

@@ -5,7 +5,7 @@ import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { KickoffLine } from '@/components/home/Kickoff'
 import { cn } from '@/lib/cn'
-import { resolveWatch, type WatchInfo, type WatchKind } from '@/lib/watch'
+import { cardNotes, resolveWatch, type WatchInfo, type WatchKind } from '@/lib/watch'
 import type { Game } from '@/lib/types'
 import { useRegion, useSettings } from '@/store/settings'
 import { LINKS } from '@/lib/config'
@@ -95,8 +95,9 @@ function UsWatchCard({ game, compact }: WatchCardProps) {
   const hasTv = game.broadcasts.some((b) => b.kind !== 'radio')
   const otherMarket = !marketId && marketConfidence === 'user'
   const badge = kindBadge(w, !!marketId || otherMarket, hasTv)
-  const notes = w.notes.filter((n) => !n.startsWith('Streaming table:') && !/506sports/.test(n) && !/NFL\.com Ways to Watch/.test(n))
-  const link506 = game.seasonType === 'reg' ? `https://www.506sports.com/nfl.php?yr=${game.season}&wk=${game.week}` : null
+  const notes = cardNotes(w)
+  // The coverage map only answers a question when the local station may or may not carry the game.
+  const link506 = game.seasonType === 'reg' && w.kind === 'regional_unconfirmed' ? `https://www.506sports.com/nfl.php?yr=${game.season}&wk=${game.week}` : null
   const station = w.station
   const showSheet = useMarketSheet((s) => s.show)
   const onboardingDone = useSettings((s) => s.onboardingDone)
@@ -204,7 +205,6 @@ function UsWatchCard({ game, compact }: WatchCardProps) {
           </button>
         ) : null}
       </div>
-      <p className="mt-1 text-xs text-ink-2">Streaming table: {w.tableSeason} season. Listings can change; confirm with the official lookup.</p>
     </Card>
   )
 }
