@@ -1,0 +1,387 @@
+{
+ "_note": "Real ESPN capture of sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/4/leaders on 2026-12-20. Trimmed to the top 3 per category; team/statistics $refs removed. Test data only.",
+ "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/4/leaders?lang=en&region=us",
+ "id": "0",
+ "name": "TOTAL",
+ "abbreviation": "Any",
+ "categories": [
+  {
+   "name": "passingLeader",
+   "displayName": "Passing Leader",
+   "shortDisplayName": "PASS",
+   "abbreviation": "PYDS",
+   "leaders": [
+    {
+     "displayValue": "337/476, 3759 YDS, 30 TD, 7 INT",
+     "value": 3759,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "1/1, 23 YDS",
+     "value": 23,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/11252?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "rushingLeader",
+   "displayName": "Rushing Leader",
+   "shortDisplayName": "RUSH",
+   "abbreviation": "RYDS",
+   "leaders": [
+    {
+     "displayValue": "152 CAR, 580 YDS, 2 TD",
+     "value": 580,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362238?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "85 CAR, 314 YDS, 3 TD",
+     "value": 314,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116389?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "41 CAR, 139 YDS, 5 TD",
+     "value": 139,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "receivingLeader",
+   "displayName": "Receiving Leader",
+   "shortDisplayName": "REC",
+   "abbreviation": "RECYDS",
+   "leaders": [
+    {
+     "displayValue": "89 REC, 1176 YDS, 7 TD",
+     "value": 1176,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362628?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "58 REC, 913 YDS, 7 TD",
+     "value": 913,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4239993?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "29 REC, 400 YDS, 6 TD",
+     "value": 400,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116164?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "passingYards",
+   "displayName": "Passing Yards",
+   "shortDisplayName": "PYDS",
+   "abbreviation": "YDS",
+   "leaders": [
+    {
+     "displayValue": "3,759",
+     "value": 3759,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "23",
+     "value": 23,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/11252?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "rushingYards",
+   "displayName": "Rushing Yards",
+   "shortDisplayName": "RYDS",
+   "abbreviation": "YDS",
+   "leaders": [
+    {
+     "displayValue": "580",
+     "value": 580,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362238?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "314",
+     "value": 314,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116389?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "139",
+     "value": 139,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "receivingYards",
+   "displayName": "Receiving Yards",
+   "shortDisplayName": "RECYDS",
+   "abbreviation": "YDS",
+   "leaders": [
+    {
+     "displayValue": "1,176",
+     "value": 1176,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362628?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "913",
+     "value": 913,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4239993?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "400",
+     "value": 400,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116164?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "totalTackles",
+   "displayName": "Tackles",
+   "shortDisplayName": "TACK",
+   "abbreviation": "TOT",
+   "leaders": [
+    {
+     "displayValue": "102",
+     "value": 102,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4431519?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "90",
+     "value": 90,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4427729?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "74",
+     "value": 74,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4567098?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "sacks",
+   "displayName": "Sacks",
+   "shortDisplayName": "SACK",
+   "abbreviation": "SACK",
+   "leaders": [
+    {
+     "displayValue": "13.5",
+     "value": 13.5,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4240754?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "6",
+     "value": 6,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4035483?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "4",
+     "value": 4,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3054840?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "interceptions",
+   "displayName": "Interceptions",
+   "shortDisplayName": "INT",
+   "abbreviation": "INT",
+   "leaders": [
+    {
+     "displayValue": "4",
+     "value": 4,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4567098?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "2",
+     "value": 2,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4247726?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "1",
+     "value": 1,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4427729?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "passingTouchdowns",
+   "displayName": "Passing Touchdowns",
+   "shortDisplayName": "TD",
+   "abbreviation": "TD",
+   "leaders": [
+    {
+     "displayValue": "30",
+     "value": 30,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "quarterbackRating",
+   "displayName": "Quarterback Rating",
+   "shortDisplayName": "RAT",
+   "abbreviation": "RAT",
+   "leaders": [
+    {
+     "displayValue": "108.9",
+     "value": 108.86699676513672,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "118.8",
+     "value": 118.75,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/11252?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "39.6",
+     "value": 39.58300018310547,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3050481?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "rushingTouchdowns",
+   "displayName": "Rushing Touchdowns",
+   "shortDisplayName": "TD",
+   "abbreviation": "TD",
+   "leaders": [
+    {
+     "displayValue": "5",
+     "value": 5,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3915511?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "3",
+     "value": 3,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116389?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "2",
+     "value": 2,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362238?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "receptions",
+   "displayName": "Receptions",
+   "shortDisplayName": "REC",
+   "abbreviation": "REC",
+   "leaders": [
+    {
+     "displayValue": "89",
+     "value": 89,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362628?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "61",
+     "value": 61,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362238?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "58",
+     "value": 58,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4239993?lang=en&region=us"
+     }
+    }
+   ]
+  },
+  {
+   "name": "receivingTouchdowns",
+   "displayName": "Receiving Touchdowns",
+   "shortDisplayName": "TD",
+   "abbreviation": "TD",
+   "leaders": [
+    {
+     "displayValue": "7",
+     "value": 7,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4239993?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "7",
+     "value": 7,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/4362628?lang=en&region=us"
+     }
+    },
+    {
+     "displayValue": "6",
+     "value": 6,
+     "athlete": {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/athletes/3116164?lang=en&region=us"
+     }
+    }
+   ]
+  }
+ ]
+}

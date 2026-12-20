@@ -156,7 +156,7 @@ export default defineConfig({
           },
           {
             // Slow, low-stakes data: serve cached copy instantly, refresh in background.
-            urlPattern: ({ url }) => /^\/api\/(news|injuries)(\/|$)/.test(url.pathname),
+            urlPattern: ({ url }) => /^\/api\/(news|injuries|roster)(\/|$)/.test(url.pathname),
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'api-slow', expiration: { maxEntries: 16, maxAgeSeconds: 60 * 60 * 24 * 7 } },
           },

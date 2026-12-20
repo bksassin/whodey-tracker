@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon } from 'lucide-react'
+import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
@@ -58,7 +58,7 @@ function DevFixtures() {
   )
 }
 
-function NavRow({ to, label, Icon, hash, description }: { to: '/settings' | '/more' | '/odds' | '/learn'; label: string; Icon: typeof Info; hash?: string; description?: string }) {
+function NavRow({ to, label, Icon, hash, description }: { to: '/settings' | '/more' | '/odds' | '/learn' | '/roster'; label: string; Icon: typeof Info; hash?: string; description?: string }) {
   return (
     <Link to={to} hash={hash} className="flex min-h-14 items-center gap-3 px-4 py-2 text-sm font-medium text-ink-0 hover:bg-bg-2">
       <Icon aria-hidden="true" className="size-5 shrink-0 text-ink-1" />
@@ -109,6 +109,7 @@ export default function More() {
     <>
       <PageHeader title="More" />
       <Card padded={false} as="nav" aria-label="More" className="divide-y divide-line overflow-hidden">
+        <NavRow to="/roster" label="Roster" Icon={Users} description="Players, numbers, positions and team leaders" />
         <NavRow to="/learn" label="Football 101" Icon={GraduationCap} description="Scoring, downs, penalties and how the playoffs work" />
         <NavRow to="/odds" label="Odds history" Icon={LineChart} />
         <NavRow to="/settings" hash="alerts" label="Game alerts" Icon={Bell} />

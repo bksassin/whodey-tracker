@@ -339,6 +339,51 @@ export const injuryItemSchema = z.object({
 })
 export const injuryListSchema = z.array(injuryItemSchema)
 
+export const rosterPlayerSchema = z.object({
+  id: z.string(),
+  jersey: nstr,
+  name: z.string(),
+  shortName: z.string(),
+  firstName: nstr,
+  lastName: nstr,
+  position: z.string(),
+  positionName: z.string(),
+  unit: z.enum(['offense', 'defense', 'special']),
+  list: z.enum(['active', 'reserve', 'suspended', 'practice-squad']),
+  status: nstr,
+  injury: nstr,
+  age: nint,
+  birthDate: nstr,
+  birthPlace: nstr,
+  heightIn: nint,
+  height: nstr,
+  weightLb: nint,
+  experience: nint,
+  college: nstr,
+})
+export const rosterLeaderSchema = z.object({
+  category: z.string(),
+  label: z.string(),
+  value: z.number(),
+  display: z.string(),
+  detail: nstr,
+  playerId: z.string(),
+  name: z.string(),
+  shortName: z.string(),
+  jersey: nstr,
+  position: nstr,
+  onRoster: z.boolean(),
+})
+export const rosterSchema = z.object({
+  season: z.int(),
+  coach: z.nullable(z.object({ name: z.string(), experience: nint })),
+  players: z.array(rosterPlayerSchema),
+  leaders: z.array(rosterLeaderSchema),
+  leadersSeason: nint,
+  fetchedAt: z.string(),
+  source: z.string(),
+})
+
 const nnum = z.nullable(z.number())
 export const oddsLineSchema = z.object({ favoriteTeamId: nstr, spread: nnum, total: nnum })
 export const gameOddsSchema = z.object({
@@ -442,6 +487,9 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof liveGameSchema>, T.LiveGame>>,
   Assert<Same<z.infer<typeof newsItemSchema>, T.NewsItem>>,
   Assert<Same<z.infer<typeof injuryItemSchema>, T.InjuryItem>>,
+  Assert<Same<z.infer<typeof rosterPlayerSchema>, T.RosterPlayer>>,
+  Assert<Same<z.infer<typeof rosterLeaderSchema>, T.RosterLeader>>,
+  Assert<Same<z.infer<typeof rosterSchema>, T.Roster>>,
   Assert<Same<z.infer<typeof gameOddsSchema>, T.GameOdds>>,
   Assert<Same<z.infer<typeof oddsResponseSchema>, T.OddsResponse>>,
   Assert<Same<z.infer<typeof venueInfoSchema>, T.VenueInfo>>,
