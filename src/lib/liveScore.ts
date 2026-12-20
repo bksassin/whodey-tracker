@@ -63,3 +63,12 @@ export function leaderSide(live: Pick<LiveGame, 'state' | 'awayScore' | 'homeSco
   if (typeof a !== 'number' || typeof h !== 'number' || !Number.isFinite(a) || !Number.isFinite(h) || a === h) return null
   return { side: a > h ? 'away' : 'home', label: live.state === 'post' ? 'Won' : 'Leads' }
 }
+
+/**
+ * Offense is inside the opponent's 20 with a real down in play. ESPN keeps isRedZone: true through
+ * kickoffs, extra points and timeouts (down -1), which showed "Red zone" right after a long TD.
+ */
+export function inRedZone(live: Pick<LiveGame, 'state' | 'situation'> | null | undefined): boolean {
+  const s = live?.situation
+  return live?.state === 'in' && !!s?.isRedZone && s.down != null && s.down > 0
+}

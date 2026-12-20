@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn'
 import { simFixture } from '@/lib/api'
 import { clockLabel } from '@/lib/time'
 import type { LiveGame, TeamRef } from '@/lib/types'
+import { inRedZone } from '@/lib/liveScore'
 import { OddsChip } from '@/components/odds'
 import { Term } from '@/components/ui/Term'
 import { resultVariant, resultWord } from '@/components/home/util'
@@ -134,7 +135,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   }, [live.awayScore, live.homeScore, live.away.abbr, live.home.abbr, label])
 
   return (
-    <div className={cn('rounded-card', isIn && s?.isRedZone && 'shadow-[0_0_0_1px_var(--color-stripe),0_0_28px_var(--color-stripe-glow)]', className)}>
+    <div className={cn('-m-2 rounded-card p-2 transition-shadow sm:-m-3 sm:p-3 duration-300 motion-reduce:transition-none', inRedZone(live) && 'shadow-[0_0_0_1px_var(--color-stripe),0_0_28px_var(--color-stripe-glow)]', className)}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {isIn ? <Chip variant="live" /> : live.state === 'post' ? <Chip variant="final">{live.overtime ? 'Final/OT' : 'Final'}</Chip> : null}
@@ -152,7 +153,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
             </Chip>
           ) : null}
         </div>
-        {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe"><Term id="red-zone">Red zone</Term></Chip> : null}
+        {inRedZone(live) ? <Chip variant="info" className="border-stripe/50 text-stripe"><Term id="red-zone">Red zone</Term></Chip> : null}
       </div>
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
         <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} gameId={live.gameId} />
