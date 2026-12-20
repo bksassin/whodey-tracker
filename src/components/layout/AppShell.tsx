@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState, type MouseEvent, type ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
+import { lazy, Suspense, useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { Link, useLocation } from '@tanstack/react-router'
 import { Globe, Heart, MapPin } from 'lucide-react'
 import { simFixture } from '@/lib/api'
 import { APP_NAME } from '@/lib/config'
@@ -8,6 +8,7 @@ import { AdSlot, ConsentBanner } from '@/ads'
 import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
 import { useMarketSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
+import { shouldShowWelcome, storageWorks } from '@/lib/welcome'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
@@ -20,6 +21,27 @@ import { AlertsKeeper } from './AlertsKeeper'
 const MarketSheet = lazy(() => import('@/components/settings/OnboardingPrompt'))
 
 const TipSheet = lazy(() => import('@/components/tips/TipSheet'))
+
+// First-open welcome: its code loads only on a device that hasn't been welcomed yet.
+const WelcomeSheet = lazy(() => import('@/components/welcome/WelcomeSheet'))
+
+function WelcomeHost() {
+  const welcomed = useSettings((s) => s.welcomed)
+  const { pathname } = useLocation()
+  const [storageOk] = useState(storageWorks)
+  const [active, setActive] = useState(false)
+  const show = shouldShowWelcome({ welcomed, pathname, storageOk })
+  // Stays mounted once shown, so it can close normally (and hand focus back) after it saves welcomed.
+  useEffect(() => {
+    if (show) setActive(true)
+  }, [show])
+  if (!active) return null
+  return (
+    <Suspense fallback={null}>
+      <WelcomeSheet />
+    </Suspense>
+  )
+}
 
 function TipSheetHost() {
   const requested = useTipSheet((s) => s.requested)
@@ -297,6 +319,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <ConsentBanner />
       <MarketSheetHost />
       <TipSheetHost />
+      <WelcomeHost />
       <AlertsKeeper />
     </RightRailContext.Provider>
   )
