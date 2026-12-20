@@ -7,6 +7,7 @@ import { useRegion } from '@/store/settings'
 import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
 import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
 import { TestDataCard, isFixtureHost } from '@/components/settings/TestDataCard'
+import { SimpleModeCard } from '@/components/settings/SimpleModeCard'
 
 export default function Settings() {
   useDocumentTitle(pageTitle('Settings'))
@@ -15,6 +16,7 @@ export default function Settings() {
     <div className="mx-auto max-w-3xl">
       <PageHeader eyebrow="Your preferences" title="Settings" description="Everything here is saved only in this browser." />
       <div className="space-y-4">
+        <SimpleModeCard />
         {region === 'us' ? <LocationCard /> : null}
         <TimeZoneCard />
         <RegionCard />

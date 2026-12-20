@@ -1,4 +1,5 @@
 import { TeamMark } from '@/components/ui/TeamMark'
+import { Term } from '@/components/ui/Term'
 import { cn } from '@/lib/cn'
 import type { StandingRow } from '@/lib/types'
 import { fmtRecord, isBengals, isEliminated } from './format'
@@ -30,7 +31,17 @@ function SeedLine({ r }: { r: StandingRow }) {
             </span>
           ) : null}
         </span>
-        <span className="block text-[11px] text-ink-2">{seed === 1 ? 'First-round bye' : seed <= 4 ? 'Division leader' : 'Wild card'}</span>
+        <span className="block text-[11px] text-ink-2">
+          {seed === 1 ? (
+            <Term id="first-round-bye">First-round bye</Term>
+          ) : seed <= 4 ? (
+            <>
+              <Term id="division">Division</Term> leader
+            </>
+          ) : (
+            <Term id="wild-card">Wild card</Term>
+          )}
+        </span>
       </span>
       <span className="tabular text-sm text-ink-1">{fmtRecord(r)}</span>
     </li>
@@ -73,7 +84,9 @@ function ConferenceColumn({ title, rows }: { title: string; rows: StandingRow[] 
     <div className="min-w-0 rounded-card border border-line bg-bg-1 p-3">
       <h3 className="mb-1 flex items-baseline justify-between px-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-1">
         <span className="font-display text-base font-bold tracking-wide text-ink-0">{title}</span>
-        <span>If the season ended today</span>
+        <span>
+          <Term id="playoff-picture">If the season ended today</Term>
+        </span>
       </h3>
       {rows.length ? (
         <>

@@ -3,6 +3,8 @@ import type { LiveGame } from '@/lib/types'
 import { Card } from '@/components/ui/Card'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { cn } from '@/lib/cn'
+import { columnLegend } from '@/lib/plain'
+import { useSimpleMode } from '@/store/settings'
 
 const LABELS: Record<string, string> = {
   passing: 'Passing',
@@ -18,6 +20,7 @@ const LABELS: Record<string, string> = {
 }
 
 export function PlayerStats({ live, className }: { live: LiveGame; className?: string }) {
+  const simple = useSimpleMode()
   const cats = Array.from(new Set(live.playerStats.map((c) => c.name)))
   const [cat, setCat] = useState(cats[0] ?? 'passing')
   const [team, setTeam] = useState<string>(live.home.abbr === 'CIN' ? live.home.id : live.away.abbr === 'CIN' ? live.away.id : live.home.id)
@@ -97,6 +100,23 @@ export function PlayerStats({ live, className }: { live: LiveGame; className?: s
           </table>
         )}
       </div>
+      {simple && current && current.rows.length > 0 ? <ColumnLegend category={current.name} columns={current.columns} /> : null}
     </Card>
+  )
+}
+
+/** "New to football": what the column abbreviations mean. */
+function ColumnLegend({ category, columns }: { category: string; columns: string[] }) {
+  const items = columnLegend(category, columns)
+  if (!items.length) return null
+  return (
+    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 border-t border-line pt-3 text-xs text-ink-1">
+      {items.map((c) => (
+        <div key={c.abbr} className="contents">
+          <dt className="font-semibold text-ink-0 tabular">{c.abbr}</dt>
+          <dd>{c.meaning}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
