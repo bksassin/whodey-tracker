@@ -130,3 +130,11 @@ export function matchupFills(awayAbbr: string, homeAbbr: string): { away: TeamFi
   }
   return { away, home }
 }
+
+/** Below this luminance a team color nearly matches the app's dark background (CLE brown, CHI and DEN navy, BAL purple). */
+export const DARK_FILL_LUMINANCE = 0.05
+
+/** True when either side of a matchup panel is dark enough to blend into the page: the panel then gets a light outline. */
+export function needsPanelOutline(fills: { away: TeamFill; home: TeamFill }): boolean {
+  return relativeLuminance(fills.away.bg) < DARK_FILL_LUMINANCE || relativeLuminance(fills.home.bg) < DARK_FILL_LUMINANCE
+}
