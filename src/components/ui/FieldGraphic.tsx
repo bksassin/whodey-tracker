@@ -13,7 +13,14 @@ export interface FieldGraphicProps {
   firstDownAt?: number | null
   /** Team with the ball, for the accessible description. */
   possessionAbbr?: string | null
+  /** Optional end-zone fills (team colors) with readable text; default: Bengals orange / neutral. */
+  endZones?: { left: EndZoneFill; right: EndZoneFill }
   className?: string
+}
+
+export interface EndZoneFill {
+  bg: string
+  fg: string
 }
 
 // Geometry: 10 units per yard. 10-yard end zones + 100-yard field = 1200 wide.
@@ -34,7 +41,7 @@ export function fieldPositionLabel(ballOn: number, leftAbbr: string, rightAbbr: 
 }
 
 /** Original stylized field. Left end zone = awayAbbr, right end zone = homeAbbr. */
-export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZone, firstDownAt, possessionAbbr, className }: FieldGraphicProps) {
+export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZone, firstDownAt, possessionAbbr, endZones, className }: FieldGraphicProps) {
   const uid = useId().replace(/:/g, '')
   const leftAbbr = awayAbbr.toUpperCase()
   const rightAbbr = homeAbbr.toUpperCase()
@@ -53,6 +60,8 @@ export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZon
   const aria = `Football field. ${desc.join(', ')}.`
 
   const ezFill = (abbr: string) => (abbr === BENGALS.abbr ? 'var(--color-stripe-deep)' : 'var(--color-bg-2)')
+  const ezText = endZones ? { left: endZones.left.fg, right: endZones.right.fg } : { left: 'var(--color-ink-0)', right: 'var(--color-ink-0)' }
+  const ezOpacity = endZones ? 0.85 : 0.55
   const rzStart = possessionDir === 'right' ? 80 : 0
   const yardNums = [10, 20, 30, 40, 50, 60, 70, 80, 90]
 
@@ -74,8 +83,8 @@ export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZon
           i % 2 === 0 ? <rect key={i} x={xOf(i * 5)} y="0" width={5 * Y} height={H} fill="#131916" /> : null,
         )}
         {/* End zones */}
-        <rect x="0" y="0" width={10 * Y} height={H} fill={ezFill(leftAbbr)} />
-        <rect x={xOf(100)} y="0" width={10 * Y} height={H} fill={ezFill(rightAbbr)} />
+        <rect x="0" y="0" width={10 * Y} height={H} fill={endZones?.left.bg ?? ezFill(leftAbbr)} />
+        <rect x={xOf(100)} y="0" width={10 * Y} height={H} fill={endZones?.right.bg ?? ezFill(rightAbbr)} />
         <text
           x={5 * Y}
           y={H / 2}
@@ -86,8 +95,8 @@ export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZon
           fontWeight="900"
           fontSize="56"
           letterSpacing="6"
-          fill="var(--color-ink-0)"
-          opacity="0.55"
+          fill={ezText.left}
+          opacity={ezOpacity}
         >
           {leftAbbr}
         </text>
@@ -101,8 +110,8 @@ export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZon
           fontWeight="900"
           fontSize="56"
           letterSpacing="6"
-          fill="var(--color-ink-0)"
-          opacity="0.55"
+          fill={ezText.right}
+          opacity={ezOpacity}
         >
           {rightAbbr}
         </text>

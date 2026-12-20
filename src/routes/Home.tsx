@@ -10,7 +10,7 @@ import {
   InjuryList,
   KeyDatesTimeline,
   LastResultCard,
-  LiveHero,
+  HomeLiveHero,
   MiniStandings,
   NewsList,
   NextUpCard,
@@ -136,7 +136,13 @@ function Live({ d }: { d: Dashboard }) {
         </StatusBanner>
       ) : null}
       {live ? (
-        <LiveHero live={live} fetchedAt={d.liveQuery.fetchedAt} freshness={d.liveQuery.freshness} staleAfterSec={d.liveQuery.staleAfterSec} />
+        <HomeLiveHero
+          live={live}
+          fetchedAt={d.liveQuery.fetchedAt}
+          freshness={d.liveQuery.freshness}
+          staleAfterSec={d.liveQuery.staleAfterSec}
+          neutral={game.neutralSite}
+        />
       ) : d.liveQuery.isLoading ? (
         <SkeletonBlock shape="hero" label="Loading live game" />
       ) : (
