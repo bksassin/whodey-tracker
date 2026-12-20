@@ -52,6 +52,17 @@ describe('native push routes (Android app, FCM)', () => {
     }
   })
 
+  it('prefs: the installed test app sends three (halftime/close saved as on); five work too', async () => {
+    const { post, store } = setup()
+    const token = goodToken()
+    expect((await post('subscribe', { token, prefs })).status).toBe(200)
+    expect((await store.get(token))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
+    expect((await post('subscribe', { token, prefs: { ...prefs, close: false } })).status).toBe(200)
+    expect((await store.listFor('close')).length).toBe(0)
+    expect((await store.listFor('halftime')).length).toBe(1)
+    expect((await post('subscribe', { token, prefs: { ...prefs, close: 1 } })).status).toBe(400)
+  })
+
   it('subscribes (upsert), updates prefs, unsubscribes', async () => {
     const { post, store } = setup()
     const token = goodToken()

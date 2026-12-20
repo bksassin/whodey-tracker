@@ -55,10 +55,20 @@ export const DEFAULT_SETTINGS: SettingsState = {
   showNewsImages: true,
   region: 'auto',
   units: 'auto',
-  alerts: { pregame: true, scores: true, final: true },
+  alerts: { pregame: true, scores: true, halftime: true, close: true, final: true },
   alertsEndpoint: null,
   alertsSyncedAt: null,
   simpleMode: false,
+}
+
+/**
+ * Stored settings over the defaults. `alerts` is merged key by key, so settings saved before an
+ * alert kind existed (halftime, close) get it with its default (on) instead of losing it.
+ */
+export function mergeStoredSettings(persisted: Partial<SettingsState> | undefined): Partial<SettingsState> {
+  if (!persisted || typeof persisted !== 'object') return {}
+  const alerts = persisted.alerts && typeof persisted.alerts === 'object' ? { ...DEFAULT_SETTINGS.alerts, ...persisted.alerts } : DEFAULT_SETTINGS.alerts
+  return { ...persisted, alerts }
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(
@@ -74,6 +84,7 @@ export const useSettings = create<SettingsState & SettingsActions>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: ({ set: _s, clearMarket: _c, reset: _r, ...state }) => state,
+      merge: (persisted, current) => ({ ...current, ...mergeStoredSettings(persisted as Partial<SettingsState> | undefined) }),
     },
   ),
 )

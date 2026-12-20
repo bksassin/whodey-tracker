@@ -1,6 +1,6 @@
 /* Who Dey Tracker: game alert handlers, loaded into the Workbox service worker with
  * importScripts('push-sw.js') (see workbox.importScripts in vite.config.ts). Plain JS, no imports.
- * Payload: { kind: 'pregame'|'score'|'final'|'test', title, body, tag, url, renotify }. */
+ * Payload: { kind: 'pregame'|'score'|'halftime'|'close'|'final'|'test', title, body, tag, url, renotify }. */
 /* eslint-disable no-restricted-globals */
 'use strict'
 

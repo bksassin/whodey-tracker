@@ -8,7 +8,7 @@
 // Privacy: a token doc stores only the token, the alert prefs and three timestamps.
 import type { PushPrefs } from '../../src/lib/types'
 import type { PushPayload, SendOpts, SendResult } from './sender'
-import { subscriptionId } from './store'
+import { normalizePrefs, subscriptionId, wantsAlert } from './store'
 
 export interface StoredToken {
   token: string
@@ -23,7 +23,7 @@ export interface NativeStore {
   /** True when something was removed. */
   remove(token: string): Promise<boolean>
   get(token: string): Promise<StoredToken | null>
-  /** Tokens with `prefs[kind] === true`. */
+  /** Tokens that want this alert (`wantsAlert`: a missing pref counts as on). */
   listFor(kind: keyof PushPrefs): Promise<StoredToken[]>
   markTested(token: string, at: string): Promise<void>
 }
@@ -67,7 +67,7 @@ export function memoryNativeStore(): NativeStore & { size(): number } {
       const at = now.toISOString()
       const next: StoredToken = {
         token,
-        prefs: { pregame: prefs.pregame, scores: prefs.scores, final: prefs.final },
+        prefs: normalizePrefs(prefs),
         createdAt: prev?.createdAt ?? at,
         updatedAt: at,
         lastTestAt: prev?.lastTestAt ?? null,
@@ -83,7 +83,7 @@ export function memoryNativeStore(): NativeStore & { size(): number } {
       return t ? clone(t) : null
     },
     async listFor(kind) {
-      return [...tokens.values()].filter((t) => t.prefs[kind]).map(clone)
+      return [...tokens.values()].filter((t) => wantsAlert(t.prefs, kind)).map(clone)
     },
     async markTested(token, at) {
       const t = tokens.get(await tokenId(token))

@@ -6,7 +6,7 @@ import { Hono, type Context } from 'hono'
 import { pushPrefsSchema } from '../../src/lib/schemas'
 import type { PushConfig, PushPrefs } from '../../src/lib/types'
 import { pushEnvOf, type PushPayload } from './sender'
-import type { PushSubscriptionInput } from './store'
+import { normalizePrefs, type PushSubscriptionInput } from './store'
 import type { UpstreamEnv } from '../upstream/http'
 import { SAMPLE_OPTS, sampleGame, samplePayloads, sendSamples } from './samples'
 import { nativePushEnvOf, validToken } from './native'
@@ -63,7 +63,8 @@ export function validSubscription(v: unknown): PushSubscriptionInput | null {
 
 export function validPrefs(v: unknown): PushPrefs | null {
   const r = pushPrefsSchema.safeParse(v)
-  return r.success ? { pregame: r.data.pregame, scores: r.data.scores, final: r.data.final } : null
+  // Older apps send only the three base prefs: the missing ones are saved as on.
+  return r.success ? normalizePrefs(r.data) : null
 }
 
 const NO_STORE = { 'cache-control': 'no-store' }
