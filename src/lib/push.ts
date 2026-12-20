@@ -186,25 +186,3 @@ export async function unsubscribe(sub: PushSubscription): Promise<void> {
   }
   await sub.unsubscribe().catch(() => false)
 }
-
-export type TestResult = 'sent' | 'too-soon' | 'failed'
-
-/** Ask the server to send a test alert. Re-registers once if the server lost the subscription. */
-export async function sendTest(sub: PushSubscription, prefs: PushPrefs): Promise<TestResult> {
-  try {
-    await api.pushTest(sub.endpoint)
-    return 'sent'
-  } catch (err) {
-    if (err instanceof ApiRequestError && err.status === 429) return 'too-soon'
-    if (err instanceof ApiRequestError && err.status === 404) {
-      try {
-        await api.pushSubscribe(sub.toJSON(), prefs)
-        await api.pushTest(sub.endpoint)
-        return 'sent'
-      } catch (again) {
-        return again instanceof ApiRequestError && again.status === 429 ? 'too-soon' : 'failed'
-      }
-    }
-    return 'failed'
-  }
-}

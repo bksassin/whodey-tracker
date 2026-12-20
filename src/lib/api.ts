@@ -140,7 +140,4 @@ export const api = {
     postJson('/api/push/subscribe', { subscription, prefs }, pushOkSchema),
   /** Forget a subscription (idempotent). */
   pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
-  /** Send a test notification. 404 when not subscribed, 429 within 60 s of the last test. */
-  /** The server waits TEST_DELAY_S before sending, so this request gets a longer limit. */
-  pushTest: (endpoint: string) => postJson('/api/push/test', { endpoint }, pushOkSchema, undefined, 25_000),
 }

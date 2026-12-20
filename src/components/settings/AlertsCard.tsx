@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { Bell, BellOff, Check, Loader2 } from 'lucide-react'
+import { Bell, BellOff, Loader2 } from 'lucide-react'
 import { Button, Card, Chip } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useInstall } from '@/lib/install'
@@ -13,18 +13,13 @@ import {
   getSubscription,
   pushSupported,
   restoreSubscription,
-  sendTest,
   subscribe,
   unsubscribe,
   updatePrefs,
-  type TestResult,
 } from '@/lib/push'
 import type { PushPrefs } from '@/lib/types'
 import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
-
-/** Seconds between tapping Send a test and the alert arriving (matches the server's testTiming). */
-const TEST_DELAY_S = 10
 
 const PREF_ROWS: { key: keyof PushPrefs; label: string; description?: string }[] = [
   { key: 'pregame', label: 'Kickoff reminder', description: '30 minutes before' },
@@ -50,7 +45,7 @@ function usePermission(): [NotificationPermission | null, () => void] {
   return [permission, () => setPermission(currentPermission())]
 }
 
-/** Game alerts (Web Push): opt in per device, pick which alerts, send a test, turn off. */
+/** Game alerts (Web Push): opt in per device, pick which alerts, turn off. */
 export function AlertsCard() {
   const id = useId()
   const prefs = useSettings((s) => s.alerts)
@@ -61,9 +56,6 @@ export function AlertsCard() {
   const [sub, setSub] = useState<PushSubscription | null>(null)
   const [checked, setChecked] = useState(!supported)
   const [busy, setBusy] = useState<'on' | 'off' | null>(null)
-  const [testing, setTesting] = useState(false)
-  const [testResult, setTestResult] = useState<TestResult | null>(null)
-  const [countdown, setCountdown] = useState(0)
   const [error, setError] = useState<string | null>(null)
 
   const config = useQuery({
@@ -99,13 +91,6 @@ export function AlertsCard() {
       alive = false
     }
   }, [supported, publicKey, set])
-
-  // The "Sent" / "Try again" note clears itself.
-  useEffect(() => {
-    if (!testResult) return
-    const t = setTimeout(() => setTestResult(null), 5000)
-    return () => clearTimeout(t)
-  }, [testResult])
 
   const status = deriveAlertsStatus({
     configEnabled,
@@ -143,7 +128,6 @@ export function AlertsCard() {
     if (!sub) return
     setBusy('off')
     setError(null)
-    setTestResult(null)
     await unsubscribe(sub)
     set({ alertsEndpoint: null, alertsSyncedAt: null })
     setSub(null)
@@ -162,23 +146,6 @@ export function AlertsCard() {
       set({ alerts: before })
       setError("Couldn't save that. Try again.")
     }
-  }
-
-  // Counts down while the server holds the test (it sends TEST_DELAY_S after the tap).
-  useEffect(() => {
-    if (!testing) return
-    setCountdown(TEST_DELAY_S)
-    const t = setInterval(() => setCountdown((n) => Math.max(0, n - 1)), 1000)
-    return () => clearInterval(t)
-  }, [testing])
-
-  const test = async () => {
-    if (!sub) return
-    setTesting(true)
-    setTestResult(null)
-    setError(null)
-    setTestResult(await sendTest(sub, prefs))
-    setTesting(false)
   }
 
   const note = (text: ReactNode) => <p className="text-sm text-ink-1">{text}</p>
@@ -237,10 +204,6 @@ export function AlertsCard() {
             ))}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-            <Button variant="secondary" size="sm" onClick={() => void test()} disabled={testing || busy != null} aria-busy={testing}>
-              {testing ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : testResult === 'sent' ? <Check aria-hidden="true" className="size-4 text-win" /> : null}
-              {testing ? (countdown > 0 ? `Arriving in ${countdown}s` : 'Sending…') : testResult === 'sent' ? 'Sent' : 'Send a test'}
-            </Button>
             <Button variant="ghost" size="sm" onClick={() => void turnOff()} disabled={busy != null} aria-busy={busy === 'off'}>
               {busy === 'off' ? 'Turning off…' : 'Turn off alerts'}
             </Button>
@@ -250,11 +213,8 @@ export function AlertsCard() {
       break
   }
 
-  const testNote: Record<TestResult, string> = { sent: 'Test sent.', 'too-soon': 'Try again in a minute.', failed: "Couldn't send the test. Try again." }
-  const waitNote = 'Three sample alerts are coming: the kickoff reminder, a score and the final. Go to your home screen now to see how they show up.'
-  const message = error ?? (status === 'on' && testing ? waitNote : status === 'on' && testResult ? testNote[testResult] : '')
-  // "Sent" already shows on the button; announce it without repeating it on screen.
-  const showMessage = !!message && (error != null || testing || testResult !== 'sent')
+  const message = error ?? ''
+  const showMessage = !!message
 
   return (
     <Card aria-labelledby={`${id}-h`} id="alerts" className="scroll-mt-24">
