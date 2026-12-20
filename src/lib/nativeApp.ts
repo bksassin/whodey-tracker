@@ -1,7 +1,9 @@
 // Android app start-up (Capacitor): back button, notification taps, the alerts channel and the
 // alerts keeper. Loaded only inside the app (main.tsx imports it behind isNative()).
 import { App } from '@capacitor/app'
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics'
 import { PushNotifications } from '@capacitor/push-notifications'
+import { setHapticsImpl } from './haptics'
 import type { AnyRouter } from '@tanstack/react-router'
 import { useSettings } from '@/store/settings'
 import { api } from './api'
@@ -15,6 +17,16 @@ export function startNative(router: AnyRouter): void {
   handleNotificationTaps(router)
   handleExternalLinks(router)
   keepAlertsAlive()
+  enableNativeHaptics()
+}
+
+/** Real vibration taps in the app: a light tick for taps, a success buzz when the Bengals score. */
+function enableNativeHaptics(): void {
+  setHapticsImpl((kind) =>
+    kind === 'tap'
+      ? Haptics.impact({ style: ImpactStyle.Light })
+      : Haptics.notification({ type: kind === 'success' ? NotificationType.Success : NotificationType.Warning }),
+  )
 }
 
 /** Back closes an open sheet, then goes back; on Home it leaves the app. */
