@@ -27,7 +27,6 @@ import {
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useOddsHistory } from '@/hooks/queries'
 import { cn } from '@/lib/cn'
-import { ODDS_DISCLAIMER } from '@/lib/odds'
 import { useSettings } from '@/store/settings'
 
 const SPLIT_GROUPS: { label: string; keys: SplitKey[] }[] = [
@@ -41,8 +40,8 @@ const SPLIT_GROUPS: { label: string; keys: SplitKey[] }[] = [
 const SPLIT_NOTE: Partial<Record<SplitKey, string>> = {
   spread: 'Buckets use the Bengals’ closing spread: “Fav by 3–6.5” means the Bengals were favored by 3 to 6.5 points.',
   stadium: 'Stadiums with at least 2 games in this range.',
-  temp: 'Kickoff temperature as recorded by nflverse (this season: Open-Meteo where nflverse has none). Domes and closed roofs count as indoors.',
-  wind: 'Kickoff wind as recorded by nflverse (this season: Open-Meteo where nflverse has none). Domes and closed roofs count as indoors.',
+  temp: 'Domes and closed roofs count as indoors.',
+  wind: 'Domes and closed roofs count as indoors.',
   slot: 'Kickoff in Eastern time. Sunday early is before 4 pm, late is 4 to 7 pm, night is 7 pm or later.',
   primetime: 'Primetime means kickoff at 7 pm Eastern or later, any day.',
   opponent: 'AFC North rivals first, then by games played.',
@@ -110,17 +109,13 @@ export default function Odds() {
         }
       />
 
-      <div className="mb-4 rounded-card border border-line bg-bg-1 px-4 py-3 text-xs text-ink-2">
-        <p>
-          Lines are closing lines compiled by{' '}
-          <ExternalLink href="https://github.com/nflverse/nflverse-data" className="text-ink-1">
-            nflverse
-          </ExternalLink>{' '}
-          (CC-BY 4.0). Information only; not betting advice.
-        </p>
-        {q.data?.filled ? <p className="mt-1">{filledNote(q.data.filled)}</p> : null}
-        <p className="mt-1">{ODDS_DISCLAIMER}</p>
-      </div>
+      <p className="mb-4 text-xs text-ink-2">
+        Closing lines via{' '}
+        <ExternalLink href="https://github.com/nflverse/nflverse-data" className="text-ink-1">
+          nflverse
+        </ExternalLink>{' '}
+        (CC-BY 4.0). For information only, not betting advice.
+      </p>
 
       {!showOdds ? (
         <p className="mb-4 rounded-card border border-line bg-bg-1 px-4 py-3 text-sm text-ink-1">
@@ -145,7 +140,7 @@ export default function Odds() {
           <RangeChips value={range} onChange={setRange} />
           <p className="mt-2 mb-4 text-xs text-ink-2 tabular">
             {played} {played === 1 ? 'game' : 'games'} with a line
-            {range === 'season' ? ` in ${q.data.seasons.to}` : ''}. Pushes are not counted in percentages.
+            {range === 'season' ? ` in ${q.data.seasons.to}` : ''}
           </p>
 
           {played === 0 ? (
@@ -197,14 +192,3 @@ export default function Odds() {
   )
 }
 
-/** Which current-season gaps were filled, and from where, in one sentence. */
-function filledNote(f: { season: number; scores: number; lines: number; weather: number }): string {
-  const games = (n: number) => `${n} game${n === 1 ? '' : 's'}`
-  const parts = [
-    f.scores ? `scores for ${games(f.scores)} (ESPN)` : '',
-    f.lines ? `lines for ${games(f.lines)} (ESPN, DraftKings)` : '',
-    f.weather ? `kickoff weather for ${games(f.weather)} (Open-Meteo)` : '',
-  ].filter(Boolean)
-  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : (parts[0] ?? '')
-  return `nflverse hasn't caught up on ${f.season} yet. Filled in: ${list}.`
-}

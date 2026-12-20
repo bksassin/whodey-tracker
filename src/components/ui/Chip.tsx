@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-export type ChipVariant = 'live' | 'final' | 'tbd' | 'postponed' | 'canceled' | 'win' | 'loss' | 'tie' | 'info' | 'unofficial'
+export type ChipVariant = 'live' | 'final' | 'tbd' | 'postponed' | 'canceled' | 'win' | 'loss' | 'tie' | 'info'
 
 const styles: Record<ChipVariant, string> = {
   live: 'bg-live/15 text-live border-live/40',
@@ -13,7 +13,6 @@ const styles: Record<ChipVariant, string> = {
   loss: 'bg-loss/12 text-loss border-loss/40',
   tie: 'bg-tie/12 text-tie border-tie/40',
   info: 'bg-bg-2 text-ink-1 border-line',
-  unofficial: 'bg-transparent text-ink-1 border-line',
 }
 
 // Default text so color is never the only signal (W/L/T letters, LIVE text).
@@ -26,7 +25,6 @@ const defaults: Partial<Record<ChipVariant, string>> = {
   win: 'W',
   loss: 'L',
   tie: 'T',
-  unofficial: 'Unofficial',
 }
 
 export interface ChipProps {

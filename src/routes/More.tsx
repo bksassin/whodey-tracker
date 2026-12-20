@@ -89,19 +89,13 @@ export default function More() {
       <Section title="About" className="scroll-mt-24">
         <div id="about" className="scroll-mt-24" />
         <Card>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-2xl font-black uppercase tracking-tight">{APP_NAME}</h3>
-            <Chip variant="unofficial" />
-          </div>
+          <h3 className="font-display text-2xl font-black uppercase tracking-tight">{APP_NAME}</h3>
           <p className="mt-2 text-sm text-ink-1">{APP_TAGLINE}</p>
           <p className="mt-3 text-sm text-ink-0">{UNOFFICIAL_NOTICE}</p>
-          <p className="mt-2 text-sm text-ink-1">
-            Team names are used only to identify teams. No team or league logos, marks or artwork are used; all graphics are original.
-          </p>
         </Card>
       </Section>
 
-      <Section title="Data sources">
+      <Section title="Sources">
         <div id="sources" className="scroll-mt-24" />
         <Card padded={false}>
           <ul className="divide-y divide-line">
@@ -116,24 +110,6 @@ export default function More() {
                 <p className="mt-0.5 text-sm text-ink-1">{a.use}</p>
               </li>
             ))}
-          </ul>
-        </Card>
-      </Section>
-
-      <Section title="How data freshness works">
-        <Card>
-          <ul className="list-disc space-y-2 pl-5 text-sm text-ink-1 marker:text-ink-2">
-            <li>
-              <span className="text-ink-0">Live games</span> refresh about every 20 seconds while the app is open and visible, and pause when it is in the
-              background.
-            </li>
-            <li>
-              Every live view shows <span className="text-ink-0">"Updated … ago"</span>. It turns amber when the data is more than 90 seconds old and red if
-              the source can't be reached.
-            </li>
-            <li>Schedules, standings and news refresh every 15 minutes and are saved on your device so they open offline.</li>
-            <li>Scores can lag the broadcast by 30 seconds or more. The TV is always the source of truth.</li>
-            <li>A kickoff time marked TBD has not been confirmed; the countdown appears once it is.</li>
           </ul>
         </Card>
       </Section>

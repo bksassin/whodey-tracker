@@ -50,7 +50,7 @@ export function DataPrivacyCard() {
       <div className="mt-3">
         <Toggle
           label="Reduced data mode"
-          description="Checks for live updates half as often (every 30-40 s instead of 15-20 s during a game). Saves battery and mobile data."
+          description="Checks for live updates less often to save battery and data."
           checked={reducedData}
           onChange={(v) => set({ reducedData: v })}
         />
@@ -58,7 +58,7 @@ export function DataPrivacyCard() {
       <div className="mt-3">
         <Toggle
           label="Show the share-the-app card"
-          description="A small card inviting you to send the app to another fan. No ads are served; this space is a placeholder for one if that ever changes."
+          description="A small card for sending the app to another fan."
           checked={showSponsorSlot}
           onChange={(v) => set({ showSponsorSlot: v })}
         />
@@ -69,7 +69,7 @@ export function DataPrivacyCard() {
       <div className="mt-3">
         <Toggle
           label="Show article images"
-          description="Thumbnails come straight from Bengals.com and ESPN when you load the news; nothing is stored here. Off automatically in Reduced data mode."
+          description="News thumbnails. Off in Reduced data mode."
           checked={showNewsImages}
           onChange={(v) => set({ showNewsImages: v })}
         />
@@ -77,7 +77,7 @@ export function DataPrivacyCard() {
 
       <div className="mt-4 border-t border-line pt-3">
         <p id={`${id}-clear`} className="text-sm text-ink-1">
-          Clear saved data removes your location, time zone and other settings, plus cached schedules and scores, then reloads the app.
+          Removes your settings and saved data, then reloads the app.
         </p>
         {confirming ? (
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Confirm clearing saved data">
@@ -113,9 +113,8 @@ export function DataPrivacyCard() {
       </div>
 
       <p className="mt-4 border-t border-line pt-3 text-sm text-ink-1">
-        Scores, schedules, standings and news come from public sources.{' '}
         <Link to="/more" hash="sources" className="inline-flex min-h-11 items-center text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe">
-          Data sources &amp; about
+          Sources &amp; about
         </Link>
       </p>
     </Card>
