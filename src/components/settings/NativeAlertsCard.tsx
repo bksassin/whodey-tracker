@@ -10,7 +10,6 @@ import {
   NativePermissionError,
   channelBlocked,
   checkPermission,
-  nativeSendTest,
   nativeSubscribe,
   nativeUnsubscribe,
   nativeUpdatePrefs,
@@ -18,7 +17,7 @@ import {
 } from '@/lib/nativePush'
 import type { PushPrefs } from '@/lib/types'
 import { useSettings } from '@/store/settings'
-import { AlertsFrame, AlertsOnControls, loadingBody, note, useScrollToAlerts, useTestCountdown, useTestResult } from './alertsUi'
+import { AlertsFrame, AlertsOnControls, loadingBody, note, useScrollToAlerts } from './alertsUi'
 
 /** Notification permission and the Game alerts channel, re-read when the fan comes back from Android settings. */
 function useNativeNotificationState(): [{ permission: NativePermission | null; blocked: boolean | null }, () => void] {
@@ -45,9 +44,6 @@ export default function NativeAlertsCard() {
   const set = useSettings((s) => s.set)
   const [{ permission, blocked }, refresh] = useNativeNotificationState()
   const [busy, setBusy] = useState<'on' | 'off' | null>(null)
-  const [testing, setTesting] = useState(false)
-  const [testResult, setTestResult] = useTestResult()
-  const countdown = useTestCountdown(testing)
   const [error, setError] = useState<string | null>(null)
 
   useScrollToAlerts()
@@ -76,7 +72,6 @@ export default function NativeAlertsCard() {
     if (!token) return
     setBusy('off')
     setError(null)
-    setTestResult(null)
     await nativeUnsubscribe(token)
     set({ alertsToken: null, alertsSyncedAt: null })
     setBusy(null)
@@ -94,15 +89,6 @@ export default function NativeAlertsCard() {
       set({ alerts: before })
       setError("Couldn't save that. Try again.")
     }
-  }
-
-  const test = async () => {
-    if (!token) return
-    setTesting(true)
-    setTestResult(null)
-    setError(null)
-    setTestResult(await nativeSendTest(token, prefs))
-    setTesting(false)
   }
 
   let body: ReactNode
@@ -131,16 +117,12 @@ export default function NativeAlertsCard() {
         <AlertsOnControls
           prefs={prefs}
           onPref={(k, v) => void setPref(k, v)}
-          onTest={() => void test()}
           onOff={() => void turnOff()}
-          testing={testing}
-          countdown={countdown}
-          testResult={testResult}
           busy={busy}
         />
       )
       break
   }
 
-  return <AlertsFrame id={id} on={status === 'on'} body={body} error={error} testing={testing} testResult={testResult} />
+  return <AlertsFrame id={id} on={status === 'on'} body={body} error={error} />
 }

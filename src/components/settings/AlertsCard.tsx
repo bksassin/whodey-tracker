@@ -14,14 +14,13 @@ import {
   getSubscription,
   pushSupported,
   restoreSubscription,
-  sendTest,
   subscribe,
   unsubscribe,
   updatePrefs,
 } from '@/lib/push'
 import type { PushPrefs } from '@/lib/types'
 import { useSettings } from '@/store/settings'
-import { AlertsFrame, AlertsOnControls, loadingBody, note, useScrollToAlerts, useTestCountdown, useTestResult } from './alertsUi'
+import { AlertsFrame, AlertsOnControls, loadingBody, note, useScrollToAlerts } from './alertsUi'
 
 // The Android app's card (FCM). Loaded only in the app, so the website never downloads Capacitor.
 const NativeAlertsCard = lazy(() => import('./NativeAlertsCard'))
@@ -48,13 +47,13 @@ function usePermission(): [NotificationPermission | null, () => void] {
 export function AlertsCard() {
   if (!isNative()) return <WebAlertsCard />
   return (
-    <Suspense fallback={<AlertsFrame id="alerts-loading" on={false} body={loadingBody} error={null} testing={false} testResult={null} />}>
+    <Suspense fallback={<AlertsFrame id="alerts-loading" on={false} body={loadingBody} error={null} />}>
       <NativeAlertsCard />
     </Suspense>
   )
 }
 
-/** Game alerts (Web Push): opt in per device, pick which alerts, send a test, turn off. */
+/** Game alerts (Web Push): opt in per device, pick which alerts, turn off. */
 function WebAlertsCard() {
   const id = useId()
   const prefs = useSettings((s) => s.alerts)
@@ -65,9 +64,6 @@ function WebAlertsCard() {
   const [sub, setSub] = useState<PushSubscription | null>(null)
   const [checked, setChecked] = useState(!supported)
   const [busy, setBusy] = useState<'on' | 'off' | null>(null)
-  const [testing, setTesting] = useState(false)
-  const [testResult, setTestResult] = useTestResult()
-  const countdown = useTestCountdown(testing)
   const [error, setError] = useState<string | null>(null)
 
   const config = useQuery({
@@ -137,7 +133,6 @@ function WebAlertsCard() {
     if (!sub) return
     setBusy('off')
     setError(null)
-    setTestResult(null)
     await unsubscribe(sub)
     set({ alertsEndpoint: null, alertsSyncedAt: null })
     setSub(null)
@@ -156,15 +151,6 @@ function WebAlertsCard() {
       set({ alerts: before })
       setError("Couldn't save that. Try again.")
     }
-  }
-
-  const test = async () => {
-    if (!sub) return
-    setTesting(true)
-    setTestResult(null)
-    setError(null)
-    setTestResult(await sendTest(sub, prefs))
-    setTesting(false)
   }
 
   let body: ReactNode
@@ -217,16 +203,12 @@ function WebAlertsCard() {
         <AlertsOnControls
           prefs={prefs}
           onPref={(k, v) => void setPref(k, v)}
-          onTest={() => void test()}
           onOff={() => void turnOff()}
-          testing={testing}
-          countdown={countdown}
-          testResult={testResult}
           busy={busy}
         />
       )
       break
   }
 
-  return <AlertsFrame id={id} on={status === 'on'} body={body} error={error} testing={testing} testResult={testResult} />
+  return <AlertsFrame id={id} on={status === 'on'} body={body} error={error} />
 }

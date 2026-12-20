@@ -141,14 +141,9 @@ export const api = {
     postJson('/api/push/subscribe', { subscription, prefs }, pushOkSchema),
   /** Forget a subscription (idempotent). */
   pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
-  /** Send a test notification. 404 when not subscribed, 429 within 60 s of the last test. */
-  /** The server waits TEST_DELAY_S before sending, so this request gets a longer limit. */
-  pushTest: (endpoint: string) => postJson('/api/push/test', { endpoint }, pushOkSchema, undefined, 25_000),
   // Game alerts in the Android app (FCM token instead of a Web Push subscription; same prefs and rules).
   /** Save (or update the prefs of) this phone's FCM token. */
   nativePushSubscribe: (token: string, prefs: PushPrefs) => postJson('/api/push/native/subscribe', { token, prefs }, pushOkSchema),
   /** Forget a token (idempotent). */
   nativePushUnsubscribe: (token: string) => postJson('/api/push/native/unsubscribe', { token }, pushOkSchema),
-  /** Test alert, sent TEST_DELAY_S after the request: 404 when not subscribed, 429 within 60 s of the last test. */
-  nativePushTest: (token: string) => postJson('/api/push/native/test', { token }, pushOkSchema, undefined, 25_000),
 }

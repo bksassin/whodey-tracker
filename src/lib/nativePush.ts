@@ -3,7 +3,6 @@
 // rules as Web Push (src/lib/push.ts): one anonymous record per device (FCM token + PushPrefs).
 import { PushNotifications, type PermissionStatus } from '@capacitor/push-notifications'
 import { api, ApiRequestError } from './api'
-import type { TestResult } from './push'
 import type { PushPrefs } from './types'
 
 /** The server sends every alert on this channel. High importance is what makes Android pop it up on screen. */
@@ -99,24 +98,4 @@ export async function nativeUnsubscribe(token: string): Promise<void> {
     if (!(err instanceof ApiRequestError && err.status === 404) && import.meta.env.DEV) console.warn('native push unsubscribe', err)
   }
   await PushNotifications.unregister().catch(() => {})
-}
-
-/** Ask the server for a test alert. Re-registers once if the server lost the token (same as the website). */
-export async function nativeSendTest(token: string, prefs: PushPrefs): Promise<TestResult> {
-  try {
-    await api.nativePushTest(token)
-    return 'sent'
-  } catch (err) {
-    if (err instanceof ApiRequestError && err.status === 429) return 'too-soon'
-    if (err instanceof ApiRequestError && err.status === 404) {
-      try {
-        await api.nativePushSubscribe(token, prefs)
-        await api.nativePushTest(token)
-        return 'sent'
-      } catch (again) {
-        return again instanceof ApiRequestError && again.status === 429 ? 'too-soon' : 'failed'
-      }
-    }
-    return 'failed'
-  }
 }
