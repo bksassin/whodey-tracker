@@ -6,7 +6,7 @@ import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
 
 export const SIMPLE_MODE_LABEL = 'New to football'
-export const SIMPLE_MODE_DESCRIPTION = 'Explains football terms and plays in plain English.'
+export const SIMPLE_MODE_DESCRIPTION = "Explains what's happening during games and what football terms mean."
 
 /** The "New to football" switch alone (Settings card and the Football 101 page). */
 export function SimpleModeToggle() {
@@ -26,7 +26,10 @@ export function SimpleModeCard() {
       <div className="mt-3">
         <SimpleModeToggle />
       </div>
-      <p className="mt-2 text-xs text-ink-1">Plays get a plain-English line, and underlined words explain themselves when you tap them.</p>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-ink-1">
+        <li>During a game: who's winning and who has the ball, what each down means, and a short note on every play and penalty.</li>
+        <li>Anywhere in the app: tap a word with a dotted underline (like red zone or spread) to see what it means.</li>
+      </ul>
       <Link to="/learn" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
         Football 101: the basics in a few minutes <ChevronRight aria-hidden="true" className="size-4" />
       </Link>
