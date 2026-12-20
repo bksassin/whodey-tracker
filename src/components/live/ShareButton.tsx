@@ -60,7 +60,7 @@ export function ShareButton({ title, text, url, label = 'Share', className }: { 
         onClick={share}
         aria-label={label}
         title={label}
-        className="-my-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-2 hover:text-ink-0"
+        className="press -my-2 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-2 hover:text-ink-0"
       >
         {state === 'copied' ? <Check aria-hidden="true" className="size-5 text-stripe" /> : <Share2 aria-hidden="true" className="size-5" />}
       </button>

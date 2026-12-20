@@ -32,7 +32,7 @@ export function StatusBanner({ variant, children, action, className }: StatusBan
         <button
           type="button"
           onClick={action.onClick}
-          className="-my-1 min-h-11 shrink-0 rounded-lg px-3 font-semibold text-stripe hover:bg-bg-2"
+          className="press -my-1 min-h-11 shrink-0 rounded-lg px-3 font-semibold text-stripe hover:bg-bg-2"
         >
           {action.label}
         </button>

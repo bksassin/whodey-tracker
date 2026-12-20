@@ -155,7 +155,7 @@ export function AlertsCard() {
   let body: ReactNode
   switch (status) {
     case 'loading':
-      body = <div aria-busy="true" aria-label="Checking alerts" className="h-11 w-48 max-w-full animate-pulse rounded-card bg-bg-2" />
+      body = <div aria-busy="true" aria-label="Checking alerts" className="skeleton-shimmer h-11 w-48 max-w-full rounded-card" />
       break
     case 'unavailable':
       body = note("Alerts aren't available right now.")
@@ -164,7 +164,7 @@ export function AlertsCard() {
       body = note(
         <>
           On iPhone, add the app to your Home Screen first, then open it from there.{' '}
-          <Link to="/more" hash="install" className="font-semibold text-stripe underline-offset-4 hover:underline">
+          <Link to="/more" hash="install" className="font-semibold text-stripe underline-offset-4 hover:underline press-fade">
             How to add it
           </Link>
         </>,

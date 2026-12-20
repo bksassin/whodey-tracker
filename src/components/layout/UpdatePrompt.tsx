@@ -24,7 +24,7 @@ export function UpdatePrompt() {
       <button
         type="button"
         onClick={() => void updateServiceWorker(true)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-semibold text-stripe hover:bg-bg-1"
+        className="press inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-semibold text-stripe hover:bg-bg-1"
       >
         <RefreshCw aria-hidden="true" className="size-4" /> Reload
       </button>
@@ -32,7 +32,7 @@ export function UpdatePrompt() {
         type="button"
         onClick={() => setNeedRefresh(false)}
         aria-label="Dismiss"
-        className="inline-flex size-11 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-1"
+        className="press inline-flex size-11 items-center justify-center rounded-lg text-ink-1 hover:bg-bg-1"
       >
         <X aria-hidden="true" className="size-4" />
       </button>

@@ -1,3 +1,4 @@
+import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
 import { Term } from '@/components/ui/Term'
@@ -127,7 +128,11 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
                 <td className={cn(td, R, 'hidden sm:table-cell')}>{r.streak ?? '—'}</td>
                 <td className={cn(td, R, 'hidden lg:table-cell')}>{r.pointsFor ?? '—'}</td>
                 <td className={cn(td, R, 'hidden lg:table-cell')}>{r.pointsAgainst ?? '—'}</td>
-                {showOdds ? <td className={cn(td, R, !out && 'text-ink-0')}>{fmtOdds(fpi?.[r.team.id]?.playoffPct)}</td> : null}
+                {showOdds ? (
+                  <td className={cn(td, R, !out && 'text-ink-0')}>
+                    <AnimatedNumber value={fpi?.[r.team.id]?.playoffPct} decimals={1} format={fmtOdds} fallback={fmtOdds(null)} />
+                  </td>
+                ) : null}
                 <td
                   className={cn(
                     td,

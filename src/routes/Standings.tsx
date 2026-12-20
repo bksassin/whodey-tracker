@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { PullToRefresh } from '@/components/layout/PullToRefresh'
+import { cn } from '@/lib/cn'
+import { useFadeInAfterLoad } from '@/hooks/useFadeInAfterLoad'
 import { Section } from '@/components/layout/Section'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
@@ -108,11 +111,13 @@ export default function Standings() {
   }
   const data = q.data
   const cin = data?.division.find(isBengals)
+  const fade = useFadeInAfterLoad(!data)
 
   const freshness = !online ? 'offline' : q.isError ? 'error' : 'live'
 
   return (
     <>
+      <PullToRefresh />
       <PageHeader
         eyebrow={data ? `${data.season} season` : 'Season'}
         title="Standings"
@@ -140,7 +145,8 @@ export default function Standings() {
           </div>
         ) : null
       ) : view === 'afc-north' ? (
-        <>
+        // mt-8: the first Section inside this wrapper loses its own top margin (first:mt-0).
+        <div className={cn('mt-8', fade)}>
           <Section title="AFC North">
             <HowToRead rows={data.division} odds={!!data.fpi} />
             <StandingsTable rows={data.division} caption={`AFC North standings, ${data.season}`} fpi={data.fpi} />
@@ -154,7 +160,7 @@ export default function Standings() {
             <PlayoffPicture afc={data.conference} nfc={data.nfc} />
           </Section>
           <StandingsLegend rows={[...data.division, ...data.conference, ...data.nfc]} odds={!!data.fpi} />
-        </>
+        </div>
       ) : view === 'afc' || view === 'nfc' ? (
         <ConferenceView key={view} data={data} conference={view === 'afc' ? 'AFC' : 'NFC'} />
       ) : (

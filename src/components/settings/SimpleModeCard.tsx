@@ -31,7 +31,7 @@ export function SimpleModeCard() {
         <li>Standings, schedule and odds: short notes on what the numbers mean, like seeds, magic numbers and betting lines.</li>
         <li>Anywhere in the app: tap a word with a dotted underline (like red zone or spread) to see what it means.</li>
       </ul>
-      <Link to="/learn" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+      <Link to="/learn" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
         Football 101: the basics in a few minutes <ChevronRight aria-hidden="true" className="size-4" />
       </Link>
     </Card>

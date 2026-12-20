@@ -1,3 +1,4 @@
+import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { cn } from '@/lib/cn'
 import type { Conference, Division, StandingRow, TeamFpi } from '@/lib/types'
 import { fmtOdds, fmtRecord, isBengals, isEliminated } from './format'
@@ -54,7 +55,9 @@ function DivisionCard({ conference, division, rows, fpi }: { conference: Confere
                   ) : null}
                 </th>
                 <td className={cn('py-1.5 text-right whitespace-nowrap tabular', !out && 'font-semibold text-ink-0')}>{fmtRecord(r)}</td>
-                {fpi ? <td className="w-11 py-1.5 pr-1.5 pl-1 text-right text-xs whitespace-nowrap tabular text-ink-2">{fmtOdds(fpi[r.team.id]?.playoffPct)}</td> : null}
+                {fpi ? <td className="w-11 py-1.5 pr-1.5 pl-1 text-right text-xs whitespace-nowrap tabular text-ink-2">
+                    <AnimatedNumber value={fpi[r.team.id]?.playoffPct} decimals={1} format={fmtOdds} fallback={fmtOdds(null)} />
+                  </td> : null}
               </tr>
             )
           })}

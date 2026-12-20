@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
+import { useScoreHaptic } from '@/hooks/useScoreHaptic'
+import { isFiniteNumber } from '@/lib/animatedNumber'
 import { leaderSide, liveClockText, possessionSide } from '@/lib/liveScore'
 import type { TeamFill } from '@/lib/teamColors'
 import type { LiveGame, TeamRef } from '@/lib/types'
@@ -39,6 +42,7 @@ function ScoreSide({
   sub,
   lead,
   anyLead,
+  gameId,
 }: {
   team: TeamRef
   fill: TeamFill
@@ -49,10 +53,15 @@ function ScoreSide({
   /** 'Leads' or 'Won' on the side ahead; the other side keeps the same space so the rows line up. */
   lead: 'Leads' | 'Won' | null
   anyLead: boolean
+  /** A different game shows its score at once instead of rolling from the last one. */
+  gameId?: string
 }) {
   // fg is black or white, picked by computed contrast on fill.bg (>= 4.5:1, see teamColors.ts).
   const style: CSSProperties = { color: fill.fg }
-  const shown = typeof score === 'number' && Number.isFinite(score) ? String(score) : '–'
+  const target = isFiniteNumber(score) ? score : null
+  // Rolls up to a new score (instant under reduced motion); always ends on the exact value.
+  const rolled = useAnimatedNumber(target, { resetKey: gameId })
+  const shown = target != null && isFiniteNumber(rolled) ? String(rolled) : '–'
   const t = typeof timeouts === 'number' && Number.isFinite(timeouts) ? Math.max(0, Math.min(3, timeouts)) : null
   return (
     <div className="flex min-w-0 flex-col items-center text-center" style={style}>
@@ -60,8 +69,8 @@ function ScoreSide({
         {team.abbr}
         {hasBall ? <BallMark fill={fill} /> : null}
       </span>
-      {/* key: re-mounts on a score change so the short tick animation plays (off under reduced motion). */}
-      <span key={shown} aria-hidden="true" className="mt-1 animate-tick font-display text-[76px] leading-[0.85] font-black tracking-tight tabular sm:text-[104px]">
+      {/* key: re-mounts when the real score changes so the short tick plays once (off under reduced motion). */}
+      <span key={target ?? '–'} aria-hidden="true" className="mt-1 animate-tick font-display text-[76px] leading-[0.85] font-black tracking-tight tabular sm:text-[104px]">
         {shown}
       </span>
       {anyLead ? (
@@ -100,6 +109,7 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
   const s = live.situation
   const clock = liveClockText(live)
   const lead = leaderSide(live)
+  useScoreHaptic(live)
   const sub = (record: string | null, tag: string) => [record, neutral ? null : tag].filter(Boolean).join(' · ')
 
   // Announce score changes only (same as Scoreboard).
@@ -132,6 +142,7 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
           sub={sub(live.awayRecord, 'Away')}
           lead={lead?.side === 'away' ? lead.label : null}
           anyLead={!!lead}
+          gameId={live.gameId}
         />
         <ScoreSide
           team={live.home}
@@ -142,6 +153,7 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
           sub={sub(live.homeRecord, 'Home')}
           lead={lead?.side === 'home' ? lead.label : null}
           anyLead={!!lead}
+          gameId={live.gameId}
         />
       </div>
       <div className="mt-2.5 flex w-full justify-center sm:mt-3">

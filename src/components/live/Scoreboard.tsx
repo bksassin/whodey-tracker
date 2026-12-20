@@ -10,18 +10,26 @@ import { Term } from '@/components/ui/Term'
 import { resultVariant, resultWord } from '@/components/home/util'
 import { bengalsResultOf, loserSide } from './field'
 import { WinMark, aheadSide } from '@/components/ui/ScorePair'
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
+import { useScoreHaptic } from '@/hooks/useScoreHaptic'
+import { isFiniteNumber } from '@/lib/animatedNumber'
 
-/** Score numeral that flashes once when the value changes (not on first render). */
-export function ScoreNumber({ value, className }: { value: number | null; className?: string }) {
+/**
+ * Score numeral that rolls up to a new value and flashes once when it changes (not on first
+ * render). Always lands on the exact value; a missing or non-number score shows a dash.
+ * `resetKey` (a game id) makes a different game's score appear without rolling.
+ */
+export function ScoreNumber({ value, className, resetKey }: { value: number | null | undefined; className?: string; resetKey?: string }) {
   const prev = useRef(value)
   const [flashKey, setFlashKey] = useState(0)
   useEffect(() => {
     if (prev.current !== value && prev.current != null) setFlashKey((k) => k + 1)
     prev.current = value
   }, [value])
+  const shown = useAnimatedNumber(value, { resetKey })
   return (
     <span key={flashKey} className={cn('font-display font-black leading-none tabular', flashKey > 0 && 'animate-score-flash', className)}>
-      {value ?? '–'}
+      {isFiniteNumber(shown) ? shown : '–'}
     </span>
   )
 }
@@ -46,6 +54,7 @@ function TeamBlock({
   align,
   dim = false,
   ahead = null,
+  gameId,
 }: {
   team: TeamRef
   score: number
@@ -57,6 +66,7 @@ function TeamBlock({
   dim?: boolean
   /** This side won (final) or leads (live): an arrow points at its score. */
   ahead?: 'Won' | 'Leads' | null
+  gameId?: string
 }) {
   return (
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
@@ -76,7 +86,7 @@ function TeamBlock({
           <Timeouts n={timeouts} label={team.abbr} />
         </div>
       </div>
-      <ScoreNumber value={score} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0', dim && 'text-ink-2')} />
+      <ScoreNumber value={score} resetKey={gameId} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0', dim && 'text-ink-2')} />
       {ahead ? <WinMark side={align} label={`${team.abbr} ${ahead === 'Won' ? 'won' : 'leads'}`} /> : null}
     </div>
   )
@@ -109,6 +119,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   const loser = loserSide(live)
   const ahead = aheadSide(live)
   const aheadWord = live.state === 'post' ? 'Won' : 'Leads'
+  useScoreHaptic(live)
   const label = live.state === 'post' ? live.statusDetail || 'Final' : live.state === 'pre' ? live.statusDetail : clockLabel(live.period, live.clock, live.status)
 
   // Announce score changes only.
@@ -144,9 +155,9 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
         {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe"><Term id="red-zone">Red zone</Term></Chip> : null}
       </div>
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
-        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} />
+        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} gameId={live.gameId} />
         <span aria-hidden="true" className="font-display text-2xl text-ink-2">–</span>
-        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" dim={loser === 'home'} ahead={ahead === 'home' ? aheadWord : null} />
+        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" dim={loser === 'home'} ahead={ahead === 'home' ? aheadWord : null} gameId={live.gameId} />
       </div>
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {announce}

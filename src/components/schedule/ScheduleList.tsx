@@ -60,7 +60,7 @@ function MobileGameRow({
       <Link
         to="/game/$gameId"
         params={{ gameId: g.id }}
-        className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-card p-3 hover:bg-bg-2/60"
+        className="press-row flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-card p-3 hover:bg-bg-2/60"
       >
         <TeamMark abbr={g.opponent.abbr} size="md" />
         <div className="min-w-0 flex-1">

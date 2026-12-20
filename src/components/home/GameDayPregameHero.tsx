@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import type { Game, LiveGame, RecordSummary } from '@/lib/types'
 import { MatchupHero } from './MatchupHero'
 
-const LINK = 'inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline'
+const LINK = 'inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade'
 
 /**
  * Game-day pregame hero. On Home it links to Game Center; inside Game Center (`inGameCenter`) a link

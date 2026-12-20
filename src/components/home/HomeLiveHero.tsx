@@ -93,7 +93,7 @@ export function HomeLiveHero({
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <FreshnessIndicator fetchedAt={fetchedAt} status={freshness} staleAfterSec={staleAfterSec} final={live.state === 'post'} onRefresh={refresh} />
-          <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+          <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
             Open Game Center <ChevronRight aria-hidden="true" className="size-4" />
           </Link>
         </div>

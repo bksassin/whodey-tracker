@@ -31,7 +31,7 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
           return (
             <li key={d.id}>
               <details open={d.current || (i === 0 && live.state === 'in')} className="group">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-bg-2/50 sm:px-5 [&::-webkit-details-marker]:hidden">
+                <summary className="press-row flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-bg-2/50 sm:px-5 [&::-webkit-details-marker]:hidden">
                   <TeamMark abbr={abbr || '?'} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">

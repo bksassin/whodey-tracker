@@ -53,7 +53,7 @@ export function Term({ id, children, className }: TermProps) {
               <Link
                 to="/learn"
                 onClick={() => setOpen(false)}
-                className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline"
+                className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade"
               >
                 More in Football 101 <ChevronRight aria-hidden="true" className="size-4" />
               </Link>

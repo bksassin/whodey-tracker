@@ -97,7 +97,7 @@ export default function Learn() {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="inline-flex min-h-11 items-center rounded-chip border border-line bg-bg-1 px-3 text-sm font-semibold whitespace-nowrap text-ink-1 hover:text-ink-0"
+                className="press inline-flex min-h-11 items-center rounded-chip border border-line bg-bg-1 px-3 text-sm font-semibold whitespace-nowrap text-ink-1 hover:text-ink-0"
               >
                 {s.label}
               </a>
@@ -180,7 +180,7 @@ export default function Learn() {
           <div className="mt-4 border-t border-line pt-3">
             <Terms ids={['division', 'conference', 'wild-card', 'seed', 'first-round-bye', 'clinch', 'magic-number', 'bye-week']} />
           </div>
-          <Link to="/standings" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+          <Link to="/standings" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
             See the Bengals in the standings <ChevronRight aria-hidden="true" className="size-4" />
           </Link>
         </Card>
@@ -191,7 +191,7 @@ export default function Learn() {
           <p className="text-sm text-ink-1">
             Some screens show the betting line because many fans follow it as the experts’ prediction. It is here as information only: the app has no
             sportsbook links and never suggests a bet. You can hide lines in{' '}
-            <Link to="/settings" className="font-semibold text-stripe hover:underline">
+            <Link to="/settings" className="font-semibold text-stripe hover:underline press-fade">
               Settings
             </Link>
             .

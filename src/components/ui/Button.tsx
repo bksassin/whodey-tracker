@@ -6,7 +6,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 export const buttonStyles = (variant: ButtonVariant = 'primary', size: 'md' | 'sm' = 'md', block = false) =>
   cn(
     'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-card font-semibold select-none',
-    'transition-colors disabled:pointer-events-none disabled:opacity-50',
+    'press disabled:pointer-events-none disabled:opacity-50',
     size === 'md' ? 'px-4 text-sm' : 'px-3 text-[13px]',
     block && 'w-full',
     variant === 'primary' && 'bg-stripe text-bg-0 hover:bg-[#ff6a35] active:bg-stripe-deep',

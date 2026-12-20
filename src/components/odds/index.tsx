@@ -138,7 +138,7 @@ export function OddsRecordStrip({ data, className }: { data: OddsResponse | unde
       {plain.length && hasFinalWithOdds(data) ? <p className="mt-0.5 text-xs text-ink-1">{plain.join(' ')}</p> : null}
       <p className="mt-0.5">
         {ODDS_ATTRIBUTION}{' '}
-        <Link to="/odds" className="inline-flex items-center font-semibold text-stripe hover:underline">
+        <Link to="/odds" className="inline-flex items-center font-semibold text-stripe hover:underline press-fade">
           History since 1999
           <ChevronRight aria-hidden="true" className="size-3.5" />
         </Link>
