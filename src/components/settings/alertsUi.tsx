@@ -15,7 +15,7 @@ export const PREF_ROWS: { key: keyof PushPrefs; label: string; description?: str
 
 export const note = (text: ReactNode) => <p className="text-sm text-ink-1">{text}</p>
 
-export const loadingBody = <div aria-busy="true" aria-label="Checking alerts" className="h-11 w-48 max-w-full animate-pulse rounded-card bg-bg-2" />
+export const loadingBody = <div aria-busy="true" aria-label="Checking alerts" className="skeleton-shimmer h-11 w-48 max-w-full rounded-card" />
 
 /** Alerts are on: the three pref toggles and Turn off. */
 export function AlertsOnControls(p: {

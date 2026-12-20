@@ -13,7 +13,7 @@ export function ExternalLink({ href, children, className, showIcon = true, ...re
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn('inline-flex items-center gap-1 text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe', className)}
+      className={cn('press-fade inline-flex items-center gap-1 text-ink-0 underline decoration-line underline-offset-4 hover:decoration-stripe', className)}
       {...rest}
     >
       {children}

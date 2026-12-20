@@ -47,7 +47,7 @@ export function MarketList({ onChosen, autoFocus, className }: MarketListProps) 
     onChosen?.(m)
   }
 
-  const row = 'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-bg-1 focus-visible:bg-bg-1'
+  const row = 'press-row flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-bg-1 focus-visible:bg-bg-1'
 
   return (
     <div className={className}>

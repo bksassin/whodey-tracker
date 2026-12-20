@@ -6,7 +6,7 @@ import { useInstall } from '@/lib/install'
 /** Link to the Game alerts card in Settings. */
 function AlertsLink({ installed }: { installed: boolean }) {
   return (
-    <Link to="/settings" hash="alerts" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-stripe underline-offset-4 hover:underline">
+    <Link to="/settings" hash="alerts" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-stripe underline-offset-4 hover:underline press-fade">
       <Bell aria-hidden="true" className="size-4" />
       {installed ? 'Turn on game alerts' : 'Installed? Turn on game alerts'}
     </Link>

@@ -15,6 +15,7 @@ export const qk = {
   live: (gameId: string, replay?: ReplayState | null) => ['live', gameId, sim(), replayTag(replay, gameId)] as const,
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
+  roster: () => ['roster', sim()] as const,
   odds: (season: number) => ['odds', season, sim()] as const,
   oddsHistory: () => ['odds-history', sim()] as const,
   leagueGames: (season: number) => ['league-games', season, sim()] as const,
@@ -62,6 +63,11 @@ export function usePregame(eventId: string | undefined) {
 
 export function useNews() {
   return useQuery({ queryKey: qk.news(), queryFn: ({ signal }) => api.news(signal), staleTime: 15 * MS.minute })
+}
+
+/** Bengals roster + team leaders (server cache 6 h). */
+export function useRoster() {
+  return useQuery({ queryKey: qk.roster(), queryFn: ({ signal }) => api.roster(signal), staleTime: MS.hour })
 }
 
 export function useInjuries(enabled = true) {

@@ -37,7 +37,7 @@ export function NextUpCard({ game, title = 'Next up', countdown = false }: { gam
       </div>
       {countdown ? <Countdown to={game.date} timeValid={game.timeValid} size="md" className="mt-4" /> : null}
       <div className="mt-2 flex justify-end">
-        <Link to="/game/$gameId" params={{ gameId: game.id }} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+        <Link to="/game/$gameId" params={{ gameId: game.id }} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
           Game details <ChevronRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

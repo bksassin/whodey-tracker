@@ -1,5 +1,5 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
+import type { Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Roster, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
 import {
   gameOddsSchema,
   injuryListSchema,
@@ -7,6 +7,7 @@ import {
   oddsHistorySchema,
   oddsResponseSchema,
   pregameInfoSchema,
+  rosterSchema,
   liveGameSchema,
   newsListSchema,
   scheduleSchema,
@@ -34,6 +35,7 @@ import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
 import { openMeteo } from './upstream/openmeteo'
+import { joinLeaders, leaderFromAthlete, rawLeadersFromEspn, rosterFromEspn, type LeaderAthlete, type RawLeader } from './adapters/roster'
 import { arr, type Raw } from './adapters/util'
 
 export const TTL = {
@@ -51,6 +53,10 @@ export const TTL = {
   oddsHistoryHttp: 900,
   news: 900,
   injuries: 3600,
+  /** Roster and team leaders (ESPN); rosters move a few times a week. */
+  roster: 6 * 3600,
+  /** Roster served without leaders (leaders call failed): retry sooner. */
+  rosterPartial: 1800,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
   /** Whole /api/odds response; 5 min while a game is in progress or some games failed. */
   odds: 900,
@@ -419,5 +425,65 @@ export function getPregame(env: UpstreamEnv, game: Game): Promise<CacheResult<So
     const info = buildPregame(game, plan, venue, { weather, weatherFailed, predictor }, nowIso())
     const source = [weather ? 'open-meteo' : '', predictor ? 'espn' : ''].filter(Boolean).join('+') || 'none'
     return { data: validate(pregameInfoSchema, info, 'pregame'), source, ttl: TTL.pregame(game, { degraded, weatherPending }, now) }
+  })
+}
+
+/** Regular-season team leaders: the top player id per shown category, plus names for leaders no longer on the roster. */
+interface LeadersEntry {
+  season: number
+  leaders: RawLeader[]
+  athletes: Record<string, LeaderAthlete | null>
+}
+
+/**
+ * ESPN core team leaders for `season` (regular season), cached 6 h on its own. Before Week 1 the
+ * new season has no leaders (404 or empty): last season's are used instead, labelled by `season`.
+ * Leaders not in `rosterIds` (released or traded) get one core athlete lookup each.
+ */
+export function getRosterLeaders(env: UpstreamEnv, season: number, rosterIds: Set<string>): Promise<CacheResult<LeadersEntry>> {
+  return cached(`roster-leaders:${season}`, TTL.roster, async () => {
+    let found: { season: number; leaders: RawLeader[] } | null = null
+    let lastErr: unknown = null
+    for (const s of [season, season - 1]) {
+      try {
+        const leaders = rawLeadersFromEspn(await espn.teamLeaders(env, s))
+        if (leaders.length) {
+          found = { season: s, leaders }
+          break
+        }
+      } catch (e) {
+        // 404 = no leaders for that season yet; anything else is a real failure.
+        if (!(e instanceof UpstreamError && e.status === 404)) lastErr = e
+      }
+    }
+    if (!found) throw lastErr ?? new UpstreamError('espn team leaders empty', 502, 'roster-leaders')
+    const hit = found
+    const missing = [...new Set(hit.leaders.map((l) => l.playerId))].filter((id) => !rosterIds.has(id))
+    const athletes: Record<string, LeaderAthlete | null> = {}
+    const looked = await Promise.allSettled(missing.map((id) => espn.coreAthlete(env, hit.season, id)))
+    looked.forEach((r, i) => {
+      athletes[missing[i]!] = r.status === 'fulfilled' ? leaderFromAthlete(r.value) : null
+    })
+    return { ...hit, athletes }
+  })
+}
+
+/** Bengals roster (ESPN, 6 h) with regular-season team leaders. A leaders failure keeps the roster (leaders []) for 30 min. */
+export function getRoster(env: UpstreamEnv): Promise<CacheResult<Sourced<Roster>>> {
+  return cached('roster', (v: Sourced<Roster>) => (v.data.leaders.length ? TTL.roster : TTL.rosterPartial), async () => {
+    const raw = await espn.roster(env)
+    const fetchedAt = nowIso()
+    const base = rosterFromEspn(raw, fetchedAt)
+    if (!base.players.length) throw new UpstreamError('espn roster empty', 502, 'roster')
+    const entry = await getRosterLeaders(env, base.season, new Set(base.players.map((p) => p.id))).then(
+      (r) => r.value,
+      (e) => {
+        console.warn('[roster] leaders failed', e)
+        return null
+      },
+    )
+    const leaders = entry ? joinLeaders(entry.leaders, base.players, entry.athletes) : []
+    const roster = rosterFromEspn(raw, fetchedAt, { leaders, leadersSeason: entry?.season ?? null, source: 'espn' })
+    return { data: validate(rosterSchema, roster, 'roster'), source: leaders.length ? 'espn' : 'espn(no leaders)' }
   })
 }

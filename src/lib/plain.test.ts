@@ -501,7 +501,7 @@ describe('glossary data', () => {
     for (const e of Object.values(GLOSSARY)) expect(e.definition).not.toMatch(/\b(bet now|place a bet|wager|sportsbook|sign up)\b/i)
   })
   it('positions and penalties', () => {
-    expect(POSITIONS.map((p) => p.abbr)).toEqual(['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'CB', 'S', 'K', 'P'])
+    expect(POSITIONS.map((p) => p.abbr)).toEqual(['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'CB', 'S', 'K', 'P', 'LS'])
     expect(PENALTIES.filter((p) => p.common).map((p) => p.name)).toEqual([
       'False start',
       'Offside',

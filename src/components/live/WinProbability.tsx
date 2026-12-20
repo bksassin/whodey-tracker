@@ -1,33 +1,52 @@
 import type { LiveGame } from '@/lib/types'
 import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
+import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
+import { isFiniteNumber } from '@/lib/animatedNumber'
 import { winChance, type WinChance } from '@/lib/winChance'
 
 const share = (w: WinChance) => (w.pct != null ? `${w.pct}%` : w.p >= 0.99 ? 'over 99%' : 'under 1%')
 const otherShare = (w: WinChance) => (w.pct != null ? `${100 - w.pct}%` : w.p >= 0.99 ? 'under 1%' : 'over 99%')
 
+// The bar's moving edge slides with a transform (no layout work); instant under reduced motion.
+const SLIDE = 'transition-transform duration-700 ease-(--ease-out-quick)'
+
 /** Slim two-part bar: the sentence's team on the left (Bengals orange), the other side in grey. */
 function WinChanceBar({ w, className, colors }: { w: WinChance; className?: string; colors?: TeamBarColors }) {
-  const width = Math.min(100, Math.max(0, w.p * 100))
+  const width = Number.isFinite(w.p) ? Math.min(100, Math.max(0, w.p * 100)) : 50
   const teamColor = colors ? (w.team.id === colors.homeId ? colors.home : colors.away) : null
   const otherColor = colors ? (w.team.id === colors.homeId ? colors.away : colors.home) : null
+  // The labels roll to the new % after each play (the sentence above and the aria-label stay exact).
+  // Keyed to the team so a switch of favorite (no Bengals game) shows the new numbers at once.
+  const rolled = useAnimatedNumber(w.pct, { resetKey: w.team.id, duration: 600 })
+  const pct = w.pct != null && isFiniteNumber(rolled) ? rolled : null
   return (
     <div className={className}>
       <div
         role="img"
         aria-label={`Win chance: ${w.team.name} ${share(w)}, ${w.other.name} ${otherShare(w)}`}
-        className={colors ? 'flex h-2.5 overflow-hidden rounded-full bg-bg-2 ring-1 ring-white/15' : 'flex h-2 overflow-hidden rounded-full bg-bg-2'}
+        className={cn('relative isolate overflow-hidden rounded-full', colors ? 'h-2.5 ring-1 ring-white/15' : 'h-2 bg-bg-2')}
       >
-        <div className={teamColor ? undefined : w.isBengals ? 'bg-stripe' : 'bg-ink-1'} style={{ width: `${width}%`, backgroundColor: teamColor ?? undefined }} />
-        {otherColor ? <div aria-hidden="true" className="w-0.5 bg-black" /> : null}
-        <div className={otherColor ? 'flex-1' : 'flex-1 bg-ink-2/40'} style={otherColor ? { backgroundColor: otherColor } : undefined} />
+        {/* Other side: the full track. */}
+        <div aria-hidden="true" className={cn('absolute inset-0', otherColor ? undefined : 'bg-ink-2/40')} style={otherColor ? { backgroundColor: otherColor } : undefined} />
+        {/* This side: a full-width layer shifted left so its right edge sits at the share. */}
+        <div
+          aria-hidden="true"
+          className={cn('absolute inset-0', SLIDE, teamColor ? undefined : w.isBengals ? 'bg-stripe' : 'bg-ink-1')}
+          style={{ transform: `translateX(${width - 100}%)`, backgroundColor: teamColor ?? undefined }}
+        />
+        {otherColor ? (
+          <div aria-hidden="true" className={cn('absolute inset-0', SLIDE)} style={{ transform: `translateX(${width}%)` }}>
+            <div className="h-full w-0.5 bg-black" />
+          </div>
+        ) : null}
       </div>
       <div aria-hidden="true" className="mt-1 flex justify-between text-xs tabular text-ink-2">
         <span>
-          <span className="font-semibold text-ink-1">{w.team.abbr}</span> {w.pct != null ? `${w.pct}%` : w.p >= 0.99 ? '>99%' : '<1%'}
+          <span className="font-semibold text-ink-1">{w.team.abbr}</span> {pct != null ? `${pct}%` : w.p >= 0.99 ? '>99%' : '<1%'}
         </span>
         <span>
-          {w.pct != null ? `${100 - w.pct}%` : w.p >= 0.99 ? '<1%' : '>99%'} <span className="font-semibold text-ink-1">{w.other.abbr}</span>
+          {pct != null ? `${100 - pct}%` : w.p >= 0.99 ? '<1%' : '>99%'} <span className="font-semibold text-ink-1">{w.other.abbr}</span>
         </span>
       </div>
     </div>

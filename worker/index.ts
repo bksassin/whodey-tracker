@@ -8,7 +8,7 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
-import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getOddsHistory, getPregame, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
+import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getOddsHistory, getPregame, getRoster, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import { emptyOddsResponse } from './adapters/odds'
 import { emptyPregame } from './adapters/pregame'
 import type { CacheResult } from './cache'
@@ -206,6 +206,9 @@ app.get('/api/pregame/:eventId', async (c) => {
 app.get('/api/news', async (c) => sim(c, 'news') ?? getNews(c.env ?? {}).then((r) => ok(r, TTL.news), errorResponse))
 
 app.get('/api/injuries', async (c) => sim(c, 'injuries') ?? getInjuries(c.env ?? {}).then((r) => ok(r, TTL.injuries), errorResponse))
+
+// Bengals roster (active, IR/out, suspended, practice squad) with regular-season team leaders. No photos.
+app.get('/api/roster', async (c) => sim(c, 'roster') ?? getRoster(c.env ?? {}).then((r) => ok(r, r.value.data.leaders.length ? TTL.roster : TTL.rosterPartial), errorResponse))
 
 app.get('/api/health', (c) =>
   json({ ok: true, version: VERSION, cache: cacheStats(), breakers: breakerState(), fixtures: fixtureNames(), time: new Date().toISOString() }, 200, {

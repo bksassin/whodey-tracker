@@ -12,6 +12,7 @@ import './lib/install'
 import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
 import { isNative } from './lib/native'
+import { prefetchRoutes } from './lib/prefetchRoutes'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,6 +37,10 @@ function idbPersister(key = 'cg.query-cache.v1'): Persister {
     },
   }
 }
+
+// iOS Safari only applies :active (the shared press / press-row / press-fade tap feedback) when a
+// touch listener exists. Passive, so it never delays scrolling.
+document.addEventListener('touchstart', () => {}, { passive: true })
 
 // Fixture (?sim=) data must never be shown as real data later: a different buster
 // invalidates the persisted cache whenever the mode changes.
@@ -68,3 +73,12 @@ createRoot(document.getElementById('root')!).render(
     </PersistQueryClientProvider>
   </StrictMode>,
 )
+
+// The bottom-tab pages (same chunks router.tsx lazy-loads).
+prefetchRoutes([
+  () => import('./routes/Home'),
+  () => import('./routes/Schedule'),
+  () => import('./routes/GameCenter'),
+  () => import('./routes/Standings'),
+  () => import('./routes/More'),
+])

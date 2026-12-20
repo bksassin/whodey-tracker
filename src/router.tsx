@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import {
   createRootRoute,
   createRoute,
@@ -11,6 +11,8 @@ import { AppShell } from '@/components/layout/AppShell'
 import { ErrorCard, RouteErrorBoundary } from '@/components/layout/ErrorFallback'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
+import { PRIMARY_NAV } from '@/components/layout/nav'
+import { prefersReducedMotion, routeTransition, supportsViewTransitionTypes } from '@/lib/motion'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
 import { parseScheduleSearch, type ScheduleSearch } from '@/lib/scheduleSearch'
 import { RANGES as ODDS_RANGES, SPLITS as ODDS_SPLITS, type OddsRange, type SplitKey } from '@/components/odds/history/splits'
@@ -28,14 +30,40 @@ const Thanks = lazy(() => import('./routes/Thanks'))
 const Learn = lazy(() => import('./routes/Learn'))
 const Privacy = lazy(() => import('./routes/Privacy'))
 const Tip = lazy(() => import('./routes/Tip'))
+const Roster = lazy(() => import('./routes/Roster'))
+
+// True while a page's code is still loading (its skeleton is up), so the page fades in when it lands.
+let pageWasLoading = false
 
 function PageFallback() {
+  pageWasLoading = true
   return (
     <div className="space-y-4">
       <SkeletonBlock shape="hero" label="Loading page" />
       <SkeletonBlock shape="row" count={2} label="Loading page" />
     </div>
   )
+}
+
+// Page transitions: the View Transitions API where transition types are supported (Chrome/Android
+// WebView 125+, Safari 18.2+), else the CSS fade on the page wrapper below.
+const VIEW_TRANSITIONS = supportsViewTransitionTypes()
+const TAB_PATHS = PRIMARY_NAV.map((n) => n.to)
+const historyIndex = (state: unknown) => {
+  const i = (state as { __TSR_index?: unknown } | null | undefined)?.__TSR_index
+  return typeof i === 'number' ? i : undefined
+}
+
+/**
+ * Page wrapper. With view transitions the transition animates the change, so the page only fades
+ * in after a loading skeleton; without them, the CSS fade plays on every page change.
+ */
+function PageIn({ children }: { children: ReactNode }) {
+  const [cls] = useState(() => (!VIEW_TRANSITIONS ? 'animate-route-fade' : pageWasLoading ? 'animate-content-in' : undefined))
+  useEffect(() => {
+    pageWasLoading = false
+  }, [])
+  return <div className={cls}>{children}</div>
 }
 
 const page = (C: ComponentType) =>
@@ -50,9 +78,9 @@ function RootLayout() {
     <AppShell liveDot={liveDot}>
       <RouteErrorBoundary key={pathname}>
         <Suspense fallback={<PageFallback />}>
-          <div className="animate-route-fade">
+          <PageIn>
             <Outlet />
-          </div>
+          </PageIn>
         </Suspense>
       </RouteErrorBoundary>
     </AppShell>
@@ -139,6 +167,7 @@ const learnRoute = createRoute({ getParentRoute: () => rootRoute, path: '/learn'
 const thanksRoute = createRoute({ getParentRoute: () => rootRoute, path: '/thanks', component: page(Thanks) })
 const privacyRoute = createRoute({ getParentRoute: () => rootRoute, path: '/privacy', component: page(Privacy) })
 const tipRoute = createRoute({ getParentRoute: () => rootRoute, path: '/tip', component: page(Tip) })
+const rosterRoute = createRoute({ getParentRoute: () => rootRoute, path: '/roster', component: page(Roster) })
 
 const routeTree = rootRoute.addChildren([
   homeRoute,
@@ -153,12 +182,26 @@ const routeTree = rootRoute.addChildren([
   learnRoute,
   privacyRoute,
   tipRoute,
+  rosterRoute,
 ])
 
 export const router = createRouter({
   routeTree,
   defaultPreload: 'intent',
   scrollRestoration: true,
+  defaultViewTransition: VIEW_TRANSITIONS
+    ? {
+        types: ({ fromLocation, toLocation }) => {
+          const t = routeTransition(
+            fromLocation ? { pathname: fromLocation.pathname, index: historyIndex(fromLocation.state) } : undefined,
+            { pathname: toLocation.pathname, index: historyIndex(toLocation.state) },
+            TAB_PATHS,
+            prefersReducedMotion(),
+          )
+          return t ? [t] : false
+        },
+      }
+    : false,
 })
 
 declare module '@tanstack/react-router' {

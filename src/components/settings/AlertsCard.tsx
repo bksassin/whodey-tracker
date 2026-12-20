@@ -165,7 +165,7 @@ function WebAlertsCard() {
       body = note(
         <>
           On iPhone, add the app to your Home Screen first, then open it from there.{' '}
-          <Link to="/more" hash="install" className="font-semibold text-stripe underline-offset-4 hover:underline">
+          <Link to="/more" hash="install" className="font-semibold text-stripe underline-offset-4 hover:underline press-fade">
             How to add it
           </Link>
         </>,

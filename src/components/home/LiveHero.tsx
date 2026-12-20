@@ -44,7 +44,7 @@ export function LiveHero({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <FreshnessIndicator fetchedAt={fetchedAt} status={freshness} staleAfterSec={staleAfterSec} final={live.state === 'post'} onRefresh={refresh} />
         {showLink ? (
-          <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+          <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
             Open Game Center <ChevronRight aria-hidden="true" className="size-4" />
           </Link>
         ) : null}
@@ -62,7 +62,7 @@ export function GameDayHeroFallback({ game, onRetry }: { game: import('@/lib/typ
         {game.away.abbr} {game.awayScore ?? ''} – {game.home.abbr} {game.homeScore ?? ''}
       </p>
       <p className="mt-1 text-sm text-ink-1">{game.statusDetail}</p>
-      <button type="button" onClick={onRetry} className="mt-3 min-h-11 rounded-lg px-3 text-sm font-semibold text-stripe hover:bg-bg-2">
+      <button type="button" onClick={onRetry} className="press mt-3 min-h-11 rounded-lg px-3 text-sm font-semibold text-stripe hover:bg-bg-2">
         Load live details
       </button>
     </Card>

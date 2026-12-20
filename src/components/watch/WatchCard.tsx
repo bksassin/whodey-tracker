@@ -73,7 +73,7 @@ function IntlWatchCard({ game, compact }: WatchCardProps) {
           NFL international
         </ExternalLink>
         {!compact ? (
-          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline">
+          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
             In the US? Change region
           </Link>
         ) : null}
@@ -196,11 +196,11 @@ function UsWatchCard({ game, compact }: WatchCardProps) {
           </ExternalLink>
         ) : null}
         {otherMarket ? (
-          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline">
+          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
             Change TV market
           </Link>
         ) : !marketId && !invite ? (
-          <button type="button" onClick={showSheet} className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline">
+          <button type="button" onClick={showSheet} className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
             Set your TV market
           </button>
         ) : null}

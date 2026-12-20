@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { CalendarDays, CalendarX2 } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
+import { PullToRefresh } from '@/components/layout/PullToRefresh'
+import { useFadeInAfterLoad } from '@/hooks/useFadeInAfterLoad'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { SkeletonBlock, Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -144,11 +146,13 @@ export default function Schedule() {
   const setPhase = (p: SeasonType) =>
     navigate({ search: (prev) => ({ ...prev, phase: p, week: undefined }), replace: true })
 
+  const fade = useFadeInAfterLoad(!data)
   const allGames = data?.games ?? []
   const caption = `Bengals ${season} ${PHASE_NAME[phase].toLowerCase()} schedule`
 
   return (
     <>
+      <PullToRefresh />
       <PageHeader
         eyebrow={`${season} season`}
         title="Schedule"
@@ -204,7 +208,7 @@ export default function Schedule() {
             : `No ${PHASE_NAME[phase].toLowerCase()} games are listed for ${season}.`}
         </EmptyState>
       ) : (
-        <>
+        <div className={fade}>
           <ScheduleList items={items} tz={tz} showEastern={showEastern} now={now} nextId={nextId} odds={odds} className="lg:hidden" />
           <ScheduleTable
             items={items}
@@ -216,7 +220,7 @@ export default function Schedule() {
             odds={odds}
             className="hidden lg:block"
           />
-        </>
+        </div>
       )}
 
       {data && allGames.length > 0 && canDownloadFiles() ? (

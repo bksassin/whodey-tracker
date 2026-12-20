@@ -221,6 +221,7 @@ export const POSITIONS: readonly PositionEntry[] = [
   { abbr: 'S', name: 'Safety', side: 'defense', line: 'The last line of defense, deep in the middle of the field.' },
   { abbr: 'K', name: 'Kicker', side: 'special teams', line: 'Kicks field goals, extra points and kickoffs.' },
   { abbr: 'P', name: 'Punter', side: 'special teams', line: 'Kicks the ball away on 4th down.' },
+  { abbr: 'LS', name: 'Long snapper', side: 'special teams', line: 'Snaps the ball back to the punter or the holder on kicks.' },
 ]
 
 // ---------------------------------------------------------------- penalties (plays + Football 101)

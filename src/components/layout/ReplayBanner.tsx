@@ -10,7 +10,7 @@ import { fmtDate } from '@/lib/time'
 import { useResolvedTimeZone } from '@/store/settings'
 
 const btn =
-  'inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-stripe hover:bg-bg-2 disabled:pointer-events-none disabled:opacity-40'
+  'press inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-stripe hover:bg-bg-2 disabled:pointer-events-none disabled:opacity-40'
 
 /** REPLAY mode banner: a real finished game replayed play by play. Never looks like a live game. */
 export function ReplayBanner() {
