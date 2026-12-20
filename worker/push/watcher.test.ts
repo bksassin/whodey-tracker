@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { Game, LiveGame, ScoringPlay } from '../../src/lib/types'
 import { memoryStore } from './store'
+import { memoryNativeStore, type NativePushEnv } from './native'
 import type { PushEnv, PushPayload, SendResult } from './sender'
 import { runAlertsTick, type WatcherDeps } from './watcher'
 
@@ -59,8 +60,9 @@ async function setup(subs: Sub[] = [{ endpoint: 'https://fcm.googleapis.com/fcm/
     },
   }
   const tick = (now: number) => runAlertsTick({}, push, now, deps)
+  const tickWith = (now: number, native: NativePushEnv) => runAlertsTick({}, push, now, deps, native)
   return {
-    store, sent, tick,
+    store, sent, tick, tickWith,
     setGame: (over: Partial<Game>) => (g = game(over)),
     setLive: (v: LiveGame | null) => (l = v),
     liveCalls: () => liveCalls,
@@ -210,6 +212,67 @@ describe('alerts watcher', () => {
     }
     await t.tick(KICK - 10 * MIN)
     expect(order).toEqual(['state', 'list'])
+  })
+
+  it('sends each alert to the Android app tokens too, filtered by prefs, removing gone tokens', async () => {
+    const t = await setup(
+      [
+        { endpoint: 'https://fcm.googleapis.com/fcm/send/all', prefs: { pregame: true, scores: true, final: true } },
+        { endpoint: 'https://fcm.googleapis.com/fcm/send/none', prefs: { pregame: false, scores: false, final: false } },
+      ],
+    )
+    const nstore = memoryNativeStore()
+    await nstore.upsert('tok-pregame-aaaaaaaaaaaa', { pregame: true, scores: false, final: false })
+    await nstore.upsert('tok-scores-bbbbbbbbbbbbb', { pregame: false, scores: true, final: true })
+    await nstore.upsert('tok-gone-ccccccccccccccc', { pregame: true, scores: true, final: true })
+    await nstore.upsert('tok-error-ddddddddddddddd', { pregame: true, scores: true, final: true })
+    const nsent: { token: string; payload: PushPayload; ttl: number; topic?: string }[] = []
+    const native: NativePushEnv = {
+      store: nstore,
+      sender: {
+        async send(token, payload, opts) {
+          nsent.push({ token, payload, ttl: opts.ttl, topic: opts.topic })
+          return token.startsWith('tok-gone') ? 'gone' : token.startsWith('tok-error') ? 'error' : 'ok'
+        },
+      },
+    }
+    const r = await t.tickWith(KICK - 15 * MIN, native)
+    expect(t.sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/all'])
+    expect(nsent.map((s) => s.token).sort()).toEqual(['tok-error-ddddddddddddddd', 'tok-gone-ccccccccccccccc', 'tok-pregame-aaaaaaaaaaaa'])
+    // Same payload and options on both channels.
+    expect(nsent[0]?.payload).toEqual(t.sent[0]?.payload)
+    expect(nsent[0]?.ttl).toBe(30 * 60)
+    expect(nsent[0]?.topic).toBe('g401873129')
+    expect(r.sent).toEqual([{ kind: 'pregame', ok: 2, gone: 1, error: 1, native: { ok: 1, gone: 1, error: 1 } }])
+    expect(nstore.size()).toBe(3)
+    expect(await nstore.get('tok-gone-ccccccccccccccc')).toBeNull()
+
+    // Next alert (kickoff, scores pref) goes to the scores token, once.
+    t.setGame({ state: 'in', status: 'in_progress' })
+    t.setLive(live())
+    await t.tickWith(KICK + 1 * MIN, native)
+    await t.tickWith(KICK + 2 * MIN, native)
+    expect(nsent.slice(3).map((s) => `${s.token} ${s.payload.body}`).sort()).toEqual(['tok-error-ddddddddddddddd Kickoff · Q1', 'tok-scores-bbbbbbbbbbbbb Kickoff · Q1'])
+  })
+
+  it('a native store failure is logged and does not stop web alerts', async () => {
+    const t = await setup()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const native: NativePushEnv = {
+      store: { ...memoryNativeStore(), listFor: async () => { throw new Error('firestore down') } },
+      sender: { send: async () => 'ok' },
+    }
+    const r = await t.tickWith(KICK - 15 * MIN, native)
+    expect(t.sent).toHaveLength(1)
+    expect(r.sent).toEqual([{ kind: 'pregame', ok: 1, gone: 0, error: 0, native: { ok: 0, gone: 0, error: 0 } }])
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it('without a native channel the result has no native field (unchanged shape)', async () => {
+    const t = await setup()
+    const r = await t.tick(KICK - 15 * MIN)
+    expect(r.sent[0]).not.toHaveProperty('native')
   })
 
   it('live data failure after kickoff sends nothing and keeps state', async () => {

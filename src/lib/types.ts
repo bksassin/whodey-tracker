@@ -517,6 +517,12 @@ export interface PushPrefs {
 
 /** `GET /api/push/config`: whether the server can send alerts, and its VAPID public key. */
 export interface PushConfig {
+  /** Web Push (VAPID) alerts are available. */
   enabled: boolean
   publicKey: string | null
+  /**
+   * Native (Android app, FCM) alerts are available: `/api/push/native/*` accept tokens. Always sent
+   * by current servers; optional so older answers (without it) still parse.
+   */
+  native?: boolean
 }

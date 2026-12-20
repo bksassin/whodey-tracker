@@ -1,11 +1,13 @@
 // /api/push/* routes (Web Push game alerts). Mounted by worker/index.ts. Storage and sending are
 // injected by the host as `env.PUSH` (see ./sender.ts); without it config says enabled:false and
 // the POST routes answer 503 (Cloudflare fallback, or VAPID keys not configured).
+// /api/push/native/* is the same for the Android app's FCM tokens (`env.NATIVE_PUSH`, ./native.ts).
 import { Hono, type Context } from 'hono'
 import { pushPrefsSchema } from '../../src/lib/schemas'
 import type { PushConfig, PushPrefs } from '../../src/lib/types'
 import { pushEnvOf, type PushPayload } from './sender'
 import type { PushSubscriptionInput } from './store'
+import { nativePushEnvOf, validToken } from './native'
 
 export const MAX_BODY_BYTES = 4096
 export const TEST_COOLDOWN_MS = 60_000
@@ -128,7 +130,8 @@ pushRoutes.use('*', async (c, next) => {
 
 pushRoutes.get('/config', (c) => {
   const push = pushEnvOf(c.env)
-  const body: PushConfig = push ? { enabled: true, publicKey: push.publicKey } : { enabled: false, publicKey: null }
+  const native = !!nativePushEnvOf(c.env)
+  const body: PushConfig = push ? { enabled: true, publicKey: push.publicKey, native } : { enabled: false, publicKey: null, native }
   return c.json(body, 200, NO_STORE)
 })
 
@@ -179,6 +182,61 @@ pushRoutes.post('/test', async (c) => {
   const result = await push.sender.send(sub, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
   if (result === 'gone') {
     await push.store.remove(endpoint)
+    return fail(c, 404, 'subscription expired')
+  }
+  if (result === 'error') return fail(c, 502, 'push service error')
+  return c.json({ ok: true }, 200, NO_STORE)
+})
+
+// ---- Native (Android app, FCM) ------------------------------------------------------------------
+// Same contract as the web routes, keyed by the FCM registration token instead of a Web Push
+// subscription. Mounted inside pushRoutes, so the per-visitor POST limit above applies.
+
+pushRoutes.post('/native/subscribe', async (c) => {
+  const native = nativePushEnvOf(c.env)
+  if (!native) return fail(c, 503, 'native push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const b = r.body as { token?: unknown; prefs?: unknown } | null
+  const token = validToken(b?.token)
+  if (!token) return fail(c, 400, 'bad token')
+  const prefs = validPrefs(b?.prefs)
+  if (!prefs) return fail(c, 400, 'bad prefs')
+  await native.store.upsert(token, prefs)
+  return c.json({ ok: true }, 200, NO_STORE)
+})
+
+pushRoutes.post('/native/unsubscribe', async (c) => {
+  const native = nativePushEnvOf(c.env)
+  if (!native) return fail(c, 503, 'native push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const token = validToken((r.body as { token?: unknown } | null)?.token)
+  if (!token) return fail(c, 400, 'bad token')
+  await native.store.remove(token)
+  return c.json({ ok: true }, 200, NO_STORE)
+})
+
+pushRoutes.post('/native/test', async (c) => {
+  const native = nativePushEnvOf(c.env)
+  if (!native) return fail(c, 503, 'native push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const token = validToken((r.body as { token?: unknown } | null)?.token)
+  if (!token) return fail(c, 400, 'bad token')
+  const saved = await native.store.get(token)
+  if (!saved) return fail(c, 404, 'not subscribed')
+  const now = Date.now()
+  const last = saved.lastTestAt ? Date.parse(saved.lastTestAt) : NaN
+  if (Number.isFinite(last) && now - last < TEST_COOLDOWN_MS) {
+    const wait = Math.ceil((TEST_COOLDOWN_MS - (now - last)) / 1000)
+    return fail(c, 429, 'test sent recently', { 'retry-after': String(wait) })
+  }
+  await native.store.markTested(token, new Date(now).toISOString())
+  if (testTiming.delayMs > 0) await new Promise((r) => setTimeout(r, testTiming.delayMs))
+  const result = await native.sender.send(token, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
+  if (result === 'gone') {
+    await native.store.remove(token)
     return fail(c, 404, 'subscription expired')
   }
   if (result === 'error') return fail(c, 502, 'push service error')

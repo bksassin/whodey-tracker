@@ -26,7 +26,9 @@ function readDevVars(): Record<string, string> {
  * worker/index.ts is loaded through Vite's SSR loader so edits hot-reload; the client bundle
  * never imports worker/. Web Push (game alerts) gets an in-memory subscription store (lost on
  * restart) and a real web-push sender using the VAPID keys from .dev.vars or process.env, so
- * "Send test" works on localhost. The alerts watcher does not run in dev (tests cover it).
+ * "Send test" works on localhost. Android app alerts (/api/push/native/*) get an in-memory token
+ * store and a fake sender that only logs (no Firebase credentials locally). The alerts watcher
+ * does not run in dev (tests cover it).
  */
 function devApi(): Plugin {
   return {
@@ -45,6 +47,18 @@ function devApi(): Plugin {
           }
           const storeMod = (await server.ssrLoadModule('/worker/push/store.ts')) as typeof import('./worker/push/store')
           return { store: storeMod.memoryStore(), sender: vapidMod.webPushSender(vapid), publicKey: vapid.publicKey }
+        })())
+      let native: Promise<unknown> | null = null
+      const devNative = () =>
+        (native ??= (async () => {
+          const nativeMod = (await server.ssrLoadModule('/worker/push/native.ts')) as typeof import('./worker/push/native')
+          const sender: import('./worker/push/native').NativeSender = {
+            async send(token, payload) {
+              server.config.logger.info(`[dev-api] native push (not sent) to …${token.slice(-6)}: ${payload.title} | ${payload.body}`)
+              return 'ok'
+            },
+          }
+          return { store: nativeMod.memoryNativeStore(), sender }
         })())
       server.middlewares.use(async (req, res, next) => {
         if (!req.url || !req.url.startsWith('/api/')) return next()
@@ -75,6 +89,7 @@ function devApi(): Plugin {
             // ?sim= fixtures are always allowed in dev (the production Worker gates them).
             ALLOW_FIXTURES: 'true',
             PUSH: req.url.startsWith('/api/push/') ? await devPush() : undefined,
+            NATIVE_PUSH: req.url.startsWith('/api/push/') ? await devNative() : undefined,
           }
           const response = await mod.default.fetch(new Request(url, { method: req.method, headers, body }), env)
           res.statusCode = response.status

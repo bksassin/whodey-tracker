@@ -26,7 +26,8 @@ npm run build
 | `functions/src/index.ts` | The Cloud Function. Imports the Hono app from `../../worker/index.ts` (no copy of the API code) and exports `api = onRequest({ region: 'us-central1', memory: '256MiB', timeoutSeconds: 30, minInstances: 0, maxInstances: 2, concurrency: 80 }, …)`. `maxInstances: 2` caps how far it can scale (and cost); `minInstances: 0` means nothing runs (or bills) while idle. |
 | `vite.functions.config.ts` | `npm run build:functions` bundles the function and all of `worker/`, `src/lib/`, `fixtures/` and zod into `functions/lib/index.js` (ESM, Node 22). Only `firebase-functions`, `firebase-admin`, `@hono/node-server`, `hono` and `web-push` stay external; Cloud Build installs them from `functions/package.json`. |
 | `functions/src/index.ts` (game alerts) | Also injects Web Push into the API (`PUSH`: Firestore store + `web-push` sender, only when the VAPID keys are set) and exports `gameAlerts = onSchedule({ schedule: 'every 1 minutes', region: 'us-central1', timeoutSeconds: 60, memory: '256MiB', maxInstances: 1, retryCount: 0 })`, the alerts watcher. See "Game alerts (Web Push)" below. |
-| `firestore.rules` | Denies every client read and write. Only the functions (Admin SDK, which bypasses rules) use Firestore: collection `pushSubs` and doc `alerts/state`. Wired up in `firebase.json` (`"firestore": { "rules": "firestore.rules" }`). |
+| `functions/src/index.ts` (Android app alerts) | Injects `NATIVE_PUSH` (Firestore collection `fcmTokens` + FCM sender via `getMessaging()`) into the API and the `gameAlerts` watcher. No keys to configure: it uses the function's service account. See "Game alerts in the Android app (FCM)" below. |
+| `firestore.rules` | Denies every client read and write. Only the functions (Admin SDK, which bypasses rules) use Firestore: collections `pushSubs` and `fcmTokens`, and doc `alerts/state`. Wired up in `firebase.json` (`"firestore": { "rules": "firestore.rules" }`). |
 | `functions/smoke.mjs` | Local smoke test of the built bundle without the emulator: `npm run build:functions`, then `cd functions && node smoke.mjs` and open http://localhost:8787/api/health (set `PORT` to change the port). Not uploaded. |
 | `functions/package.json` | Runtime dependencies of the function, `"engines": {"node": "22"}`. `functions/node_modules` and `functions/lib` are git-ignored. |
 
@@ -133,6 +134,22 @@ npm run build && npm run functions:install && npm run build:functions && npx fir
 
 **Emulator note:** `npm run emulate` does not run the Firestore emulator, so `/api/push/*` POSTs in the emulator would use the real Firestore if your machine has Google credentials. Test alerts with `npm run dev` instead (in-memory store).
 
+### Game alerts in the Android app (FCM)
+
+The Android app gets the same alerts through Firebase Cloud Messaging (heads-up pop-ups on its `game_alerts` channel). Server side it needs nothing new to configure: the functions send with the Admin SDK as their own service account, tokens live in Firestore collection `fcmTokens`, and the existing `gameAlerts` watcher sends to both web and app (it still needs the VAPID keys above, because the alert state lives in the Web Push store). How it works: docs/DATA-LAYER.md, "Game alerts in the Android app (FCM)".
+
+1. **Firebase Cloud Messaging API (V1)** (`fcm.googleapis.com`) must be enabled on the project for Admin SDK sends. Firebase projects created since mid-2024 have it on by default (the old "legacy" API is the one that is off). Check: Firebase console → gear → **Project settings → Cloud Messaging** shows "Firebase Cloud Messaging API (V1): Enabled", or Google Cloud console → **APIs & Services → Enabled APIs** lists "Firebase Cloud Messaging API", or `gcloud services list --enabled --project <project-id> | grep fcm`. If it is disabled, enable it there (free). Without it every app send fails and the logs show `[push] fcm send failed (messaging/...)` with `error` counts in the `(app: ...)` part of the `[alerts]` lines.
+2. **Permission:** the functions run as the default compute service account, which has the Editor role on a Firebase project and can send FCM messages. If someone removed that role, grant it "Firebase Cloud Messaging API Admin" (`roles/firebasecloudmessaging.admin`).
+3. **CORS:** the app's WebView runs at origin `https://localhost` and calls `https://<project-id>.web.app/api/*`; the API allows exactly that origin (and adds `Vary: Origin` everywhere so the Hosting CDN keeps separate copies). Nothing to set in `firebase.json`: Hosting forwards `OPTIONS` to the function like any other method.
+
+**Check it:** `curl -s https://<project-id>.web.app/api/push/config` shows `"native": true`; a preflight answers 204:
+
+```sh
+curl -si -X OPTIONS https://<project-id>.web.app/api/push/native/subscribe -H "Origin: https://localhost" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type"
+```
+
+Then in the Android app turn alerts on and send a test.
+
 ### Verify after deploying
 
 ```sh
@@ -169,6 +186,7 @@ Blaze has a monthly no-cost allowance. Usage below it is free; only usage above 
 | Cloud Scheduler | 3 jobs per billing account per month | 1 job (`gameAlerts`) |
 | Firestore | 1 GiB storage, 50,000 reads, 20,000 writes and 20,000 deletes per day | well under 1%: one tiny doc per subscriber, about 3 state reads a minute only around a game, one read per subscriber per alert (fewer than 20 alerts a game) |
 | Web Push delivery | free (browser push services: FCM, Mozilla, Apple, WNS) | a few hundred messages a game |
+| Firebase Cloud Messaging (Android app) | free, no per-message charge | same alerts as web, one message per app install per alert |
 | Artifact Registry (function images) | 0.5 GB storage | one image of about 100 to 200 MB with the cleanup policy |
 | Cloud Build (deploy builds) | 2,500 build-minutes per month | about 1 to 2 minutes per deploy |
 

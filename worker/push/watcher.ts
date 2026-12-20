@@ -2,12 +2,15 @@
 // Called every minute by the Firebase scheduled function `gameAlerts` (3 ticks a minute while a
 // game is live). State per game lives in the store so each alert goes out at most once; it is
 // written BEFORE sending (at-most-once beats duplicate spam if a send or the function dies).
+// Each alert goes to both channels: Web Push subscriptions (env PUSH) and, when the host injects
+// it, the Android app's FCM tokens (env NATIVE_PUSH). The alert state lives in the web store.
 import { BENGALS_ID } from '../../src/lib/teams'
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
 import { getLive, getSchedule, getSeason, mapLimit } from '../services'
 import type { PushEnv, PushKind, PushPayload, SendOpts } from './sender'
 import type { AlertState } from './store'
+import type { NativePushEnv } from './native'
 
 const MIN = 60_000
 const HOUR = 60 * MIN
@@ -51,7 +54,17 @@ export interface TickResult {
   eventId: string | null
   /** True while the game is in progress or kickoff is minutes away: run more ticks this minute. */
   active: boolean
-  sent: { kind: PushPayload['kind']; ok: number; gone: number; error: number }[]
+  /**
+   * One entry per alert sent. ok/gone/error count both channels together; `native` (present only
+   * when a native channel was given) is the Android app's share of those counts.
+   */
+  sent: { kind: PushPayload['kind']; ok: number; gone: number; error: number; native?: Tally }[]
+}
+
+export interface Tally {
+  ok: number
+  gone: number
+  error: number
 }
 
 const IDLE: TickResult = { eventId: null, active: false, sent: [] }
@@ -219,8 +232,46 @@ export async function fanOut(push: PushEnv, o: Outgoing): Promise<TickResult['se
   return tally
 }
 
+/** Send one alert to every Android app token that wants it; delete tokens FCM says are gone. */
+export async function fanOutNative(native: NativePushEnv, o: Outgoing): Promise<Tally> {
+  const tokens = await native.store.listFor(o.pref)
+  const tally: Tally = { ok: 0, gone: 0, error: 0 }
+  await mapLimit(tokens, SEND_CONCURRENCY, async (t) => {
+    const r = await native.sender.send(t.token, o.payload, o.opts).catch(() => 'error' as const)
+    tally[r]++
+    if (r === 'gone') await native.store.remove(t.token).catch((e) => console.warn('[push] native remove failed', e))
+  })
+  return tally
+}
+
+/**
+ * Both channels at once (each with its own concurrency limit). A native failure (say Firestore
+ * listing fails) is logged and never stops the web send; a web failure still throws as before,
+ * after the native send has finished.
+ */
+export async function fanOutAll(push: PushEnv, native: NativePushEnv | null, o: Outgoing): Promise<TickResult['sent'][number]> {
+  const nativeRun = native
+    ? fanOutNative(native, o).catch((e) => {
+        console.warn('[alerts] native fan-out failed', e instanceof Error ? e.message : e)
+        return null
+      })
+    : Promise.resolve(null)
+  const [web, nat] = await Promise.allSettled([fanOut(push, o), nativeRun])
+  const n = nat.status === 'fulfilled' ? nat.value : null
+  if (web.status === 'rejected') throw web.reason
+  if (!native) return web.value
+  const t: Tally = n ?? { ok: 0, gone: 0, error: 0 }
+  return { kind: web.value.kind, ok: web.value.ok + t.ok, gone: web.value.gone + t.gone, error: web.value.error + t.error, native: t }
+}
+
 /** One watcher pass. Never throws for upstream trouble (logs and returns idle). */
-export async function runAlertsTick(env: UpstreamEnv, push: PushEnv, now = Date.now(), deps: WatcherDeps = defaultDeps): Promise<TickResult> {
+export async function runAlertsTick(
+  env: UpstreamEnv,
+  push: PushEnv,
+  now = Date.now(),
+  deps: WatcherDeps = defaultDeps,
+  native: NativePushEnv | null = null,
+): Promise<TickResult> {
   const season = await deps.season(env).catch(() => seasonGuess(now))
   let games: Game[]
   try {
@@ -250,7 +301,7 @@ export async function runAlertsTick(env: UpstreamEnv, push: PushEnv, now = Date.
   if (!sameState(prev, state)) await push.store.setState({ ...state, updatedAt: new Date(now).toISOString() })
 
   const sent: TickResult['sent'] = []
-  for (const o of out) sent.push(await fanOut(push, o))
+  for (const o of out) sent.push(await fanOutAll(push, native, o))
   const phase = live?.state ?? g.state
   const active = phase === 'in' || (phase === 'pre' && k - now <= LIVE_CHECK_BEFORE_MS)
   return { eventId: g.id, active, sent }

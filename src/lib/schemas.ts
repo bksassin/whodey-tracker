@@ -418,6 +418,7 @@ export const pushPrefsSchema = z.object({
 export const pushConfigSchema = z.object({
   enabled: z.boolean(),
   publicKey: nstr,
+  native: z.optional(z.boolean()),
 })
 /** `{ ok: true }` answer of the push POST routes. */
 export const pushOkSchema = z.object({ ok: z.literal(true) })
