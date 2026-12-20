@@ -1,3 +1,4 @@
+import { WinMark, aheadSide } from '@/components/ui/ScorePair'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useCanGoBack, useParams, useRouter, useSearch } from '@tanstack/react-router'
 import { ArrowLeft, CalendarPlus, MapPin, Tv } from 'lucide-react'
@@ -109,7 +110,7 @@ function StatusChip({ game, live }: { game: Game | undefined; live: LiveGame | u
   return <Chip variant="info">Scheduled</Chip>
 }
 
-function Side({ team, score, align, show, dim = false }: { team: TeamRef; score: number | null; align: 'left' | 'right'; show: boolean; dim?: boolean }) {
+function Side({ team, score, align, show, dim = false, ahead = null }: { team: TeamRef; score: number | null; align: 'left' | 'right'; show: boolean; dim?: boolean; ahead?: 'Won' | 'Leads' | null }) {
   return (
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
       <TeamMark abbr={team.abbr} size="lg" className="max-sm:hidden" />
@@ -118,6 +119,7 @@ function Side({ team, score, align, show, dim = false }: { team: TeamRef; score:
         <p className="mt-1 truncate text-xs text-ink-2">{team.name}</p>
       </div>
       {show ? <ScoreNumber value={score} className={cn('text-5xl', align === 'left' ? 'ml-auto' : 'mr-auto', dim && 'text-ink-2')} /> : null}
+      {show && ahead ? <WinMark side={align} label={`${team.abbr} ${ahead === 'Won' ? 'won' : 'leads'}`} /> : null}
     </div>
   )
 }
@@ -150,6 +152,8 @@ export default function GameDetails() {
   const awayScore = live?.awayScore ?? game?.awayScore ?? null
   const result = home && away ? bengalsResultOf({ state, home, away, homeScore, awayScore }) : null
   const loser = loserSide({ state, homeScore, awayScore })
+  const ahead = aheadSide({ state, homeScore, awayScore })
+  const aheadWord = state === 'post' ? 'Won' : 'Leads'
   const refresh = useLiveRefresh(q.rateLimited ? null : gameId)
 
   // Mini scoreboard under the sticky section nav once the hero scrolls away (live only).
@@ -217,9 +221,9 @@ export default function GameDetails() {
             {away.displayName} at {home.displayName}
           </h1>
           <div className="mt-4 flex items-center gap-3 sm:gap-6">
-            <Side team={away} score={awayScore} align="left" show={showScore} dim={loser === 'away'} />
+            <Side team={away} score={awayScore} align="left" show={showScore} dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} />
             <span aria-hidden="true" className="font-display text-2xl text-ink-2">{showScore ? '–' : '@'}</span>
-            <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} />
+            <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} ahead={ahead === 'home' ? aheadWord : null} />
           </div>
           {live && showScore ? <LiveStatusLine live={live} className="mt-3" /> : null}
           {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}

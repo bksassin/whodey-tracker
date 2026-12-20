@@ -9,6 +9,7 @@ import { OddsChip } from '@/components/odds'
 import { Term } from '@/components/ui/Term'
 import { resultVariant, resultWord } from '@/components/home/util'
 import { bengalsResultOf, loserSide } from './field'
+import { WinMark, aheadSide } from '@/components/ui/ScorePair'
 
 /** Score numeral that flashes once when the value changes (not on first render). */
 export function ScoreNumber({ value, className }: { value: number | null; className?: string }) {
@@ -44,6 +45,7 @@ function TeamBlock({
   timeouts,
   align,
   dim = false,
+  ahead = null,
 }: {
   team: TeamRef
   score: number
@@ -53,6 +55,8 @@ function TeamBlock({
   align: 'left' | 'right'
   /** Losing side of a final: score drawn quieter so the winner reads first. */
   dim?: boolean
+  /** This side won (final) or leads (live): an arrow points at its score. */
+  ahead?: 'Won' | 'Leads' | null
 }) {
   return (
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
@@ -73,6 +77,7 @@ function TeamBlock({
         </div>
       </div>
       <ScoreNumber value={score} className={cn('ml-auto text-5xl sm:text-6xl', align === 'right' && 'mr-auto ml-0', dim && 'text-ink-2')} />
+      {ahead ? <WinMark side={align} label={`${team.abbr} ${ahead === 'Won' ? 'won' : 'leads'}`} /> : null}
     </div>
   )
 }
@@ -102,6 +107,8 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   const pid = isIn ? s?.possessionTeamId : null
   const result = bengalsResultOf(live)
   const loser = loserSide(live)
+  const ahead = aheadSide(live)
+  const aheadWord = live.state === 'post' ? 'Won' : 'Leads'
   const label = live.state === 'post' ? live.statusDetail || 'Final' : live.state === 'pre' ? live.statusDetail : clockLabel(live.period, live.clock, live.status)
 
   // Announce score changes only.
@@ -137,9 +144,9 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
         {isIn && s?.isRedZone ? <Chip variant="info" className="border-stripe/50 text-stripe"><Term id="red-zone">Red zone</Term></Chip> : null}
       </div>
       <div className="mt-4 flex items-center gap-3 sm:gap-6">
-        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} />
+        <TeamBlock team={live.away} score={live.awayScore} record={live.awayRecord} hasBall={pid === live.away.id} timeouts={isIn ? (s?.awayTimeouts ?? null) : null} align="left" dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} />
         <span aria-hidden="true" className="font-display text-2xl text-ink-2">–</span>
-        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" dim={loser === 'home'} />
+        <TeamBlock team={live.home} score={live.homeScore} record={live.homeRecord} hasBall={pid === live.home.id} timeouts={isIn ? (s?.homeTimeouts ?? null) : null} align="right" dim={loser === 'home'} ahead={ahead === 'home' ? aheadWord : null} />
       </div>
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {announce}

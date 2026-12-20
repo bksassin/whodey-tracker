@@ -3,6 +3,7 @@ import type { Game } from '@/lib/types'
 import { flexLabel, isKickoffTBD } from '@/lib/season'
 import { EASTERN, fmtDate, fmtTime, fmtTimeWithZone } from '@/lib/time'
 import { cn } from '@/lib/cn'
+import { ScorePair } from '@/components/ui/ScorePair'
 
 export function ourScores(g: Game): { us: number | null; them: number | null } {
   return g.isHome ? { us: g.homeScore, them: g.awayScore } : { us: g.awayScore, them: g.homeScore }
@@ -44,16 +45,16 @@ export function GameStatus({ game: g, now, className }: { game: Game; now: numbe
   if (g.status === 'postponed') return <Chip variant="postponed" className={className} />
   if (g.status === 'canceled') return <Chip variant="canceled" className={className} />
   if (g.state === 'in') {
-    const s = scoreLine(g)
+    const { us, them } = ourScores(g)
     return (
       <span className={cn('inline-flex items-center gap-2', className)}>
         <Chip variant="live" />
-        {s ? <span className="font-display text-lg font-bold tabular text-ink-0">{s}</span> : null}
+        {us != null && them != null ? <ScorePair us={us} them={them} className="font-display text-lg font-bold" /> : null}
       </span>
     )
   }
   if (g.state === 'post' && g.result) {
-    const s = scoreLine(g)
+    const { us, them } = ourScores(g)
     return (
       <span className={cn('inline-flex items-center gap-2', className)}>
         <Chip variant={resultVariant[g.result]} title={resultWord[g.result]}>
@@ -61,7 +62,7 @@ export function GameStatus({ game: g, now, className }: { game: Game; now: numbe
         </Chip>
         <span className="font-display text-lg font-bold tabular text-ink-0">
           <span className="sr-only">{resultWord[g.result]} </span>
-          {s}
+          <ScorePair us={us} them={them} />
           {g.overtime ? <span className="ml-1 text-xs font-semibold text-ink-1"> OT</span> : null}
         </span>
       </span>

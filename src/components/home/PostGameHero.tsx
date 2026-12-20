@@ -9,6 +9,7 @@ import { HeroShell } from './HeroShell'
 import { BengalsPath } from './BengalsPath'
 import { resultVariant, resultWord } from './util'
 import { loserSide } from '@/components/live/field'
+import { WinMark } from '@/components/ui/ScorePair'
 
 export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGame; record: RecordSummary | null }) {
   const homeScore = live?.homeScore ?? game.homeScore
@@ -46,6 +47,7 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
               <p className="mt-1 truncate text-xs text-ink-2">{t.name}</p>
             </div>
             <ScoreNumber value={s} className={cn(i === 1 ? 'mr-auto text-5xl sm:text-6xl' : 'ml-auto text-5xl sm:text-6xl', dim && 'text-ink-2')} />
+            {loser && !dim ? <WinMark side={i === 0 ? 'left' : 'right'} label={`${t.abbr} won`} /> : null}
           </div>
         ))}
       </div>

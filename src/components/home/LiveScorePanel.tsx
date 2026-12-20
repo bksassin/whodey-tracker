@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { liveClockText, possessionSide } from '@/lib/liveScore'
+import { leaderSide, liveClockText, possessionSide } from '@/lib/liveScore'
 import type { TeamFill } from '@/lib/teamColors'
 import type { LiveGame, TeamRef } from '@/lib/types'
 import { PLATE, PLATE_BIG, SplitBackdrop } from './MatchupHero'
@@ -37,6 +37,8 @@ function ScoreSide({
   hasBall,
   timeouts,
   sub,
+  lead,
+  anyLead,
 }: {
   team: TeamRef
   fill: TeamFill
@@ -44,6 +46,9 @@ function ScoreSide({
   hasBall: boolean
   timeouts: number | null
   sub: string
+  /** 'Leads' or 'Won' on the side ahead; the other side keeps the same space so the rows line up. */
+  lead: 'Leads' | 'Won' | null
+  anyLead: boolean
 }) {
   // fg is black or white, picked by computed contrast on fill.bg (>= 4.5:1, see teamColors.ts).
   const style: CSSProperties = { color: fill.fg }
@@ -59,6 +64,16 @@ function ScoreSide({
       <span key={shown} aria-hidden="true" className="mt-1 animate-tick font-display text-[76px] leading-[0.85] font-black tracking-tight tabular sm:text-[104px]">
         {shown}
       </span>
+      {anyLead ? (
+        // Inverted pill: the side's own two colors swapped, so contrast is the same computed >= 4.5:1.
+        <span aria-hidden="true" className="mt-1.5 inline-flex h-5 items-center">
+          {lead ? (
+            <span className="rounded-chip px-2 text-[11px] leading-5 font-bold tracking-[0.14em] uppercase" style={{ backgroundColor: fill.fg, color: fill.bg }}>
+              {lead}
+            </span>
+          ) : null}
+        </span>
+      ) : null}
       {t != null ? <TimeoutBars n={t} /> : null}
       {sub ? (
         <span aria-hidden="true" className="mt-1.5 text-[11px] font-semibold tracking-wider uppercase tabular">
@@ -66,6 +81,7 @@ function ScoreSide({
         </span>
       ) : null}
       <span className="sr-only">
+        {lead ? `${team.name || team.abbr} ${lead === 'Won' ? 'won' : 'leads'}. ` : ''}
         {hasBall ? `${team.name || team.abbr} has the ball. ` : ''}
         {t != null ? `${team.name || team.abbr}: ${t} timeout${t === 1 ? '' : 's'} left.` : ''}
       </span>
@@ -83,6 +99,7 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
   const ball = possessionSide(live)
   const s = live.situation
   const clock = liveClockText(live)
+  const lead = leaderSide(live)
   const sub = (record: string | null, tag: string) => [record, neutral ? null : tag].filter(Boolean).join(' · ')
 
   // Announce score changes only (same as Scoreboard).
@@ -113,6 +130,8 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
           hasBall={ball === 'away'}
           timeouts={isIn ? (s?.awayTimeouts ?? null) : null}
           sub={sub(live.awayRecord, 'Away')}
+          lead={lead?.side === 'away' ? lead.label : null}
+          anyLead={!!lead}
         />
         <ScoreSide
           team={live.home}
@@ -121,6 +140,8 @@ export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGam
           hasBall={ball === 'home'}
           timeouts={isIn ? (s?.homeTimeouts ?? null) : null}
           sub={sub(live.homeRecord, 'Home')}
+          lead={lead?.side === 'home' ? lead.label : null}
+          anyLead={!!lead}
         />
       </div>
       <div className="mt-2.5 flex w-full justify-center sm:mt-3">
