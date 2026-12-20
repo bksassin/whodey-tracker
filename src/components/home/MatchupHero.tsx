@@ -21,7 +21,7 @@ const HOME_CLIP = 'polygon(56% 0, 100% 0, 100% 100%, 44% 100%)'
 const SEAM_CLIP = 'polygon(calc(56% - 3px) 0, 100% 0, 100% 100%, calc(44% - 3px) 100%)'
 
 /** Decorative team-color backdrop: plain color fields and a seam, nothing logo-like. */
-function SplitBackdrop({ away, home }: { away: TeamFill; home: TeamFill }) {
+export function SplitBackdrop({ away, home }: { away: TeamFill; home: TeamFill }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       <div className="absolute inset-0" style={{ backgroundColor: away.bg }} />
@@ -69,9 +69,9 @@ function Side({ team, fill, record, tag }: { team: TeamRef; fill: TeamFill; reco
   )
 }
 
-const PLATE = 'flex min-w-[52%] max-w-full flex-col items-center rounded-xl bg-bg-0 px-4 py-1.5 text-center shadow-[0_8px_20px_-10px_rgba(0,0,0,0.8)] ring-1 ring-white/10'
-const PLATE_LABEL = 'text-[10px] font-semibold tracking-[0.16em] text-ink-1 uppercase'
-const PLATE_BIG = 'font-display text-[22px] leading-none font-black tracking-tight text-balance text-ink-0 uppercase sm:text-3xl'
+export const PLATE = 'flex min-w-[52%] max-w-full flex-col items-center rounded-xl bg-bg-0 px-4 py-1.5 text-center shadow-[0_8px_20px_-10px_rgba(0,0,0,0.8)] ring-1 ring-white/10'
+export const PLATE_LABEL = 'text-[10px] font-semibold tracking-[0.16em] text-ink-1 uppercase'
+export const PLATE_BIG = 'font-display text-[22px] leading-none font-black tracking-tight text-balance text-ink-0 uppercase sm:text-3xl'
 
 /** Bottom-center plate: the countdown on game day, else the date and kickoff time. */
 function KickoffPlate({ game, gameday }: { game: Game; gameday: boolean }) {
