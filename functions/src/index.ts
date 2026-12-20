@@ -1,11 +1,13 @@
 // Firebase Cloud Function (2nd gen) entry: runs the SAME Hono app as the Cloudflare Worker.
 // Built by the root `npm run build:functions` (vite.functions.config.ts) into functions/lib/index.js.
 // Firebase Hosting rewrites `/api/**` here and forwards the original path, so routes stay `/api/...`.
-// Also exports `gameAlerts`, the scheduled Web Push watcher (worker/push/watcher.ts).
+// Also exports `gameAlerts`, the scheduled game-alerts watcher (worker/push/watcher.ts), which
+// sends each alert by Web Push (browsers) and by FCM (the Android app).
 import { onRequest } from 'firebase-functions/v2/https'
 import { onSchedule } from 'firebase-functions/v2/scheduler'
 import { getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore, type Firestore } from 'firebase-admin/firestore'
+import { getMessaging } from 'firebase-admin/messaging'
 import { getRequestListener } from '@hono/node-server'
 import app from '../../worker/index'
 import { DEFAULT_UA } from '../../worker/upstream/http'
@@ -13,6 +15,8 @@ import { subscriptionId, type AlertState, type PushStore, type StoredSubscriptio
 import type { PushEnv } from '../../worker/push/sender'
 import { runAlertsTick } from '../../worker/push/watcher'
 import { vapidFrom, webPushSender } from '../../worker/push/webpush'
+import { tokenId, type NativePushEnv, type NativeStore, type StoredToken } from '../../worker/push/native'
+import { fcmSender } from '../../worker/push/fcm'
 
 /** Worker-style env built from process env (set via functions/.env or `firebase functions:config`/params). */
 export function envFromProcess() {
@@ -82,6 +86,59 @@ export function firestoreStore(): PushStore {
   }
 }
 
+/** Collection `fcmTokens` (doc id = sha256(token)): the Android app's FCM registration tokens. */
+export function firestoreNativeStore(): NativeStore {
+  const tokens = () => firestore().collection('fcmTokens')
+  return {
+    async upsert(token, prefs, now = new Date()) {
+      const ref = tokens().doc(await tokenId(token))
+      const at = now.toISOString()
+      return firestore().runTransaction(async (tx) => {
+        const prev = (await tx.get(ref)).data() as StoredToken | undefined
+        const next: StoredToken = {
+          token,
+          prefs: { pregame: prefs.pregame, scores: prefs.scores, final: prefs.final },
+          createdAt: prev?.createdAt ?? at,
+          updatedAt: at,
+          lastTestAt: prev?.lastTestAt ?? null,
+        }
+        tx.set(ref, next)
+        return next
+      })
+    },
+    async remove(token) {
+      const ref = tokens().doc(await tokenId(token))
+      const had = (await ref.get()).exists
+      if (had) await ref.delete()
+      return had
+    },
+    async get(token) {
+      const snap = await tokens().doc(await tokenId(token)).get()
+      return snap.exists ? (snap.data() as StoredToken) : null
+    },
+    async listFor(kind) {
+      const snap = await tokens().where(`prefs.${kind}`, '==', true).get()
+      return snap.docs.map((d) => d.data() as StoredToken)
+    },
+    async markTested(token, at) {
+      await tokens().doc(await tokenId(token)).set({ lastTestAt: at }, { merge: true })
+    },
+  }
+}
+
+let nativeEnv: NativePushEnv | undefined
+/**
+ * Android app alerts: Firestore tokens + FCM through the Admin SDK (the function's own service
+ * account; no keys to configure). Needs the Firebase Cloud Messaging API enabled on the project.
+ */
+function nativePush(): NativePushEnv {
+  if (!nativeEnv) {
+    firestore() // initializes the default app
+    nativeEnv = { store: firestoreNativeStore(), sender: fcmSender(getMessaging()) }
+  }
+  return nativeEnv
+}
+
 let pushEnv: PushEnv | null | undefined
 let warnedNoVapid = false
 /** PushEnv from VAPID_* env (functions/.env), or null (alerts off) when the keys are missing. */
@@ -100,7 +157,7 @@ function push(): PushEnv | null {
 
 const listener = getRequestListener((req) => {
   const p = push()
-  return app.fetch(req, p ? { ...envFromProcess(), PUSH: p } : envFromProcess())
+  return app.fetch(req, { ...envFromProcess(), ...(p ? { PUSH: p } : {}), NATIVE_PUSH: nativePush() })
 })
 
 export const api = onRequest(
@@ -138,12 +195,15 @@ export const gameAlerts = onSchedule(
       if (wait > 0) await sleep(wait)
       let r
       try {
-        r = await runAlertsTick(env, p)
+        r = await runAlertsTick(env, p, Date.now(), undefined, nativePush())
       } catch (e) {
         console.error('[alerts] tick failed', e)
         return
       }
-      for (const s of r.sent) console.log(`[alerts] ${r.eventId} ${s.kind}: ok ${s.ok}, gone ${s.gone}, error ${s.error}`)
+      for (const s of r.sent) {
+        const app = s.native ? ` (app: ok ${s.native.ok}, gone ${s.native.gone}, error ${s.native.error})` : ''
+        console.log(`[alerts] ${r.eventId} ${s.kind}: ok ${s.ok}, gone ${s.gone}, error ${s.error}${app}`)
+      }
       if (!r.active) return
     }
   },

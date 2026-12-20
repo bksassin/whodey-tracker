@@ -39,9 +39,9 @@ function setup(result: SendResult = 'ok') {
 describe('push routes', () => {
   it('config reports enabled with the public key, disabled without PUSH', async () => {
     const { app, PUSH } = setup()
-    expect(await (await app.request('/api/push/config', {}, { PUSH })).json()).toEqual({ enabled: true, publicKey: 'BPUBLICKEY' })
+    expect(await (await app.request('/api/push/config', {}, { PUSH })).json()).toEqual({ enabled: true, publicKey: 'BPUBLICKEY', native: false })
     const off = await app.request('/api/push/config', {}, {})
-    expect(await off.json()).toEqual({ enabled: false, publicKey: null })
+    expect(await off.json()).toEqual({ enabled: false, publicKey: null, native: false })
     expect(off.headers.get('cache-control')).toBe('no-store')
   })
 

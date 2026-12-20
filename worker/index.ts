@@ -16,6 +16,8 @@ import { liveGameSchema } from '../src/lib/schemas'
 import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
 import { pushRoutes } from './push/routes'
 import type { PushEnv } from './push/sender'
+import type { NativePushEnv } from './push/native'
+import { apiCors } from './cors'
 
 export const VERSION = '0.1.0'
 
@@ -27,10 +29,15 @@ type Env = UpstreamEnv & {
   ALLOW_FIXTURES?: string
   /** Web Push storage + sender, injected by the Node hosts (Firebase Function, Vite dev). Absent on Cloudflare: alerts off. */
   PUSH?: PushEnv
+  /** Android app (FCM) token storage + sender, injected by the Node hosts. Absent on Cloudflare: native alerts off (503). */
+  NATIVE_PUSH?: NativePushEnv
 }
 type C = Context<{ Bindings: Env }>
 
 const app = new Hono<{ Bindings: Env }>()
+
+// CORS for the Android app (origin https://localhost) and `Vary: Origin` on every /api answer.
+app.use('/api/*', apiCors)
 
 function json(body: unknown, status: number, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
