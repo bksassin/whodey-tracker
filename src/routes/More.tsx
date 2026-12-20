@@ -11,6 +11,7 @@ import { ExternalLink } from '@/components/ui/ExternalLink'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Section } from '@/components/layout/Section'
 import { isFixtureHost } from '@/components/settings/TestDataCard'
+import { InstallCard } from '@/components/settings/InstallCard'
 
 export const SIM_FIXTURES = [
   'regular-week',
@@ -110,6 +111,12 @@ export default function More() {
           <p className="mt-2 text-sm text-ink-1">
             Made by <ExternalLink href={DEVELOPER.url}>{DEVELOPER.name}</ExternalLink>
           </p>
+          <div id="install" className="mt-4 scroll-mt-24 border-t border-line pt-4">
+            <h4 className="font-display text-lg font-bold uppercase tracking-wide">Get the app</h4>
+            <div className="mt-1">
+              <InstallCard />
+            </div>
+          </div>
         </Card>
       </Section>
 

@@ -8,6 +8,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/big-shoulders-display'
 import './app.css'
 import { router } from './router'
+import './lib/install'
 import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
 
