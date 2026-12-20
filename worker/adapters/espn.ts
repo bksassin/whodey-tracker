@@ -498,7 +498,7 @@ export function situationFrom(
   const fromSit = int(s.yardLine) !== null
   const down = int(s.down) ?? (fromSit ? null : int(end?.down))
   const distance = int(s.distance) ?? (fromSit ? null : int(end?.distance))
-  const yardLine = int(s.yardLine) ?? int(end?.yardLine)
+  let yardLine = int(s.yardLine) ?? int(end?.yardLine)
   let yardsToEndzone = int(s.yardsToEndzone) ?? (fromSit ? null : int(end?.yardsToEndzone))
   if (yardsToEndzone === null && yardLine !== null && possessionTeamId) {
     if (possessionTeamId === homeId) yardsToEndzone = 100 - yardLine
@@ -509,10 +509,17 @@ export function situationFrom(
   if (!downDistanceText && down && down > 0 && distance !== null) {
     downDistanceText = `${ordinal(down)} & ${distance}${possessionText ? ` at ${possessionText}` : ''}`
   }
-  const isRedZone = bool(s.isRedZone) ?? (yardsToEndzone !== null && yardsToEndzone <= 20)
+  // Between plays that have no down (kickoff, extra point, right after a score, timeouts) ESPN sends
+  // down -1, yardsToEndzone 0 (or yardLine 100) and often isRedZone: true. Seen live in 401873129
+  // after a Panthers TD ("Ball on CIN 0" + Red zone). With no real down, a goal-line spot is a
+  // placeholder and there is no red zone.
+  const liveDown = down !== null && down > 0
+  if (!liveDown && yardsToEndzone !== null && (yardsToEndzone <= 0 || yardsToEndzone >= 100)) yardsToEndzone = null
+  if (!liveDown && yardLine !== null && (yardLine <= 0 || yardLine >= 100)) yardLine = null
+  const isRedZone = liveDown && yardsToEndzone !== null && yardsToEndzone > 0 && (bool(s.isRedZone) ?? yardsToEndzone <= 20)
   return {
     possessionTeamId,
-    down: down && down > 0 ? down : null,
+    down: liveDown ? down : null,
     distance,
     yardLine,
     yardsToEndzone,

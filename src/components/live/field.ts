@@ -38,6 +38,10 @@ export function fieldPosition(live: LiveGame): FieldPosition {
   } else if (s.yardLine != null) {
     ballOn = 100 - s.yardLine
   }
+  // No down in play (kickoff, extra point, just after a score, timeout): a goal-line spot is ESPN's
+  // placeholder, not where the ball is, and there is no red zone.
+  const liveDown = s.down != null && s.down > 0
+  if (!liveDown && ballOn != null && (ballOn <= 0 || ballOn >= 100)) ballOn = null
   let firstDownAt: number | null = null
   const goalToGo = /goal/i.test(s.downDistanceText ?? '')
   if (ballOn != null && possessionDir && s.distance != null && s.distance > 0 && !goalToGo) {
@@ -49,7 +53,7 @@ export function fieldPosition(live: LiveGame): FieldPosition {
     possessionDir,
     firstDownAt,
     possessionAbbr: homeHas ? live.home.abbr : awayHas ? live.away.abbr : null,
-    redZone: s.isRedZone,
+    redZone: s.isRedZone && liveDown,
   }
 }
 

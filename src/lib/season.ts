@@ -3,6 +3,7 @@
 // Rules: docs/PHASE1-RESEARCH-REPORT.md §11 and docs/research/broadcast-and-local-markets.md §7.
 import type { Game, LiveGame, Schedule, SeasonInfo } from './types'
 import { EASTERN, dayKey } from './time'
+import { inRedZone } from './liveScore'
 
 export type DashboardMode = 'regular' | 'gameday' | 'offseason'
 export type GamePhase = 'pregame' | 'live' | 'postgame'
@@ -88,7 +89,7 @@ export function flexLabel(game: Game, now: number = Date.now()): 'Time TBD' | 'F
 export function liveIntervalMs(live: LiveGame | null | undefined): number | false {
   if (!live || live.state !== 'in') return false
   if (live.status === 'halftime' || live.status === 'end_period' || live.status === 'delayed') return 60_000
-  if (live.situation?.isRedZone) return 15_000
+  if (inRedZone(live)) return 15_000
   return 20_000
 }
 

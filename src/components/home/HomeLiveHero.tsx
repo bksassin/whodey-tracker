@@ -15,7 +15,7 @@ import { SituationLine } from '@/components/live/SituationLine'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import { WinProbability } from '@/components/live/WinProbability'
 import { simFixture } from '@/lib/api'
-import { liveHeroHeading } from '@/lib/liveScore'
+import { inRedZone, liveHeroHeading } from '@/lib/liveScore'
 import { matchupFills } from '@/lib/teamColors'
 import type { LiveGame } from '@/lib/types'
 import { LiveScorePanel } from './LiveScorePanel'
@@ -60,7 +60,7 @@ export function HomeLiveHero({
         {/* Pieces that render nothing take no space. */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
-            {isIn && s?.isRedZone ? (
+            {inRedZone(live) ? (
               <Chip variant="info" className="border-stripe/50 text-stripe">
                 <Term id="red-zone">Red zone</Term>
               </Chip>
