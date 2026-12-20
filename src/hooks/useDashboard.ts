@@ -112,13 +112,13 @@ export function useDashboard(): Dashboard {
   const isGameDay = state?.mode === 'gameday'
   useEffect(() => setOnGameDay(isGameDay), [isGameDay])
 
-  // When the followed game goes final, refresh standings and the schedule record.
+  // When the followed game goes final, refresh everything the result changes.
   const prevState = useRef<string | undefined>(undefined)
   useEffect(() => {
     const s = live?.state
     if (prevState.current === 'in' && s === 'post' && !live?.replay) {
-      void qc.invalidateQueries({ queryKey: ['standings'] })
-      void qc.invalidateQueries({ queryKey: ['schedule'] })
+      // Everything a final changes: record, standings, lines and results, league scores, team leaders.
+      for (const key of ['standings', 'schedule', 'odds', 'odds-history', 'league-games', 'roster']) void qc.invalidateQueries({ queryKey: [key] })
     }
     prevState.current = s
   }, [live?.state, qc])

@@ -45,12 +45,12 @@ export function BengalsPath({ className }: { className?: string }) {
   return (
     <Link
       to="/standings"
-      className={cn('press-fade group flex min-h-11 min-w-0 items-center gap-1 text-sm text-ink-1 hover:text-ink-0', className)}
+      className={cn('press-fade group flex min-h-11 min-w-0 items-baseline gap-1 py-2 text-sm text-ink-1 hover:text-ink-0', className)}
       aria-label={`Bengals path: ${text}. Open standings.`}
     >
       <span className="shrink-0 font-semibold text-stripe">Path:</span>
-      <span className="min-w-0 truncate tabular">{text}</span>
-      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-stripe" />
+      <span className="min-w-0 leading-snug tabular">{text}</span>
+      <ChevronRight aria-hidden="true" className="size-4 shrink-0 self-center text-stripe" />
     </Link>
   )
 }

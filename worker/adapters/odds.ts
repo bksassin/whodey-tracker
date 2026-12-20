@@ -67,10 +67,22 @@ function moneyline(side: Raw, hasClose: boolean): number | null {
   return (hasClose ? num(side?.close?.moneyLine?.american) : null) ?? num(side?.current?.moneyLine?.american) ?? num(side?.moneyLine)
 }
 
-/** The provider ESPN ranks first (lowest `priority`), among items that carry a line. */
+/** In-game betting feed ("DraftKings - Live Odds", provider id 200): it moves with the score. */
+export function isLiveProvider(item: Raw): boolean {
+  return /\blive\b/i.test(str(item?.provider?.name) ?? '') || str(item?.provider?.id) === '200'
+}
+
+/**
+ * The provider ESPN ranks first (lowest `priority`), among items that carry a line. In-game feeds
+ * are skipped whenever a pregame one exists: during and after a game ESPN ranks "DraftKings - Live
+ * Odds" first, whose "close" is the last in-game line (CAR -24.5 / 65.5 on Dec 20, 2026, when
+ * kickoff was CIN -3.5 / 56.5), which turned an over into an under.
+ */
 function pickItem(raw: Raw): Raw | null {
-  const items = arr(raw?.items).filter((it) => it && (it.spread != null || it.overUnder != null || it.homeTeamOdds || it.open))
-  if (!items.length) return null
+  const all = arr(raw?.items).filter((it) => it && (it.spread != null || it.overUnder != null || it.homeTeamOdds || it.open))
+  if (!all.length) return null
+  const pregame = all.filter((it) => !isLiveProvider(it))
+  const items = pregame.length ? pregame : all
   return [...items].sort((x, y) => (num(x?.provider?.priority) ?? 99) - (num(y?.provider?.priority) ?? 99))[0]
 }
 
