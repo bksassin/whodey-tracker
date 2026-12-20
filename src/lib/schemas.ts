@@ -360,6 +360,7 @@ export const rosterPlayerSchema = z.object({
   weightLb: nint,
   experience: nint,
   college: nstr,
+  depth: z.optional(nint),
 })
 export const rosterLeaderSchema = z.object({
   category: z.string(),

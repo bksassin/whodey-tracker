@@ -171,6 +171,31 @@ export function joinLeaders(raw: RawLeader[], players: RosterPlayer[], extra: Re
   return out
 }
 
+/** Depth chart positions that are extra jobs, not a player's own spot (holder, returners). */
+const DEPTH_SKIP = new Set(['h', 'pr', 'kr'])
+
+/**
+ * ESPN core depth chart → athlete id → order key (rank × 100 + slot, the lowest wins when a player is
+ * listed at several spots). Rank 1 is the starter; slot keeps starters in formation order (LT, LG, C…).
+ */
+export function depthFromEspn(raw: Raw): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const f of arr(raw?.items)) {
+    const positions = f?.positions && typeof f.positions === 'object' ? (f.positions as Record<string, Raw>) : {}
+    for (const [key, pos] of Object.entries(positions)) {
+      if (DEPTH_SKIP.has(key.toLowerCase())) continue
+      for (const a of arr(pos?.athletes)) {
+        const id = athleteIdFromRef(a?.athlete?.$ref)
+        const rank = int(a?.rank)
+        if (!id || rank === null) continue
+        const k = rank * 100 + (int(a?.slot) ?? 99)
+        if (out[id] === undefined || k < out[id]!) out[id] = k
+      }
+    }
+  }
+  return out
+}
+
 export function coachFromEspn(raw: Raw): Roster['coach'] {
   const c = arr(raw?.coach)[0]
   const name = [str(c?.firstName), str(c?.lastName)].filter(Boolean).join(' ')
@@ -180,13 +205,13 @@ export function coachFromEspn(raw: Raw): Roster['coach'] {
 export function rosterFromEspn(
   raw: Raw,
   fetchedAt: string,
-  opts: { leaders?: RosterLeader[]; leadersSeason?: number | null; source?: string } = {},
+  opts: { leaders?: RosterLeader[]; leadersSeason?: number | null; source?: string; depth?: Record<string, number> } = {},
 ): Roster {
   const leaders = opts.leaders ?? []
   return {
     season: int(raw?.season?.year) ?? new Date(fetchedAt).getUTCFullYear(),
     coach: coachFromEspn(raw),
-    players: playersFromEspn(raw),
+    players: playersFromEspn(raw).map((p) => ({ ...p, depth: opts.depth?.[p.id] ?? null })),
     leaders,
     leadersSeason: leaders.length ? (opts.leadersSeason ?? null) : null,
     fetchedAt,

@@ -68,13 +68,17 @@ export default function Roster() {
         title="Roster"
         description={
           data && counts ? (
-            <span className="tabular">
-              {data.coach ? `Head coach ${data.coach.name} · ` : ''}
-              {counts.active} on the roster · {counts.practice} practice squad
-            </span>
+            <div className="space-y-0.5 tabular">
+              {data.coach ? <p>Head coach {data.coach.name}</p> : null}
+              <p>
+                <span className="whitespace-nowrap">{counts.active} on the roster</span> · <span className="whitespace-nowrap">{counts.practice} practice squad</span>
+              </p>
+              <div className="pt-1.5">
+                <FreshnessIndicator fetchedAt={data.fetchedAt} status={freshness} staleAfterSec={6 * 60 * 60} />
+              </div>
+            </div>
           ) : null
         }
-        actions={data ? <FreshnessIndicator fetchedAt={data.fetchedAt} status={freshness} staleAfterSec={6 * 60 * 60} /> : null}
       />
 
       <QueryStatus query={q} noun="roster" />

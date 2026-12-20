@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { athleteIdFromRef, joinLeaders, leaderFromAthlete, playersFromEspn, rawLeadersFromEspn, rosterFromEspn, unitForPosition } from './roster'
+import { athleteIdFromRef, depthFromEspn, joinLeaders, leaderFromAthlete, playersFromEspn, rawLeadersFromEspn, rosterFromEspn, unitForPosition } from './roster'
 import { rosterSchema } from '../../src/lib/schemas'
 import { clearCache } from '../cache'
 import { getRoster } from '../services'
@@ -112,6 +112,32 @@ describe('roster adapter (real ESPN capture)', () => {
   })
 })
 
+describe('depthFromEspn (real depth chart capture)', () => {
+  const depth = depthFromEspn(J('espn-core-depthcharts-team4-2026-12-20.json'))
+  const players = playersFromEspn(J('espn-roster-team4-2026-12-20.json'))
+  const order = (pos: string) =>
+    players
+      .filter((p) => p.position === pos && p.list === 'active')
+      .sort((a, b) => (depth[a.id] ?? 1e9) - (depth[b.id] ?? 1e9))
+      .map((p) => p.lastName)
+
+  it('puts the starter first, then the backups', () => {
+    expect(order('QB')).toEqual(['Burrow', 'Flacco', 'Clifford'])
+    expect(order('RB')).toEqual(['Brown', 'Perine', 'Brooks'])
+    expect(order('WR')[0]).toBe('Chase')
+  })
+
+  it('ignores holder and return jobs, so a punt returner is ranked by his own position', () => {
+    // 4384852 is the punt and kick returner (rank 1) but WR5 on offense.
+    expect(depth['4384852']).toBe(502)
+  })
+
+  it('returns nothing for an empty or broken response', () => {
+    expect(depthFromEspn({})).toEqual({})
+    expect(depthFromEspn({ items: [{ positions: { qb: { athletes: [{ rank: 1 }] } } }] })).toEqual({})
+  })
+})
+
 describe('getRoster service (mocked upstream)', () => {
   const realFetch = globalThis.fetch
   beforeEach(() => clearCache())
@@ -146,6 +172,8 @@ describe('getRoster service (mocked upstream)', () => {
     expect(r.value.data.leaders).toEqual([])
     expect(r.value.data.leadersSeason).toBeNull()
     expect(r.value.source).toBe('espn(no leaders)')
+    // No depth chart either: everyone is unranked and the page falls back to jersey order.
+    expect(r.value.data.players.every((p) => p.depth === null)).toBe(true)
   })
 })
 

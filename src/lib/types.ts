@@ -430,6 +430,8 @@ export interface RosterPlayer {
   weightLb: number | null
   /** ESPN experience in years (as ESPN counts it); 0 = rookie. */
   experience: number | null
+  /** Depth-chart order (rank × 100 + slot; lower = higher on the chart). Null/absent when not on ESPN's depth chart. */
+  depth?: number | null
   college: string | null
 }
 
