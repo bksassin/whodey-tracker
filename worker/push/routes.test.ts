@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
 import { generateKeyPairSync, randomBytes } from 'node:crypto'
-import { pushRoutes, isPushServiceHost, TEST_PAYLOAD, testTiming } from './routes'
+import { pushRoutes, isPushServiceHost, testTiming } from './routes'
+import { sampleDeps, samplePayloads, sampleTiming } from './samples'
 
 testTiming.delayMs = 0
+sampleTiming.gapMs = 0
+sampleDeps.find = async () => null
 import { memoryStore } from './store'
 import type { PushEnv, PushPayload, PushSender, SendResult } from './sender'
 
@@ -116,11 +119,11 @@ describe('push routes', () => {
     expect((await post('test', { endpoint: sub.endpoint })).status).toBe(404)
     await post('subscribe', { subscription: sub, prefs })
     expect((await post('test', { endpoint: sub.endpoint })).status).toBe(200)
-    expect(sent).toEqual([TEST_PAYLOAD])
+    expect(sent).toEqual(samplePayloads(null))
     const again = await post('test', { endpoint: sub.endpoint })
     expect(again.status).toBe(429)
     expect(Number(again.headers.get('retry-after'))).toBeGreaterThan(0)
-    expect(sent).toHaveLength(1)
+    expect(sent).toHaveLength(3)
   })
 
   it('test: a gone subscription is removed and answers 404', async () => {

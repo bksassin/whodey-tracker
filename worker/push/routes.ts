@@ -7,6 +7,8 @@ import { pushPrefsSchema } from '../../src/lib/schemas'
 import type { PushConfig, PushPrefs } from '../../src/lib/types'
 import { pushEnvOf, type PushPayload } from './sender'
 import type { PushSubscriptionInput } from './store'
+import type { UpstreamEnv } from '../upstream/http'
+import { SAMPLE_OPTS, sampleGame, samplePayloads, sendSamples } from './samples'
 import { nativePushEnvOf, validToken } from './native'
 
 export const MAX_BODY_BYTES = 4096
@@ -62,15 +64,6 @@ export function validSubscription(v: unknown): PushSubscriptionInput | null {
 export function validPrefs(v: unknown): PushPrefs | null {
   const r = pushPrefsSchema.safeParse(v)
   return r.success ? { pregame: r.data.pregame, scores: r.data.scores, final: r.data.final } : null
-}
-
-export const TEST_PAYLOAD: PushPayload = {
-  kind: 'test',
-  title: 'Game alerts are on',
-  body: 'This is how Bengals alerts will look.',
-  tag: 'test',
-  url: '/settings#alerts',
-  renotify: true,
 }
 
 const NO_STORE = { 'cache-control': 'no-store' }
@@ -178,8 +171,8 @@ pushRoutes.post('/test', async (c) => {
   // Count the attempt before sending, so failures are rate limited too.
   await push.store.markTested(endpoint, new Date(now).toISOString())
   // Hold the request open while waiting: work after the response may be throttled on Cloud Functions.
-  if (testTiming.delayMs > 0) await new Promise((r) => setTimeout(r, testTiming.delayMs))
-  const result = await push.sender.send(sub, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
+  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
+  const result = await sendSamples((p) => push.sender.send(sub, p, SAMPLE_OPTS), samplePayloads(game))
   if (result === 'gone') {
     await push.store.remove(endpoint)
     return fail(c, 404, 'subscription expired')
@@ -233,8 +226,8 @@ pushRoutes.post('/native/test', async (c) => {
     return fail(c, 429, 'test sent recently', { 'retry-after': String(wait) })
   }
   await native.store.markTested(token, new Date(now).toISOString())
-  if (testTiming.delayMs > 0) await new Promise((r) => setTimeout(r, testTiming.delayMs))
-  const result = await native.sender.send(token, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
+  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
+  const result = await sendSamples((p) => native.sender.send(token, p, SAMPLE_OPTS), samplePayloads(game))
   if (result === 'gone') {
     await native.store.remove(token)
     return fail(c, 404, 'subscription expired')

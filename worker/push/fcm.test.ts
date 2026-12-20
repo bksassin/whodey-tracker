@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { classifyFcmError, fcmMessage, fcmSender, type FcmMessage, type MessagingLike } from './fcm'
-import { TEST_PAYLOAD } from './routes'
+import { samplePayloads } from './samples'
 import type { PushPayload } from './sender'
 
 /** Mimics firebase-admin's FirebaseMessagingError (`code` is `messaging/<code>`). */
@@ -25,7 +25,7 @@ describe('FCM sender', () => {
       },
     })
     // No topic (the test alert): no collapse key.
-    expect(fcmMessage(TOKEN, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' }).android).not.toHaveProperty('collapseKey')
+    expect(fcmMessage(TOKEN, samplePayloads(null)[0]!, { ttl: 60, urgency: 'normal' }).android).not.toHaveProperty('collapseKey')
   })
 
   it('maps errors: unregistered / invalid token are gone, everything else is an error', () => {

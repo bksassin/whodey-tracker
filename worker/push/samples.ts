@@ -1,0 +1,65 @@
+// "Send a test": three sample alerts in the exact formats a real game uses (kickoff reminder, a
+// score update, the final), so a fan sees what game day looks like. They use the Bengals' next
+// opponent when the schedule is at hand, and each says it's a sample so nobody mistakes it for a
+// real score. Each sample has its own tag so all three stay visible (in a real game the score and
+// final cards replace each other in one notification).
+import type { Game } from '../../src/lib/types'
+import type { UpstreamEnv } from '../upstream/http'
+import { defaultDeps } from './watcher'
+import type { PushPayload, SendOpts, SendResult } from './sender'
+
+export const SAMPLE_OPTS: SendOpts = { ttl: 120, urgency: 'normal' }
+
+/** Seconds-scale gap between the three samples, so they arrive one after another. Tests set 0. */
+export const sampleTiming = { gapMs: 3_000 }
+
+/** How the routes find the game to base samples on. Tests replace `find`. */
+export const sampleDeps = {
+  find: async (env: UpstreamEnv, now = Date.now()): Promise<Game | null> => {
+    const season = await defaultDeps.season(env)
+    const games = await defaultDeps.schedule(env, season)
+    const upcoming = games.filter((g) => g.state !== 'post' && Date.parse(g.date) >= now - 6 * 3600_000)
+    return upcoming[0] ?? games[games.length - 1] ?? null
+  },
+}
+
+/** The next game, or null if the schedule isn't available within 3 s (samples then use a stand-in). */
+export async function sampleGame(env: UpstreamEnv): Promise<Game | null> {
+  const timeout = new Promise<null>((r) => setTimeout(() => r(null), 3_000))
+  return Promise.race([sampleDeps.find(env).catch(() => null), timeout])
+}
+
+function networkOf(g: Game | null): string | null {
+  if (!g) return 'FOX'
+  const b = g.broadcasts.find((x) => x.kind === 'tv') ?? g.broadcasts.find((x) => x.kind === 'streaming') ?? g.broadcasts[0]
+  return b?.network || null
+}
+
+/** Pure: the three sample payloads. */
+export function samplePayloads(g: Game | null): PushPayload[] {
+  const opp = g ? g.opponent : { name: 'Steelers', abbr: 'PIT' }
+  const vsAt = g ? (g.isHome ? 'vs' : 'at') : 'vs'
+  const url = g ? `/game/${g.id}` : '/settings#alerts'
+  const net = networkOf(g)
+  return [
+    { kind: 'pregame', title: `Bengals ${vsAt} ${opp.name}`, body: `Kickoff in 30 minutes${net ? ` · ${net}` : ''} · Sample alert`, tag: 'sample-pregame', url, renotify: true },
+    { kind: 'score', title: `CIN 14, ${opp.abbr} 10`, body: 'Q2 4:12 · Sample alert: 22-yard touchdown pass', tag: 'sample-score', url, renotify: true },
+    { kind: 'final', title: 'Final: Bengals win 27-20', body: `${vsAt} ${opp.name} · Sample alert · Tap for the recap`, tag: 'sample-final', url, renotify: true },
+  ]
+}
+
+/**
+ * Send the samples in order with a short gap. The first send decides the answer ('gone' means the
+ * subscription is dead, so the rest are skipped); later failures don't turn a delivered test into
+ * an error.
+ */
+export async function sendSamples(send: (p: PushPayload) => Promise<SendResult>, payloads: PushPayload[]): Promise<SendResult> {
+  const first = await send(payloads[0]!).catch(() => 'error' as const)
+  if (first !== 'ok') return first
+  for (const p of payloads.slice(1)) {
+    if (sampleTiming.gapMs > 0) await new Promise((r) => setTimeout(r, sampleTiming.gapMs))
+    const r = await send(p).catch(() => 'error' as const)
+    if (r === 'gone') break
+  }
+  return 'ok'
+}

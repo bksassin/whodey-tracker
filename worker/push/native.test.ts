@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
 import { randomBytes } from 'node:crypto'
-import { pushRoutes, TEST_PAYLOAD, testTiming } from './routes'
+import { pushRoutes, testTiming } from './routes'
+import { SAMPLE_OPTS, sampleDeps, samplePayloads, sampleTiming } from './samples'
 import { memoryNativeStore, validToken, type NativePushEnv, type NativeSender } from './native'
 import type { PushPayload, SendOpts, SendResult } from './sender'
 import { pushConfigSchema } from '../../src/lib/schemas'
 
 testTiming.delayMs = 0
+sampleTiming.gapMs = 0
+sampleDeps.find = async () => null
 
 /** Shaped like a real FCM registration token: `<instance id>:APA91b<base64url>`. */
 const goodToken = () => `${randomBytes(16).toString('base64url')}:APA91b${randomBytes(100).toString('base64url')}`
@@ -101,12 +104,12 @@ describe('native push routes (Android app, FCM)', () => {
     const ok = await post('test', { token })
     expect(ok.status).toBe(200)
     expect(await ok.json()).toEqual({ ok: true })
-    expect(sent).toEqual([{ token, payload: TEST_PAYLOAD, opts: { ttl: 60, urgency: 'normal' } }])
+    expect(sent).toEqual(samplePayloads(null).map((payload) => ({ token, payload, opts: SAMPLE_OPTS })))
     expect((await store.get(token))?.lastTestAt).toBeTruthy()
     const again = await post('test', { token })
     expect(again.status).toBe(429)
     expect(Number(again.headers.get('retry-after'))).toBeGreaterThan(0)
-    expect(sent).toHaveLength(1)
+    expect(sent).toHaveLength(3)
   })
 
   it('test: a gone token is removed and answers 404 subscription expired', async () => {
@@ -136,7 +139,7 @@ describe('native push routes (Android app, FCM)', () => {
       const t0 = Date.now()
       expect((await post('test', { token })).status).toBe(200)
       expect(Date.now() - t0).toBeGreaterThanOrEqual(50)
-      expect(sent).toHaveLength(1)
+      expect(sent).toHaveLength(3)
     } finally {
       testTiming.delayMs = 0
     }

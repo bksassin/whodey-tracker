@@ -76,7 +76,7 @@ export function AlertsOnControls(p: {
 }
 
 const TEST_NOTE: Record<TestResult, string> = { sent: 'Test sent.', 'too-soon': 'Try again in a minute.', failed: "Couldn't send the test. Try again." }
-const WAIT_NOTE = 'Leave the app now (go to your home screen) to see how alerts pop up.'
+const WAIT_NOTE = 'Three sample alerts are coming: the kickoff reminder, a score and the final. Go to your home screen now to see how they show up.'
 
 /** The card around a body: title (with the On chip), intro, body and the live status line. */
 export function AlertsFrame(p: { id: string; on: boolean; body: ReactNode; error: string | null; testing: boolean; testResult: TestResult | null }) {
