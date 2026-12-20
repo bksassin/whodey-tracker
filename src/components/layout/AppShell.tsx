@@ -53,12 +53,12 @@ function TipSheetHost() {
   )
 }
 
-/** Header heart: opens the Support the app sheet. Hidden until a Stripe link is set (shown on local dev). */
+/** Header heart: opens the Tip the developer sheet. Hidden until a Stripe link is set (shown on local dev). */
 function TipButton() {
   const show = useTipSheet((s) => s.show)
   if (!tipsVisible()) return null
   return (
-    <button type="button" onClick={show} className={PILL} aria-label="Support the app">
+    <button type="button" onClick={show} className={PILL} aria-label="Tip the developer">
       <Heart aria-hidden="true" className="size-3.5 shrink-0 text-stripe" />
       <span aria-hidden="true" className="hidden sm:inline">Support</span>
     </button>

@@ -17,7 +17,7 @@ export const useMarketSheet = create<MarketSheetState>()((set) => ({
   hide: () => set({ open: false }),
 }))
 
-/** The "Support the app" tip sheet (src/components/tips/TipSheet.tsx). */
+/** The "Tip the developer" sheet (src/components/tips/TipSheet.tsx). */
 export const useTipSheet = create<MarketSheetState>()((set) => ({
   open: false,
   requested: false,
