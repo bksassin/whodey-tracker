@@ -71,12 +71,14 @@ export function roadWhatThisMeans(road: RoadSummary): string[] {
 /**
  * Note for one remaining Bengals game, or null. Only states what follows from the magic numbers:
  * beating the team a magic number is counted against is a Bengals win and a rival loss at once.
+ * That "counts double" note shows for everyone; the division-game explanation only in New to football.
  */
 export function remainingGameNote(
   road: Pick<RoadToPlayoffs, 'magic' | 'magicRival' | 'playoffStatus' | 'divisionStatus' | 'byeStatus'>,
   opponentId: string,
   opponentName: string,
   divisionGame: boolean,
+  simple = true,
 ): string | null {
   const prizes = (['playoffs', 'division', 'bye'] as const).filter(
     (p) => road[PRIZE_STATUS[p]] === 'alive' && road.magic[p] != null && road.magicRival[p] === opponentId,
@@ -86,7 +88,7 @@ export function remainingGameNote(
     const list = what.length === 1 ? what[0] : `${what.slice(0, -1).join(', ')} and ${what[what.length - 1]}`
     return `Big one: a win here counts double toward ${list}, since it’s also a ${opponentName} loss.`
   }
-  if (divisionGame && road.divisionStatus === 'alive') return 'Division game: these also decide ties for the AFC North title.'
+  if (simple && divisionGame && road.divisionStatus === 'alive') return 'Division game: these also decide ties for the AFC North title.'
   return null
 }
 

@@ -66,6 +66,9 @@ describe('remainingGameNote', () => {
   })
   it('other division games while the title is open', () => {
     expect(remainingGameNote(road, 'BAL', 'Ravens', true)).toBe('Division game: these also decide ties for the AFC North title.')
+    // Outside New to football: the counts-double note stays, the division explanation goes.
+    expect(remainingGameNote(road, 'BAL', 'Ravens', true, false)).toBeNull()
+    expect(remainingGameNote(road, 'CLE', 'Browns', true, false)).toBe('Big one: a win here counts double toward the AFC North, since it’s also a Browns loss.')
     expect(remainingGameNote({ ...road, divisionStatus: 'eliminated' }, 'BAL', 'Ravens', true)).toBeNull()
   })
   it('nothing for an ordinary game or a settled prize', () => {

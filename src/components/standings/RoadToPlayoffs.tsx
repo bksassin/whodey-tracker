@@ -285,7 +285,7 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
               const divGame = !!row && !!cin && row.conference === cin.conference && row.division === cin.division
               const lg = state.gamesById.get(g.gameId)
               const when = lg?.kickoff ? `${fmtDate(lg.kickoff, tz)} · ${fmtTime(lg.kickoff, tz)}` : `Week ${g.week}`
-              const note = simple && road ? remainingGameNote(road, g.opponentId, opp?.name ?? 'rival', divGame) : null
+              const note = road ? remainingGameNote(road, g.opponentId, opp?.name ?? 'rival', divGame, simple) : null
               return (
                 <li key={g.gameId} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0">
