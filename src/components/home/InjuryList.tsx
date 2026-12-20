@@ -1,10 +1,13 @@
+import { Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { useInjuries } from '@/hooks/queries'
 
-const variant = (code: string | null, status: string): ChipVariant => {
+/** Chip color for an injury designation (also used by the Roster page). */
+export const injuryChipVariant = (code: string | null, status: string): ChipVariant => {
   const c = (code ?? status).toUpperCase()
   if (c.startsWith('O') || c.startsWith('IR') || c.startsWith('INJURED')) return 'loss'
   if (c.startsWith('D') || c.startsWith('Q')) return 'tbd'
@@ -41,12 +44,17 @@ export function InjuryList({ limit = 12, className }: { limit?: number; classNam
                 </p>
                 {i.detail ? <p className="text-xs text-ink-2">{i.detail}</p> : null}
               </div>
-              <Chip variant={variant(i.statusCode, i.status)}>{i.status}</Chip>
+              <Chip variant={injuryChipVariant(i.statusCode, i.status)}>{i.status}</Chip>
             </li>
           ))}
         </ul>
       )}
-      {q.data.length > limit ? <p className="px-4 pb-3 text-xs text-ink-2 sm:px-5">+{q.data.length - limit} more</p> : null}
+      {q.data.length > limit ? <p className="px-4 pb-1 text-xs text-ink-2 sm:px-5">+{q.data.length - limit} more</p> : null}
+      <div className="border-t border-line px-4 sm:px-5">
+        <Link to="/roster" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline">
+          Full roster <ChevronRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
     </Card>
   )
 }

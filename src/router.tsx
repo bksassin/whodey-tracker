@@ -28,6 +28,7 @@ const Thanks = lazy(() => import('./routes/Thanks'))
 const Learn = lazy(() => import('./routes/Learn'))
 const Privacy = lazy(() => import('./routes/Privacy'))
 const Tip = lazy(() => import('./routes/Tip'))
+const Roster = lazy(() => import('./routes/Roster'))
 
 function PageFallback() {
   return (
@@ -139,6 +140,7 @@ const learnRoute = createRoute({ getParentRoute: () => rootRoute, path: '/learn'
 const thanksRoute = createRoute({ getParentRoute: () => rootRoute, path: '/thanks', component: page(Thanks) })
 const privacyRoute = createRoute({ getParentRoute: () => rootRoute, path: '/privacy', component: page(Privacy) })
 const tipRoute = createRoute({ getParentRoute: () => rootRoute, path: '/tip', component: page(Tip) })
+const rosterRoute = createRoute({ getParentRoute: () => rootRoute, path: '/roster', component: page(Roster) })
 
 const routeTree = rootRoute.addChildren([
   homeRoute,
@@ -153,6 +155,7 @@ const routeTree = rootRoute.addChildren([
   learnRoute,
   privacyRoute,
   tipRoute,
+  rosterRoute,
 ])
 
 export const router = createRouter({

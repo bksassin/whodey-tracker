@@ -1,0 +1,3807 @@
+{
+ "timestamp": "2026-12-20T07:48:24Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "displayName": "2026",
+  "type": 2,
+  "name": "Regular Season"
+ },
+ "athletes": [
+  {
+   "position": "offense",
+   "items": [
+    {
+     "id": "4879478",
+     "firstName": "Jacob",
+     "lastName": "Bayer",
+     "fullName": "Jacob Bayer",
+     "displayName": "Jacob Bayer",
+     "shortName": "J. Bayer",
+     "weight": 310,
+     "displayWeight": "310 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 24,
+     "dateOfBirth": "2002-12-12T08:00Z",
+     "birthPlace": {
+      "city": "Grandview",
+      "state": "TX",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2032",
+      "name": "Arkansas State",
+      "shortName": "Arkansas St",
+      "abbrev": "ARST",
+      "mascot": "Red Wolves"
+     },
+     "jersey": "69",
+     "position": {
+      "id": "4",
+      "name": "Center",
+      "displayName": "Center",
+      "abbreviation": "C",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4429299",
+     "firstName": "Tahj",
+     "lastName": "Brooks",
+     "fullName": "Tahj Brooks",
+     "displayName": "Tahj Brooks",
+     "shortName": "T. Brooks",
+     "weight": 220,
+     "displayWeight": "220 lbs",
+     "height": 69,
+     "displayHeight": "5' 9\"",
+     "age": 24,
+     "dateOfBirth": "2002-05-13T07:00Z",
+     "birthPlace": {
+      "city": "Manor",
+      "state": "TX",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2641",
+      "name": "Texas Tech",
+      "shortName": "Texas Tech",
+      "abbrev": "TTU",
+      "mascot": "Red Raiders"
+     },
+     "jersey": "25",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4362238",
+     "firstName": "Chase",
+     "lastName": "Brown",
+     "fullName": "Chase Brown",
+     "displayName": "Chase Brown",
+     "shortName": "C. Brown",
+     "weight": 210,
+     "displayWeight": "210 lbs",
+     "height": 70,
+     "displayHeight": "5' 10\"",
+     "age": 26,
+     "dateOfBirth": "2000-03-21T08:00Z",
+     "birthPlace": {
+      "city": "London",
+      "state": "ON",
+      "country": "Canada"
+     },
+     "college": {
+      "id": "356",
+      "name": "Illinois",
+      "shortName": "Illinois",
+      "abbrev": "ILL",
+      "mascot": "Fighting Illini"
+     },
+     "jersey": "30",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3116370",
+     "firstName": "Orlando",
+     "lastName": "Brown Jr.",
+     "fullName": "Orlando Brown Jr.",
+     "displayName": "Orlando Brown Jr.",
+     "shortName": "O. Brown Jr.",
+     "weight": 350,
+     "displayWeight": "350 lbs",
+     "height": 80,
+     "displayHeight": "6' 8\"",
+     "age": 30,
+     "dateOfBirth": "1996-05-02T07:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "Duluth",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "201",
+      "name": "Oklahoma",
+      "shortName": "Oklahoma",
+      "abbrev": "OU",
+      "mascot": "Sooners"
+     },
+     "jersey": "75",
+     "position": {
+      "id": "46",
+      "name": "Offensive Tackle",
+      "displayName": "Offensive Tackle",
+      "abbreviation": "OT",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 9
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3915511",
+     "firstName": "Joe",
+     "lastName": "Burrow",
+     "fullName": "Joe Burrow",
+     "displayName": "Joe Burrow",
+     "shortName": "J. Burrow",
+     "weight": 215,
+     "displayWeight": "215 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 30,
+     "dateOfBirth": "1996-12-10T08:00Z",
+     "debutYear": 2020,
+     "birthPlace": {
+      "city": "Athens",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "99",
+      "name": "LSU",
+      "shortName": "LSU",
+      "abbrev": "LSU",
+      "mascot": "Tigers"
+     },
+     "jersey": "9",
+     "position": {
+      "id": "8",
+      "name": "Quarterback",
+      "displayName": "Quarterback",
+      "abbreviation": "QB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 7
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4362628",
+     "firstName": "Ja'Marr",
+     "lastName": "Chase",
+     "fullName": "Ja'Marr Chase",
+     "displayName": "Ja'Marr Chase",
+     "shortName": "J. Chase",
+     "weight": 205,
+     "displayWeight": "205 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 26,
+     "dateOfBirth": "2000-03-01T08:00Z",
+     "birthPlace": {
+      "city": "Harvey",
+      "state": "LA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "99",
+      "name": "LSU",
+      "shortName": "LSU",
+      "abbrev": "LSU",
+      "mascot": "Tigers"
+     },
+     "jersey": "1",
+     "hand": {
+      "type": "LEFT",
+      "abbreviation": "L",
+      "displayValue": "Left"
+     },
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 6
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4259592",
+     "firstName": "Sean",
+     "lastName": "Clifford",
+     "fullName": "Sean Clifford",
+     "displayName": "Sean Clifford",
+     "shortName": "S. Clifford",
+     "weight": 212,
+     "displayWeight": "212 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 28,
+     "dateOfBirth": "1998-07-14T07:00Z",
+     "birthPlace": {
+      "city": "Cincinnati",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "213",
+      "name": "Penn State",
+      "shortName": "Penn State",
+      "abbrev": "PSU",
+      "mascot": "Nittany Lions"
+     },
+     "jersey": "4",
+     "position": {
+      "id": "8",
+      "name": "Quarterback",
+      "displayName": "Quarterback",
+      "abbreviation": "QB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "5085189",
+     "firstName": "Jack",
+     "lastName": "Endries",
+     "fullName": "Jack Endries",
+     "displayName": "Jack Endries",
+     "shortName": "J. Endries",
+     "weight": 245,
+     "displayWeight": "245 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 22,
+     "dateOfBirth": "2004-03-26T08:00Z",
+     "birthPlace": {
+      "city": "Danville",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "251",
+      "name": "Texas",
+      "shortName": "Texas",
+      "abbrev": "TEX",
+      "mascot": "Longhorns"
+     },
+     "jersey": "84",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4646773",
+     "firstName": "Dylan",
+     "lastName": "Fairchild",
+     "fullName": "Dylan Fairchild",
+     "displayName": "Dylan Fairchild",
+     "shortName": "D. Fairchild",
+     "weight": 318,
+     "displayWeight": "318 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 23,
+     "dateOfBirth": "2003-05-08T07:00Z",
+     "birthPlace": {
+      "city": "Cumming",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "61",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "abbrev": "UGA",
+      "mascot": "Bulldogs"
+     },
+     "jersey": "63",
+     "position": {
+      "id": "73",
+      "name": "Guard",
+      "displayName": "Guard",
+      "abbreviation": "G",
+      "leaf": false
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "11252",
+     "firstName": "Joe",
+     "lastName": "Flacco",
+     "fullName": "Joe Flacco",
+     "displayName": "Joe Flacco",
+     "shortName": "J. Flacco",
+     "weight": 245,
+     "displayWeight": "245 lbs",
+     "height": 78,
+     "displayHeight": "6' 6\"",
+     "age": 41,
+     "dateOfBirth": "1985-01-16T08:00Z",
+     "debutYear": 2008,
+     "birthPlace": {
+      "city": "Audubon",
+      "state": "NJ",
+      "country": "USA"
+     },
+     "college": {
+      "id": "48",
+      "name": "Delaware",
+      "shortName": "Delaware",
+      "abbrev": "DEL",
+      "mascot": "Fightin' Blue Hens"
+     },
+     "jersey": "16",
+     "position": {
+      "id": "8",
+      "name": "Quarterback",
+      "displayName": "Quarterback",
+      "abbreviation": "QB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 19
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4362769",
+     "firstName": "Javon",
+     "lastName": "Foster",
+     "fullName": "Javon Foster",
+     "displayName": "Javon Foster",
+     "shortName": "J. Foster",
+     "weight": 319,
+     "displayWeight": "319 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 26,
+     "dateOfBirth": "2000-03-31T08:00Z",
+     "birthPlace": {
+      "city": "Detroit",
+      "state": "MI",
+      "country": "USA"
+     },
+     "college": {
+      "id": "142",
+      "name": "Missouri",
+      "shortName": "Missouri",
+      "abbrev": "MIZ",
+      "mascot": "Tigers"
+     },
+     "jersey": "73",
+     "position": {
+      "id": "46",
+      "name": "Offensive Tackle",
+      "displayName": "Offensive Tackle",
+      "abbreviation": "OT",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3116164",
+     "firstName": "Mike",
+     "lastName": "Gesicki",
+     "fullName": "Mike Gesicki",
+     "displayName": "Mike Gesicki",
+     "shortName": "M. Gesicki",
+     "weight": 245,
+     "displayWeight": "245 lbs",
+     "height": 78,
+     "displayHeight": "6' 6\"",
+     "age": 31,
+     "dateOfBirth": "1995-10-03T07:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "Manahawkin",
+      "state": "NJ",
+      "country": "USA"
+     },
+     "college": {
+      "id": "213",
+      "name": "Penn State",
+      "shortName": "Penn State",
+      "abbrev": "PSU",
+      "mascot": "Nittany Lions"
+     },
+     "jersey": "88",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 9
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4700712",
+     "firstName": "Cam",
+     "lastName": "Grandy",
+     "fullName": "Cam Grandy",
+     "displayName": "Cam Grandy",
+     "shortName": "C. Grandy",
+     "weight": 253,
+     "displayWeight": "253 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 27,
+     "dateOfBirth": "1999-11-19T08:00Z",
+     "birthPlace": {
+      "city": "Benson",
+      "state": "IL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2287",
+      "name": "Illinois State",
+      "shortName": "Illinois St",
+      "abbrev": "ILST",
+      "mascot": "Redbirds"
+     },
+     "jersey": "85",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4239993",
+     "firstName": "Tee",
+     "lastName": "Higgins",
+     "fullName": "Tee Higgins",
+     "displayName": "Tee Higgins",
+     "shortName": "T. Higgins",
+     "weight": 220,
+     "displayWeight": "220 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 27,
+     "dateOfBirth": "1999-01-18T08:00Z",
+     "debutYear": 2020,
+     "birthPlace": {
+      "city": "Oak Ridge",
+      "state": "TN",
+      "country": "USA"
+     },
+     "college": {
+      "id": "228",
+      "name": "Clemson",
+      "shortName": "Clemson",
+      "abbrev": "CLEM",
+      "mascot": "Tigers"
+     },
+     "jersey": "5",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 7
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4368003",
+     "firstName": "Andrei",
+     "lastName": "Iosivas",
+     "fullName": "Andrei Iosivas",
+     "displayName": "Andrei Iosivas",
+     "shortName": "A. Iosivas",
+     "weight": 210,
+     "displayWeight": "210 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 27,
+     "dateOfBirth": "1999-10-15T07:00Z",
+     "birthPlace": {
+      "city": "Honolulu",
+      "state": "HI",
+      "country": "USA"
+     },
+     "college": {
+      "id": "163",
+      "name": "Princeton",
+      "shortName": "Princeton",
+      "abbrev": "PRIN",
+      "mascot": "Tigers"
+     },
+     "jersey": "80",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "2576188",
+     "firstName": "Ted",
+     "lastName": "Karras",
+     "fullName": "Ted Karras",
+     "displayName": "Ted Karras",
+     "shortName": "T. Karras",
+     "weight": 310,
+     "displayWeight": "310 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 33,
+     "dateOfBirth": "1993-03-15T08:00Z",
+     "debutYear": 2016,
+     "birthPlace": {
+      "city": "Indianapolis",
+      "state": "IN",
+      "country": "USA"
+     },
+     "college": {
+      "id": "356",
+      "name": "Illinois",
+      "shortName": "Illinois",
+      "abbrev": "ILL",
+      "mascot": "Fighting Illini"
+     },
+     "jersey": "64",
+     "position": {
+      "id": "4",
+      "name": "Center",
+      "displayName": "Center",
+      "abbreviation": "C",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 11
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4870866",
+     "firstName": "Connor",
+     "lastName": "Lew",
+     "fullName": "Connor Lew",
+     "displayName": "Connor Lew",
+     "shortName": "C. Lew",
+     "weight": 310,
+     "displayWeight": "310 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 21,
+     "dateOfBirth": "2005-08-30T07:00Z",
+     "birthPlace": {
+      "city": "Kennesaw",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2",
+      "name": "Auburn",
+      "shortName": "Auburn",
+      "abbrev": "AUB",
+      "mascot": "Tigers"
+     },
+     "jersey": "65",
+     "position": {
+      "id": "4",
+      "name": "Center",
+      "displayName": "Center",
+      "abbreviation": "C",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4384852",
+     "firstName": "Dohnte",
+     "lastName": "Meyers",
+     "fullName": "Dohnte Meyers",
+     "displayName": "Dohnte Meyers",
+     "shortName": "D. Meyers",
+     "weight": 186,
+     "displayWeight": "186 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 26,
+     "dateOfBirth": "2000-07-06T07:00Z",
+     "birthPlace": {
+      "city": "Duluth",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2170",
+      "name": "Delta State",
+      "shortName": "Delta St",
+      "abbrev": "DLST",
+      "mascot": "Statesmen"
+     },
+     "jersey": "81",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4431571",
+     "firstName": "Amarius",
+     "lastName": "Mims",
+     "fullName": "Amarius Mims",
+     "displayName": "Amarius Mims",
+     "shortName": "A. Mims",
+     "weight": 350,
+     "displayWeight": "350 lbs",
+     "height": 80,
+     "displayHeight": "6' 8\"",
+     "age": 24,
+     "dateOfBirth": "2002-10-14T07:00Z",
+     "birthPlace": {
+      "city": "Cochran",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "61",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "abbrev": "UGA",
+      "mascot": "Bulldogs"
+     },
+     "jersey": "71",
+     "position": {
+      "id": "46",
+      "name": "Offensive Tackle",
+      "displayName": "Offensive Tackle",
+      "abbreviation": "OT",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4689117",
+     "firstName": "Brian",
+     "lastName": "Parker II",
+     "fullName": "Brian Parker II",
+     "displayName": "Brian Parker II",
+     "shortName": "B. Parker II",
+     "weight": 310,
+     "displayWeight": "310 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 22,
+     "dateOfBirth": "2004-01-06T08:00Z",
+     "birthPlace": {
+      "city": "Cincinnati",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "150",
+      "name": "Duke",
+      "shortName": "Duke",
+      "abbrev": "DUKE",
+      "mascot": "Blue Devils"
+     },
+     "jersey": "62",
+     "position": {
+      "id": "46",
+      "name": "Offensive Tackle",
+      "displayName": "Offensive Tackle",
+      "abbreviation": "OT",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3116389",
+     "firstName": "Samaje",
+     "lastName": "Perine",
+     "fullName": "Samaje Perine",
+     "displayName": "Samaje Perine",
+     "shortName": "S. Perine",
+     "weight": 240,
+     "displayWeight": "240 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 31,
+     "dateOfBirth": "1995-09-16T07:00Z",
+     "debutYear": 2017,
+     "birthPlace": {
+      "city": "Pflugerville",
+      "state": "TX",
+      "country": "USA"
+     },
+     "college": {
+      "id": "201",
+      "name": "Oklahoma",
+      "shortName": "Oklahoma",
+      "abbrev": "OU",
+      "mascot": "Sooners"
+     },
+     "jersey": "34",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [
+      {
+       "status": "Questionable",
+       "date": "2026-12-19T22:20Z"
+      }
+     ],
+     "experience": {
+      "years": 10
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3125082",
+     "firstName": "Dalton",
+     "lastName": "Risner",
+     "fullName": "Dalton Risner",
+     "displayName": "Dalton Risner",
+     "shortName": "D. Risner",
+     "weight": 312,
+     "displayWeight": "312 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 31,
+     "dateOfBirth": "1995-07-13T07:00Z",
+     "debutYear": 2019,
+     "birthPlace": {
+      "city": "Wiggins",
+      "state": "CO",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2306",
+      "name": "Kansas State",
+      "shortName": "Kansas St",
+      "abbrev": "KSU",
+      "mascot": "Wildcats"
+     },
+     "jersey": "66",
+     "position": {
+      "id": "73",
+      "name": "Guard",
+      "displayName": "Guard",
+      "abbreviation": "G",
+      "leaf": false
+     },
+     "injuries": [],
+     "experience": {
+      "years": 8
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4429010",
+     "firstName": "Jalen",
+     "lastName": "Rivers",
+     "fullName": "Jalen Rivers",
+     "displayName": "Jalen Rivers",
+     "shortName": "J. Rivers",
+     "weight": 319,
+     "displayWeight": "319 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 24,
+     "dateOfBirth": "2002-09-12T07:00Z",
+     "birthPlace": {
+      "city": "Jacksonville",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2390",
+      "name": "Miami",
+      "shortName": "Miami",
+      "abbrev": "MIA",
+      "mascot": "Hurricanes"
+     },
+     "jersey": "74",
+     "position": {
+      "id": "73",
+      "name": "Guard",
+      "displayName": "Guard",
+      "abbreviation": "G",
+      "leaf": false
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3127310",
+     "firstName": "Drew",
+     "lastName": "Sample",
+     "fullName": "Drew Sample",
+     "displayName": "Drew Sample",
+     "shortName": "D. Sample",
+     "weight": 260,
+     "displayWeight": "260 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 30,
+     "dateOfBirth": "1996-04-16T07:00Z",
+     "debutYear": 2019,
+     "birthPlace": {
+      "city": "Bellevue",
+      "state": "WA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "264",
+      "name": "Washington",
+      "shortName": "Washington",
+      "abbrev": "WASH",
+      "mascot": "Huskies"
+     },
+     "jersey": "89",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 8
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4690070",
+     "firstName": "Mitchell",
+     "lastName": "Tinsley",
+     "fullName": "Mitchell Tinsley",
+     "displayName": "Mitchell Tinsley",
+     "shortName": "M. Tinsley",
+     "weight": 205,
+     "displayWeight": "205 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 27,
+     "dateOfBirth": "1999-09-15T07:00Z",
+     "birthPlace": {
+      "city": "Lee's Summit",
+      "state": "MO",
+      "country": "USA"
+     },
+     "college": {
+      "id": "213",
+      "name": "Penn State",
+      "shortName": "Penn State",
+      "abbrev": "PSU",
+      "mascot": "Nittany Lions"
+     },
+     "jersey": "82",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "5092508",
+     "firstName": "Colbie",
+     "lastName": "Young",
+     "fullName": "Colbie Young",
+     "displayName": "Colbie Young",
+     "shortName": "C. Young",
+     "weight": 218,
+     "displayWeight": "218 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 24,
+     "dateOfBirth": "2002-07-24T07:00Z",
+     "birthPlace": {
+      "city": "Binghamton",
+      "state": "NY",
+      "country": "USA"
+     },
+     "college": {
+      "id": "61",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "abbrev": "UGA",
+      "mascot": "Bulldogs"
+     },
+     "jersey": "86",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    }
+   ]
+  },
+  {
+   "position": "defense",
+   "items": [
+    {
+     "id": "3054840",
+     "firstName": "Jonathan",
+     "lastName": "Allen",
+     "fullName": "Jonathan Allen",
+     "displayName": "Jonathan Allen",
+     "shortName": "J. Allen",
+     "weight": 300,
+     "displayWeight": "300 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 31,
+     "dateOfBirth": "1995-01-16T08:00Z",
+     "debutYear": 2017,
+     "birthPlace": {
+      "city": "Leesburg",
+      "state": "VA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "333",
+      "name": "Alabama",
+      "shortName": "Alabama",
+      "abbrev": "ALA",
+      "mascot": "Crimson Tide"
+     },
+     "jersey": "93",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 10
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4567098",
+     "firstName": "Jordan",
+     "lastName": "Battle",
+     "fullName": "Jordan Battle",
+     "displayName": "Jordan Battle",
+     "shortName": "J. Battle",
+     "weight": 215,
+     "displayWeight": "215 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 26,
+     "dateOfBirth": "2000-12-14T08:00Z",
+     "birthPlace": {
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "333",
+      "name": "Alabama",
+      "shortName": "Alabama",
+      "abbrev": "ALA",
+      "mascot": "Crimson Tide"
+     },
+     "jersey": "27",
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4570546",
+     "firstName": "Swayze",
+     "lastName": "Bozeman",
+     "fullName": "Swayze Bozeman",
+     "displayName": "Swayze Bozeman",
+     "shortName": "S. Bozeman",
+     "weight": 225,
+     "displayWeight": "225 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 28,
+     "dateOfBirth": "1998-11-02T08:00Z",
+     "birthPlace": {
+      "city": "Flora",
+      "state": "MS",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2572",
+      "name": "Southern Miss",
+      "shortName": "Southern Miss",
+      "abbrev": "USM",
+      "mascot": "Golden Eagles"
+     },
+     "jersey": "47",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4431519",
+     "firstName": "Barrett",
+     "lastName": "Carter",
+     "fullName": "Barrett Carter",
+     "displayName": "Barrett Carter",
+     "shortName": "B. Carter",
+     "weight": 231,
+     "displayWeight": "231 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 24,
+     "dateOfBirth": "2002-10-23T07:00Z",
+     "birthPlace": {
+      "city": "Suwanee",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "228",
+      "name": "Clemson",
+      "shortName": "Clemson",
+      "abbrev": "CLEM",
+      "mascot": "Tigers"
+     },
+     "jersey": "49",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4247726",
+     "firstName": "Bryan",
+     "lastName": "Cook",
+     "fullName": "Bryan Cook",
+     "displayName": "Bryan Cook",
+     "shortName": "B. Cook",
+     "weight": 210,
+     "displayWeight": "210 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 27,
+     "dateOfBirth": "1999-09-07T07:00Z",
+     "birthPlace": {
+      "city": "Cincinnati",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2132",
+      "name": "Cincinnati",
+      "shortName": "Cincinnati",
+      "abbrev": "CIN",
+      "mascot": "Bearcats"
+     },
+     "jersey": "6",
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 5
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3125356",
+     "firstName": "Jalen",
+     "lastName": "Davis",
+     "fullName": "Jalen Davis",
+     "displayName": "Jalen Davis",
+     "shortName": "J. Davis",
+     "weight": 186,
+     "displayWeight": "186 lbs",
+     "height": 70,
+     "displayHeight": "5' 10\"",
+     "age": 30,
+     "dateOfBirth": "1996-02-02T08:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "La Mesa",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "328",
+      "name": "Utah State",
+      "shortName": "Utah State",
+      "abbrev": "USU",
+      "mascot": "Aggies"
+     },
+     "jersey": "35",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 6
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4726127",
+     "firstName": "Tacario",
+     "lastName": "Davis",
+     "fullName": "Tacario Davis",
+     "displayName": "Tacario Davis",
+     "shortName": "T. Davis",
+     "weight": 194,
+     "displayWeight": "194 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 22,
+     "dateOfBirth": "2004-08-17T07:00Z",
+     "birthPlace": {
+      "city": "Long Beach",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "264",
+      "name": "Washington",
+      "shortName": "Washington",
+      "abbrev": "WASH",
+      "mascot": "Huskies"
+     },
+     "jersey": "20",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4401811",
+     "firstName": "Kyle",
+     "lastName": "Dugger",
+     "fullName": "Kyle Dugger",
+     "displayName": "Kyle Dugger",
+     "shortName": "K. Dugger",
+     "weight": 216,
+     "displayWeight": "216 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 30,
+     "dateOfBirth": "1996-03-22T08:00Z",
+     "debutYear": 2020,
+     "birthPlace": {
+      "city": "Decatur",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2331",
+      "name": "Lenoir Rhyne",
+      "shortName": "Lenoir Rhyne",
+      "abbrev": "LENR",
+      "mascot": "Bears"
+     },
+     "jersey": "29",
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 7
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3917797",
+     "firstName": "Joe",
+     "lastName": "Giles-Harris",
+     "fullName": "Joe Giles-Harris",
+     "displayName": "Joe Giles-Harris",
+     "shortName": "J. Giles-Harris",
+     "weight": 234,
+     "displayWeight": "234 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 29,
+     "dateOfBirth": "1997-04-01T08:00Z",
+     "debutYear": 2019,
+     "birthPlace": {
+      "city": "Nyack",
+      "state": "NY",
+      "country": "USA"
+     },
+     "college": {
+      "id": "150",
+      "name": "Duke",
+      "shortName": "Duke",
+      "abbrev": "DUKE",
+      "mascot": "Blue Devils"
+     },
+     "jersey": "43",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "3116748",
+     "firstName": "B.J.",
+     "lastName": "Hill",
+     "fullName": "B.J. Hill",
+     "displayName": "B.J. Hill",
+     "shortName": "B.J. Hill",
+     "weight": 311,
+     "displayWeight": "311 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 31,
+     "dateOfBirth": "1995-04-20T07:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "Oakboro",
+      "state": "NC",
+      "country": "USA"
+     },
+     "college": {
+      "id": "152",
+      "name": "NC State",
+      "shortName": "NC State",
+      "abbrev": "NCSU",
+      "mascot": "Wolfpack"
+     },
+     "jersey": "92",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 9
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4426422",
+     "firstName": "Dax",
+     "lastName": "Hill",
+     "fullName": "Dax Hill",
+     "displayName": "Dax Hill",
+     "shortName": "D. Hill",
+     "weight": 195,
+     "displayWeight": "195 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 26,
+     "dateOfBirth": "2000-09-29T07:00Z",
+     "birthPlace": {
+      "city": "Tulsa",
+      "state": "OK",
+      "country": "USA"
+     },
+     "college": {
+      "id": "130",
+      "name": "Michigan",
+      "shortName": "Michigan",
+      "abbrev": "MICH",
+      "mascot": "Wolverines"
+     },
+     "jersey": "23",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 5
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4362502",
+     "firstName": "DJ",
+     "lastName": "Ivey",
+     "fullName": "DJ Ivey",
+     "displayName": "DJ Ivey",
+     "shortName": "D. Ivey",
+     "weight": 192,
+     "displayWeight": "192 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 26,
+     "dateOfBirth": "2000-02-25T08:00Z",
+     "birthPlace": {
+      "city": "Florida City",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2390",
+      "name": "Miami",
+      "shortName": "Miami",
+      "abbrev": "MIA",
+      "mascot": "Hurricanes"
+     },
+     "jersey": "38",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4432301",
+     "firstName": "Kris",
+     "lastName": "Jenkins Jr.",
+     "fullName": "Kris Jenkins Jr.",
+     "displayName": "Kris Jenkins Jr.",
+     "shortName": "K. Jenkins Jr.",
+     "weight": 310,
+     "displayWeight": "310 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 25,
+     "dateOfBirth": "2001-10-10T07:00Z",
+     "birthPlace": {
+      "city": "Olney",
+      "state": "MD",
+      "country": "USA"
+     },
+     "college": {
+      "id": "130",
+      "name": "Michigan",
+      "shortName": "Michigan",
+      "abbrev": "MICH",
+      "mascot": "Wolverines"
+     },
+     "jersey": "90",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4430065",
+     "firstName": "Cedric",
+     "lastName": "Johnson",
+     "fullName": "Cedric Johnson",
+     "displayName": "Cedric Johnson",
+     "shortName": "C. Johnson",
+     "weight": 264,
+     "displayWeight": "264 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 24,
+     "dateOfBirth": "2002-09-06T07:00Z",
+     "birthPlace": {
+      "city": "Mobile",
+      "state": "AL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "145",
+      "name": "Ole Miss",
+      "shortName": "Ole Miss",
+      "abbrev": "MISS",
+      "mascot": "Rebels"
+     },
+     "jersey": "52",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4429946",
+     "firstName": "PJ",
+     "lastName": "Jules",
+     "fullName": "PJ Jules",
+     "displayName": "PJ Jules",
+     "shortName": "P. Jules",
+     "weight": 203,
+     "displayWeight": "203 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 25,
+     "dateOfBirth": "2001-05-14T07:00Z",
+     "birthPlace": {
+      "city": "Orlando",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "79",
+      "name": "Southern Illinois",
+      "shortName": "S Illinois",
+      "abbrev": "SIU",
+      "mascot": "Salukis"
+     },
+     "jersey": "37",
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4427716",
+     "firstName": "Jack",
+     "lastName": "Kiser",
+     "fullName": "Jack Kiser",
+     "displayName": "Jack Kiser",
+     "shortName": "J. Kiser",
+     "weight": 231,
+     "displayWeight": "231 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 26,
+     "dateOfBirth": "2000-09-10T07:00Z",
+     "birthPlace": {
+      "city": "Royal Center",
+      "state": "IN",
+      "country": "USA"
+     },
+     "college": {
+      "id": "87",
+      "name": "Notre Dame",
+      "shortName": "Notre Dame",
+      "abbrev": "ND",
+      "mascot": "Fighting Irish"
+     },
+     "jersey": "45",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4427729",
+     "firstName": "Demetrius",
+     "lastName": "Knight Jr.",
+     "fullName": "Demetrius Knight Jr.",
+     "displayName": "Demetrius Knight Jr.",
+     "shortName": "D. Knight Jr.",
+     "weight": 240,
+     "displayWeight": "240 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 26,
+     "dateOfBirth": "2000-07-21T07:00Z",
+     "birthPlace": {
+      "city": "Locust Grove",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2579",
+      "name": "South Carolina",
+      "shortName": "South Carolina",
+      "abbrev": "SC",
+      "mascot": "Gamecocks"
+     },
+     "jersey": "44",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4035483",
+     "firstName": "Dexter",
+     "lastName": "Lawrence II",
+     "fullName": "Dexter Lawrence II",
+     "displayName": "Dexter Lawrence II",
+     "shortName": "D. Lawrence II",
+     "weight": 350,
+     "displayWeight": "350 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 29,
+     "dateOfBirth": "1997-11-12T08:00Z",
+     "debutYear": 2019,
+     "birthPlace": {
+      "city": "Wake Forest",
+      "state": "NC",
+      "country": "USA"
+     },
+     "college": {
+      "id": "228",
+      "name": "Clemson",
+      "shortName": "Clemson",
+      "abbrev": "CLEM",
+      "mascot": "Tigers"
+     },
+     "jersey": "97",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 8
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4575559",
+     "firstName": "Bralyn",
+     "lastName": "Lux",
+     "fullName": "Bralyn Lux",
+     "displayName": "Bralyn Lux",
+     "shortName": "B. Lux",
+     "weight": 180,
+     "displayWeight": "180 lbs",
+     "height": 70,
+     "displayHeight": "5' 10\"",
+     "age": 26,
+     "dateOfBirth": "2000-08-28T07:00Z",
+     "birthPlace": {
+      "city": "San Jose",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2641",
+      "name": "Texas Tech",
+      "shortName": "Texas Tech",
+      "abbrev": "TTU",
+      "mascot": "Red Raiders"
+     },
+     "jersey": "21",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4240754",
+     "firstName": "Boye",
+     "lastName": "Mafe",
+     "fullName": "Boye Mafe",
+     "displayName": "Boye Mafe",
+     "shortName": "B. Mafe",
+     "weight": 265,
+     "displayWeight": "265 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 28,
+     "dateOfBirth": "1998-11-30T08:00Z",
+     "birthPlace": {
+      "city": "Golden Valley",
+      "state": "MN",
+      "country": "USA"
+     },
+     "college": {
+      "id": "135",
+      "name": "Minnesota",
+      "shortName": "Minnesota",
+      "abbrev": "MINN",
+      "mascot": "Golden Gophers"
+     },
+     "jersey": "53",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 5
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4428985",
+     "firstName": "Myles",
+     "lastName": "Murphy",
+     "fullName": "Myles Murphy",
+     "displayName": "Myles Murphy",
+     "shortName": "M. Murphy",
+     "weight": 275,
+     "displayWeight": "275 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 24,
+     "dateOfBirth": "2002-01-03T08:00Z",
+     "birthPlace": {
+      "city": "Marietta",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "228",
+      "name": "Clemson",
+      "shortName": "Clemson",
+      "abbrev": "CLEM",
+      "mascot": "Tigers"
+     },
+     "jersey": "99",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4365319",
+     "firstName": "Josh",
+     "lastName": "Newton",
+     "fullName": "Josh Newton",
+     "displayName": "Josh Newton",
+     "shortName": "J. Newton",
+     "weight": 190,
+     "displayWeight": "190 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 26,
+     "dateOfBirth": "2000-09-14T07:00Z",
+     "birthPlace": {
+      "city": "Monroe",
+      "state": "LA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2628",
+      "name": "TCU",
+      "shortName": "TCU",
+      "abbrev": "TCU",
+      "mascot": "Horned Frogs"
+     },
+     "jersey": "28",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "5081542",
+     "firstName": "Landon",
+     "lastName": "Robinson",
+     "fullName": "Landon Robinson",
+     "displayName": "Landon Robinson",
+     "shortName": "L. Robinson",
+     "weight": 295,
+     "displayWeight": "295 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 23,
+     "dateOfBirth": "2003-01-03T08:00Z",
+     "birthPlace": {
+      "city": "Fairlawn",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2426",
+      "name": "Navy",
+      "shortName": "Navy",
+      "abbrev": "NAVY",
+      "mascot": "Midshipmen"
+     },
+     "jersey": "96",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4240612",
+     "firstName": "T.J.",
+     "lastName": "Slaton Jr.",
+     "fullName": "T.J. Slaton Jr.",
+     "displayName": "T.J. Slaton Jr.",
+     "shortName": "T.J. Slaton Jr.",
+     "weight": 340,
+     "displayWeight": "340 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 29,
+     "dateOfBirth": "1997-10-03T07:00Z",
+     "birthPlace": {
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "57",
+      "name": "Florida",
+      "shortName": "Florida",
+      "abbrev": "FLA",
+      "mascot": "Gators"
+     },
+     "jersey": "98",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 6
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4685562",
+     "firstName": "Shemar",
+     "lastName": "Stewart",
+     "fullName": "Shemar Stewart",
+     "displayName": "Shemar Stewart",
+     "shortName": "S. Stewart",
+     "weight": 267,
+     "displayWeight": "267 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 23,
+     "dateOfBirth": "2003-11-12T08:00Z",
+     "birthPlace": {
+      "city": "Miami",
+      "state": "FL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "245",
+      "name": "Texas A&M",
+      "shortName": "Texas A&M",
+      "abbrev": "TA&M",
+      "mascot": "Aggies"
+     },
+     "jersey": "94",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4572036",
+     "firstName": "DJ",
+     "lastName": "Turner II",
+     "fullName": "DJ Turner II",
+     "displayName": "DJ Turner II",
+     "shortName": "D. Turner II",
+     "weight": 185,
+     "displayWeight": "185 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 26,
+     "dateOfBirth": "2000-11-09T08:00Z",
+     "birthPlace": {
+      "city": "Suwanee",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "130",
+      "name": "Michigan",
+      "shortName": "Michigan",
+      "abbrev": "MICH",
+      "mascot": "Wolverines"
+     },
+     "jersey": "0",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    }
+   ]
+  },
+  {
+   "position": "specialTeam",
+   "items": [
+    {
+     "id": "4360234",
+     "firstName": "Evan",
+     "lastName": "McPherson",
+     "fullName": "Evan McPherson",
+     "displayName": "Evan McPherson",
+     "shortName": "E. McPherson",
+     "weight": 185,
+     "displayWeight": "185 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 27,
+     "dateOfBirth": "1999-07-21T07:00Z",
+     "birthPlace": {
+      "city": "Fort Payne",
+      "state": "AL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "57",
+      "name": "Florida",
+      "shortName": "Florida",
+      "abbrev": "FLA",
+      "mascot": "Gators"
+     },
+     "jersey": "2",
+     "hand": {
+      "type": "RIGHT",
+      "abbreviation": "R",
+      "displayValue": "Right"
+     },
+     "position": {
+      "id": "22",
+      "name": "Place kicker",
+      "displayName": "Place Kicker",
+      "abbreviation": "PK",
+      "leaf": true,
+      "parent": {
+       "id": "72",
+       "name": "Special Teams",
+       "displayName": "Special Teams",
+       "abbreviation": "ST",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 6
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4608820",
+     "firstName": "Ryan",
+     "lastName": "Rehkow",
+     "fullName": "Ryan Rehkow",
+     "displayName": "Ryan Rehkow",
+     "shortName": "R. Rehkow",
+     "weight": 235,
+     "displayWeight": "235 lbs",
+     "height": 76,
+     "displayHeight": "6' 4\"",
+     "age": 28,
+     "dateOfBirth": "1998-09-11T07:00Z",
+     "birthPlace": {
+      "city": "Veradale",
+      "state": "WA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "252",
+      "name": "BYU",
+      "shortName": "BYU",
+      "abbrev": "BYU",
+      "mascot": "Cougars"
+     },
+     "jersey": "8",
+     "position": {
+      "id": "23",
+      "name": "Punter",
+      "displayName": "Punter",
+      "abbreviation": "P",
+      "leaf": true,
+      "parent": {
+       "id": "72",
+       "name": "Special Teams",
+       "displayName": "Special Teams",
+       "abbreviation": "ST",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    },
+    {
+     "id": "4572051",
+     "firstName": "William",
+     "lastName": "Wagner",
+     "fullName": "William Wagner",
+     "displayName": "William Wagner",
+     "shortName": "W. Wagner",
+     "weight": 240,
+     "displayWeight": "240 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 25,
+     "dateOfBirth": "2000-12-20T08:00Z",
+     "birthPlace": {
+      "city": "Alpharetta",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "130",
+      "name": "Michigan",
+      "shortName": "Michigan",
+      "abbrev": "MICH",
+      "mascot": "Wolverines"
+     },
+     "jersey": "46",
+     "position": {
+      "id": "78",
+      "name": "Long Snapper",
+      "displayName": "Long Snapper",
+      "abbreviation": "LS",
+      "leaf": true,
+      "parent": {
+       "id": "72",
+       "name": "Special Teams",
+       "displayName": "Special Teams",
+       "abbreviation": "ST",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "1",
+      "name": "Active",
+      "type": "active",
+      "abbreviation": "Active"
+     }
+    }
+   ]
+  },
+  {
+   "position": "injuredReserveOrOut",
+   "items": [
+    {
+     "id": "4427834",
+     "firstName": "Erick",
+     "lastName": "All Jr.",
+     "fullName": "Erick All Jr.",
+     "displayName": "Erick All Jr.",
+     "shortName": "E. All Jr.",
+     "weight": 255,
+     "displayWeight": "255 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 26,
+     "dateOfBirth": "2000-09-13T07:00Z",
+     "birthPlace": {
+      "city": "Fairfield",
+      "state": "OH",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2294",
+      "name": "Iowa",
+      "shortName": "Iowa",
+      "abbrev": "IOWA",
+      "mascot": "Hawkeyes"
+     },
+     "jersey": "83",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [
+      {
+       "status": "Injured Reserve",
+       "date": "2026-10-28T19:05Z"
+      }
+     ],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "13",
+      "name": "Day-To-Day",
+      "type": "day-to-day",
+      "abbreviation": "Day-To-Day"
+     }
+    },
+    {
+     "id": "3051746",
+     "firstName": "Oren",
+     "lastName": "Burks",
+     "fullName": "Oren Burks",
+     "displayName": "Oren Burks",
+     "shortName": "O. Burks",
+     "weight": 233,
+     "displayWeight": "233 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 31,
+     "dateOfBirth": "1995-03-21T08:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "Fairfax Station",
+      "state": "VA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "238",
+      "name": "Vanderbilt",
+      "shortName": "Vanderbilt",
+      "abbrev": "VAN",
+      "mascot": "Commodores"
+     },
+     "jersey": "42",
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [
+      {
+       "status": "Injured Reserve",
+       "date": "2026-12-20T01:48Z"
+      }
+     ],
+     "experience": {
+      "years": 9
+     },
+     "status": {
+      "id": "13",
+      "name": "Day-To-Day",
+      "type": "day-to-day",
+      "abbreviation": "Day-To-Day"
+     }
+    },
+    {
+     "id": "4710752",
+     "firstName": "Cashius",
+     "lastName": "Howell",
+     "fullName": "Cashius Howell",
+     "displayName": "Cashius Howell",
+     "shortName": "C. Howell",
+     "weight": 255,
+     "displayWeight": "255 lbs",
+     "height": 75,
+     "displayHeight": "6' 3\"",
+     "age": 23,
+     "dateOfBirth": "2003-04-16T07:00Z",
+     "birthPlace": {
+      "city": "Kansas City",
+      "state": "MO",
+      "country": "USA"
+     },
+     "college": {
+      "id": "245",
+      "name": "Texas A&M",
+      "shortName": "Texas A&M",
+      "abbrev": "TA&M",
+      "mascot": "Aggies"
+     },
+     "jersey": "55",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [
+      {
+       "status": "Injured Reserve",
+       "date": "2026-11-04T01:35Z"
+      }
+     ],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "13",
+      "name": "Day-To-Day",
+      "type": "day-to-day",
+      "abbreviation": "Day-To-Day"
+     }
+    },
+    {
+     "id": "3050481",
+     "firstName": "Tanner",
+     "lastName": "Hudson",
+     "fullName": "Tanner Hudson",
+     "displayName": "Tanner Hudson",
+     "shortName": "T. Hudson",
+     "weight": 241,
+     "displayWeight": "241 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 32,
+     "dateOfBirth": "1994-11-12T08:00Z",
+     "debutYear": 2018,
+     "birthPlace": {
+      "city": "Big Sandy",
+      "state": "TN",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2568",
+      "name": "Southern Arkansas",
+      "shortName": "S Arkansas",
+      "abbrev": "SAR",
+      "mascot": "Muleriders"
+     },
+     "jersey": "87",
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [
+      {
+       "status": "Injured Reserve",
+       "date": "2026-10-19T23:18Z"
+      }
+     ],
+     "experience": {
+      "years": 7
+     },
+     "status": {
+      "id": "13",
+      "name": "Day-To-Day",
+      "type": "day-to-day",
+      "abbreviation": "Day-To-Day"
+     }
+    },
+    {
+     "id": "4240434",
+     "firstName": "Ja'Sir",
+     "lastName": "Taylor",
+     "fullName": "Ja'Sir Taylor",
+     "displayName": "Ja'Sir Taylor",
+     "shortName": "J. Taylor",
+     "weight": 185,
+     "displayWeight": "185 lbs",
+     "height": 71,
+     "displayHeight": "5' 11\"",
+     "age": 27,
+     "dateOfBirth": "1999-01-08T08:00Z",
+     "birthPlace": {
+      "city": "Asbury Park",
+      "state": "NJ",
+      "country": "USA"
+     },
+     "college": {
+      "id": "154",
+      "name": "Wake Forest",
+      "shortName": "Wake Forest",
+      "abbrev": "WAKE",
+      "mascot": "Demon Deacons"
+     },
+     "jersey": "26",
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [
+      {
+       "status": "Injured Reserve",
+       "date": "2026-08-31T22:51Z"
+      }
+     ],
+     "experience": {
+      "years": 5
+     },
+     "status": {
+      "id": "13",
+      "name": "Day-To-Day",
+      "type": "day-to-day",
+      "abbreviation": "Day-To-Day"
+     }
+    }
+   ]
+  },
+  {
+   "position": "suspended",
+   "items": []
+  },
+  {
+   "position": "practiceSquad",
+   "items": [
+    {
+     "id": "4429291",
+     "firstName": "Beau",
+     "lastName": "Brade",
+     "fullName": "Beau Brade",
+     "displayName": "Beau Brade",
+     "shortName": "B. Brade",
+     "weight": 209,
+     "displayWeight": "209 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 24,
+     "dateOfBirth": "2002-01-29T08:00Z",
+     "birthPlace": {
+      "city": "Clarksville",
+      "state": "MD",
+      "country": "USA"
+     },
+     "college": {
+      "id": "120",
+      "name": "Maryland",
+      "shortName": "Maryland",
+      "abbrev": "MD",
+      "mascot": "Terrapins"
+     },
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4426513",
+     "firstName": "Trikweze",
+     "lastName": "Bridges",
+     "fullName": "Trikweze Bridges",
+     "displayName": "Trikweze Bridges",
+     "shortName": "T. Bridges",
+     "weight": 200,
+     "displayWeight": "200 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 26,
+     "dateOfBirth": "2000-09-20T07:00Z",
+     "birthPlace": {
+      "city": "Lanett",
+      "state": "AL",
+      "country": "USA"
+     },
+     "college": {
+      "id": "57",
+      "name": "Florida",
+      "shortName": "Florida",
+      "abbrev": "FLA",
+      "mascot": "Gators"
+     },
+     "position": {
+      "id": "29",
+      "name": "Cornerback",
+      "displayName": "Cornerback",
+      "abbreviation": "CB",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4430992",
+     "firstName": "Kentrel",
+     "lastName": "Bullock",
+     "fullName": "Kentrel Bullock",
+     "displayName": "Kentrel Bullock",
+     "shortName": "K. Bullock",
+     "weight": 204,
+     "displayWeight": "204 lbs",
+     "height": 70,
+     "displayHeight": "5' 10\"",
+     "age": 24,
+     "dateOfBirth": "2002-03-31T08:00Z",
+     "birthPlace": {
+      "city": "Columbia",
+      "state": "MS",
+      "country": "USA"
+     },
+     "college": {
+      "id": "6",
+      "name": "South Alabama",
+      "shortName": "South Alabama",
+      "abbrev": "USA",
+      "mascot": "Jaguars"
+     },
+     "jersey": "31",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4426992",
+     "firstName": "Howard",
+     "lastName": "Cross III",
+     "fullName": "Howard Cross III",
+     "displayName": "Howard Cross III",
+     "shortName": "H. Cross III",
+     "weight": 285,
+     "displayWeight": "285 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 25,
+     "dateOfBirth": "2001-07-31T07:00Z",
+     "birthPlace": {
+      "city": "Paramus",
+      "state": "NJ",
+      "country": "USA"
+     },
+     "college": {
+      "id": "87",
+      "name": "Notre Dame",
+      "shortName": "Notre Dame",
+      "abbrev": "ND",
+      "mascot": "Fighting Irish"
+     },
+     "jersey": "95",
+     "position": {
+      "id": "32",
+      "name": "Defensive Tackle",
+      "displayName": "Defensive Tackle",
+      "abbreviation": "DT",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4426457",
+     "firstName": "Isaiah",
+     "lastName": "Foskey",
+     "fullName": "Isaiah Foskey",
+     "displayName": "Isaiah Foskey",
+     "shortName": "I. Foskey",
+     "weight": 280,
+     "displayWeight": "280 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 26,
+     "dateOfBirth": "2000-10-30T08:00Z",
+     "birthPlace": {
+      "city": "Antioch",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "87",
+      "name": "Notre Dame",
+      "shortName": "Notre Dame",
+      "abbrev": "ND",
+      "mascot": "Fighting Irish"
+     },
+     "jersey": "51",
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 4
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4429000",
+     "firstName": "Myles",
+     "lastName": "Hinton",
+     "fullName": "Myles Hinton",
+     "displayName": "Myles Hinton",
+     "shortName": "M. Hinton",
+     "weight": 323,
+     "displayWeight": "323 lbs",
+     "height": 78,
+     "displayHeight": "6' 6\"",
+     "age": 24,
+     "dateOfBirth": "2002-01-09T08:00Z",
+     "birthPlace": {
+      "city": "Johns Creek",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "130",
+      "name": "Michigan",
+      "shortName": "Michigan",
+      "abbrev": "MICH",
+      "mascot": "Wolverines"
+     },
+     "jersey": "77",
+     "position": {
+      "id": "46",
+      "name": "Offensive Tackle",
+      "displayName": "Offensive Tackle",
+      "abbreviation": "OT",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 2
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4361437",
+     "firstName": "Emany",
+     "lastName": "Johnson",
+     "fullName": "Emany Johnson",
+     "displayName": "Emany Johnson",
+     "shortName": "E. Johnson",
+     "weight": 218,
+     "displayWeight": "218 lbs",
+     "height": 74,
+     "displayHeight": "6' 2\"",
+     "age": 26,
+     "dateOfBirth": "2000-11-17T08:00Z",
+     "birthPlace": {
+      "city": "Richmond",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2440",
+      "name": "Nevada",
+      "shortName": "Nevada",
+      "abbrev": "NEV",
+      "mascot": "Wolf Pack"
+     },
+     "position": {
+      "id": "30",
+      "name": "Linebacker",
+      "displayName": "Linebacker",
+      "abbreviation": "LB",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4429012",
+     "firstName": "Kendall",
+     "lastName": "Milton",
+     "fullName": "Kendall Milton",
+     "displayName": "Kendall Milton",
+     "shortName": "K. Milton",
+     "weight": 230,
+     "displayWeight": "230 lbs",
+     "height": 73,
+     "displayHeight": "6' 1\"",
+     "age": 24,
+     "dateOfBirth": "2002-02-10T08:00Z",
+     "birthPlace": {
+      "city": "Fresno",
+      "state": "CA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "61",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "abbrev": "UGA",
+      "mascot": "Bulldogs"
+     },
+     "jersey": "36",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4594444",
+     "firstName": "Jordan",
+     "lastName": "Moore",
+     "fullName": "Jordan Moore",
+     "displayName": "Jordan Moore",
+     "shortName": "J. Moore",
+     "weight": 191,
+     "displayWeight": "191 lbs",
+     "height": 72,
+     "displayHeight": "6' 0\"",
+     "age": 24,
+     "dateOfBirth": "2002-04-18T07:00Z",
+     "birthPlace": {
+      "city": "Sykesville",
+      "state": "MD",
+      "country": "USA"
+     },
+     "college": {
+      "id": "150",
+      "name": "Duke",
+      "shortName": "Duke",
+      "abbrev": "DUKE",
+      "mascot": "Blue Devils"
+     },
+     "jersey": "14",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4687509",
+     "firstName": "Caden",
+     "lastName": "Prieskorn",
+     "fullName": "Caden Prieskorn",
+     "displayName": "Caden Prieskorn",
+     "shortName": "C. Prieskorn",
+     "weight": 255,
+     "displayWeight": "255 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 27,
+     "dateOfBirth": "1999-09-21T07:00Z",
+     "birthPlace": {
+      "city": "Lake Orion",
+      "state": "MI",
+      "country": "USA"
+     },
+     "college": {
+      "id": "145",
+      "name": "Ole Miss",
+      "shortName": "Ole Miss",
+      "abbrev": "MISS",
+      "mascot": "Rebels"
+     },
+     "position": {
+      "id": "7",
+      "name": "Tight End",
+      "displayName": "Tight End",
+      "abbreviation": "TE",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4428304",
+     "firstName": "Garmon",
+     "lastName": "Randolph",
+     "fullName": "Garmon Randolph",
+     "displayName": "Garmon Randolph",
+     "shortName": "G. Randolph",
+     "weight": 260,
+     "displayWeight": "260 lbs",
+     "height": 80,
+     "displayHeight": "6' 8\"",
+     "age": 26,
+     "dateOfBirth": "2000-10-05T07:00Z",
+     "birthPlace": {
+      "city": "Jefferson",
+      "state": "GA",
+      "country": "USA"
+     },
+     "college": {
+      "id": "239",
+      "name": "Baylor",
+      "shortName": "Baylor",
+      "abbrev": "BAY",
+      "mascot": "Bears"
+     },
+     "position": {
+      "id": "31",
+      "name": "Defensive End",
+      "displayName": "Defensive End",
+      "abbreviation": "DE",
+      "leaf": true,
+      "parent": {
+       "id": "71",
+       "name": "Defense",
+       "displayName": "Defense",
+       "abbreviation": "DEF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 1
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4718457",
+     "firstName": "Noah",
+     "lastName": "Thomas",
+     "fullName": "Noah Thomas",
+     "displayName": "Noah Thomas",
+     "shortName": "N. Thomas",
+     "weight": 203,
+     "displayWeight": "203 lbs",
+     "height": 77,
+     "displayHeight": "6' 5\"",
+     "age": 22,
+     "dateOfBirth": "2004-01-13T08:00Z",
+     "birthPlace": {
+      "city": "League City",
+      "state": "TX",
+      "country": "USA"
+     },
+     "college": {
+      "id": "61",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "abbrev": "UGA",
+      "mascot": "Bulldogs"
+     },
+     "jersey": "17",
+     "position": {
+      "id": "1",
+      "name": "Wide Receiver",
+      "displayName": "Wide Receiver",
+      "abbreviation": "WR",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 0
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    },
+    {
+     "id": "4240071",
+     "firstName": "Russ",
+     "lastName": "Yeast",
+     "fullName": "Russ Yeast",
+     "displayName": "Russ Yeast",
+     "shortName": "R. Yeast",
+     "weight": 195,
+     "displayWeight": "195 lbs",
+     "height": 70,
+     "displayHeight": "5' 10\"",
+     "age": 27,
+     "dateOfBirth": "1999-05-08T07:00Z",
+     "birthPlace": {
+      "city": "Danville",
+      "state": "KY",
+      "country": "USA"
+     },
+     "college": {
+      "id": "2306",
+      "name": "Kansas State",
+      "shortName": "Kansas St",
+      "abbrev": "KSU",
+      "mascot": "Wildcats"
+     },
+     "jersey": "22",
+     "position": {
+      "id": "36",
+      "name": "Safety",
+      "displayName": "Safety",
+      "abbreviation": "S",
+      "leaf": true,
+      "parent": {
+       "id": "35",
+       "name": "Defensive Back",
+       "displayName": "Defensive Back",
+       "abbreviation": "DB",
+       "leaf": true
+      }
+     },
+     "injuries": [],
+     "experience": {
+      "years": 3
+     },
+     "status": {
+      "id": "29",
+      "name": "Practice Squad",
+      "type": "practice-squad",
+      "abbreviation": "Practice Squad"
+     }
+    }
+   ]
+  }
+ ],
+ "coach": [
+  {
+   "id": "2184471",
+   "firstName": "Zac",
+   "lastName": "Taylor",
+   "experience": 7
+  }
+ ],
+ "team": {
+  "id": "4",
+  "abbreviation": "CIN",
+  "displayName": "Cincinnati Bengals",
+  "color": "fb4f14"
+ },
+ "_note": "Real ESPN capture of site.api.espn.com/apis/site/v2/sports/football/nfl/teams/4/roster on 2026-12-20 (07:48 UTC). Trimmed: links, headshots, contracts, college logos, $refs and ids we do not use were removed. Test data only."
+}

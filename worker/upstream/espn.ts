@@ -21,6 +21,14 @@ export const espn = {
     fetchJson(`${CORE}/seasons/${season}/powerindex?limit=50${page > 1 ? `&page=${page}` : ''}`, env),
   news: (env: UpstreamEnv) => fetchJson(`${SITE}/news?team=4&limit=20`, env),
   injuries: (env: UpstreamEnv) => fetchJson(`${SITE}/injuries?team=4`, env),
+  /** Team roster grouped by list (offense/defense/specialTeam/injuredReserveOrOut/suspended/practiceSquad), coach. */
+  roster: (env: UpstreamEnv) => fetchJson(`${SITE}/teams/4/roster`, env),
+  /** Team statistical leaders (14 categories, athletes as $ref). seasontype 2 = regular season. 404 for a season not started. */
+  teamLeaders: (env: UpstreamEnv, season: number, seasontype: 2 | 3 = 2) =>
+    fetchJson(`${CORE}/seasons/${season}/types/${seasontype}/teams/4/leaders`, env),
+  /** One athlete (core API): name, jersey, position. Only used for a stat leader no longer on the roster. */
+  coreAthlete: (env: UpstreamEnv, season: number, athleteId: string) =>
+    fetchJson(`${CORE}/seasons/${season}/athletes/${encodeURIComponent(athleteId)}`, env),
   /** Tiny live resource: down, distance, yardLine, isRedZone, home/awayTimeouts, lastPlay.$ref */
   /** Betting lines per provider (DraftKings first): open/close/current spread, total, moneylines. */
   odds: (env: UpstreamEnv, eventId: string) => {

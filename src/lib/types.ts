@@ -393,6 +393,79 @@ export interface InjuryItem {
   date: string | null
 }
 
+/** Which side of the ball a player belongs to. */
+export type RosterUnit = 'offense' | 'defense' | 'special'
+/** Which ESPN roster list the player is on: the active roster, injured reserve / out, suspended, or the practice squad. */
+export type RosterList = 'active' | 'reserve' | 'suspended' | 'practice-squad'
+
+/** One Bengals player (ESPN team roster). No photos: the UI draws a jersey-number tile instead. */
+export interface RosterPlayer {
+  id: string
+  /** Jersey number as text ("9", "00"); null when ESPN lists none (some practice-squad players). */
+  jersey: string | null
+  name: string
+  shortName: string
+  firstName: string | null
+  lastName: string | null
+  /** ESPN position abbreviation ("QB", "OT", "DE"); ESPN's "PK" is shown as "K". */
+  position: string
+  /** "Quarterback", "Offensive Tackle". */
+  positionName: string
+  unit: RosterUnit
+  list: RosterList
+  /** ESPN player status ("Active", "Day-To-Day", "Practice Squad"); null if absent. */
+  status: string | null
+  /** Latest injury designation ("Questionable", "Out", "Injured Reserve"); null when healthy. */
+  injury: string | null
+  age: number | null
+  /** YYYY-MM-DD (date only on purpose: fixture date shifting never touches it). */
+  birthDate: string | null
+  /** "Grandview, TX" */
+  birthPlace: string | null
+  /** Inches. */
+  heightIn: number | null
+  /** "6' 3\"" */
+  height: string | null
+  /** Pounds. */
+  weightLb: number | null
+  /** ESPN experience in years (as ESPN counts it); 0 = rookie. */
+  experience: number | null
+  college: string | null
+}
+
+/** A team statistical leader for the season (ESPN core team leaders). */
+export interface RosterLeader {
+  /** ESPN category key: passingYards, rushingYards, receivingYards, totalTackles, sacks, interceptions. */
+  category: string
+  /** "Passing yards" */
+  label: string
+  value: number
+  /** "3,759" */
+  display: string
+  /** Fuller line when ESPN has one ("337/476, 3759 YDS, 30 TD, 7 INT"); null otherwise. */
+  detail: string | null
+  playerId: string
+  name: string
+  shortName: string
+  jersey: string | null
+  position: string | null
+  /** False when the leader is no longer on the roster (released or traded). */
+  onRoster: boolean
+}
+
+export interface Roster {
+  season: number
+  /** Head coach, e.g. { name: "Zac Taylor", experience: 7 }. */
+  coach: { name: string; experience: number | null } | null
+  players: RosterPlayer[]
+  /** Regular-season leaders; [] when ESPN has none yet (e.g. before Week 1) or the call failed. */
+  leaders: RosterLeader[]
+  /** Season the leaders are from (can be the previous season before Week 1); null without leaders. */
+  leadersSeason: number | null
+  fetchedAt: string
+  source: string
+}
+
 /** One betting line snapshot (opening, closing or current). Shown as information only. */
 export interface OddsLine {
   /** Team favored by the spread; null for a pick'em or when unknown. */

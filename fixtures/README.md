@@ -19,3 +19,6 @@ Every fixture serves `/api/league-games` (real nflverse 2026 rows, written once 
 
 ## Odds history
 Every fixture serves `/api/odds-history` from ONE shared file, `regular-week/odds-history.json`: the real nflverse Bengals rows (`docs/research/samples/nflverse-games-CIN-2019-2026.csv`, captured Dec 19, 2026) trimmed to seasons 2019-2026 for size (the live route goes back to 1999). Kickoffs are day-shifted like every fixture timestamp; add `&simShift=0` for the real dates.
+
+## Roster
+Every fixture serves `/api/roster` from ONE shared file, `regular-week/roster.json`: the real ESPN Bengals roster (`docs/research/samples/espn-roster-team4-2026-12-20.json`, 73 players incl. injured reserve and practice squad) and the real 2026 regular-season team leaders (`espn-core-team-leaders-2026-12-20.json`), both captured Dec 20, 2026 and trimmed (no headshots, contracts or logos).
