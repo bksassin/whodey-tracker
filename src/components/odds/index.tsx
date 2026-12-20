@@ -22,7 +22,7 @@ import {
   spreadText,
   totalText,
 } from '@/lib/odds'
-import { plainOddsSentence } from '@/lib/plain'
+import { plainAtsRecord, plainOddsResult, plainOddsSentence, plainOuRecord } from '@/lib/plain'
 import type { AtsResult, Game, GameOdds, OddsLine, OddsResponse, TotalResult } from '@/lib/types'
 import { BENGALS } from '@/lib/teams'
 import { useSettings, useSimpleMode } from '@/store/settings'
@@ -83,11 +83,14 @@ export function useOddsIndex(data: OddsResponse | undefined): Map<string, GameOd
 
 /** Compact schedule-row line: "Line CIN -3.5 · O/U 55.5" or "Close KC -1.5 · O/U 49.5 [Covered] Over". */
 export function OddsInline({ odds, points = null, className }: { odds: GameOdds | undefined; points?: number | null; className?: string }) {
+  const simple = useSimpleMode()
   if (!odds) return null
   const head = headlineLine(odds)
   const text = lineSummary(head?.line)
   if (!head || !text) return null
   const { ats, total } = odds.result
+  // "New to football": the result vs the line in words (plain text: this sits inside a link).
+  const plain = simple ? plainOddsResult(ats, total) : null
   return (
     <div className={cn('text-xs text-ink-1 tabular', className)}>
       <p className="whitespace-nowrap">
@@ -99,6 +102,7 @@ export function OddsInline({ odds, points = null, className }: { odds: GameOdds 
           {total ? <TotalBadge total={total} points={points} line={head.line.total} /> : null}
         </p>
       ) : null}
+      {plain ? <p className="mt-1 whitespace-normal text-ink-1">{plain}</p> : null}
     </div>
   )
 }
@@ -106,8 +110,15 @@ export function OddsInline({ odds, points = null, className }: { odds: GameOdds 
 /** "ATS 8-5-0 · O/U 7-6" strip plus the attribution note. Renders nothing without lines. */
 export function OddsRecordStrip({ data, className }: { data: OddsResponse | undefined; className?: string }) {
   const show = useSettings((s) => s.showOdds)
+  const simple = useSimpleMode()
   if (!show || !data || data.games.length === 0) return null
   const r = recordText(data)
+  const plain = simple
+    ? [
+        plainAtsRecord({ w: data.ats.wins, l: data.ats.losses, t: data.ats.pushes }),
+        plainOuRecord({ w: data.totals.over, l: data.totals.under, t: data.totals.push }),
+      ].filter(Boolean)
+    : []
   return (
     <div className={cn('text-xs text-ink-2', className)}>
       {hasFinalWithOdds(data) ? (
@@ -124,6 +135,7 @@ export function OddsRecordStrip({ data, className }: { data: OddsResponse | unde
           <span className="text-ink-2"> · {data.season}</span>
         </p>
       ) : null}
+      {plain.length && hasFinalWithOdds(data) ? <p className="mt-0.5 text-xs text-ink-1">{plain.join(' ')}</p> : null}
       <p className="mt-0.5">
         {ODDS_ATTRIBUTION}{' '}
         <Link to="/odds" className="inline-flex items-center font-semibold text-stripe hover:underline">
@@ -137,15 +149,25 @@ export function OddsRecordStrip({ data, className }: { data: OddsResponse | unde
 
 /** Home cards: "Line: CIN -3.5 · O/U 55.5" (or "Kickoff line:" once ESPN has the closing line). */
 export function OddsHomeLine({ game, className }: { game: Game; className?: string }) {
+  const simple = useSimpleMode()
   const odds = useGameOdds(game.seasonType === 'pre' ? null : game.id, game.season)
   if (!odds) return null
   const head = headlineLine(odds)
   const text = lineSummary(head?.line)
   if (!head || !text) return null
-  return (
-    <p className={cn('text-sm text-ink-1 tabular', className)} title={ODDS_DISCLAIMER}>
+  const line = (
+    <p className={cn('text-sm text-ink-1 tabular', !simple && className)} title={ODDS_DISCLAIMER}>
       <span className="text-ink-2">{head.kind === 'close' ? 'Kickoff line' : 'Line'}:</span> <LineText line={head.line} />
     </p>
+  )
+  // "New to football": what the line means, in words (information only).
+  const plain = simple ? plainOddsSentence(head.line) : null
+  if (!simple) return line
+  return (
+    <div className={className}>
+      {line}
+      {plain ? <p className="text-xs text-ink-2">{plain}</p> : null}
+    </div>
   )
 }
 

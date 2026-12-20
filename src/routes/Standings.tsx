@@ -10,6 +10,7 @@ import { QueryStatus } from '@/components/schedule/QueryStatus'
 import { StandingsTable } from '@/components/standings/StandingsTable'
 import { PlayoffPicture } from '@/components/standings/PlayoffPicture'
 import { StandingsLegend } from '@/components/standings/Legend'
+import { HowToRead } from '@/components/standings/HowToRead'
 import { LeagueGrid, DIVISION_NAMES, divisionRows } from '@/components/standings/LeagueGrid'
 import { RoadToPlayoffs } from '@/components/standings/RoadToPlayoffs'
 import { isBengals } from '@/components/standings/format'
@@ -66,6 +67,7 @@ function ConferenceView({ data, conference }: { data: StandingsData; conference:
         title={conference}
         action={<SegmentedControl label={`${conference} grouping`} options={GROUPINGS} value={grouping} onChange={change} className="*:whitespace-nowrap max-sm:*:px-2" />}
       >
+        <HowToRead rows={rows} odds={!!data.fpi} />
         {grouping === 'seed' ? (
           <>
             <StandingsTable rows={rows} caption={`${conference} standings by playoff seed, ${data.season}`} cutLineAfter={7} fpi={data.fpi} />
@@ -140,6 +142,7 @@ export default function Standings() {
       ) : view === 'afc-north' ? (
         <>
           <Section title="AFC North">
+            <HowToRead rows={data.division} odds={!!data.fpi} />
             <StandingsTable rows={data.division} caption={`AFC North standings, ${data.season}`} fpi={data.fpi} />
           </Section>
           {road.inSeason || road.pending ? (
@@ -156,6 +159,7 @@ export default function Standings() {
         <ConferenceView key={view} data={data} conference={view === 'afc' ? 'AFC' : 'NFC'} />
       ) : (
         <Section title="League">
+          <HowToRead rows={data.conference} odds={!!data.fpi} compact />
           <LeagueGrid afc={data.conference} nfc={data.nfc} fpi={data.fpi} />
         </Section>
       )}

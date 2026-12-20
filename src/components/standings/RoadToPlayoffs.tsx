@@ -10,7 +10,8 @@ import type { LeagueGame, StandingRow, TeamFpi } from '@/lib/types'
 import type { RoadState } from '@/hooks/useRoadToPlayoffs'
 import { fmtOdds } from './format'
 import { fmtDate, fmtTime } from '@/lib/time'
-import { useResolvedTimeZone } from '@/store/settings'
+import { useResolvedTimeZone, useSimpleMode } from '@/store/settings'
+import { NOTHING_THIS_WEEK, PRIZE_PLAIN, remainingGameNote, roadWhatThisMeans } from '@/lib/plainStandings'
 
 const STATUS: Record<RoadStatus, { text: string; variant: ChipVariant }> = {
   'clinched-bye': { text: 'Clinched bye', variant: 'win' },
@@ -37,10 +38,11 @@ function statusFromRow(r: StandingRow | undefined): RoadStatus {
   }
 }
 
+/** Each reads "Clinch …"; the word "Clinch" is a tap-to-explain term in "New to football" mode. */
 const OUTCOME: Record<Prize, string> = {
-  playoffs: 'Clinch a playoff spot',
-  division: 'Clinch the AFC North',
-  bye: 'Clinch the first-round bye',
+  playoffs: ' a playoff spot',
+  division: ' the AFC North',
+  bye: ' the first-round bye',
 }
 
 const nick = (id: string | null) => (id ? (teamById(id)?.name ?? id) : null)
@@ -61,7 +63,7 @@ export function goalSentence(n: number, rival: string | null, left: number, exac
   return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
 }
 
-function GoalRow({ label, prize, road }: { label: ReactNode; prize: Prize; road: Road }) {
+function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Prize; road: Road; simple: boolean }) {
   const status: PrizeStatus = prize === 'playoffs' ? road.playoffStatus : prize === 'division' ? road.divisionStatus : road.byeStatus
   const n = road.magic[prize]
   const rival = nick(road.magicRival[prize])
@@ -72,6 +74,7 @@ function GoalRow({ label, prize, road }: { label: ReactNode; prize: Prize; road:
     <li className="flex items-start justify-between gap-3 px-3 py-2.5">
       <div className="min-w-0">
         <p className={cn('text-sm font-semibold', gone ? 'text-ink-2' : 'text-ink-0')}>{label}</p>
+        {simple && status !== 'clinched' ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{PRIZE_PLAIN[prize]}</p> : null}
         <p className="mt-0.5 text-xs leading-snug text-ink-2">
           {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence(n!, rival, left, exact)}
         </p>
@@ -100,7 +103,7 @@ function scenarioText(s: Scenario) {
   return s.conditions.map((c) => c.text).join(' and ')
 }
 
-function ThisWeek({ road }: { road: Road }) {
+function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
   const tw = road.thisWeek
   const byOutcome = (['bye', 'division', 'playoffs'] as Prize[])
     .map((o) => ({ o, list: tw.scenarios.filter((s) => s.outcome === o) }))
@@ -112,7 +115,10 @@ function ThisWeek({ road }: { road: Road }) {
         <ul className="mt-1.5 space-y-1.5 text-sm">
           {byOutcome.map(({ o, list }) => (
             <li key={o}>
-              <span className="font-semibold text-ink-0">{OUTCOME[o]}</span>
+              <span className="font-semibold text-ink-0">
+                <Term id="clinch">Clinch</Term>
+                {OUTCOME[o]}
+              </span>
               <span className="text-ink-1"> if </span>
               {list.map((s, i) => (
                 <span key={i}>
@@ -125,7 +131,7 @@ function ThisWeek({ road }: { road: Road }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-1.5 text-sm text-ink-1">No clinch or elimination possible this week.</p>
+        <p className="mt-1.5 text-sm text-ink-1">{simple ? NOTHING_THIS_WEEK : 'No clinch or elimination possible this week.'}</p>
       )}
       {tw.canBeEliminated ? (
         <p className="mt-1.5 flex items-center gap-1.5 text-sm text-loss">
@@ -137,7 +143,7 @@ function ThisWeek({ road }: { road: Road }) {
   )
 }
 
-function RootForList({ road, games }: { road: Road; games: Map<string, LeagueGame> }) {
+function RootForList({ road, games, simple }: { road: Road; games: Map<string, LeagueGame>; simple: boolean }) {
   const [all, setAll] = useState(false)
   const rows = road.rootFor
     .map((rf) => {
@@ -154,6 +160,7 @@ function RootForList({ road, games }: { road: Road; games: Map<string, LeagueGam
   return (
     <div>
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">Root for</h3>
+      {simple ? <p className="mt-0.5 text-xs text-ink-1">Other teams’ games where one result helps the Bengals.</p> : null}
       <ul className="mt-1 divide-y divide-line">
         {shown.map((r) => (
           <li key={r.id} className="py-1.5">
@@ -193,9 +200,26 @@ function FpiLine({ fpi }: { fpi: TeamFpi | undefined }) {
   )
 }
 
+/** "New to football": the current situation in a few sentences, under the headline. */
+function WhatThisMeans({ road }: { road: Road }) {
+  const lines = roadWhatThisMeans(road)
+  if (!lines.length) return null
+  return (
+    <div className="mt-2 rounded-lg border-l-2 border-stripe/60 bg-bg-2/40 py-2 pr-3 pl-3 text-sm leading-snug text-ink-1">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">What this means</p>
+      {lines.map((l) => (
+        <p key={l} className="mt-1">
+          {l}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 /** Bengals-only "Road to the playoffs": status, magic numbers, this week's scenarios, who to root for. */
 export function RoadToPlayoffs({ state }: { state: RoadState }) {
   const tz = useResolvedTimeZone()
+  const simple = useSimpleMode()
   const { road, standings, gamesById, pending, gamesFailed } = state
   if (pending && !road) return <SkeletonBlock shape="row" count={3} label="Loading the road to the playoffs" />
   if (!standings) return null
@@ -218,14 +242,15 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
       {road ? (
         <>
           <p className="mt-2 text-base leading-snug font-semibold text-ink-0">{playoffHeadline(road).text}</p>
+          {simple ? <WhatThisMeans road={road} /> : null}
           <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-bg-2/40" aria-label="What the Bengals still need">
-            <GoalRow label="A playoff spot" prize="playoffs" road={road} />
-            <GoalRow label="The AFC North" prize="division" road={road} />
-            <GoalRow label={<>A <Term id="first-round-bye">first-round bye</Term></>} prize="bye" road={road} />
+            <GoalRow label="A playoff spot" prize="playoffs" road={road} simple={simple} />
+            <GoalRow label="The AFC North" prize="division" road={road} simple={simple} />
+            <GoalRow label={<>A <Term id="first-round-bye">first-round bye</Term></>} prize="bye" road={road} simple={simple} />
           </ul>
           <div className="mt-4 space-y-4">
-            <ThisWeek road={road} />
-            <RootForList road={road} games={gamesById} />
+            <ThisWeek road={road} simple={simple} />
+            <RootForList road={road} games={gamesById} simple={simple} />
             {road.notes.length ? (
               <details className="group rounded-lg border border-line bg-bg-2/40 px-3 text-xs text-ink-2">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-1 hover:text-ink-0 [&::-webkit-details-marker]:hidden">
@@ -260,6 +285,7 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
               const divGame = !!row && !!cin && row.conference === cin.conference && row.division === cin.division
               const lg = state.gamesById.get(g.gameId)
               const when = lg?.kickoff ? `${fmtDate(lg.kickoff, tz)} · ${fmtTime(lg.kickoff, tz)}` : `Week ${g.week}`
+              const note = simple && road ? remainingGameNote(road, g.opponentId, opp?.name ?? 'rival', divGame) : null
               return (
                 <li key={g.gameId} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0">
@@ -270,6 +296,7 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
                     <p className="text-xs text-ink-2">
                       Week {g.week} · {when}
                     </p>
+                    {note ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{note}</p> : null}
                   </div>
                   {row ? (
                     <p className="shrink-0 text-right text-xs tabular text-ink-2">

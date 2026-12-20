@@ -2,6 +2,8 @@ import { TeamMark } from '@/components/ui/TeamMark'
 import { Term } from '@/components/ui/Term'
 import { cn } from '@/lib/cn'
 import type { StandingRow } from '@/lib/types'
+import { PLAYOFF_FORMAT } from '@/lib/plainStandings'
+import { useSimpleMode } from '@/store/settings'
 import { fmtRecord, isBengals, isEliminated } from './format'
 
 function SeedLine({ r }: { r: StandingRow }) {
@@ -107,10 +109,18 @@ function ConferenceColumn({ title, rows }: { title: string; rows: StandingRow[] 
 
 /** AFC | NFC: seeds 1-7 (seed 1 = bye), then teams still alive, then eliminated teams. Seeds are ESPN's. */
 export function PlayoffPicture({ afc, nfc }: { afc: StandingRow[]; nfc: StandingRow[] }) {
-  return (
+  const simple = useSimpleMode()
+  const grid = (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <ConferenceColumn title="AFC" rows={afc} />
       <ConferenceColumn title="NFC" rows={nfc} />
     </div>
+  )
+  if (!simple) return grid
+  return (
+    <>
+      <p className="mb-3 text-sm leading-snug text-ink-1">{PLAYOFF_FORMAT}</p>
+      {grid}
+    </>
   )
 }

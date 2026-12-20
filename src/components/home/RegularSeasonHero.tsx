@@ -9,6 +9,7 @@ import { HeroShell, NetworkChips } from './HeroShell'
 import { KickoffLine } from './Kickoff'
 import { OddsHomeLine } from '@/components/odds'
 import { vsAt } from './util'
+import { HomeAwayNote } from './HomeAwayNote'
 import { Term } from '@/components/ui/Term'
 
 export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?: string }) {
@@ -35,6 +36,7 @@ export function RegularSeasonHero({ game, reason }: { game: Game | null; reason?
           </p>
           <p className="font-display text-3xl leading-none font-black uppercase tracking-tight sm:text-4xl">{game.opponent.displayName}</p>
           {game.venue ? <p className="mt-1 truncate text-sm text-ink-2">{game.venue.name}{game.venue.city ? `, ${game.venue.city}` : ''}</p> : null}
+          <HomeAwayNote game={game} className="mt-0.5" />
         </div>
       </div>
       <KickoffLine game={game} long className="mt-4" />
