@@ -6,6 +6,7 @@ import { TeamMark } from '@/components/ui/TeamMark'
 import { Chip } from '@/components/ui/Chip'
 import { cn } from '@/lib/cn'
 import { AddToCalendarButton } from './AddToCalendarButton'
+import { canDownloadFiles } from '@/lib/native'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
 import { NetworkChips } from './NetworkChips'
 import type { ScheduleItem } from './items'
@@ -84,9 +85,11 @@ function MobileGameRow({
         </div>
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" />
       </Link>
-      <div className="flex items-center border-l border-line px-1">
-        <AddToCalendarButton game={g} />
-      </div>
+      {canDownloadFiles() ? (
+        <div className="flex items-center border-l border-line px-1">
+          <AddToCalendarButton game={g} />
+        </div>
+      ) : null}
     </div>
   )
 }

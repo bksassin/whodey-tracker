@@ -1,7 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <!-- Full name: Android settings, notifications, Google Play. -->
     <string name="app_name">Who Dey Tracker</string>
-    <string name="title_activity_main">Who Dey Tracker</string>
+    <!-- Launcher label (the activity's): short so it isn't cut off under the icon; same as the website's PWA short_name. -->
+    <string name="title_activity_main">Who Dey</string>
     <string name="package_name">com.sassinsolutions.whodeytracker</string>
     <string name="custom_url_scheme">com.sassinsolutions.whodeytracker</string>
 </resources>

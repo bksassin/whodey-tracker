@@ -35,6 +35,7 @@ import { resultVariant, resultWord } from '@/components/home/util'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { OddsCard } from '@/components/odds'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
+import { canDownloadFiles, shareableHref } from '@/lib/native'
 import { buttonStyles } from '@/components/ui/Button'
 import { countdownLabel } from '@/components/ui/Countdown'
 import { finalShareText, pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
@@ -205,7 +206,7 @@ export default function GameDetails() {
                   label="Share this result"
                   title={`${away.abbr} at ${home.abbr}${game ? ` · ${game.weekLabel}` : ''}`}
                   text={finalShareText({ home, away, homeScore: homeScore!, awayScore: awayScore!, overtime: live?.overtime ?? game?.overtime })}
-                  url={typeof window !== 'undefined' ? window.location.href : ''}
+                  url={shareableHref()}
                 />
               ) : null}
             </div>
@@ -225,7 +226,7 @@ export default function GameDetails() {
                 <PregameCountdown game={game} />
                 <TvLine game={game} />
               </div>
-              {game.status !== 'canceled' ? (
+              {game.status !== 'canceled' && canDownloadFiles() ? (
                 <button
                   type="button"
                   onClick={() => downloadGamesIcs([game])}

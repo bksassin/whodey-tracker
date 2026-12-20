@@ -11,6 +11,7 @@ import { router } from './router'
 import './lib/install'
 import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
+import { isNative } from './lib/native'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -39,6 +40,9 @@ function idbPersister(key = 'cg.query-cache.v1'): Persister {
 // Fixture (?sim=) data must never be shown as real data later: a different buster
 // invalidates the persisted cache whenever the mode changes.
 const sim = simFixture()
+
+// Android app (Capacitor): back button, notification taps, alerts channel. Never loaded on the website.
+if (isNative()) void import('./lib/nativeApp').then((m) => m.startNative(router))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

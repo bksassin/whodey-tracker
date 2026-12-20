@@ -4,6 +4,7 @@ import { del } from 'idb-keyval'
 import { Trash2 } from 'lucide-react'
 import { Button, Card } from '@/components/ui'
 import { ODDS_DISCLAIMER } from '@/lib/odds'
+import { isNative } from '@/lib/native'
 import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
 
@@ -45,7 +46,7 @@ export function DataPrivacyCard() {
       <h2 id={`${id}-h`} className="font-display text-xl font-bold uppercase tracking-wide text-ink-0">
         Data &amp; privacy
       </h2>
-      <p className="mt-0.5 text-sm text-ink-1">No accounts. Settings and cached data live only in this browser.</p>
+      <p className="mt-0.5 text-sm text-ink-1">No accounts. Settings and cached data live only {isNative() ? 'on this phone' : 'in this browser'}.</p>
 
       <div className="mt-3">
         <Toggle

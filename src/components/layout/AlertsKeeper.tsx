@@ -1,15 +1,18 @@
 import { useEffect } from 'react'
 import { api } from '@/lib/api'
 import { getSubscription, needsRestore, pushSupported, restoreSubscription } from '@/lib/push'
+import { isNative } from '@/lib/native'
 import { useSettings } from '@/store/settings'
 
 /**
  * Keeps game alerts working once a fan turned them on: a few seconds after the app opens, if the
  * browser lost the push subscription (or the weekly refresh is due) it re-subscribes quietly and
  * tells the server. Does nothing when alerts are off or notifications aren't allowed. Renders nothing.
+ * The Android app has its own keeper (src/lib/nativeApp.ts).
  */
 export function AlertsKeeper() {
   useEffect(() => {
+    if (isNative()) return
     const t = setTimeout(() => {
       void (async () => {
         if (!pushSupported() || Notification.permission !== 'granted') return

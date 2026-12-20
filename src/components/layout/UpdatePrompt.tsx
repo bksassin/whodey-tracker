@@ -1,9 +1,14 @@
 /// <reference types="vite-plugin-pwa/react" />
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { RefreshCw, X } from 'lucide-react'
+import { isNative } from '@/lib/native'
 
-/** Registers the service worker and shows a toast when a new version is waiting. */
+/** Registers the service worker and shows a toast when a new version is waiting. Not in the Android app (no service worker: the web build ships inside the app). */
 export function UpdatePrompt() {
+  return isNative() ? null : <ServiceWorkerUpdatePrompt />
+}
+
+function ServiceWorkerUpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,

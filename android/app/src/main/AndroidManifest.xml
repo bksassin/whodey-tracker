@@ -24,6 +24,19 @@
 
         </activity>
 
+        <!-- Game alerts (FCM): defaults for messages that don't name their own; the app creates the
+             high-importance game_alerts channel at start (src/lib/nativePush.ts). The plugin also
+             needs this meta-data to show an alert while the app is open. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_alert" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/app_accent" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="game_alerts" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -38,4 +51,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: asked when the fan taps Turn on game alerts. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>
