@@ -1,5 +1,6 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
 import type { Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Roster, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
+import { recentlyPlayed, scheduleCatchingUp, standingsBehind, STATS_LAG_MS } from '../src/lib/afterGame'
 import {
   gameOddsSchema,
   injuryListSchema,
@@ -57,6 +58,8 @@ export const TTL = {
   roster: 6 * 3600,
   /** Roster served without leaders (leaders call failed): retry sooner. */
   rosterPartial: 1800,
+  /** Within 24 h of a Bengals kickoff: season leaders update late, so check every 30 min. */
+  rosterAfterGame: 1800,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
   /** Whole /api/odds response; 5 min while a game is in progress or some games failed. */
   odds: 900,
@@ -128,7 +131,7 @@ async function espnSchedule(env: UpstreamEnv, season: number): Promise<Schedule>
 }
 
 export function getSchedule(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<Schedule>>> {
-  return cached(`schedule:${season}`, TTL.schedule, async () => {
+  return cached(`schedule:${season}`, (v: Sourced<Schedule>) => (scheduleCatchingUp(v.data) ? 60 : TTL.schedule), async () => {
     try {
       const s = await espnSchedule(env, season)
       return { data: validate(scheduleSchema, s, 'schedule'), source: 'espn' }
@@ -157,8 +160,10 @@ export function getFpi(env: UpstreamEnv, season: number): Promise<CacheResult<Re
 }
 
 export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Standings>>> {
-  // A partial copy (NFC or FPI missing) is kept only 2 min so the gap heals quickly.
-  return cached('standings', (v: Sourced<Standings>) => (v.data.nfc.length && v.data.fpi ? TTL.standings : 120), async () => {
+  // A partial copy (NFC or FPI missing) is kept only 2 min so the gap heals quickly; right after a
+  // Bengals game, while ESPN's standings still lack it, 1 min.
+  let behind = false
+  return cached('standings', (v: Sourced<Standings>) => (behind ? 60 : v.data.nfc.length && v.data.fpi ? TTL.standings : 120), async () => {
     const [afc, nfc] = await Promise.allSettled([espn.standingsAfc(env), espn.standingsNfc(env)])
     if (afc.status === 'rejected') throw afc.reason
     if (nfc.status === 'rejected') console.warn('[standings] NFC failed', nfc.reason)
@@ -172,6 +177,8 @@ export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Stan
     )
     const s = standingsFromEspn(afc.value, base.fetchedAt, { nfc: nfc.status === 'fulfilled' ? nfc.value : null, fpi })
     const source = ['espn', nfc.status === 'rejected' ? '(no nfc)' : '', fpi ? '+fpi' : ''].join('')
+    const sched = await getSchedule(env, s.season).then((r) => r.value.data, () => null)
+    behind = recentlyPlayed(sched) && standingsBehind(s, sched)
     return { data: validate(standingsSchema, s, 'standings'), source }
   })
 }
@@ -307,7 +314,7 @@ export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i:
 /** One game's odds, cached by game state (final 7 days, live 5 min, upcoming 15 min). Null = no line listed. */
 function getGameOdds(env: UpstreamEnv, g: Game): Promise<GameOdds | null> {
   return cached(
-    `odds:game:${g.id}`,
+    `odds:game:v2:${g.id}`,
     (v: GameOdds | null) => TTL.oddsGame(g, v !== null),
     async () => {
       let raw: unknown
@@ -331,7 +338,7 @@ function getGameOdds(env: UpstreamEnv, g: Game): Promise<GameOdds | null> {
 export function getOdds(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<OddsResponse>>> {
   let short = false
   return cached(
-    `odds:${season}`,
+    `odds:v2:${season}`,
     () => (short ? TTL.oddsShort : TTL.odds),
     async () => {
       const sched = (await getSchedule(env, season)).value.data
@@ -440,8 +447,8 @@ interface LeadersEntry {
  * new season has no leaders (404 or empty): last season's are used instead, labelled by `season`.
  * Leaders not in `rosterIds` (released or traded) get one core athlete lookup each.
  */
-export function getRosterLeaders(env: UpstreamEnv, season: number, rosterIds: Set<string>): Promise<CacheResult<LeadersEntry>> {
-  return cached(`roster-leaders:${season}`, TTL.roster, async () => {
+export function getRosterLeaders(env: UpstreamEnv, season: number, rosterIds: Set<string>, afterGame = false): Promise<CacheResult<LeadersEntry>> {
+  return cached(`roster-leaders:${season}`, afterGame ? TTL.rosterAfterGame : TTL.roster, async () => {
     let found: { season: number; leaders: RawLeader[] } | null = null
     let lastErr: unknown = null
     for (const s of [season, season - 1]) {
@@ -470,12 +477,16 @@ export function getRosterLeaders(env: UpstreamEnv, season: number, rosterIds: Se
 
 /** Bengals roster (ESPN, 6 h) with regular-season team leaders. A leaders failure keeps the roster (leaders []) for 30 min. */
 export function getRoster(env: UpstreamEnv): Promise<CacheResult<Sourced<Roster>>> {
-  return cached('roster:v2', (v: Sourced<Roster>) => (v.data.leaders.length ? TTL.roster : TTL.rosterPartial), async () => {
+  // The day after a game ESPN's season leaders catch up late: re-check every 30 min instead of 6 h.
+  let afterGame = false
+  return cached('roster:v2', (v: Sourced<Roster>) => (!v.data.leaders.length ? TTL.rosterPartial : afterGame ? TTL.rosterAfterGame : TTL.roster), async () => {
     const raw = await espn.roster(env)
     const fetchedAt = nowIso()
     const base = rosterFromEspn(raw, fetchedAt)
     if (!base.players.length) throw new UpstreamError('espn roster empty', 502, 'roster')
-    const entry = await getRosterLeaders(env, base.season, new Set(base.players.map((p) => p.id))).then(
+    const sched = await getSchedule(env, base.season).then((r) => r.value.data, () => null)
+    afterGame = recentlyPlayed(sched, Date.now(), STATS_LAG_MS)
+    const entry = await getRosterLeaders(env, base.season, new Set(base.players.map((p) => p.id)), afterGame).then(
       (r) => r.value,
       (e) => {
         console.warn('[roster] leaders failed', e)

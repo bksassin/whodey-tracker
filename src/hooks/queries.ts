@@ -1,8 +1,9 @@
-import { useQuery, keepPreviousData } from '@tanstack/react-query'
+import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query'
+import { CATCH_UP_MS, recentlyPlayed, scheduleCatchingUp, standingsBehind } from '@/lib/afterGame'
 import { api, simFixture } from '@/lib/api'
 import { MS } from '@/lib/time'
 import { replayTag, type ReplayState } from '@/lib/replay'
-import type { GameOdds } from '@/lib/types'
+import type { GameOdds, Schedule } from '@/lib/types'
 import { useSettings } from '@/store/settings'
 
 const sim = () => simFixture() ?? ''
@@ -31,12 +32,25 @@ export function useSchedule(season: number) {
     queryKey: qk.schedule(season),
     queryFn: ({ signal }) => api.schedule(season, signal),
     staleTime: 15 * MS.minute,
+    // Just after kickoff time until ESPN marks the game final: re-check every minute.
+    refetchInterval: (q) => (scheduleCatchingUp(q.state.data) ? CATCH_UP_MS : false),
     placeholderData: keepPreviousData,
   })
 }
 
 export function useStandings() {
-  return useQuery({ queryKey: qk.standings(), queryFn: ({ signal }) => api.standings(signal), staleTime: 15 * MS.minute })
+  const qc = useQueryClient()
+  return useQuery({
+    queryKey: qk.standings(),
+    queryFn: ({ signal }) => api.standings(signal),
+    staleTime: 15 * MS.minute,
+    // Right after a Bengals game ESPN's standings lag the final: re-check every minute until they count it.
+    refetchInterval: (q) => {
+      const schedules = qc.getQueriesData<Schedule>({ queryKey: ['schedule'] }).map(([, d]) => d).filter((d): d is Schedule => !!d)
+      const sched = schedules.find((d) => d.season === q.state.data?.season) ?? schedules[0]
+      return recentlyPlayed(sched) && standingsBehind(q.state.data, sched) ? CATCH_UP_MS : false
+    },
+  })
 }
 
 /** Every NFL game of `season` (results for the whole league). Disabled until a season is known. */

@@ -208,7 +208,7 @@ app.get('/api/news', async (c) => sim(c, 'news') ?? getNews(c.env ?? {}).then((r
 app.get('/api/injuries', async (c) => sim(c, 'injuries') ?? getInjuries(c.env ?? {}).then((r) => ok(r, TTL.injuries), errorResponse))
 
 // Bengals roster (active, IR/out, suspended, practice squad) with regular-season team leaders. No photos.
-app.get('/api/roster', async (c) => sim(c, 'roster') ?? getRoster(c.env ?? {}).then((r) => ok(r, r.value.data.leaders.length ? TTL.roster : TTL.rosterPartial), errorResponse))
+app.get('/api/roster', async (c) => sim(c, 'roster') ?? getRoster(c.env ?? {}).then((r) => ok(r, TTL.rosterAfterGame), errorResponse))
 
 app.get('/api/health', (c) =>
   json({ ok: true, version: VERSION, cache: cacheStats(), breakers: breakerState(), fixtures: fixtureNames(), time: new Date().toISOString() }, 200, {

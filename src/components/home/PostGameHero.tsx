@@ -24,11 +24,10 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
   const loser = loserSide({ state: 'post', homeScore, awayScore })
   return (
     <HeroShell
-      eyebrow="Final"
+      eyebrow={`${ot ? 'Final/OT' : 'Final'} · ${game.weekLabel}`}
       label="Final score"
       aside={
         <>
-          <Chip variant="final">{ot ? 'Final/OT' : 'Final'}</Chip>
           <Chip variant={resultVariant(result)} className="h-7 px-3 text-xs">
             {result ? `${result} · ${resultWord(result)}` : 'Final'}
           </Chip>

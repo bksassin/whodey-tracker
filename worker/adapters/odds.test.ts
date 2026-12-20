@@ -203,3 +203,28 @@ describe('/api/odds fixtures and helpers', () => {
     expect(peak).toBe(4)
   })
 })
+
+describe('ESPN in-game odds feed (real capture, CIN @ CAR, Dec 20 2026, after the final)', () => {
+  // ESPN listed "DraftKings - Live Odds" (priority 0, CAR -24.5 / 65.5 at the end) ahead of the
+  // pregame "DraftKings" line (CIN -3.5 / 56.5). The kickoff line is the one to keep.
+  const raw = J('espn-core-odds-401873129-final-with-live-2026-12-20.json')
+  const car = games.find((g) => g.id === '401873129')
+
+  it('keeps the pregame line, not the live one', () => {
+    expect(car).toBeDefined()
+    const final = { ...car!, state: 'post' as const, status: 'final' as const, awayScore: 20, homeScore: 45 }
+    const o = oddsFromEspn(raw, final, T)!
+    expect(o.provider).toBe('DraftKings')
+    expect(o.close?.favoriteTeamId).toBe('4')
+    expect(o.close?.spread).toBe(3.5)
+    expect(o.close?.total).toBe(56.5)
+    // 65 points on a 56.5 total is an over (the live feed's 65.5 made it an under).
+    expect(o.result?.total).toBe('over')
+    expect(o.result?.ats).toBe('loss')
+  })
+
+  it('still uses the live feed when it is the only one', () => {
+    const onlyLive = { ...raw, items: raw.items.filter((i: { provider: { id: string } }) => i.provider.id === '200') }
+    expect(oddsFromEspn(onlyLive, car!, T)?.provider).toBe('DraftKings - Live Odds')
+  })
+})
