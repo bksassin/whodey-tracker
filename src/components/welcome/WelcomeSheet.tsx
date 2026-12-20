@@ -104,7 +104,7 @@ export default function WelcomeSheet() {
           New to football?
         </h3>
         <p className="mt-1 text-sm text-ink-1">
-          The app can explain things in plain English as you go. You can change this any time in Settings.
+          The app can explain what's happening during games and what football terms mean. You can change this any time in Settings.
         </p>
       </div>
       <div role="group" aria-labelledby={headingId} className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">

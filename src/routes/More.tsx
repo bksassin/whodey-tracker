@@ -109,7 +109,7 @@ export default function More() {
     <>
       <PageHeader title="More" />
       <Card padded={false} as="nav" aria-label="More" className="divide-y divide-line overflow-hidden">
-        <NavRow to="/learn" label="Football 101" Icon={GraduationCap} description="Scoring, downs, penalties and the playoffs in plain English" />
+        <NavRow to="/learn" label="Football 101" Icon={GraduationCap} description="Scoring, downs, penalties and how the playoffs work" />
         <NavRow to="/odds" label="Odds history" Icon={LineChart} />
         <NavRow to="/settings" hash="alerts" label="Game alerts" Icon={Bell} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
