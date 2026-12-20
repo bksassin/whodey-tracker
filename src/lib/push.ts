@@ -99,9 +99,12 @@ async function activeRegistration(waitMs = 8000): Promise<ServiceWorkerRegistrat
   return Promise.race([navigator.serviceWorker.ready, new Promise<null>((r) => setTimeout(() => r(null), waitMs))])
 }
 
-/** This device's push subscription, if any. */
-export async function getSubscription(): Promise<PushSubscription | null> {
-  const reg = await activeRegistration(0).catch(() => null)
+/**
+ * This device's push subscription, if any. Waits (up to 5 s) for the service worker: on a cold
+ * start of the installed app the registration can still be activating.
+ */
+export async function getSubscription(waitMs = 5000): Promise<PushSubscription | null> {
+  const reg = await activeRegistration(waitMs).catch(() => null)
   if (!reg) return null
   return reg.pushManager.getSubscription().catch(() => null)
 }
@@ -134,6 +137,37 @@ export async function subscribe(publicKey: string, prefs: PushPrefs): Promise<Pu
     throw err
   }
   return sub
+}
+
+/**
+ * Alerts are meant to be on (the fan turned them on here) and notifications are still allowed:
+ * make sure this device has a subscription and the server has it. Re-subscribes without a tap
+ * (allowed once permission is granted) if the browser dropped it. Returns null if it can't.
+ */
+export async function restoreSubscription(publicKey: string, prefs: PushPrefs): Promise<PushSubscription | null> {
+  if (!pushSupported() || Notification.permission !== 'granted') return null
+  const reg = await activeRegistration()
+  if (!reg) return null
+  const key = base64UrlToUint8Array(publicKey)
+  let sub = await reg.pushManager.getSubscription()
+  if (sub && !sameKey(sub.options.applicationServerKey, key)) {
+    await sub.unsubscribe().catch(() => false)
+    sub = null
+  }
+  sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+  await api.pushSubscribe(sub.toJSON(), prefs)
+  return sub
+}
+
+/** Refresh the server's copy this often, so a lost server record heals on its own. */
+export const RESYNC_MS = 7 * 24 * 3600_000
+
+/** Pure: should app start re-check this device's alerts subscription? */
+export function needsRestore(i: { endpoint: string | null; syncedAt: string | null; current: string | null; now: number }): boolean {
+  if (!i.endpoint) return false
+  if (i.current !== i.endpoint) return true
+  const t = i.syncedAt ? Date.parse(i.syncedAt) : NaN
+  return !Number.isFinite(t) || i.now - t > RESYNC_MS
 }
 
 /** Save new prefs: re-sending the subscription replaces the server's record for this endpoint. */

@@ -14,6 +14,7 @@ import { RightRailContext } from './RightRail'
 import { OfflineBanner } from './OfflineBanner'
 import { ReplayBanner } from './ReplayBanner'
 import { UnofficialFooter } from './UnofficialFooter'
+import { AlertsKeeper } from './AlertsKeeper'
 
 // Loaded the first time something asks for it (Where to Watch card, header pill); it never opens by itself.
 const MarketSheet = lazy(() => import('@/components/settings/OnboardingPrompt'))
@@ -296,6 +297,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <ConsentBanner />
       <MarketSheetHost />
       <TipSheetHost />
+      <AlertsKeeper />
     </RightRailContext.Provider>
   )
 }

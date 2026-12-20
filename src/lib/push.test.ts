@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { base64UrlToUint8Array, deriveAlertsStatus, sameKey, type AlertsInputs } from './push'
+import { base64UrlToUint8Array, deriveAlertsStatus, sameKey, needsRestore, type AlertsInputs } from './push'
 
 describe('base64UrlToUint8Array', () => {
   it('decodes base64url without padding, including - and _', () => {
@@ -59,5 +59,21 @@ describe('deriveAlertsStatus', () => {
     expect(deriveAlertsStatus({ ...base, subscribed: false, permission: 'granted' })).toBe('off')
     expect(deriveAlertsStatus({ ...base, subscribed: true, permission: 'granted' })).toBe('on')
     expect(deriveAlertsStatus({ ...base, subscribed: true, permission: 'default' })).toBe('off')
+  })
+})
+
+describe('needsRestore', () => {
+  const now = Date.parse('2026-12-20T12:00:00Z')
+  it('does nothing when alerts are off', () => {
+    expect(needsRestore({ endpoint: null, syncedAt: null, current: null, now })).toBe(false)
+  })
+  it('restores when the browser lost or changed the subscription', () => {
+    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: null, now })).toBe(true)
+    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: 'https://fcm.googleapis.com/b', now })).toBe(true)
+  })
+  it('refreshes the server copy weekly, not every launch', () => {
+    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-19T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(false)
+    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-10T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(true)
+    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: null, current: 'https://fcm.googleapis.com/a', now })).toBe(true)
   })
 })

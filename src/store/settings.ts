@@ -27,6 +27,10 @@ export interface SettingsState {
   units: UnitsSetting
   /** Which game alerts this device gets once push is on (sent to the server with the subscription). */
   alerts: PushPrefs
+  /** This device's push endpoint while alerts are on (null when off): lets the app restore a lost subscription. */
+  alertsEndpoint: string | null
+  /** When the server last got this device's subscription (ISO), for a weekly refresh. */
+  alertsSyncedAt: string | null
 }
 
 export interface SettingsActions {
@@ -50,6 +54,8 @@ export const DEFAULT_SETTINGS: SettingsState = {
   region: 'auto',
   units: 'auto',
   alerts: { pregame: true, scores: true, final: true },
+  alertsEndpoint: null,
+  alertsSyncedAt: null,
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(

@@ -12,6 +12,7 @@ import {
   deriveAlertsStatus,
   getSubscription,
   pushSupported,
+  restoreSubscription,
   sendTest,
   subscribe,
   unsubscribe,
@@ -74,18 +75,26 @@ export function AlertsCard() {
     if (window.location.hash === '#alerts') document.getElementById('alerts')?.scrollIntoView({ block: 'start' })
   }, [])
 
+  const publicKey = config.data?.publicKey ?? null
   useEffect(() => {
     if (!supported) return
     let alive = true
-    void getSubscription().then((s) => {
+    void (async () => {
+      let s = await getSubscription()
+      const { alertsEndpoint } = useSettings.getState()
+      // Turned on here before but the browser lost the subscription: put it back without a tap.
+      if (!s && alertsEndpoint && publicKey && currentPermission() === 'granted') {
+        s = await restoreSubscription(publicKey, useSettings.getState().alerts).catch(() => null)
+      }
       if (!alive) return
+      if (s) set({ alertsEndpoint: s.endpoint, ...(s.endpoint !== alertsEndpoint ? { alertsSyncedAt: new Date().toISOString() } : {}) })
       setSub(s)
       setChecked(true)
-    })
+    })()
     return () => {
       alive = false
     }
-  }, [supported])
+  }, [supported, publicKey, set])
 
   // The "Sent" / "Try again" note clears itself.
   useEffect(() => {
@@ -109,7 +118,9 @@ export function AlertsCard() {
     setBusy('on')
     setError(null)
     try {
-      setSub(await subscribe(key, prefs))
+      const s = await subscribe(key, prefs)
+      set({ alertsEndpoint: s.endpoint, alertsSyncedAt: new Date().toISOString() })
+      setSub(s)
     } catch (err) {
       if (err instanceof PermissionNotGrantedError) {
         if (err.permission !== 'denied') setError("Notifications weren't allowed. Tap again and choose Allow.")
@@ -130,6 +141,7 @@ export function AlertsCard() {
     setError(null)
     setTestResult(null)
     await unsubscribe(sub)
+    set({ alertsEndpoint: null, alertsSyncedAt: null })
     setSub(null)
     setBusy(null)
   }
