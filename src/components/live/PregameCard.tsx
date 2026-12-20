@@ -159,11 +159,11 @@ function fpiText(predictor: Predictor, home: TeamRef, away: TeamRef, prefix = 'E
 /** Compact one-liner for the Home game-day hero: "51° Clear · Wind 9 mph · ESPN FPI: CIN 62%". */
 export function PregameTeaser({ eventId, home, away, className }: { eventId: string; home: TeamRef; away: TeamRef; className?: string }) {
   const q = usePregame(eventId)
+  const units = useUnits()
   const p = q.data
   if (!p || q.isError || (!p.weather && !p.predictor)) return null
   const w = p.weather
   const Icon = w ? weatherIcon(w) : null
-  const units = useUnits()
   const wind = w?.windMph != null && Math.round(w.windMph) > 0 ? `Wind ${windText(w.windMph, units)}` : null
   return (
     <Link
@@ -212,11 +212,11 @@ export function KickoffWeatherLine({ eventId, className }: { eventId: string | u
 /** Final game pages: one compact card with the conditions at kickoff and the pre-game FPI number. */
 export function FinalConditions({ eventId, home, away, className }: { eventId: string; home: TeamRef; away: TeamRef; className?: string }) {
   const q = usePregame(eventId)
+  const units = useUnits()
   const p = q.data
   if (!p || q.isError || (!p.weather && !p.predictor && !p.weatherNote)) return null
   const w = p.weather
   const Icon = w ? weatherIcon(w) : null
-  const units = useUnits()
   const details = w ? weatherDetails(w, units) : []
   return (
     <Card aria-labelledby="conditions-title" className={className}>
