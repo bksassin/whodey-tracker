@@ -10,6 +10,7 @@ import type { AtsResult, OddsHistoryGame } from '@/lib/types'
 import { isIndoors, surfaceLabel } from './splits'
 import { tempValue, windText, type Units } from '@/lib/region'
 import { useUnits } from '@/store/settings'
+import { ScorePair } from '@/components/ui/ScorePair'
 
 const PAGE = 25
 const POST_WEEK = ['Wild Card', 'Divisional', 'Conference', 'Super Bowl']
@@ -33,9 +34,7 @@ function Result({ g }: { g: OddsHistoryGame }) {
   return (
     <span className="inline-flex items-center gap-1.5 tabular">
       <Chip variant={g.result === 'W' ? 'win' : g.result === 'L' ? 'loss' : 'tie'} className="h-5 px-1.5 text-[10px]" />
-      <span className="font-semibold text-ink-0">
-        {g.bengalsScore}-{g.oppScore}
-      </span>
+      <ScorePair us={g.bengalsScore ?? null} them={g.oppScore ?? null} className="font-semibold" />
       {g.overtime ? <span className="text-[10px] font-semibold text-ink-2">OT</span> : null}
     </span>
   )

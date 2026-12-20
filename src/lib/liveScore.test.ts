@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { liveClockText, liveHeroHeading, possessionSide } from './liveScore'
+import { leaderSide, liveClockText, liveHeroHeading, possessionSide } from './liveScore'
 import type { LiveGame, TeamRef } from './types'
 import redzone from '../../fixtures/gameday-live-q2-redzone/live.json'
 import finalOt from '../../fixtures/gameday-final-ot/live.json'
@@ -83,5 +83,15 @@ describe('liveClockText / liveHeroHeading', () => {
     const sit = { ...RZ.situation!, possessionTeamId: CIN.id }
     expect(possessionSide(game({ situation: sit }))).toBe('away')
     expect(possessionSide(game({ situation: { ...sit, possessionTeamId: '999' } }))).toBeNull()
+  })
+})
+
+describe('leaderSide', () => {
+  it('marks the team ahead while live, the winner after the final, nobody when tied or unknown', () => {
+    expect(leaderSide({ state: 'in', awayScore: 6, homeScore: 13 })).toEqual({ side: 'home', label: 'Leads' })
+    expect(leaderSide({ state: 'post', awayScore: 30, homeScore: 20 })).toEqual({ side: 'away', label: 'Won' })
+    expect(leaderSide({ state: 'in', awayScore: 3, homeScore: 3 })).toBeNull()
+    expect(leaderSide({ state: 'in', awayScore: null as unknown as number, homeScore: 7 })).toBeNull()
+    expect(leaderSide({ state: 'pre', awayScore: 0, homeScore: 0 })).toBeNull()
   })
 })

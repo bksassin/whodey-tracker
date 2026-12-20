@@ -6,7 +6,8 @@ import { TeamMark } from '@/components/ui/TeamMark'
 import type { Game } from '@/lib/types'
 import { useResolvedTimeZone } from '@/store/settings'
 import { fmtDate } from '@/lib/time'
-import { bengalsScore, resultVariant, vsAt } from './util'
+import { resultVariant, vsAt } from './util'
+import { ScorePair } from '@/components/ui/ScorePair'
 
 export function LastResultCard({ game, title = 'Last game' }: { game: Game; title?: string }) {
   const tz = useResolvedTimeZone()
@@ -24,7 +25,7 @@ export function LastResultCard({ game, title = 'Last game' }: { game: Game; titl
           </p>
         </div>
         <Chip variant={resultVariant(game.result)}>{game.result ?? 'Final'}</Chip>
-        <span className="font-display text-2xl font-bold tabular">{bengalsScore(game) ?? '—'}</span>
+        <ScorePair us={game.isHome ? game.homeScore : game.awayScore} them={game.isHome ? game.awayScore : game.homeScore} className="font-display text-2xl font-bold" />
         {game.overtime ? <span className="text-xs text-ink-2">OT</span> : null}
         <ChevronRight aria-hidden="true" className="size-4 text-ink-2" />
       </Link>

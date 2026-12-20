@@ -54,3 +54,12 @@ export function liveHeroHeading(live: ScoreInput, neutral = false): string {
   const delayed = live.status === 'delayed' ? ', play delayed' : ''
   return `${teams}${when ? `, ${when}` : ''}${delayed}`
 }
+
+/** The side ahead on the scoreboard: while live it "leads", after the final it "won". Null when tied or a score is missing. */
+export function leaderSide(live: Pick<LiveGame, 'state' | 'awayScore' | 'homeScore'>): { side: 'home' | 'away'; label: 'Leads' | 'Won' } | null {
+  if (live.state !== 'in' && live.state !== 'post') return null
+  const a = live.awayScore
+  const h = live.homeScore
+  if (typeof a !== 'number' || typeof h !== 'number' || !Number.isFinite(a) || !Number.isFinite(h) || a === h) return null
+  return { side: a > h ? 'away' : 'home', label: live.state === 'post' ? 'Won' : 'Leads' }
+}
