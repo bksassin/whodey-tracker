@@ -1,6 +1,19 @@
 import { cn } from '@/lib/cn'
 import type { Conference, Division, StandingRow, TeamFpi } from '@/lib/types'
 import { fmtOdds, fmtRecord, isBengals, isEliminated } from './format'
+import { teamColors } from '@/lib/teamColors'
+
+/** Small two-color team swatch (main color, then second color). Decorative: the row names the team. */
+function TeamSwatch({ abbr, faded }: { abbr: string; faded: boolean }) {
+  const c = teamColors(abbr)
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('mr-2 inline-block h-3.5 w-2.5 rounded-[3px] align-[-2px] ring-1 ring-white/15 ring-inset', faded && 'opacity-50')}
+      style={{ background: `linear-gradient(90deg, ${c.primary} 60%, ${c.secondary} 60%)` }}
+    />
+  )
+}
 
 export const DIVISION_NAMES: readonly Division[] = ['East', 'North', 'South', 'West']
 
@@ -30,6 +43,7 @@ function DivisionCard({ conference, division, rows, fpi }: { conference: Confere
             return (
               <tr key={r.team.id} aria-current={cin ? 'true' : undefined} className={cn('border-b border-line last:border-0', cin && 'bg-stripe/12', out && 'text-ink-2')}>
                 <th scope="row" className={cn('py-1.5 pl-2 text-left font-normal whitespace-nowrap', cin && 'shadow-[inset_3px_0_0_var(--color-stripe)]')}>
+                  <TeamSwatch abbr={r.team.abbr} faded={out} />
                   <abbr title={r.team.displayName} className={cn('font-bold no-underline', out ? 'text-ink-2' : 'text-ink-0')}>
                     {r.team.abbr}
                   </abbr>

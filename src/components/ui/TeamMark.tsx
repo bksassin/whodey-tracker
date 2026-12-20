@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
-import { BENGALS } from '@/lib/teams'
+import { teamColors, teamFill } from '@/lib/teamColors'
 
 export interface TeamMarkProps {
   abbr: string
@@ -10,30 +11,37 @@ export interface TeamMarkProps {
 }
 
 const sizes = {
-  sm: 'size-8 text-[13px] rounded-lg',
-  md: 'size-10 text-base rounded-[10px]',
-  lg: 'size-14 text-xl rounded-card',
-  xl: 'size-20 text-3xl rounded-2xl',
+  sm: { box: 'size-8 text-[13px] rounded-lg', band: 'bottom-1 h-[2px]', gap: 'bottom-[7px] h-[2px]' },
+  md: { box: 'size-10 text-base rounded-[10px]', band: 'bottom-1.5 h-[2px]', gap: 'bottom-[10px] h-[2px]' },
+  lg: { box: 'size-14 text-xl rounded-card', band: 'bottom-2 h-[3px]', gap: 'bottom-[14px] h-[3px]' },
+  xl: { box: 'size-20 text-3xl rounded-2xl', band: 'bottom-3 h-1', gap: 'bottom-[20px] h-1' },
 }
 
-/** Original abstract team mark: abbreviation on a neutral tile. No logos. */
+/**
+ * Original team mark: the abbreviation on the team's main color, with two thin "jersey" stripes
+ * in its second color along the bottom. Colors only, no logos. Text color is picked by computed
+ * contrast (see teamColors.ts), so it stays readable on every team.
+ */
 export function TeamMark({ abbr, size = 'md', label, className }: TeamMarkProps) {
-  const isHome = abbr.toUpperCase() === BENGALS.abbr
+  const fill = teamFill(abbr)
+  const stripe = teamColors(abbr).secondary
+  const s = sizes[size]
+  const style: CSSProperties = { backgroundColor: fill.bg, color: fill.fg }
   return (
     <span
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
+      style={style}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center font-display font-black uppercase leading-none tracking-tight',
-        sizes[size],
-        isHome
-          ? 'bg-stripe text-bg-0 shadow-[inset_0_-6px_0_0_var(--color-stripe-deep)]'
-          : 'border border-line bg-bg-2 text-ink-0 shadow-[inset_0_-6px_0_0_rgba(0,0,0,0.25)]',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden pb-[3px] font-display font-black uppercase leading-none tracking-tight ring-1 ring-white/10 ring-inset',
+        s.box,
         className,
       )}
     >
-      {abbr.toUpperCase()}
+      <span aria-hidden="true" className={cn('absolute inset-x-0', s.band)} style={{ backgroundColor: stripe }} />
+      <span aria-hidden="true" className={cn('absolute inset-x-0', s.gap)} style={{ backgroundColor: stripe }} />
+      <span className="relative">{abbr.toUpperCase()}</span>
     </span>
   )
 }
