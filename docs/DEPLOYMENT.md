@@ -24,7 +24,9 @@ npm run build
 | `firebase.json` | Hosting serves `dist/`. Rewrites: `/api/**` → function `api` in `us-central1`, everything else → `/index.html` (single-page app). Cache headers: `/assets/**` (hashed JS, CSS, fonts) 1 year immutable; `/icons/**` 1 day; `index.html`, app routes, `sw.js`, `workbox-*.js`, `registerSW.js`, `manifest.webmanifest` `no-cache`. Functions: source `functions/`, runtime `nodejs22`, `predeploy` empty (the npm scripts build first). |
 | `.firebaserc` | The Firebase **project id** (`default`). Set to `whodey-tracker`. It must match the Project ID column of `firebase projects:list`, which can differ from the display name (for example `whodey-tracker-1a2b3`). This is the one setting to change if it differs. |
 | `functions/src/index.ts` | The Cloud Function. Imports the Hono app from `../../worker/index.ts` (no copy of the API code) and exports `api = onRequest({ region: 'us-central1', memory: '256MiB', timeoutSeconds: 30, minInstances: 0, maxInstances: 2, concurrency: 80 }, …)`. `maxInstances: 2` caps how far it can scale (and cost); `minInstances: 0` means nothing runs (or bills) while idle. |
-| `vite.functions.config.ts` | `npm run build:functions` bundles the function and all of `worker/`, `src/lib/`, `fixtures/` and zod into `functions/lib/index.js` (ESM, Node 22). Only `firebase-functions`, `firebase-admin`, `@hono/node-server` and `hono` stay external; Cloud Build installs them from `functions/package.json`. |
+| `vite.functions.config.ts` | `npm run build:functions` bundles the function and all of `worker/`, `src/lib/`, `fixtures/` and zod into `functions/lib/index.js` (ESM, Node 22). Only `firebase-functions`, `firebase-admin`, `@hono/node-server`, `hono` and `web-push` stay external; Cloud Build installs them from `functions/package.json`. |
+| `functions/src/index.ts` (game alerts) | Also injects Web Push into the API (`PUSH`: Firestore store + `web-push` sender, only when the VAPID keys are set) and exports `gameAlerts = onSchedule({ schedule: 'every 1 minutes', region: 'us-central1', timeoutSeconds: 60, memory: '256MiB', maxInstances: 1, retryCount: 0 })`, the alerts watcher. See "Game alerts (Web Push)" below. |
+| `firestore.rules` | Denies every client read and write. Only the functions (Admin SDK, which bypasses rules) use Firestore: collection `pushSubs` and doc `alerts/state`. Wired up in `firebase.json` (`"firestore": { "rules": "firestore.rules" }`). |
 | `functions/smoke.mjs` | Local smoke test of the built bundle without the emulator: `npm run build:functions`, then `cd functions && node smoke.mjs` and open http://localhost:8787/api/health (set `PORT` to change the port). Not uploaded. |
 | `functions/package.json` | Runtime dependencies of the function, `"engines": {"node": "22"}`. `functions/node_modules` and `functions/lib` are git-ignored. |
 
@@ -103,6 +105,34 @@ UPSTREAM_USER_AGENT=Mozilla/5.0 (compatible; WhoDeyTracker/0.1)
 
 then deploy again. `functions/.env.local` is used only by the emulator and is not uploaded.
 
+### Game alerts (Web Push)
+
+Bengals game notifications (30 min before kickoff, kickoff and every score, final) use standard Web Push with VAPID keys: Chrome and Edge (FCM/WNS), Firefox, and Safari on iOS 16.4+ when the app is added to the Home Screen. No Firebase Messaging SDK and no account. How it works: docs/DATA-LAYER.md, "Game alerts (Web Push)".
+
+**Needs three things in the cloud project, all inside the free allowances:**
+
+1. **VAPID keys** in `functions/.env` (gitignored). Create them once:
+
+   ```sh
+   node scripts/vapid-keys.mjs
+   ```
+
+   It writes `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (default `https://whodey-tracker.web.app/`; pass `--subject mailto:you@example.com` to change it) into both `.dev.vars` (dev server) and `functions/.env` (deployed with the function as environment variables), and never prints the private key. **Do not rerun it after launch** unless you mean to rotate: new keys invalidate every existing subscription and people must turn alerts on again (`--if-missing` only writes when `.dev.vars` has no key). The private key is a secret: keep both files out of git (they are in `.gitignore`). It is deployed as a plain function env var, visible to project owners in the Cloud console; Secret Manager would hide it but is billed per secret, which this app avoids. Without the keys the function logs one warning, `/api/push/config` says `enabled: false`, and the watcher does nothing.
+2. **A Firestore database** (Native mode, the `(default)` database). Firebase console → **Build → Firestore Database → Create database** → production mode → location `nam5 (us-central)` (or `us-central1`). The location cannot be changed later. Or: `npx firebase firestore:databases:create "(default)" --location=nam5`. Create it **before** deploying the push code, otherwise the subscribe route answers 500.
+3. **Cloud Scheduler**: created by `firebase deploy` for `gameAlerts` (the CLI enables the Cloud Scheduler API on the first deploy). One job, `firebase-schedule-gameAlerts-us-central1`.
+
+**Deploy command** (until `deploy:firebase` is updated, it must include the Firestore rules):
+
+```sh
+npm run build && npm run functions:install && npm run build:functions && npx firebase deploy --only hosting,functions,firestore:rules
+```
+
+**Check it:** `curl -s https://<project-id>.web.app/api/push/config` shows `"enabled": true` and the public key; in the app, turn alerts on in Settings and send a test. Logs: `npx firebase functions:log --only gameAlerts` (lines like `[alerts] <eventId> score: ok 3, gone 0, error 0`).
+
+**Pause alerts** without a redeploy: Google Cloud console → **Cloud Scheduler** → `firebase-schedule-gameAlerts-us-central1` → **Pause**.
+
+**Emulator note:** `npm run emulate` does not run the Firestore emulator, so `/api/push/*` POSTs in the emulator would use the real Firestore if your machine has Google credentials. Test alerts with `npm run dev` instead (in-memory store).
+
 ### Verify after deploying
 
 ```sh
@@ -135,6 +165,10 @@ Blaze has a monthly no-cost allowance. Usage below it is free; only usage above 
 | Function invocations | 2 million per month | about 630 per live game watched (polling every 20 s for 3.5 h) plus a few hundred a day for slow data |
 | Function compute | 400,000 GB-seconds and 200,000 CPU-seconds per month | well under 1% (256 MiB, short requests) |
 | Function outbound data | 5 GB per month | well under 1 GB (ESPN JSON, cached) |
+| Scheduled function `gameAlerts` | (counts in the function rows above) | 1 invocation a minute, about 43,000 a month; most return in well under a second after reading the cached schedule |
+| Cloud Scheduler | 3 jobs per billing account per month | 1 job (`gameAlerts`) |
+| Firestore | 1 GiB storage, 50,000 reads, 20,000 writes and 20,000 deletes per day | well under 1%: one tiny doc per subscriber, about 3 state reads a minute only around a game, one read per subscriber per alert (fewer than 20 alerts a game) |
+| Web Push delivery | free (browser push services: FCM, Mozilla, Apple, WNS) | a few hundred messages a game |
 | Artifact Registry (function images) | 0.5 GB storage | one image of about 100 to 200 MB with the cleanup policy |
 | Cloud Build (deploy builds) | 2,500 build-minutes per month | about 1 to 2 minutes per deploy |
 

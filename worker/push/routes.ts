@@ -1,0 +1,182 @@
+// /api/push/* routes (Web Push game alerts). Mounted by worker/index.ts. Storage and sending are
+// injected by the host as `env.PUSH` (see ./sender.ts); without it config says enabled:false and
+// the POST routes answer 503 (Cloudflare fallback, or VAPID keys not configured).
+import { Hono, type Context } from 'hono'
+import { pushPrefsSchema } from '../../src/lib/schemas'
+import type { PushConfig, PushPrefs } from '../../src/lib/types'
+import { pushEnvOf, type PushPayload } from './sender'
+import type { PushSubscriptionInput } from './store'
+
+export const MAX_BODY_BYTES = 4096
+export const TEST_COOLDOWN_MS = 60_000
+const MAX_ENDPOINT_LEN = 2048
+
+/** Hosts of the browser push services we accept endpoints for. */
+export function isPushServiceHost(host: string): boolean {
+  const h = host.toLowerCase()
+  return (
+    h === 'fcm.googleapis.com' || // Chrome, Edge on Android, Samsung Internet, Opera
+    h === 'updates.push.services.mozilla.com' || // Firefox
+    h.endsWith('.push.services.mozilla.com') ||
+    h === 'web.push.apple.com' || // Safari (macOS, iOS 16.4+ home-screen apps)
+    h.endsWith('.notify.windows.com') // Edge on Windows (wns2-*.notify.windows.com)
+  )
+}
+
+/** A valid push endpoint URL string, or null. */
+export function validEndpoint(v: unknown): string | null {
+  if (typeof v !== 'string' || v.length < 20 || v.length > MAX_ENDPOINT_LEN) return null
+  let u: URL
+  try {
+    u = new URL(v)
+  } catch {
+    return null
+  }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return null
+  if (!isPushServiceHost(u.hostname)) return null
+  return v
+}
+
+const B64URL = /^[A-Za-z0-9_-]+={0,2}$/
+/** p256dh: 65-byte uncompressed P-256 point (87 chars unpadded); auth: 16 bytes (22 chars). */
+function validKey(v: unknown, min: number, max: number): v is string {
+  return typeof v === 'string' && v.length >= min && v.length <= max && B64URL.test(v)
+}
+
+export function validSubscription(v: unknown): PushSubscriptionInput | null {
+  if (!v || typeof v !== 'object') return null
+  const o = v as { endpoint?: unknown; keys?: unknown; expirationTime?: unknown }
+  const endpoint = validEndpoint(o.endpoint)
+  if (!endpoint) return null
+  if (o.expirationTime !== undefined && o.expirationTime !== null && typeof o.expirationTime !== 'number') return null
+  const keys = o.keys as { p256dh?: unknown; auth?: unknown } | undefined
+  if (!keys || typeof keys !== 'object') return null
+  if (!validKey(keys.p256dh, 80, 100) || !validKey(keys.auth, 16, 32)) return null
+  return { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } }
+}
+
+export function validPrefs(v: unknown): PushPrefs | null {
+  const r = pushPrefsSchema.safeParse(v)
+  return r.success ? { pregame: r.data.pregame, scores: r.data.scores, final: r.data.final } : null
+}
+
+export const TEST_PAYLOAD: PushPayload = {
+  kind: 'test',
+  title: 'Game alerts are on',
+  body: 'This is how Bengals alerts will look.',
+  tag: 'test',
+  url: '/settings#alerts',
+  renotify: true,
+}
+
+const NO_STORE = { 'cache-control': 'no-store' }
+
+function fail(c: Context, status: 400 | 404 | 413 | 415 | 429 | 502 | 503, error: string, headers: Record<string, string> = {}) {
+  return c.json({ error, status }, status, { ...NO_STORE, ...headers })
+}
+
+/** Read a small JSON body: 415 unless JSON, 413 over MAX_BODY_BYTES, 400 if it does not parse. */
+async function readJson(c: Context): Promise<{ ok: true; body: unknown } | { ok: false; res: Response }> {
+  const type = c.req.header('content-type') ?? ''
+  // Requiring JSON also forces a CORS preflight for cross-site callers (which we never allow).
+  if (!/^application\/json\b/i.test(type)) return { ok: false, res: fail(c, 415, 'expected application/json') }
+  const declared = Number(c.req.header('content-length') ?? '0')
+  if (declared > MAX_BODY_BYTES) return { ok: false, res: fail(c, 413, 'body too large') }
+  const text = await c.req.text()
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return { ok: false, res: fail(c, 413, 'body too large') }
+  try {
+    return { ok: true, body: JSON.parse(text) as unknown }
+  } catch {
+    return { ok: false, res: fail(c, 400, 'bad json') }
+  }
+}
+
+/** Per-visitor cap on the POST routes (per server instance): protects the free Firestore quota. */
+export const POST_LIMIT = 30
+export const POST_WINDOW_MS = 10 * 60_000
+const hits = new Map<string, number[]>()
+
+/** The caller's IP as the hosting proxy reports it, or 'unknown'. */
+export function clientKey(header: (name: string) => string | undefined): string {
+  const fwd = header('x-forwarded-for')?.split(',')[0]?.trim()
+  return header('cf-connecting-ip') || fwd || header('x-real-ip') || 'unknown'
+}
+
+/** True when this key may make another POST now (records the hit). */
+export function allowPost(key: string, now = Date.now()): boolean {
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < POST_WINDOW_MS)
+  if (recent.length >= POST_LIMIT) {
+    hits.set(key, recent)
+    return false
+  }
+  recent.push(now)
+  hits.set(key, recent)
+  if (hits.size > 5000) hits.clear() // bound memory; a reset only loosens the limit briefly
+  return true
+}
+
+export const pushRoutes = new Hono()
+
+pushRoutes.use('*', async (c, next) => {
+  if (c.req.method === 'POST' && !allowPost(clientKey((n) => c.req.header(n)))) {
+    return fail(c, 429, 'too many requests', { 'retry-after': '600' })
+  }
+  await next()
+})
+
+pushRoutes.get('/config', (c) => {
+  const push = pushEnvOf(c.env)
+  const body: PushConfig = push ? { enabled: true, publicKey: push.publicKey } : { enabled: false, publicKey: null }
+  return c.json(body, 200, NO_STORE)
+})
+
+pushRoutes.post('/subscribe', async (c) => {
+  const push = pushEnvOf(c.env)
+  if (!push) return fail(c, 503, 'push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const b = r.body as { subscription?: unknown; prefs?: unknown } | null
+  const sub = validSubscription(b?.subscription)
+  if (!sub) return fail(c, 400, 'bad subscription')
+  const prefs = validPrefs(b?.prefs)
+  if (!prefs) return fail(c, 400, 'bad prefs')
+  await push.store.upsert(sub, prefs)
+  return c.json({ ok: true }, 200, NO_STORE)
+})
+
+pushRoutes.post('/unsubscribe', async (c) => {
+  const push = pushEnvOf(c.env)
+  if (!push) return fail(c, 503, 'push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const endpoint = validEndpoint((r.body as { endpoint?: unknown } | null)?.endpoint)
+  if (!endpoint) return fail(c, 400, 'bad endpoint')
+  await push.store.remove(endpoint)
+  return c.json({ ok: true }, 200, NO_STORE)
+})
+
+pushRoutes.post('/test', async (c) => {
+  const push = pushEnvOf(c.env)
+  if (!push) return fail(c, 503, 'push disabled')
+  const r = await readJson(c)
+  if (!r.ok) return r.res
+  const endpoint = validEndpoint((r.body as { endpoint?: unknown } | null)?.endpoint)
+  if (!endpoint) return fail(c, 400, 'bad endpoint')
+  const sub = await push.store.get(endpoint)
+  if (!sub) return fail(c, 404, 'not subscribed')
+  const now = Date.now()
+  const last = sub.lastTestAt ? Date.parse(sub.lastTestAt) : NaN
+  if (Number.isFinite(last) && now - last < TEST_COOLDOWN_MS) {
+    const wait = Math.ceil((TEST_COOLDOWN_MS - (now - last)) / 1000)
+    return fail(c, 429, 'test sent recently', { 'retry-after': String(wait) })
+  }
+  // Count the attempt before sending, so failures are rate limited too.
+  await push.store.markTested(endpoint, new Date(now).toISOString())
+  const result = await push.sender.send(sub, TEST_PAYLOAD, { ttl: 60, urgency: 'normal' })
+  if (result === 'gone') {
+    await push.store.remove(endpoint)
+    return fail(c, 404, 'subscription expired')
+  }
+  if (result === 'error') return fail(c, 502, 'push service error')
+  return c.json({ ok: true }, 200, NO_STORE)
+})

@@ -138,6 +138,18 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 | Test data picker (fixtures) | Done | Local development hosts only (localhost, 127.0.0.1, *.local); hidden on the deployed site since 2026-12-18. Settings > "Test data & replay" (`TestDataCard.tsx`). Lists every fixture with its description and opens `/?sim=<name>`; "Exit test data" returns to live data. Shown only on localhost / 127.0.0.1 / [::1] / *.local (same rule as the Worker). |
 | Replay a finished game as if live | Done | Same card, so visible only on a local dev host since 2026-12-18 (the `?replay=` URL still works anywhere). Pick a finished game of the current season and a speed (2/5/15/30 s per play); opens Game Center in REPLAY mode. Real ESPN plays, time-shifted, labelled "REPLAY" in a banner (Pause/Resume, Slower/Faster, Exit replay) and on the scoreboard. See DATA-LAYER.md "Replay". |
 
+## Game alerts (Web Push)
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Opt-in game alerts, no account | Done | Settings > Game alerts (`AlertsCard.tsx`, `/settings#alerts`). One anonymous push subscription per device; nothing else is sent. Also linked from More > Game alerts and the Get the app section. |
+| Three alert types, saved instantly | Done | Kickoff reminder (30 minutes before), Every score (kickoff then each score, one notification that updates in place), Final score. Default all on; kept in `cg.settings.v1` and re-sent with the subscription on change. |
+| Send a test, turn off | Done | Test is rate limited by the server ("Try again in a minute" within 60 s). Turn off removes the server record and the browser subscription. |
+| States | Done | Server off ("Alerts aren't available right now"), unsupported browser, iPhone in Safari (add to Home Screen first, links to More > Get the app), notifications blocked (per-platform how-to), off, on. Pure helpers in `src/lib/push.ts` with tests. |
+| Notification look and tap | Done | `public/push-sw.js` (imported into the Workbox worker): app icon, white band badge for the Android status bar (`public/icons/badge-96.png`, `scripts/make-badge-icon.mjs`). Tapping focuses an open app window and goes to the game, or opens one. |
+| iPhone | Partial | iOS 16.4+ only, and only when opened from the Home Screen (Apple's rule). |
+| Lock screen Live Activities, home screen widgets | Deferred | Need native iOS / Android apps; a web app cannot add them. |
+
 ## Offseason
 
 | Feature | Status | Notes |
@@ -174,7 +186,6 @@ Status as of 2026-12-18. Live-game items are implemented but have only been exer
 
 | Feature | Notes |
 | --- | --- |
-| Push notifications and game reminders | Planned with Web Push (VAPID) later. iOS requires Home Screen install. |
 | Player profiles and season stats | nflverse planned. |
 | Current roster, depth chart | |
 | Historical opponent matchups | |

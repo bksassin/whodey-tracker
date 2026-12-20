@@ -96,6 +96,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/push-sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   },
@@ -117,6 +126,9 @@
       "predeploy": []
     }
   ],
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "emulators": {
     "hosting": {
       "port": 5000

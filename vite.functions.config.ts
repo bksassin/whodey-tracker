@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 import { builtinModules } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
 
-const external = ['firebase-functions', 'firebase-admin', '@hono/node-server', 'hono']
+const external = ['firebase-functions', 'firebase-admin', '@hono/node-server', 'hono', 'web-push']
 const isExternal = (id: string) =>
   id.startsWith('node:') ||
   builtinModules.includes(id) ||

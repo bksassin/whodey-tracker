@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { ChevronRight, FlaskConical, Heart, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
+import { Bell, ChevronRight, FlaskConical, Heart, History, Info, LineChart, Settings as SettingsIcon } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
@@ -86,6 +86,7 @@ export default function More() {
       <PageHeader title="More" />
       <Card padded={false} as="nav" aria-label="More" className="divide-y divide-line overflow-hidden">
         <NavRow to="/odds" label="Odds history" Icon={LineChart} />
+        <NavRow to="/settings" hash="alerts" label="Game alerts" Icon={Bell} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
         <SupportRow />

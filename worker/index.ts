@@ -14,6 +14,8 @@ import { emptyPregame } from './adapters/pregame'
 import type { CacheResult } from './cache'
 import { liveGameSchema } from '../src/lib/schemas'
 import { replayIndex, replayLiveGame, replayParamsFrom } from './replay'
+import { pushRoutes } from './push/routes'
+import type { PushEnv } from './push/sender'
 
 export const VERSION = '0.1.0'
 
@@ -23,6 +25,8 @@ export const LIVE_IN_PROGRESS_CACHE = 'public, max-age=0, s-maxage=10'
 type Env = UpstreamEnv & {
   /** "true" enables ?sim= fixtures on a deployed Worker (preview only; never set in wrangler.jsonc). */
   ALLOW_FIXTURES?: string
+  /** Web Push storage + sender, injected by the Node hosts (Firebase Function, Vite dev). Absent on Cloudflare: alerts off. */
+  PUSH?: PushEnv
 }
 type C = Context<{ Bindings: Env }>
 
@@ -201,6 +205,9 @@ app.get('/api/health', (c) =>
     'cache-control': 'no-store',
   }),
 )
+
+// Game alerts (Web Push): /api/push/config, /subscribe, /unsubscribe, /test. See worker/push/.
+app.route('/api/push', pushRoutes)
 
 app.all('/api/*', () => json({ error: 'not found', status: 404 }, 404))
 

@@ -1,10 +1,18 @@
 // Firebase Cloud Function (2nd gen) entry: runs the SAME Hono app as the Cloudflare Worker.
 // Built by the root `npm run build:functions` (vite.functions.config.ts) into functions/lib/index.js.
 // Firebase Hosting rewrites `/api/**` here and forwards the original path, so routes stay `/api/...`.
+// Also exports `gameAlerts`, the scheduled Web Push watcher (worker/push/watcher.ts).
 import { onRequest } from 'firebase-functions/v2/https'
+import { onSchedule } from 'firebase-functions/v2/scheduler'
+import { getApps, initializeApp } from 'firebase-admin/app'
+import { getFirestore, type Firestore } from 'firebase-admin/firestore'
 import { getRequestListener } from '@hono/node-server'
 import app from '../../worker/index'
 import { DEFAULT_UA } from '../../worker/upstream/http'
+import { subscriptionId, type AlertState, type PushStore, type StoredSubscription } from '../../worker/push/store'
+import type { PushEnv } from '../../worker/push/sender'
+import { runAlertsTick } from '../../worker/push/watcher'
+import { vapidFrom, webPushSender } from '../../worker/push/webpush'
 
 /** Worker-style env built from process env (set via functions/.env or `firebase functions:config`/params). */
 export function envFromProcess() {
@@ -14,7 +22,86 @@ export function envFromProcess() {
   }
 }
 
-const listener = getRequestListener((req) => app.fetch(req, envFromProcess()))
+// ---- Web Push: Firestore store (Admin SDK; firestore.rules deny every client) -------------------
+
+let db: Firestore | null = null
+function firestore(): Firestore {
+  if (!db) {
+    if (!getApps().length) initializeApp()
+    db = getFirestore()
+  }
+  return db
+}
+
+/** Collection `pushSubs` (doc id = sha256(endpoint)) and doc `alerts/state`. */
+export function firestoreStore(): PushStore {
+  const subs = () => firestore().collection('pushSubs')
+  const stateDoc = () => firestore().doc('alerts/state')
+  return {
+    async upsert(sub, prefs, now = new Date()) {
+      const ref = subs().doc(await subscriptionId(sub.endpoint))
+      const at = now.toISOString()
+      return firestore().runTransaction(async (tx) => {
+        const prev = (await tx.get(ref)).data() as StoredSubscription | undefined
+        const next: StoredSubscription = {
+          endpoint: sub.endpoint,
+          keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
+          prefs: { pregame: prefs.pregame, scores: prefs.scores, final: prefs.final },
+          createdAt: prev?.createdAt ?? at,
+          updatedAt: at,
+          lastTestAt: prev?.lastTestAt ?? null,
+        }
+        tx.set(ref, next)
+        return next
+      })
+    },
+    async remove(endpoint) {
+      const ref = subs().doc(await subscriptionId(endpoint))
+      const had = (await ref.get()).exists
+      if (had) await ref.delete()
+      return had
+    },
+    async get(endpoint) {
+      const snap = await subs().doc(await subscriptionId(endpoint)).get()
+      return snap.exists ? (snap.data() as StoredSubscription) : null
+    },
+    async listFor(kind) {
+      const snap = await subs().where(`prefs.${kind}`, '==', true).get()
+      return snap.docs.map((d) => d.data() as StoredSubscription)
+    },
+    async markTested(endpoint, at) {
+      await subs().doc(await subscriptionId(endpoint)).set({ lastTestAt: at }, { merge: true })
+    },
+    async getState() {
+      const snap = await stateDoc().get()
+      return snap.exists ? (snap.data() as AlertState) : null
+    },
+    async setState(s) {
+      await stateDoc().set(s)
+    },
+  }
+}
+
+let pushEnv: PushEnv | null | undefined
+let warnedNoVapid = false
+/** PushEnv from VAPID_* env (functions/.env), or null (alerts off) when the keys are missing. */
+function push(): PushEnv | null {
+  if (pushEnv !== undefined) return pushEnv
+  const vapid = vapidFrom(process.env)
+  if (!vapid) {
+    if (!warnedNoVapid) console.warn('[push] VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY not set: game alerts are off')
+    warnedNoVapid = true
+    pushEnv = null
+    return null
+  }
+  pushEnv = { store: firestoreStore(), sender: webPushSender(vapid), publicKey: vapid.publicKey }
+  return pushEnv
+}
+
+const listener = getRequestListener((req) => {
+  const p = push()
+  return app.fetch(req, p ? { ...envFromProcess(), PUSH: p } : envFromProcess())
+})
 
 export const api = onRequest(
   {
@@ -28,4 +115,36 @@ export const api = onRequest(
   // Firebase passes Express req/res (Node IncomingMessage/ServerResponse); @hono/node-server
   // also understands the pre-read `rawBody` that Cloud Functions attaches.
   (req, res) => listener(req, res),
+)
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/** Tick offsets within one invocation while a game is live (Cloud Scheduler's minimum period is 1 min). */
+const LIVE_TICKS_MS = [0, 20_000, 40_000]
+
+/**
+ * Game alerts watcher. Every minute: if no Bengals game is near (the usual case) it returns after
+ * reading the cached season + schedule. Around a game it ticks at ~0 s, 20 s and 40 s.
+ */
+export const gameAlerts = onSchedule(
+  { schedule: 'every 1 minutes', region: 'us-central1', timeoutSeconds: 60, memory: '256MiB', maxInstances: 1, retryCount: 0 },
+  async () => {
+    const p = push()
+    if (!p) return
+    const env = envFromProcess()
+    const start = Date.now()
+    for (const offset of LIVE_TICKS_MS) {
+      const wait = start + offset - Date.now()
+      if (offset > 0 && wait < 0) break // previous tick ran long; the next invocation takes over
+      if (wait > 0) await sleep(wait)
+      let r
+      try {
+        r = await runAlertsTick(env, p)
+      } catch (e) {
+        console.error('[alerts] tick failed', e)
+        return
+      }
+      for (const s of r.sent) console.log(`[alerts] ${r.eventId} ${s.kind}: ok ${s.ok}, gone ${s.gone}, error ${s.error}`)
+      if (!r.active) return
+    }
+  },
 )

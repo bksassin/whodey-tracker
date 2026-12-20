@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { deviceTimeZone } from '@/lib/time'
 import { resolveRegion, resolveUnits, type Region, type RegionSetting, type Units, type UnitsSetting } from '@/lib/region'
+import type { PushPrefs } from '@/lib/types'
 
 export type MarketConfidence = 'exact' | 'approximate' | 'user'
 
@@ -24,6 +25,8 @@ export interface SettingsState {
   region: RegionSetting
   /** 'auto' follows the region: °F and mph in the US, °C and km/h elsewhere. */
   units: UnitsSetting
+  /** Which game alerts this device gets once push is on (sent to the server with the subscription). */
+  alerts: PushPrefs
 }
 
 export interface SettingsActions {
@@ -46,6 +49,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   showNewsImages: true,
   region: 'auto',
   units: 'auto',
+  alerts: { pregame: true, scores: true, final: true },
 }
 
 export const useSettings = create<SettingsState & SettingsActions>()(

@@ -33,7 +33,8 @@ export function platformOf(ua: string, maxTouchPoints = 0): Platform {
   return 'desktop'
 }
 
-function runningInstalled(): boolean {
+/** Opened from the home screen (standalone), or installed during this visit. */
+export function runningInstalled(): boolean {
   if (typeof window === 'undefined') return false
   return installedNow || window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
 }

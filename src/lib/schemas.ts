@@ -410,6 +410,18 @@ export const pregameInfoSchema = z.object({
   fetchedAt: z.string(),
 })
 
+export const pushPrefsSchema = z.object({
+  pregame: z.boolean(),
+  scores: z.boolean(),
+  final: z.boolean(),
+})
+export const pushConfigSchema = z.object({
+  enabled: z.boolean(),
+  publicKey: nstr,
+})
+/** `{ ok: true }` answer of the push POST routes. */
+export const pushOkSchema = z.object({ ok: z.literal(true) })
+
 // Compile-time check that each schema's inferred output matches the hand-written type
 // (both directions), so types.ts and schemas.ts cannot drift silently.
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
@@ -432,4 +444,6 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof kickoffWeatherSchema>, T.KickoffWeather>>,
   Assert<Same<z.infer<typeof predictorSchema>, T.Predictor>>,
   Assert<Same<z.infer<typeof pregameInfoSchema>, T.PregameInfo>>,
+  Assert<Same<z.infer<typeof pushPrefsSchema>, T.PushPrefs>>,
+  Assert<Same<z.infer<typeof pushConfigSchema>, T.PushConfig>>,
 ]

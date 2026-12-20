@@ -4,7 +4,7 @@
 // response becomes a query error (last good data is kept) instead of a render crash.
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
-import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsHistory, OddsResponse, PregameInfo, Schedule, SeasonInfo, Standings } from './types'
+import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsHistory, OddsResponse, PregameInfo, PushConfig, PushPrefs, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
 import {
   injuryListSchema,
@@ -14,6 +14,8 @@ import {
   oddsHistorySchema,
   oddsResponseSchema,
   pregameInfoSchema,
+  pushConfigSchema,
+  pushOkSchema,
   scheduleSchema,
   seasonInfoSchema,
   standingsSchema,
@@ -69,6 +71,32 @@ async function getJson<T>(path: string, schema: Schema<T>, signal?: AbortSignal)
   return parsed.data
 }
 
+/** POST a JSON body; non-2xx throws ApiRequestError with the status (e.g. 404, 429, 503). */
+async function postJson<T>(path: string, payload: unknown, schema: Schema<T>, signal?: AbortSignal): Promise<T> {
+  const timeout = new AbortController()
+  const timer = setTimeout(() => timeout.abort(new DOMException('timeout', 'TimeoutError')), REQUEST_TIMEOUT_MS)
+  let res: Response
+  let body: unknown
+  try {
+    res = await fetch(path, {
+      method: 'POST',
+      signal: combineSignals(signal, timeout.signal),
+      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (!res.ok) throw new ApiRequestError(`${res.status} ${res.statusText}`, res.status, path)
+    body = await res.json()
+  } catch (err) {
+    if (timeout.signal.aborted && !signal?.aborted) throw new ApiRequestError('timeout', 0, path)
+    throw err
+  } finally {
+    clearTimeout(timer)
+  }
+  const parsed = schema.safeParse(body)
+  if (!parsed.success) throw new ApiRequestError('bad response shape', res.status, path)
+  return parsed.data
+}
+
 /** Simulation mode: `?sim=<fixture>` loads labelled fixtures instead of live data (dev/QA only). */
 export function simFixture(): string | null {
   if (typeof window === 'undefined') return null
@@ -104,4 +132,14 @@ export const api = {
   /** Venue, kickoff-hour weather (Open-Meteo) and ESPN FPI predictor for one Bengals game. */
   pregame: (eventId: string, signal?: AbortSignal) =>
     getJson<PregameInfo>(withSim(`/api/pregame/${encodeURIComponent(eventId)}`), pregameInfoSchema, signal),
+  // Game alerts (Web Push). Never sent with ?sim=: subscriptions are real.
+  /** Whether the server can send alerts, and its VAPID public key (applicationServerKey). */
+  pushConfig: (signal?: AbortSignal) => getJson<PushConfig>('/api/push/config', pushConfigSchema, signal),
+  /** Save (or update the prefs of) this browser's subscription. */
+  pushSubscribe: (subscription: PushSubscriptionJSON, prefs: PushPrefs) =>
+    postJson('/api/push/subscribe', { subscription, prefs }, pushOkSchema),
+  /** Forget a subscription (idempotent). */
+  pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
+  /** Send a test notification. 404 when not subscribed, 429 within 60 s of the last test. */
+  pushTest: (endpoint: string) => postJson('/api/push/test', { endpoint }, pushOkSchema),
 }

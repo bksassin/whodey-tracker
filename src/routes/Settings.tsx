@@ -2,6 +2,7 @@ import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { LocationCard } from '@/components/settings/LocationCard'
 import { RegionCard } from '@/components/settings/RegionCard'
+import { AlertsCard } from '@/components/settings/AlertsCard'
 import { useRegion } from '@/store/settings'
 import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
 import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
@@ -17,6 +18,7 @@ export default function Settings() {
         {region === 'us' ? <LocationCard /> : null}
         <TimeZoneCard />
         <RegionCard />
+        <AlertsCard />
         <DataPrivacyCard />
         {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? <TestDataCard /> : null}
       </div>

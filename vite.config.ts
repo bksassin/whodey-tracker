@@ -4,17 +4,48 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync } from 'node:fs'
+
+/** KEY=VALUE lines of `.dev.vars` (gitignored; `node scripts/vapid-keys.mjs` writes the VAPID keys). */
+function readDevVars(): Record<string, string> {
+  const out: Record<string, string> = {}
+  try {
+    const text = readFileSync(fileURLToPath(new URL('./.dev.vars', import.meta.url)), 'utf8')
+    for (const line of text.split(/\r?\n/)) {
+      const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/.exec(line)
+      if (m && m[1]) out[m[1]] = (m[2] ?? '').replace(/^"(.*)"$/, '$1')
+    }
+  } catch {
+    /* no .dev.vars */
+  }
+  return out
+}
 
 /**
  * Dev-only: serve /api/* by running the Worker's Hono app in-process (no wrangler needed).
  * worker/index.ts is loaded through Vite's SSR loader so edits hot-reload; the client bundle
- * never imports worker/.
+ * never imports worker/. Web Push (game alerts) gets an in-memory subscription store (lost on
+ * restart) and a real web-push sender using the VAPID keys from .dev.vars or process.env, so
+ * "Send test" works on localhost. The alerts watcher does not run in dev (tests cover it).
  */
 function devApi(): Plugin {
   return {
     name: 'dev-api',
     apply: 'serve',
     configureServer(server) {
+      // Created once per server so subscriptions survive worker hot reloads.
+      let push: Promise<unknown> | null = null
+      const devPush = () =>
+        (push ??= (async () => {
+          const vapidMod = (await server.ssrLoadModule('/worker/push/webpush.ts')) as typeof import('./worker/push/webpush')
+          const vapid = vapidMod.vapidFrom({ ...readDevVars(), ...process.env })
+          if (!vapid) {
+            server.config.logger.warn('[dev-api] no VAPID keys (run `node scripts/vapid-keys.mjs`): game alerts disabled')
+            return undefined
+          }
+          const storeMod = (await server.ssrLoadModule('/worker/push/store.ts')) as typeof import('./worker/push/store')
+          return { store: storeMod.memoryStore(), sender: vapidMod.webPushSender(vapid), publicKey: vapid.publicKey }
+        })())
       server.middlewares.use(async (req, res, next) => {
         if (!req.url || !req.url.startsWith('/api/')) return next()
         try {
@@ -27,12 +58,25 @@ function devApi(): Plugin {
             if (typeof v === 'string') headers.set(k, v)
             else if (Array.isArray(v)) headers.set(k, v.join(', '))
           }
+          // Forward small request bodies (the push POST routes cap theirs at 4 KB).
+          let body: string | undefined
+          if (req.method !== 'GET' && req.method !== 'HEAD') {
+            const chunks: Buffer[] = []
+            let size = 0
+            for await (const chunk of req) {
+              size += (chunk as Buffer).length
+              if (size > 64 * 1024) break
+              chunks.push(chunk as Buffer)
+            }
+            body = Buffer.concat(chunks).toString('utf8')
+          }
           const env = {
             UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)',
             // ?sim= fixtures are always allowed in dev (the production Worker gates them).
             ALLOW_FIXTURES: 'true',
+            PUSH: req.url.startsWith('/api/push/') ? await devPush() : undefined,
           }
-          const response = await mod.default.fetch(new Request(url, { method: req.method, headers }), env)
+          const response = await mod.default.fetch(new Request(url, { method: req.method, headers, body }), env)
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
           res.end(Buffer.from(await response.arrayBuffer()))
@@ -84,6 +128,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // Precache only the latin font subsets; other scripts still load on demand via unicode-range.
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
+        // Game alert push + notificationclick handlers (public/push-sw.js, plain JS). It is also in the
+        // precache list as an ordinary asset, so an edit to it changes sw.js and triggers an update.
+        importScripts: ['push-sw.js'],
         runtimeCaching: [
           {
             // Core data: network first so fresh data shows on first paint when online (and the

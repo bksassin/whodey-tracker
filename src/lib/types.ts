@@ -504,3 +504,19 @@ export interface PregameInfo {
   predictor: Predictor | null
   fetchedAt: string
 }
+
+/** Which game alerts a push subscription wants (Web Push, worker/push/). */
+export interface PushPrefs {
+  /** 30 minutes before kickoff. */
+  pregame: boolean
+  /** Kickoff and every scoring play (one notification per change, replacing the previous one). */
+  scores: boolean
+  /** Final score. */
+  final: boolean
+}
+
+/** `GET /api/push/config`: whether the server can send alerts, and its VAPID public key. */
+export interface PushConfig {
+  enabled: boolean
+  publicKey: string | null
+}
