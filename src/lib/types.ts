@@ -238,6 +238,8 @@ export interface OddsHistory {
   games: OddsHistoryGame[]
   fetchedAt: string
   source: 'nflverse'
+  /** Current-season gaps filled from ESPN (scores, lines) and Open-Meteo (kickoff weather): counts of games touched. */
+  filled?: { season: number; scores: number; lines: number; weather: number }
 }
 
 export interface ScoringPlay {

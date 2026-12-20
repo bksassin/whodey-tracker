@@ -198,6 +198,7 @@ export const oddsHistorySchema = z.object({
   games: z.array(oddsHistoryGameSchema),
   fetchedAt: z.string(),
   source: z.literal('nflverse'),
+  filled: z.optional(z.object({ season: z.int(), scores: z.int(), lines: z.int(), weather: z.int() })),
 })
 
 export const scoringPlaySchema = z.object({

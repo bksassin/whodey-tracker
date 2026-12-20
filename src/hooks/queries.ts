@@ -87,7 +87,7 @@ export function useOdds(season: number | undefined, enabled = true) {
  * "Show betting lines" setting: the page that uses it decides whether to render.
  */
 export function useOddsHistory(enabled = true) {
-  return useQuery({ queryKey: qk.oddsHistory(), queryFn: ({ signal }) => api.oddsHistory(signal), staleTime: 6 * MS.hour, enabled })
+  return useQuery({ queryKey: qk.oddsHistory(), queryFn: ({ signal }) => api.oddsHistory(signal), staleTime: 30 * MS.minute, enabled })
 }
 
 /** One game's line, or null (setting off, preseason, not loaded, or no line listed). */

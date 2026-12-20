@@ -29,6 +29,7 @@ import {
   fpiFromEspn,
 } from './adapters/espn'
 import { leagueGamesFromNflverse, oddsHistoryFromNflverse, scheduleFromNflverse } from './adapters/nflverse'
+import { overlaySeason } from './adapters/odds-history-overlay'
 import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
@@ -44,8 +45,10 @@ export const TTL = {
   leagueGames: 3600,
   /** Bengals closing-line history since 1999 (nflverse; one parse per fill). */
   oddsHistory: 12 * 3600,
+  /** Merged view (nflverse + this season from ESPN/Open-Meteo); short so new finals appear the same day. */
+  oddsHistoryMerged: 900,
   /** Browser/CDN max-age for /api/odds-history. */
-  oddsHistoryHttp: 3600,
+  oddsHistoryHttp: 900,
   news: 900,
   injuries: 3600,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
@@ -178,12 +181,59 @@ export function getLeagueGames(env: UpstreamEnv, season: number): Promise<CacheR
 }
 
 /** Every Bengals regular-season and playoff game since 1999 with nflverse closing lines. */
-export function getOddsHistory(env: UpstreamEnv): Promise<CacheResult<Sourced<OddsHistory>>> {
+function getOddsHistoryBase(env: UpstreamEnv): Promise<CacheResult<Sourced<OddsHistory>>> {
   return cached('odds-history', TTL.oddsHistory, async () => {
     const csv = await nflverse.gamesCsv(env)
     const h = oddsHistoryFromNflverse(csv, nowIso())
     if (!h.games.length) throw new UpstreamError('nflverse has no Bengals games', 502, 'odds-history')
     return { data: validate(oddsHistorySchema, h, 'odds-history'), source: 'nflverse' }
+  })
+}
+
+/**
+ * Kickoff-hour weather for one final game, weather only (no predictor call). Archive first,
+ * forecast API while the archive lags. Null for domes, unknown venues or when Open-Meteo has nothing yet.
+ */
+function getKickoffWeather(env: UpstreamEnv, game: Game): Promise<CacheResult<{ weather: KickoffWeather | null }>> {
+  return cached(`kickoff-weather:${game.id}`, (v: { weather: KickoffWeather | null }) => (v.weather ? 30 * 86400 : 6 * 3600), async () => {
+    const venue = venueForGame(game)
+    const plan = planWeather(game, venue, Date.now())
+    if (plan.fetch !== 'archive' || !venue || !plan.day || venue.roof !== 'outdoor') return { weather: null }
+    const get = async (kind: 'forecast' | 'archive') => weatherFromOpenMeteo(await openMeteo.hourly(env, kind, venue.lat, venue.lon, plan.day!), game.date, false)
+    const weather = (await get('archive').catch(() => null)) ?? (await get('forecast').catch(() => null))
+    return { weather }
+  })
+}
+
+/**
+ * Odds history with the current season's gaps filled: ESPN scores and DraftKings lines where
+ * nflverse has not caught up yet, Open-Meteo kickoff weather for outdoor finals. Any part that
+ * fails leaves the nflverse rows as they are.
+ */
+export function getOddsHistory(env: UpstreamEnv): Promise<CacheResult<Sourced<OddsHistory>>> {
+  return cached('odds-history:merged', TTL.oddsHistoryMerged, async () => {
+    const base = (await getOddsHistoryBase(env)).value.data
+    try {
+      const season = (await getSeason(env)).value.data.year
+      const sched = (await getSchedule(env, season)).value.data
+      const games = sched.games.filter((g) => g.seasonType !== 'pre' && g.status !== 'canceled')
+      const odds = await getOdds(env, season).then((r) => r.value.data.games, () => null)
+      const finals = games.filter((g) => g.state === 'post')
+      const rows = new Map(base.games.filter((r) => r.season === season).map((r) => [r.id, r]))
+      const needWeather = finals.filter((g) => {
+        const r = rows.get(g.id)
+        return r && r.tempF == null && r.windMph == null && r.roof !== 'dome' && r.roof !== 'closed'
+      })
+      const weatherList = await mapLimit(needWeather, 2, (g) => getKickoffWeather(env, g).then((r) => r.value.weather, () => null))
+      const weather = new Map(needWeather.map((g, i) => [g.id, weatherList[i] ?? null]))
+      const roof = new Map(games.map((g) => [g.id, venueForGame(g)?.roof ?? null]))
+      const { history, counts } = overlaySeason(base, { season, games, odds, weather, roof })
+      const touched = counts.scores + counts.lines + counts.weather > 0
+      return { data: validate(oddsHistorySchema, history, 'odds-history'), source: touched ? 'nflverse+espn+open-meteo' : 'nflverse' }
+    } catch (e) {
+      console.warn('[odds-history] season overlay failed; serving nflverse only', e)
+      return { data: base, source: 'nflverse' }
+    }
   })
 }
 
