@@ -2,7 +2,8 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
-import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, TIP_NOTE, TIP_PAGE_URL, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { APP_TIP_ROW } from '@/lib/appTips'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
 import { feedbackHref } from '@/lib/feedback'
@@ -72,6 +73,27 @@ function NavRow({ to, label, Icon, hash, description }: { to: '/settings' | '/mo
   )
 }
 
+/** Android app only, and only once APP_TIP_ROW is on: opens the website's tip page in the phone's browser. */
+function AppTipRow() {
+  if (!isNative() || !APP_TIP_ROW) return null
+  return (
+    <a
+      href={TIP_PAGE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-h-14 items-center gap-3 px-4 py-2 text-sm font-medium text-ink-0 hover:bg-bg-2"
+    >
+      <Heart aria-hidden="true" className="size-5 shrink-0 text-ink-1" />
+      <span className="flex-1">
+        Tip the developer
+        <span className="block text-xs font-normal text-ink-2">{TIP_NOTE}</span>
+      </span>
+      <ExternalIcon aria-hidden="true" className="size-4 shrink-0 text-ink-2" />
+      <span className="sr-only"> (opens in your browser)</span>
+    </a>
+  )
+}
+
 function SupportRow() {
   const show = useTipSheet((s) => s.show)
   if (!tipsVisible()) return null
@@ -117,6 +139,7 @@ export default function More() {
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
         <FeedbackRow />
         <SupportRow />
+        <AppTipRow />
       </Card>
 
       {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
