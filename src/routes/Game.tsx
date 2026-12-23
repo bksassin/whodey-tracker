@@ -51,12 +51,12 @@ import { clockLabel, countdownTo, fmtCountdown, MS } from '@/lib/time'
 import { cn } from '@/lib/cn'
 import type { Game, LiveGame, TeamRef } from '@/lib/types'
 
-type Tab = 'summary' | 'box' | 'plays' | 'watch'
+// No separate Watch tab: the Summary already shows where to watch before and during the game.
+type Tab = 'summary' | 'box' | 'plays'
 const TABS: { value: Tab; label: string }[] = [
   { value: 'summary', label: 'Summary' },
   { value: 'box', label: 'Box score' },
   { value: 'plays', label: 'Plays' },
-  { value: 'watch', label: 'Watch' },
 ]
 
 /** "Kickoff in 2d 3h 14m": ticks once a minute, every second only in the final hour. */
@@ -142,9 +142,19 @@ export default function GameDetails() {
   const away = live?.away ?? game?.away
   const state = live?.state ?? game?.state
   const showScore = state === 'in' || state === 'post'
-  // Box score and Plays are empty before kickoff: hide them (and fall back to Summary).
-  const tabs = state === 'pre' ? TABS.filter((t) => t.value === 'summary' || t.value === 'watch') : TABS
-  const tab: Tab = tabs.some((t) => t.value === tabParam) ? tabParam! : 'summary'
+  // Box score and Plays are empty before kickoff: no tab bar then (Summary only). Old ?tab=watch links land on Summary.
+  const tabs = state === 'pre' ? TABS.filter((t) => t.value === 'summary') : TABS
+  const tab: Tab = tabs.find((t) => t.value === tabParam)?.value ?? 'summary'
+  // Switching tabs keeps your place: if you had scrolled past the tab bar, the new tab starts right under it.
+  const tabsTop = useRef<HTMLDivElement>(null)
+  const keepPlace = () => {
+    const el = tabsTop.current
+    if (!el) return
+    requestAnimationFrame(() => {
+      const top = el.getBoundingClientRect().top + window.scrollY - (56 + 8)
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' as ScrollBehavior })
+    })
+  }
   const isNext = !!game && !!cur.data && nextGame(cur.data, Date.now())?.id === game.id
 
   const homeScore = live?.homeScore ?? game?.homeScore ?? null
@@ -259,6 +269,8 @@ export default function GameDetails() {
       {/* PREGAME_CARD_SLOT */}
       {state === 'pre' && home && away ? <PregameCard eventId={gameId} home={home} away={away} className="mt-4" /> : null}
 
+      <div ref={tabsTop} aria-hidden="true" />
+      {tabs.length > 1 ? (
       <nav aria-label={`${title} sections`} className="sticky top-[calc(56px+env(safe-area-inset-top))] z-20 -mx-4 mt-4 border-b border-line bg-bg-0/90 px-4 backdrop-blur-md lg:mx-0 lg:px-0">
         <div className="flex gap-1 overflow-x-auto">
           {tabs.map((t) => (
@@ -268,6 +280,8 @@ export default function GameDetails() {
               params={{ gameId }}
               search={(s) => ({ ...s, tab: t.value === 'summary' ? undefined : t.value })}
               replace
+              resetScroll={false}
+              onClick={keepPlace}
               aria-current={t.value === tab ? 'page' : undefined}
               className={cn(
                 'press-fade inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-sm font-semibold whitespace-nowrap',
@@ -280,6 +294,7 @@ export default function GameDetails() {
         </div>
         {isLive && live ? <MiniScoreBar live={live} visible={past} target={heroRef} className="absolute inset-x-0 top-full" /> : null}
       </nav>
+      ) : null}
 
       <div className="mt-4 space-y-4">
         {q.rateLimited ? (
@@ -305,6 +320,7 @@ export default function GameDetails() {
               {live.state === 'post' ? <FinalConditions eventId={gameId} home={live.home} away={live.away} /> : null}
               {/* Finals: the story of the game first, betting context last. */}
               {game && live.state !== 'post' ? <OddsCard game={game} /> : null}
+              {game && live.state === 'in' ? <WatchCard game={game} compact /> : null}
               <ScoringPlays live={live} />
               <Leaders live={live} />
               <TeamStats live={live} compact />
@@ -367,13 +383,6 @@ export default function GameDetails() {
           )
         ) : null}
 
-        {tab === 'watch' ? (
-          game ? (
-            <WatchCard game={game} />
-          ) : (
-            <EmptyState title="Broadcast details not available">This game is not in the current or previous season's schedule.</EmptyState>
-          )
-        ) : null}
       </div>
     </>
   )
