@@ -14,19 +14,16 @@ export function bengalsPathText({ road, standings }: Pick<RoadState, 'road' | 's
   const parts: string[] = []
   const conf = standings.conference.find((r) => r.team.id === BENGALS_ID)
   if (conf?.playoffSeed && conf.playoffSeed <= 7) parts.push(`${conf.playoffSeed} seed`)
-  const div = standings.division
-  const i = div.findIndex((r) => r.team.id === BENGALS_ID)
-  const cin = div[i]
-  if (cin && div.length > 1) {
-    if (i === 0) {
-      const next = div[1]!
-      const gb = gamesApart(cin, next)
-      parts.push(gb > 0 ? `${fmtGames(gb)} up on ${next.team.name} in the North` : `tied with ${next.team.name} atop the North`)
-    } else {
-      const lead = div[0]!
-      const gb = gamesApart(lead, cin)
-      parts.push(gb > 0 ? `${fmtGames(gb)} back of ${lead.team.name} in the North` : `tied with ${lead.team.name} atop the North`)
-    }
+  // Compare with the best other North team by record, never by list position (ESPN's order can be off).
+  const cin = standings.division.find((r) => r.team.id === BENGALS_ID)
+  const best = standings.division
+    .filter((r) => r.team.id !== BENGALS_ID)
+    .sort((a, b) => gamesApart(b, a) || (a.playoffSeed ?? 99) - (b.playoffSeed ?? 99))[0]
+  if (cin && best) {
+    const gb = gamesApart(cin, best)
+    if (gb > 0) parts.push(`${fmtGames(gb)} up on ${best.team.name} in the North`)
+    else if (gb < 0) parts.push(`${fmtGames(-gb)} back of ${best.team.name} in the North`)
+    else parts.push(`tied with ${best.team.name} atop the North`)
   }
   if (road.status === 'eliminated') parts.push('eliminated from playoff contention')
   else if (road.status === 'clinched-bye') parts.push('clinched the first-round bye')
