@@ -106,7 +106,7 @@ export interface RootSearch extends ReplaySearch {
 }
 export type { ScheduleSearch }
 export interface GameSearch {
-  tab?: 'summary' | 'box' | 'plays' | 'watch'
+  tab?: 'summary' | 'box' | 'plays'
 }
 
 const rootRoute = createRootRoute({
@@ -134,7 +134,7 @@ const gameRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/game/$gameId',
   validateSearch: (s: Record<string, unknown>): GameSearch => ({
-    tab: oneOf(s.tab, ['summary', 'box', 'plays', 'watch'] as const),
+    tab: oneOf(s.tab, ['summary', 'box', 'plays'] as const),
   }),
   component: page(Game),
 })
