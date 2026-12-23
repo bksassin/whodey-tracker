@@ -210,22 +210,31 @@ function standingRow(entry: Raw, divisionName: string | null, conferenceHint: St
   }
 }
 
-/** One conference response (`standings?group=8` AFC, `group=7` NFC; children = 4 divisions). */
+/** Conference rank (ESPN playoffSeed 1..16, tiebreakers applied), then win %. */
+function bySeedThenPct(a: StandingRow, b: StandingRow): number {
+  const sa = a.playoffSeed ?? 99
+  const sb = b.playoffSeed ?? 99
+  return sa !== sb ? sa - sb : b.winPct - a.winPct
+}
+
+/**
+ * One conference response (`standings?group=8` AFC, `group=7` NFC; children = 4 divisions).
+ * Division entries are NOT in standings order (Dec 22, 2026: AFC North listed BAL 4-9-1 first,
+ * AFC East had NE 8-6 after MIA 1-13), so each division is sorted by conference rank, which keeps
+ * the division tiebreakers.
+ */
 function conferenceFromEspn(raw: Raw, hint: StandingRow['conference']) {
   const children = arr(raw?.children)
   const rowsByDiv = children.map((c) => ({
     id: str(c?.id),
     rows: arr(c?.standings?.entries)
       .map((e) => standingRow(e, str(c?.name), hint))
-      .filter((r): r is StandingRow => r !== null),
+      .filter((r): r is StandingRow => r !== null)
+      .sort(bySeedThenPct),
     season: int(c?.standings?.season),
   }))
   const all = rowsByDiv.flatMap((d) => d.rows)
-  const bySeed = [...all].sort((a, b) => {
-    const sa = a.playoffSeed ?? 99
-    const sb = b.playoffSeed ?? 99
-    return sa !== sb ? sa - sb : b.winPct - a.winPct
-  })
+  const bySeed = [...all].sort(bySeedThenPct)
   return { rowsByDiv, all, bySeed }
 }
 
