@@ -4,6 +4,7 @@ import { del } from 'idb-keyval'
 import { Trash2 } from 'lucide-react'
 import { Button, Card } from '@/components/ui'
 import { ODDS_DISCLAIMER } from '@/lib/odds'
+import { OPENING_KEY } from '@/lib/opening'
 import { useSettings } from '@/store/settings'
 import { Toggle } from './Toggle'
 
@@ -17,6 +18,7 @@ export function DataPrivacyCard() {
   const showSponsorSlot = useSettings((s) => s.showSponsorSlot)
   const showOdds = useSettings((s) => s.showOdds)
   const showNewsImages = useSettings((s) => s.showNewsImages)
+  const showOpening = useSettings((s) => s.showOpening)
   const set = useSettings((s) => s.set)
   const reset = useSettings((s) => s.reset)
   const [confirming, setConfirming] = useState(false)
@@ -30,6 +32,7 @@ export function DataPrivacyCard() {
     try {
       // A fresh start: after the reload the welcome asks again which team to follow.
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ state: { welcomed: false }, version: 1 }))
+      localStorage.removeItem(OPENING_KEY)
     } catch {
       /* storage unavailable */
     }
@@ -73,6 +76,14 @@ export function DataPrivacyCard() {
           description="News thumbnails. Off in Reduced data mode."
           checked={showNewsImages}
           onChange={(v) => set({ showNewsImages: v })}
+        />
+      </div>
+      <div className="mt-3">
+        <Toggle
+          label="Opening animation"
+          description="A quick one when you open the app. Tap to skip it."
+          checked={showOpening}
+          onChange={(v) => set({ showOpening: v })}
         />
       </div>
 

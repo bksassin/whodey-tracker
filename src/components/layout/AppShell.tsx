@@ -10,6 +10,7 @@ import { AdSlot, ConsentBanner } from '@/ads'
 import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
 import { useMarketSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
+import { useOpening } from '@/lib/opening'
 import { shouldShowWelcome, storageWorks } from '@/lib/welcome'
 import { AppIcon } from '@/components/ui/AppIcon'
 import { StatusBanner } from '@/components/ui/StatusBanner'
@@ -33,7 +34,9 @@ function WelcomeHost() {
   const { pathname } = useLocation()
   const [storageOk] = useState(storageWorks)
   const [active, setActive] = useState(false)
-  const show = shouldShowWelcome({ welcomed, pathname, storageOk })
+  // The sheet would open on top of the opening animation, so it waits its turn.
+  const opened = useOpening((s) => s.done)
+  const show = opened && shouldShowWelcome({ welcomed, pathname, storageOk })
   // Stays mounted once shown, so it can close normally (and hand focus back) after it saves welcomed.
   useEffect(() => {
     if (show) setActive(true)

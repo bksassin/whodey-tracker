@@ -139,6 +139,10 @@ Done for the website:
 - Fixed: the playoff magic number could be far too low, or a live team shown as out of reach, when rivals
   who still play each other can't all reach a win total (magic.test.ts). Also ported to Who Dey Tracker (2a6531c).
 
+- Opening animation (the owner's idea; src/lib/opening.ts, Opening.tsx): first open rolls all 32 balls (3.4 s),
+  later opens show only the team's ball (1.1 s), nothing within an hour of last use, on direct links or with
+  reduced motion. Tap skips; switch in Settings. Replay it with /?intro=full or /?intro=short.
+
 Later, when they ask:
 - Android app for First Down: own app id, sends `teamId`, icon switching per team, new APK.
 - USPTO class 9 search, store listing and the $25 fee.

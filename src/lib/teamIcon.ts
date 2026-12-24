@@ -5,6 +5,8 @@ import { DEFAULT_TEAM_ID, teamById } from './teams'
 export interface IconPaths {
   /** 96 px, for the app's own screens. */
   small: string
+  /** 512 px, for the opening animation. */
+  large: string
   favicon: string
   /** iPhone home screen (read when the app is added). */
   touch: string
@@ -14,6 +16,7 @@ export interface IconPaths {
 
 const NEUTRAL: IconPaths = {
   small: '/icons/icon-96.webp',
+  large: '/icons/icon-512.png',
   favicon: '/icons/favicon.svg',
   touch: '/icons/apple-touch-icon.png',
   manifest: '/manifest.webmanifest',
@@ -26,6 +29,7 @@ export function iconPaths(teamId: string | null): IconPaths {
   const a = team.abbr.toLowerCase()
   return {
     small: `/icons/teams/${a}-96.webp`,
+    large: `/icons/teams/${a}-512.png`,
     favicon: `/icons/teams/${a}-favicon.svg`,
     touch: `/icons/teams/${a}-touch.png`,
     manifest: `/manifests/${a}.webmanifest`,

@@ -25,6 +25,8 @@ export interface SettingsState {
   /** Show betting lines (information only, via ESPN/DraftKings). */
   showOdds: boolean
   showNewsImages: boolean
+  /** Play the opening animation (src/lib/opening.ts). */
+  showOpening: boolean
   /** 'auto' detects from the device time zone; outside the US shows international watch info. */
   region: RegionSetting
   /** 'auto' follows the region: °F and mph in the US, °C and km/h elsewhere. */
@@ -62,6 +64,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   showSponsorSlot: true,
   showOdds: true,
   showNewsImages: true,
+  showOpening: true,
   region: 'auto',
   units: 'auto',
   alerts: { pregame: true, scores: true, halftime: true, close: true, final: true },

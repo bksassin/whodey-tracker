@@ -1,0 +1,106 @@
+// The opening animation (src/components/layout/Opening.tsx): when it plays, and the reel of team icons.
+import { create } from 'zustand'
+import { useSettings } from '@/store/settings'
+import { prefersReducedMotion } from './motion'
+import { pickedTeamId } from './teamIcon'
+import { TEAMS, teamById } from './teams'
+
+/** `full`: every team's ball rolls past (the first time only). `short`: just the followed team's ball, about a second. */
+export type OpeningKind = 'full' | 'short'
+
+/** When the app was last used (ms); there once the opening has played on this device. */
+export const OPENING_KEY = 'fd.opening.v1'
+/** Back within this time: straight to the app, so checking a score during a game never waits. */
+export const OPENING_REST_MS = 60 * 60 * 1000
+
+export interface OpeningInput {
+  pathname: string
+  search: string
+  /** Last use in ms; null when it never played here. */
+  last: number | null
+  now: number
+  /** Settings switch. */
+  enabled: boolean
+  reducedMotion: boolean
+  reducedData: boolean
+  /** Opened in a background tab. */
+  hidden: boolean
+}
+
+export function openingFor(i: OpeningInput): OpeningKind | null {
+  if (i.reducedMotion || i.hidden) return null
+  // ?intro=full or ?intro=short shows it on purpose.
+  const asked = new URLSearchParams(i.search).get('intro')
+  if (asked === 'full' || asked === 'short') return asked
+  // Only the app's own front door: never in front of a game opened from an alert or a shared link.
+  if (!i.enabled || i.pathname !== '/' || /[?&](sim|replay)=/.test(i.search)) return null
+  if (i.last === null) return i.reducedData ? 'short' : 'full'
+  const away = i.now - i.last
+  return away >= 0 && away < OPENING_REST_MS ? null : 'short'
+}
+
+/** Order of the balls in /icons/teams/reel.webp (scripts/make-team-icons.mjs), then the neutral one. */
+export const REEL = [...TEAMS.map((t) => t.abbr)].sort()
+export const REEL_COUNT = REEL.length + 1
+export const REEL_SRC = '/icons/teams/reel.webp'
+/** How far the reel rolls: almost all the way round, so every team comes by. */
+export const REEL_ROLL = REEL_COUNT - 2
+
+/** Reel positions to start from and stop at, so it lands on this team (or the neutral ball). */
+export function reelStops(teamId: string | null): { from: number; to: number } {
+  const abbr = teamId ? teamById(teamId)?.abbr : undefined
+  const at = abbr ? REEL.indexOf(abbr) : REEL.length
+  const to = at + REEL_COUNT
+  return { from: to - REEL_ROLL, to }
+}
+
+interface OpeningState {
+  kind: OpeningKind | null
+  /** The team it lands on, fixed at the start. */
+  teamId: string | null
+  /** True once it is over, or when it doesn't play: the welcome sheet waits for this. */
+  done: boolean
+  finish: () => void
+}
+
+export const useOpening = create<OpeningState>()((set) => ({ kind: null, teamId: null, done: true, finish: () => set({ done: true }) }))
+
+/** Call once before the first render. */
+export function startOpening(): void {
+  let last: number | null
+  try {
+    const raw = localStorage.getItem(OPENING_KEY)
+    last = raw === null ? null : Number(raw) || 0
+    // Without storage it would play in full every time, so it doesn't play at all.
+    localStorage.setItem(`${OPENING_KEY}.probe`, '1')
+    localStorage.removeItem(`${OPENING_KEY}.probe`)
+  } catch {
+    return
+  }
+  const s = useSettings.getState()
+  const kind = openingFor({
+    pathname: window.location.pathname,
+    search: window.location.search,
+    last,
+    now: Date.now(),
+    enabled: s.showOpening,
+    reducedMotion: prefersReducedMotion(),
+    reducedData: s.reducedData,
+    hidden: document.visibilityState === 'hidden',
+  })
+  const stamp = () => {
+    try {
+      localStorage.setItem(OPENING_KEY, String(Date.now()))
+    } catch {
+      /* storage full or blocked */
+    }
+  }
+  if (kind) {
+    stamp()
+    useOpening.setState({ kind, teamId: pickedTeamId(s), done: false })
+  }
+  // The rest time counts from when the app was last on screen. Not before the first play, so that isn't lost.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && localStorage.getItem(OPENING_KEY) !== null) stamp()
+  })
+}

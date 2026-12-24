@@ -13,6 +13,8 @@ import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
 import { prefetchRoutes } from './lib/prefetchRoutes'
 import { installAccent } from './lib/accent'
+import { startOpening } from './lib/opening'
+import { Opening } from './components/layout/Opening'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -47,6 +49,7 @@ document.addEventListener('touchstart', () => {}, { passive: true })
 const sim = simFixture()
 
 installAccent()
+startOpening()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -69,6 +72,7 @@ createRoot(document.getElementById('root')!).render(
     >
       <RouterProvider router={router} />
       <UpdatePrompt />
+      <Opening />
     </PersistQueryClientProvider>
   </StrictMode>,
 )
