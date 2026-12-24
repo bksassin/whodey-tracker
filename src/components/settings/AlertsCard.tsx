@@ -79,15 +79,20 @@ export function AlertsCard() {
     let alive = true
     void (async () => {
       let s = await getSubscription()
+      let sent = false
       const { alertsEndpoint } = useSettings.getState()
       // Turned on here before but the browser lost the subscription: put it back without a tap.
       if (!s && alertsEndpoint && publicKey && currentPermission() === 'granted') {
         const { alerts, teamId } = useSettings.getState()
         s = await restoreSubscription(publicKey, alerts, teamId).catch(() => null)
-        if (s) set({ alertsTeamId: teamId })
+        if (s) {
+          sent = true
+          set({ alertsTeamId: teamId })
+        }
       }
       if (!alive) return
-      if (s) set({ alertsEndpoint: s.endpoint, ...(s.endpoint !== alertsEndpoint ? { alertsSyncedAt: new Date().toISOString() } : {}) })
+      // Found, but not sent from here: leave it marked unsent, so AlertsKeeper tells the server.
+      if (s) set({ alertsEndpoint: s.endpoint, ...(s.endpoint !== alertsEndpoint ? { alertsSyncedAt: sent ? new Date().toISOString() : null } : {}) })
       setSub(s)
       setChecked(true)
     })()

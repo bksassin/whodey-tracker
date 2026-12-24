@@ -28,7 +28,8 @@ export function DataPrivacyCard() {
     setBusy(true)
     reset()
     try {
-      localStorage.removeItem(SETTINGS_STORAGE_KEY)
+      // A fresh start: after the reload the welcome asks again which team to follow.
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ state: { welcomed: false }, version: 1 }))
     } catch {
       /* storage unavailable */
     }

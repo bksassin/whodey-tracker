@@ -48,12 +48,12 @@ export function shouldShowWelcome(i: { welcomed: boolean; pathname: string; stor
   return !NO_WELCOME_PATHS.includes(path)
 }
 
-export type WelcomeStep = 'intro' | 'alerts'
+export type WelcomeStep = 'team' | 'intro' | 'alerts'
 
 /**
  * The steps to show. iPhone/iPad in the browser skips alerts: Apple only allows them once the
  * app is added to the Home Screen, so offering them here would lead nowhere.
  */
 export function welcomeSteps(i: { platform: Platform; installed: boolean }): WelcomeStep[] {
-  return i.platform === 'ios' && !i.installed ? ['intro'] : ['intro', 'alerts']
+  return i.platform === 'ios' && !i.installed ? ['team', 'intro'] : ['team', 'intro', 'alerts']
 }

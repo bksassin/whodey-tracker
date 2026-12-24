@@ -38,11 +38,11 @@ describe('shouldShowWelcome', () => {
 
 describe('welcomeSteps', () => {
   it('skips the alerts step on iPhone/iPad in the browser', () => {
-    expect(welcomeSteps({ platform: 'ios', installed: false })).toEqual(['intro'])
+    expect(welcomeSteps({ platform: 'ios', installed: false })).toEqual(['team', 'intro'])
   })
   it('offers alerts from the Home Screen on iOS, and on Android and desktop', () => {
-    expect(welcomeSteps({ platform: 'ios', installed: true })).toEqual(['intro', 'alerts'])
-    expect(welcomeSteps({ platform: 'android', installed: false })).toEqual(['intro', 'alerts'])
-    expect(welcomeSteps({ platform: 'desktop', installed: false })).toEqual(['intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'ios', installed: true })).toEqual(['team', 'intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'android', installed: false })).toEqual(['team', 'intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'desktop', installed: false })).toEqual(['team', 'intro', 'alerts'])
   })
 })

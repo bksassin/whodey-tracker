@@ -11,6 +11,7 @@ import { AppShell } from '@/components/layout/AppShell'
 import { ErrorCard, RouteErrorBoundary } from '@/components/layout/ErrorFallback'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { PRIMARY_NAV } from '@/components/layout/nav'
 import { prefersReducedMotion, routeTransition, supportsViewTransitionTypes } from '@/lib/motion'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
@@ -75,11 +76,15 @@ const page = (C: ComponentType) =>
 function RootLayout() {
   const { pathname } = useLocation()
   const liveDot = useLiveDot()
+  // A new team starts every page fresh (scroll position, search text, open sections). Settings is
+  // left alone: the team is picked there, and its sheet has to close and hand focus back.
+  const teamId = useMyTeamId()
+  const pageKey = pathname === '/settings' ? 'settings' : teamId
   return (
     <AppShell liveDot={liveDot}>
       <RouteErrorBoundary key={pathname}>
         <Suspense fallback={<PageFallback />}>
-          <PageIn>
+          <PageIn key={pageKey}>
             <Outlet />
           </PageIn>
         </Suspense>

@@ -75,6 +75,17 @@ no change.
   (branch `android-app` has its own token code) before its users can follow another team.
 - Not yet seen: a real alert on a real phone from this copy, and a full Sunday's running time.
 
+## Team picker (2026-12-23, moved up from Phase 6)
+
+- Settings "Your team" card and the first step of the welcome sheet use the same picker
+  (src/components/team/TeamPicker.tsx): 32 teams by division, with search. Closing the welcome without
+  picking leaves the Bengals.
+- Saved data of other teams is kept (every key has the team), so switching back is instant.
+- A switch restarts the open page (scroll, search text, open sections) and moves game alerts.
+- "Clear saved data" now asks for the team again after the reload, and an alert subscription the
+  settings don't know about is sent to the server again, so it can't stay on the old team.
+- Still to do in Phase 6: the First Down name, icon, share text and SITE_URL.
+
 ## Decide first
 
 1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.

@@ -7,13 +7,14 @@ import { useSettings } from '@/store/settings'
 /** One pass: tell the server about this device again if needed. */
 async function check(): Promise<void> {
   if (!pushSupported() || Notification.permission !== 'granted') return
-  const s = useSettings.getState()
   const current = await getSubscription().catch(() => null)
-  // Subscribed before this version remembered it: record it so it can be restored later.
-  if (!s.alertsEndpoint) {
-    if (current) s.set({ alertsEndpoint: current.endpoint })
-    return
+  // A subscription this device's settings don't know about (saved data was cleared, or it is from an
+  // older version): remember it, and send it again, since the server may have another team or choices.
+  if (!useSettings.getState().alertsEndpoint) {
+    if (!current) return
+    useSettings.getState().set({ alertsEndpoint: current.endpoint, alertsSyncedAt: null })
   }
+  const s = useSettings.getState()
   const { teamId } = s
   if (!needsRestore({ endpoint: s.alertsEndpoint, syncedAt: s.alertsSyncedAt, current: current?.endpoint ?? null, teamId, syncedTeamId: s.alertsTeamId, now: Date.now() })) return
   const cfg = await api.pushConfig().catch(() => null)

@@ -2,13 +2,15 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { Bell, BookOpen } from 'lucide-react'
 import { Button, Sheet } from '@/components/ui'
+import { TeamPicker } from '@/components/team/TeamPicker'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { APP_NAME } from '@/lib/config'
 import { useInstall } from '@/lib/install'
 import { welcomeSteps } from '@/lib/welcome'
 import { useSettings } from '@/store/settings'
 
 /** Saves `patch`; a storage failure never blocks the app (the sheet just closes). */
-function save(patch: { welcomed?: boolean; simpleMode?: boolean }) {
+function save(patch: { welcomed?: boolean; simpleMode?: boolean; teamId?: string }) {
   try {
     useSettings.getState().set(patch)
   } catch {
@@ -17,7 +19,7 @@ function save(patch: { welcomed?: boolean; simpleMode?: boolean }) {
 }
 
 /**
- * First-open welcome (once per device): what the app is, an optional plain-English mode for fans
+ * First-open welcome (once per device): which team the app should follow, an optional plain-English mode for fans
  * new to football, and a pointer to game alerts. Closing it any way (X, Esc, backdrop) counts as done.
  */
 export default function WelcomeSheet() {
@@ -26,7 +28,8 @@ export default function WelcomeSheet() {
   const { platform, installed } = useInstall()
   // Fixed when the sheet opens, so installing mid-way can't reshuffle the steps.
   const [steps] = useState(() => welcomeSteps({ platform, installed }))
-  const step = steps[index] ?? 'intro'
+  const step = steps[index] ?? 'team'
+  const { team } = useMyTeam()
   const navigate = useNavigate()
   const headingId = useId()
   const firstButton = useRef<HTMLButtonElement>(null)
@@ -62,7 +65,7 @@ export default function WelcomeSheet() {
         open={open}
         onClose={finish}
         title="Get game alerts"
-        description="A heads-up before kickoff, every Bengals score and the final, even when the app is closed."
+        description={`A heads-up before kickoff, every ${team.name} score and the final, even when the app is closed.`}
       >
         {counter}
         <div className="flex items-start gap-3 rounded-card border border-line bg-bg-1 p-3">
@@ -90,21 +93,30 @@ export default function WelcomeSheet() {
     )
   }
 
+  if (step === 'team') {
+    return (
+      <Sheet open={open} onClose={finish} title={`Welcome to ${APP_NAME}`} description="Who do you follow? Pick a team and the whole app follows it. Free, with no ads and no account.">
+        {counter}
+        <TeamPicker
+          onPick={(t) => {
+            save({ teamId: t.id })
+            next()
+          }}
+        />
+      </Sheet>
+    )
+  }
+
   return (
-    <Sheet
-      open={open}
-      onClose={finish}
-      title={`Welcome to ${APP_NAME}`}
-      description="Bengals scores, schedule, standings and game alerts in one place. Free, with no ads and no account."
-    >
+    <Sheet open={open} onClose={finish} title="New to football?" description="You can change this any time in Settings.">
       {counter}
       <div className="rounded-card border border-line bg-bg-1 p-3">
         <h3 id={headingId} className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-ink-0">
           <BookOpen aria-hidden="true" className="size-5 shrink-0 text-stripe" />
-          New to football?
+          Football help
         </h3>
         <p className="mt-1 text-sm text-ink-1">
-          The app can explain what's happening during games, what the standings and odds mean, and what football terms mean. You can change this any time in Settings.
+          The app can explain what's happening during games, what the standings and odds mean, and what football terms mean.
         </p>
       </div>
       <div role="group" aria-labelledby={headingId} className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
