@@ -21,6 +21,12 @@ no change.
 - **Icon:** our own color-band icon in the chosen team's colors (no logos). The Android app switches
   its home-screen icon when the team changes (activity-alias, 32 bundled icons; check the plugin is
   free and open source, or write it ourselves). An installed website keeps its install-time icon.
+- **Firebase project:** `firstdown-app` (display name "First Down"), created 2026-12-23; site will be
+  https://firstdown-app.web.app (`first-down` was already taken by someone else). This branch's
+  `.firebaserc` points only at it, so a deploy from here can never reach Who Dey Tracker. Needs the
+  Blaze plan (same card) and a $1 budget alert before the server can deploy. Still pointing at
+  whodey-tracker.web.app until Phase 6: `SITE_URL` (src/lib/config.ts), share URL
+  (src/ads/config.ts), VAPID subject (worker/push/webpush.ts, scripts/vapid-keys.mjs).
 - **Separate:** built on branch `multi-team` in `../whodey-tracker-teams`. Preview on a second
   Firebase Hosting site with its own server function and no alert sender until Phase 3; Android test
   build with its own app id so it installs next to Who Dey Tracker. (Second site needs Brandon's OK.)
