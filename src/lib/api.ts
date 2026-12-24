@@ -110,34 +110,37 @@ function withSim(path: string): string {
   return path + (path.includes('?') ? '&' : '?') + 'sim=' + encodeURIComponent(sim)
 }
 
+// Team routes always name the team (`?team=<ESPN id>`); the server answers for the Bengals without it.
+const forTeam = (teamId: string) => `team=${encodeURIComponent(teamId)}`
+
 export const api = {
   season: (signal?: AbortSignal) => getJson<SeasonInfo>(withSim('/api/season'), seasonInfoSchema, signal),
-  schedule: (season: number, signal?: AbortSignal) =>
-    getJson<Schedule>(withSim(`/api/schedule?season=${season}`), scheduleSchema, signal),
+  schedule: (teamId: string, season: number, signal?: AbortSignal) =>
+    getJson<Schedule>(withSim(`/api/schedule?${forTeam(teamId)}&season=${season}`), scheduleSchema, signal),
   /** The default team's division, AFC, NFC, all 32 teams, and ESPN FPI (null when unavailable). */
   standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), standingsSchema, signal),
   /** Every NFL game of the season (nflverse; ESPN team abbreviations). */
   leagueGames: (season: number, signal?: AbortSignal) =>
     getJson<LeagueGames>(withSim(`/api/league-games?season=${season}`), leagueGamesSchema, signal),
   /** `replay` applies only when it targets this game (REPLAY mode, src/lib/replay.ts). */
-  live: (gameId: string, signal?: AbortSignal, replay?: ReplayState | null) => {
-    const path = `/api/live/${encodeURIComponent(gameId)}`
-    const rq = replay && replay.gameId === gameId ? `?${replayQuery(replay)}` : ''
+  live: (teamId: string, gameId: string, signal?: AbortSignal, replay?: ReplayState | null) => {
+    const path = `/api/live/${encodeURIComponent(gameId)}?${forTeam(teamId)}`
+    const rq = replay && replay.gameId === gameId ? `&${replayQuery(replay)}` : ''
     return getJson<LiveGame>(withSim(path + rq), liveGameSchema, signal)
   },
-  news: (signal?: AbortSignal) => getJson<NewsItem[]>(withSim('/api/news'), newsListSchema, signal),
-  injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
-  /** Bengals roster (ESPN) with regular-season team leaders. */
-  roster: (signal?: AbortSignal) => getJson<Roster>(withSim('/api/roster'), rosterSchema, signal),
+  news: (teamId: string, signal?: AbortSignal) => getJson<NewsItem[]>(withSim(`/api/news?${forTeam(teamId)}`), newsListSchema, signal),
+  injuries: (teamId: string, signal?: AbortSignal) => getJson<InjuryItem[]>(withSim(`/api/injuries?${forTeam(teamId)}`), injuryListSchema, signal),
+  /** The team's roster (ESPN) with regular-season team leaders. */
+  roster: (teamId: string, signal?: AbortSignal) => getJson<Roster>(withSim(`/api/roster?${forTeam(teamId)}`), rosterSchema, signal),
   /** Playoff bracket (ESPN) for a season since 2002, with that season's seeds. */
   bracket: (season: number, signal?: AbortSignal) => getJson<Bracket>(withSim(`/api/bracket?season=${season}`), bracketSchema, signal),
   /** Betting lines for the season (information only). */
-  odds: (season: number, signal?: AbortSignal) => getJson<OddsResponse>(withSim(`/api/odds?season=${season}`), oddsResponseSchema, signal),
-  /** Every Bengals game since 1999 with nflverse closing lines (information only). */
-  oddsHistory: (signal?: AbortSignal) => getJson<OddsHistory>(withSim('/api/odds-history'), oddsHistorySchema, signal),
-  /** Venue, kickoff-hour weather (Open-Meteo) and ESPN FPI predictor for one Bengals game. */
-  pregame: (eventId: string, signal?: AbortSignal) =>
-    getJson<PregameInfo>(withSim(`/api/pregame/${encodeURIComponent(eventId)}`), pregameInfoSchema, signal),
+  odds: (teamId: string, season: number, signal?: AbortSignal) => getJson<OddsResponse>(withSim(`/api/odds?${forTeam(teamId)}&season=${season}`), oddsResponseSchema, signal),
+  /** Every game of the team since 1999 with nflverse closing lines (information only). */
+  oddsHistory: (teamId: string, signal?: AbortSignal) => getJson<OddsHistory>(withSim(`/api/odds-history?${forTeam(teamId)}`), oddsHistorySchema, signal),
+  /** Venue, kickoff-hour weather (Open-Meteo) and ESPN FPI predictor for one of the team's games. */
+  pregame: (teamId: string, eventId: string, signal?: AbortSignal) =>
+    getJson<PregameInfo>(withSim(`/api/pregame/${encodeURIComponent(eventId)}?${forTeam(teamId)}`), pregameInfoSchema, signal),
   // Game alerts (Web Push). Never sent with ?sim=: subscriptions are real.
   /** Whether the server can send alerts, and its VAPID public key (applicationServerKey). */
   pushConfig: (signal?: AbortSignal) => getJson<PushConfig>('/api/push/config', pushConfigSchema, signal),

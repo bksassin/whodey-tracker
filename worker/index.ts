@@ -20,6 +20,7 @@ import { pushRoutes } from './push/routes'
 import type { PushEnv } from './push/sender'
 import type { NativePushEnv } from './push/native'
 import { apiCors } from './cors'
+import { DEFAULT_TEAM_ID, teamById } from '../src/lib/teams'
 
 export const VERSION = '0.1.0'
 
@@ -58,12 +59,15 @@ function errorResponse(err: unknown): Response {
 
 /**
  * Success response. `public` + `max-age` lets browsers and shared caches (Firebase Hosting CDN,
- * which only caches function responses marked public) reuse it for the TTL. `cacheControl`
+ * which only caches function responses marked public) reuse it for as long as our own copy stays
+ * fresh, at most `ttl`. (A fixed max-age would let browsers sit on a copy we kept for only a
+ * minute, e.g. the standings right after a final.) `cacheControl`
  * overrides that, e.g. for an in-progress game: browsers always revalidate, the CDN holds 10 s.
  */
 function ok<T>(r: CacheResult<Sourced<T>>, ttl: number, cacheControl?: string): Response {
+  const maxAge = Math.max(5, Math.min(ttl, Math.ceil((r.expiresAt - Date.now()) / 1000)))
   const headers: Record<string, string> = {
-    'cache-control': r.stale ? 'public, max-age=30' : (cacheControl ?? `public, max-age=${ttl}`),
+    'cache-control': r.stale ? 'public, max-age=30' : (cacheControl ?? `public, max-age=${maxAge}`),
     'x-data-source': r.value.source,
     'x-fetched-at': new Date(r.fetchedAt).toISOString(),
   }
@@ -109,9 +113,31 @@ function sim(c: C, route: FixtureRoute, eventId?: string): Response | null {
   })
 }
 
+/**
+ * `?team=<ESPN id>` → that team; absent → the default team (installs from before teams existed);
+ * anything else → null (400, before any upstream call or cache entry).
+ */
+function teamParam(c: C): string | null {
+  const q = c.req.query('team')
+  if (q === undefined) return DEFAULT_TEAM_ID
+  return teamById(q) ? q : null
+}
+const badTeam = () => json({ error: 'unknown team', status: 400 }, 400, { 'cache-control': 'no-store' })
+
 function currentSeasonGuess(now = new Date()): number {
   // NFL seasons start in August/September; Jan–Jul belong to the previous season year.
   return now.getUTCMonth() < 7 ? now.getUTCFullYear() - 1 : now.getUTCFullYear()
+}
+
+/** A route whose only input is the team: fixture, then `?team=` check, then `run`. */
+function teamRoute(route: FixtureRoute, run: (env: Env, team: string) => Promise<Response>) {
+  return async (c: C): Promise<Response> => {
+    const s = sim(c, route)
+    if (s) return s
+    const team = teamParam(c)
+    if (!team) return badTeam()
+    return run(c.env ?? {}, team).catch(errorResponse)
+  }
 }
 
 app.get('/api/season', async (c) => sim(c, 'season') ?? getSeason(c.env ?? {}).then((r) => ok(r, TTL.season), errorResponse))
@@ -119,21 +145,25 @@ app.get('/api/season', async (c) => sim(c, 'season') ?? getSeason(c.env ?? {}).t
 app.get('/api/schedule', async (c) => {
   const s = sim(c, 'schedule')
   if (s) return s
+  const team = teamParam(c)
+  if (!team) return badTeam()
   const q = c.req.query('season')
   const season = q ? Number(q) : currentSeasonGuess()
   if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
-  return getSchedule(c.env ?? {}, season).then((r) => ok(r, TTL.schedule), errorResponse)
+  return getSchedule(c.env ?? {}, season, team).then((r) => ok(r, TTL.schedule), errorResponse)
 })
 
 // Betting lines, information only (ESPN core odds, DraftKings). Season defaults to the current one.
 app.get('/api/odds', async (c) => {
   const s = sim(c, 'odds')
   if (s) return s
+  const team = teamParam(c)
+  if (!team) return badTeam()
   const env = c.env ?? {}
   const q = c.req.query('season')
   const season = q ? Number(q) : await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
   if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
-  return getOdds(env, season).then((r) => ok(r, TTL.odds), errorResponse)
+  return getOdds(env, season, team).then((r) => ok(r, TTL.odds), errorResponse)
 })
 
 app.get('/api/standings', async (c) => sim(c, 'standings') ?? getStandings(c.env ?? {}).then((r) => ok(r, TTL.standings), errorResponse))
@@ -162,18 +192,20 @@ app.get('/api/bracket', async (c) => {
   return getBracket(env, season).then((r) => ok(r, Math.min(TTL.bracket(r.value.data), 3600)), errorResponse)
 })
 
-// Bengals closing lines since 1999 (nflverse games.csv; information only). Parsed once per 12 h fill.
-app.get('/api/odds-history', async (c) => sim(c, 'odds-history') ?? getOddsHistory(c.env ?? {}).then((r) => ok(r, TTL.oddsHistoryHttp), errorResponse))
+// The team's closing lines since 1999 (nflverse games.csv; information only). Parsed once per 12 h fill.
+app.get('/api/odds-history', teamRoute('odds-history', (env, team) => getOddsHistory(env, team).then((r) => ok(r, TTL.oddsHistoryHttp))))
 
 app.get('/api/live/:eventId', async (c) => {
   const s = sim(c, 'live')
   if (s) return s
   const id = c.req.param('eventId') ?? ''
   if (!/^\d{6,12}$/.test(id)) return json({ error: 'bad event id', status: 400 }, 400)
+  const team = teamParam(c)
+  if (!team) return badTeam()
   const rp = replayParamsFrom({ replayStart: c.req.query('replayStart'), replaySpeed: c.req.query('replaySpeed'), replayAt: c.req.query('replayAt') })
   if (rp) {
     // REPLAY: the real final (same cached service path, breaker included), time-shifted play by play.
-    return getLive(c.env ?? {}, id).then((r) => {
+    return getLive(c.env ?? {}, id, team).then((r) => {
       const final = r.value.data
       if (final.state !== 'post') return json({ error: 'replay needs a finished game', status: 409 }, 409, { 'cache-control': 'no-store' })
       const total = final.drives.reduce((n, d) => n + d.plays.length, 0)
@@ -193,23 +225,25 @@ app.get('/api/live/:eventId', async (c) => {
       })
     }, errorResponse)
   }
-  return getLive(c.env ?? {}, id).then(
+  return getLive(c.env ?? {}, id, team).then(
     (r) => ok(r, TTL.live(r.value.data), r.value.data.state === 'in' ? LIVE_IN_PROGRESS_CACHE : undefined),
     errorResponse,
   )
 })
 
-// Pre-game info for one Bengals game (current or previous season): curated venue, Open-Meteo
+// Pre-game info for one of the team's games (current or previous season): curated venue, Open-Meteo
 // kickoff-hour weather, ESPN FPI predictor. TTL depends on the game (see TTL.pregame).
 app.get('/api/pregame/:eventId', async (c) => {
   const id = c.req.param('eventId') ?? ''
   if (!/^\d{6,12}$/.test(id)) return json({ error: 'bad event id', status: 400 }, 400)
   const s = sim(c, 'pregame', id)
   if (s) return s
+  const team = teamParam(c)
+  if (!team) return badTeam()
   const env = c.env ?? {}
   try {
     const season = await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
-    const game = await findGame(env, id, season)
+    const game = await findGame(env, id, season, team)
     if (!game) return json({ error: 'unknown event', status: 404 }, 404, { 'cache-control': 'no-store' })
     const r = await getPregame(env, game)
     return ok(r, r.value.ttl)
@@ -218,12 +252,12 @@ app.get('/api/pregame/:eventId', async (c) => {
   }
 })
 
-app.get('/api/news', async (c) => sim(c, 'news') ?? getNews(c.env ?? {}).then((r) => ok(r, TTL.news), errorResponse))
+app.get('/api/news', teamRoute('news', (env, team) => getNews(env, team).then((r) => ok(r, TTL.news))))
 
-app.get('/api/injuries', async (c) => sim(c, 'injuries') ?? getInjuries(c.env ?? {}).then((r) => ok(r, TTL.injuries), errorResponse))
+app.get('/api/injuries', teamRoute('injuries', (env, team) => getInjuries(env, team).then((r) => ok(r, TTL.injuries))))
 
-// Bengals roster (active, IR/out, suspended, practice squad) with regular-season team leaders. No photos.
-app.get('/api/roster', async (c) => sim(c, 'roster') ?? getRoster(c.env ?? {}).then((r) => ok(r, TTL.rosterAfterGame), errorResponse))
+// The team's roster (active, IR/out, suspended, practice squad) with regular-season team leaders. No photos.
+app.get('/api/roster', teamRoute('roster', (env, team) => getRoster(env, team).then((r) => ok(r, TTL.rosterAfterGame))))
 
 app.get('/api/health', (c) =>
   json({ ok: true, version: VERSION, cache: cacheStats(), breakers: breakerState(), fixtures: fixtureNames(), time: new Date().toISOString() }, 200, {

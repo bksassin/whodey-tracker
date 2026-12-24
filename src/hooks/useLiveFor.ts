@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { keepPreviousData, useQuery, type Query } from '@tanstack/react-query'
 import { api, ApiRequestError } from '@/lib/api'
 import { qk } from '@/hooks/queries'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { liveIntervalMs } from '@/lib/season'
 import { MS } from '@/lib/time'
 import type { Game, LiveGame } from '@/lib/types'
@@ -99,10 +100,11 @@ export function useLiveFor(gameId: string | null | undefined, game?: Game | null
   const enabled = (opts.enabled ?? true) && !!gameId
   const reducedData = useSettings((s) => s.reducedData)
   const replay = useReplay()
+  const teamId = useMyTeamId()
   const isReplay = !!gameId && replay?.gameId === gameId
   const q = useQuery({
-    queryKey: qk.live(gameId ?? 'none', replay),
-    queryFn: ({ signal }) => api.live(gameId!, signal, replay),
+    queryKey: qk.live(teamId, gameId ?? 'none', replay),
+    queryFn: ({ signal }) => api.live(teamId, gameId!, signal, replay),
     enabled,
     // Changing replay speed / pause makes a new key: keep showing the game meanwhile.
     placeholderData: isReplay ? keepPreviousData : undefined,

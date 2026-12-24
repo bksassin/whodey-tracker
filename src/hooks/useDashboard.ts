@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/lib/api'
-import { qk, useSeason } from '@/hooks/queries'
+import { keepSameTeam, qk, useSeason } from '@/hooks/queries'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { followGame, resolveDashboardMode, type DashboardState } from '@/lib/season'
 import { MS } from '@/lib/time'
 import type { LiveGame, Schedule, SeasonInfo } from '@/lib/types'
@@ -11,12 +12,13 @@ import { useReplay } from './useReplay'
 
 /** Schedule query that can wait for the season year (same cache key as useSchedule). */
 export function useScheduleFor(season: number | undefined, enabled = true, refetchInterval: number | false = false) {
+  const teamId = useMyTeamId()
   return useQuery({
-    queryKey: qk.schedule(season ?? 0),
-    queryFn: ({ signal }) => api.schedule(season!, signal),
+    queryKey: qk.schedule(teamId, season ?? 0),
+    queryFn: ({ signal }) => api.schedule(teamId, season!, signal),
     enabled: enabled && !!season,
     staleTime: 15 * MS.minute,
-    placeholderData: keepPreviousData,
+    placeholderData: keepSameTeam(teamId),
     refetchInterval,
     refetchIntervalInBackground: false,
   })
@@ -59,6 +61,7 @@ export function useDashboard(): Dashboard {
   const online = useOnline()
   const qc = useQueryClient()
   const replay = useReplay()
+  const teamId = useMyTeamId()
   const seasonQ = useSeason()
   const year = seasonQ.data?.year
   // Set from the previous render's mode (the mode itself depends on the schedule).
@@ -74,7 +77,7 @@ export function useDashboard(): Dashboard {
   // Pass 1 picks which game (if any) to follow. It uses the last known live copy of the game we
   // were following, so a game still 'in' keeps being followed past local midnight (QA M3).
   const lastFollowId = useRef<string | null>(null)
-  const cachedLive = lastFollowId.current ? qc.getQueryData<LiveGame>(qk.live(lastFollowId.current, replay)) : undefined
+  const cachedLive = lastFollowId.current ? qc.getQueryData<LiveGame>(qk.live(teamId, lastFollowId.current, replay)) : undefined
   const cachedLiveState = cachedLive?.state
   // REPLAY mode follows the replayed game (it must be in this season's schedule) regardless of date.
   const replayGame = replay ? (scheduleQ.data?.games.find((g) => g.id === replay.gameId) ?? null) : null
@@ -146,10 +149,11 @@ export function useDashboard(): Dashboard {
 }
 
 /**
- * Cheap "is a Bengals game live" check for the nav dot. Reads the cached season, schedule and
+ * Cheap "is a game of the followed team live" check for the nav dot. Reads the cached season, schedule and
  * live data without starting any polling of its own.
  */
 export function useLiveDot(): boolean {
+  const teamId = useMyTeamId()
   const seasonQ = useSeason()
   const scheduleQ = useScheduleFor(seasonQ.data?.year)
   const replay = useReplay()
@@ -159,8 +163,8 @@ export function useLiveDot(): boolean {
     scheduleQ.data?.games.find((g) => g.state !== 'post' && Math.abs(Date.parse(g.date) - now) < 8 * MS.hour) ?? null
   const id = replay?.gameId ?? candidate?.id ?? today?.id ?? null
   const liveQ = useQuery({
-    queryKey: qk.live(id ?? 'none', replay),
-    queryFn: ({ signal }) => api.live(id!, signal, replay),
+    queryKey: qk.live(teamId, id ?? 'none', replay),
+    queryFn: ({ signal }) => api.live(teamId, id!, signal, replay),
     enabled: false,
   })
   if (liveQ.data && liveQ.data.gameId === id) return liveQ.data.state === 'in'

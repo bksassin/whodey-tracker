@@ -4,6 +4,7 @@ import { History } from 'lucide-react'
 import { api } from '@/lib/api'
 import { qk, useSeason } from '@/hooks/queries'
 import { useScheduleFor } from '@/hooks/useDashboard'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { useReplay } from '@/hooks/useReplay'
 import { NO_REPLAY, REPLAY_SPEEDS, replaySearchFor, type ReplaySearch } from '@/lib/replay'
 import { fmtDate } from '@/lib/time'
@@ -15,14 +16,15 @@ const btn =
 /** REPLAY mode banner: a real finished game replayed play by play. Never looks like a live game. */
 export function ReplayBanner() {
   const replay = useReplay()
+  const teamId = useMyTeamId()
   const navigate = useNavigate()
   const tz = useResolvedTimeZone()
   const seasonQ = useSeason()
   const scheduleQ = useScheduleFor(seasonQ.data?.year)
   // Observe the replay feed (useLiveFor does the fetching and polling).
   const liveQ = useQuery({
-    queryKey: qk.live(replay?.gameId ?? 'none', replay),
-    queryFn: ({ signal }) => api.live(replay!.gameId, signal, replay),
+    queryKey: qk.live(teamId, replay?.gameId ?? 'none', replay),
+    queryFn: ({ signal }) => api.live(teamId, replay!.gameId, signal, replay),
     enabled: false,
   })
   if (!replay) return null

@@ -559,6 +559,29 @@ function latestPlayRaw(drives: Raw): Raw | null {
   return null
 }
 
+/** A game's TV list as `teamId`'s fans see it: national plus that side's local listings (both sides' for anyone else). */
+export function liveBroadcastsFor(sum: Raw, teamId: string): LiveGame['broadcasts'] {
+  const comp = arr(sum?.header?.competitions)[0] ?? {}
+  const competitors = arr(comp.competitors)
+  const homeC = competitors.find((c) => c?.homeAway === 'home') ?? competitors[0] ?? {}
+  const awayC = competitors.find((c) => c?.homeAway === 'away') ?? competitors[1] ?? {}
+  const home = teamFromEspn(homeC.team ?? { id: homeC.id })
+  const away = teamFromEspn(awayC.team ?? { id: awayC.id })
+  const side = home.id === teamId ? 'home' : away.id === teamId ? 'away' : null
+  return broadcastsFromEspn(comp.broadcasts, side, side === 'home' ? away.name : side === 'away' ? home.name : undefined)
+}
+
+/**
+ * True while a game somewhere in the league kicked off within the last `withinMs` and is final:
+ * ESPN's standings lag finals by minutes, so the shared standings copy must be kept only briefly.
+ */
+export function leagueJustPlayed(scoreboard: Raw, now: number, withinMs: number): boolean {
+  return arr(scoreboard?.events).some((e) => {
+    const t = Date.parse(str(e?.date) ?? '')
+    return Number.isFinite(t) && t <= now && now - t < withinMs && str(e?.status?.type?.state) === 'post'
+  })
+}
+
 /** `teamId` decides which side's local TV is kept in `broadcasts` (both teams' markets otherwise). */
 export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetchedAt: string, teamId: string = DEFAULT_TEAM_ID): LiveGame {
   const comp = arr(sum?.header?.competitions)[0] ?? {}
@@ -598,7 +621,6 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
   }
   const wp = arr(sum?.winprobability)
   const lastWp = wp.length ? num(wp[wp.length - 1]?.homeWinPercentage) : null
-  const teamSide = home.id === teamId ? 'home' : away.id === teamId ? 'away' : null
   const attendance = int(sum?.gameInfo?.attendance)
   return {
     gameId: str(sum?.header?.id) ?? str(comp.id) ?? '',
@@ -623,7 +645,7 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
     leaders: leadersFrom(sum?.leaders),
     winProbabilityHome: lastWp,
     venue: venueFrom(sum?.gameInfo?.venue),
-    broadcasts: broadcastsFromEspn(comp.broadcasts, teamSide, teamSide === 'home' ? away.name : teamSide === 'away' ? home.name : undefined),
+    broadcasts: liveBroadcastsFor(sum, teamId),
     attendance: attendance && attendance > 0 ? attendance : null,
     overtime: period > 4 || /OT/.test(statusDetail),
     lastUpdatedUpstream: iso(sum?.meta?.lastUpdatedAt),

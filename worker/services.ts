@@ -1,8 +1,10 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-// Team-specific producers take `teamId` (default DEFAULT_TEAM_ID, the Bengals). Their cache keys
-// do not include the team yet: only the default team may be passed until the keys are per team.
+// Team-specific producers take `teamId` (default DEFAULT_TEAM_ID, the Bengals) and MUST put it in
+// their cache key: a key without the team would hand one team's data to another team's fans.
+// League-wide data (season, standings, league games, bracket) and per-game data that reads the same
+// for both sides (live, pregame, kickoff weather) is shared.
 import type { Bracket, Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Roster, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
-import { recentlyPlayed, scheduleCatchingUp, standingsBehind, STATS_LAG_MS } from '../src/lib/afterGame'
+import { RECENT_GAME_MS, recentlyPlayed, scheduleCatchingUp, STATS_LAG_MS } from '../src/lib/afterGame'
 import { DEFAULT_TEAM_ID } from '../src/lib/teams'
 import {
   gameOddsSchema,
@@ -27,6 +29,8 @@ import { UpstreamError, type UpstreamEnv } from './upstream/http'
 import {
   gamesFromSchedule,
   injuriesFromEspn,
+  leagueJustPlayed,
+  liveBroadcastsFor,
   liveGameFromSummary,
   newsFromEspn,
   recordFromEspn,
@@ -53,6 +57,8 @@ export const TTL = {
   leagueGames: 3600,
   /** The team's closing-line history since 1999 (nflverse; one parse per fill). */
   oddsHistory: 12 * 3600,
+  /** nflverse games.csv (~2 MB, whole league): shared so several teams' histories need one download. */
+  gamesCsv: 900,
   /** Playoff bracket: a finished season never changes (30 days); live games 1 min; otherwise 15 min. */
   bracket: (b: Bracket) => (bracketComplete(b) ? 30 * 86400 : b.games.some((g) => g.state === 'in') ? 60 : 900),
   /** Merged view (nflverse + this season from ESPN/Open-Meteo); short so new finals appear the same day. */
@@ -65,7 +71,7 @@ export const TTL = {
   roster: 6 * 3600,
   /** Roster served without leaders (leaders call failed): retry sooner. */
   rosterPartial: 1800,
-  /** Within 24 h of a Bengals kickoff: season leaders update late, so check every 30 min. */
+  /** Within 24 h of the team's kickoff: season leaders update late, so check every 30 min. */
   rosterAfterGame: 1800,
   live: (g: LiveGame) => (g.state === 'in' ? 15 : g.state === 'pre' ? 60 : 3600),
   /** Whole /api/odds response; 5 min while a game is in progress or some games failed. */
@@ -97,6 +103,9 @@ function validate<T>(schema: { safeParse: (x: unknown) => { success: boolean; da
 }
 
 const nowIso = () => new Date().toISOString()
+
+/** The whole-league nflverse games file, shared by every team's schedule fallback and odds history. */
+const gamesCsv = (env: UpstreamEnv): Promise<string> => cached('nflverse:games-csv', TTL.gamesCsv, () => nflverse.gamesCsv(env)).then((r) => r.value)
 
 export function getSeason(env: UpstreamEnv): Promise<CacheResult<Sourced<SeasonInfo>>> {
   return cached('season', TTL.season, async () => {
@@ -138,14 +147,14 @@ async function espnSchedule(env: UpstreamEnv, season: number, teamId: string): P
 }
 
 export function getSchedule(env: UpstreamEnv, season: number, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<Schedule>>> {
-  return cached(`schedule:${season}`, (v: Sourced<Schedule>) => (scheduleCatchingUp(v.data) ? 60 : TTL.schedule), async () => {
+  return cached(`schedule:${teamId}:${season}`, (v: Sourced<Schedule>) => (scheduleCatchingUp(v.data) ? 60 : TTL.schedule), async () => {
     try {
       const s = await espnSchedule(env, season, teamId)
       return { data: validate(scheduleSchema, s, 'schedule'), source: 'espn' }
     } catch (espnErr) {
       // Fallback: nflverse games.csv (regular + postseason only, no TV, no preseason).
       console.warn('[schedule] ESPN failed, falling back to nflverse', espnErr)
-      const csv = await nflverse.gamesCsv(env)
+      const csv = await gamesCsv(env)
       const s = scheduleFromNflverse(csv, season, Date.now(), nowIso(), teamId)
       if (!s.games.length) throw espnErr
       return { data: validate(scheduleSchema, s, 'schedule(nflverse)'), source: 'nflverse' }
@@ -167,11 +176,11 @@ export function getFpi(env: UpstreamEnv, season: number): Promise<CacheResult<Re
 }
 
 export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Standings>>> {
-  // A partial copy (NFC or FPI missing) is kept only 2 min so the gap heals quickly; right after a
-  // Bengals game, while ESPN's standings still lack it, 1 min.
-  let behind = false
-  return cached('standings', (v: Sourced<Standings>) => (behind ? 60 : v.data.nfc.length && v.data.fpi ? TTL.standings : 120), async () => {
-    const [afc, nfc] = await Promise.allSettled([espn.standingsAfc(env), espn.standingsNfc(env)])
+  // Shared by every team. A partial copy (NFC or FPI missing) is kept only 2 min so the gap heals
+  // quickly; for a few hours after any game goes final, 1 min, because ESPN's standings lag finals.
+  let justPlayed = false
+  return cached('standings', (v: Sourced<Standings>) => (justPlayed ? 60 : v.data.nfc.length && v.data.fpi ? TTL.standings : 120), async () => {
+    const [afc, nfc, board] = await Promise.allSettled([espn.standingsAfc(env), espn.standingsNfc(env), espn.scoreboard(env)])
     if (afc.status === 'rejected') throw afc.reason
     if (nfc.status === 'rejected') console.warn('[standings] NFC failed', nfc.reason)
     const base = standingsFromEspn(afc.value, nowIso())
@@ -184,8 +193,7 @@ export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Stan
     )
     const s = standingsFromEspn(afc.value, base.fetchedAt, { nfc: nfc.status === 'fulfilled' ? nfc.value : null, fpi })
     const source = ['espn', nfc.status === 'rejected' ? '(no nfc)' : '', fpi ? '+fpi' : ''].join('')
-    const sched = await getSchedule(env, s.season).then((r) => r.value.data, () => null)
-    behind = recentlyPlayed(sched) && standingsBehind(s, sched)
+    justPlayed = board.status === 'fulfilled' && leagueJustPlayed(board.value as Raw, Date.now(), RECENT_GAME_MS)
     return { data: validate(standingsSchema, s, 'standings'), source }
   })
 }
@@ -215,7 +223,7 @@ export function getBracket(env: UpstreamEnv, season: number): Promise<CacheResul
 /** Every NFL game of `season` from nflverse games.csv (results for the whole league). */
 export function getLeagueGames(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<LeagueGames>>> {
   return cached(`league-games:${season}`, TTL.leagueGames, async () => {
-    const csv = await nflverse.gamesCsv(env)
+    const csv = await gamesCsv(env)
     const lg = leagueGamesFromNflverse(csv, season, nowIso())
     if (!lg.games.length) throw new UpstreamError(`nflverse has no games for ${season}`, 502, 'league-games')
     return { data: validate(leagueGamesSchema, lg, 'league-games'), source: 'nflverse' }
@@ -224,8 +232,8 @@ export function getLeagueGames(env: UpstreamEnv, season: number): Promise<CacheR
 
 /** Every regular-season and playoff game of the team since 1999 with nflverse closing lines. */
 function getOddsHistoryBase(env: UpstreamEnv, teamId: string): Promise<CacheResult<Sourced<OddsHistory>>> {
-  return cached('odds-history', TTL.oddsHistory, async () => {
-    const csv = await nflverse.gamesCsv(env)
+  return cached(`odds-history:${teamId}`, TTL.oddsHistory, async () => {
+    const csv = await gamesCsv(env)
     const h = oddsHistoryFromNflverse(csv, nowIso(), teamId)
     if (!h.games.length) throw new UpstreamError('nflverse has no games for the team', 502, 'odds-history')
     return { data: validate(oddsHistorySchema, h, 'odds-history'), source: 'nflverse' }
@@ -253,7 +261,7 @@ function getKickoffWeather(env: UpstreamEnv, game: Game): Promise<CacheResult<{ 
  * fails leaves the nflverse rows as they are.
  */
 export function getOddsHistory(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<OddsHistory>>> {
-  return cached('odds-history:merged', TTL.oddsHistoryMerged, async () => {
+  return cached(`odds-history:merged:${teamId}`, TTL.oddsHistoryMerged, async () => {
     const base = (await getOddsHistoryBase(env, teamId)).value.data
     try {
       const season = (await getSeason(env)).value.data.year
@@ -279,12 +287,18 @@ export function getOddsHistory(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_I
   })
 }
 
-/** One game, live or final. `teamId` only decides which side's local TV listings are kept. */
-export function getLive(env: UpstreamEnv, eventId: string, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<LiveGame>>> {
-  return cached(
+/** A live game plus its TV list from each side (everything else reads the same for both teams' fans). */
+type LiveEntry = Sourced<LiveGame> & { tv: Record<string, LiveGame['broadcasts']> }
+
+/**
+ * One game, live or final. One shared copy (and one upstream poll) however many teams' fans watch
+ * it; `teamId` only picks which side's local TV listings are returned.
+ */
+export async function getLive(env: UpstreamEnv, eventId: string, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<LiveGame>>> {
+  const r = await cached(
     `live:${eventId}`,
-    (v: Sourced<LiveGame>) => TTL.live(v.data),
-    async () => {
+    (v: LiveEntry) => TTL.live(v.data),
+    async (): Promise<LiveEntry> => {
       const sum = (await espn.summary(env, eventId)) as Raw
       const comp = arr(sum?.header?.competitions)[0]
       const state = comp?.status?.type?.state ?? sum?.meta?.gameState
@@ -296,19 +310,28 @@ export function getLive(env: UpstreamEnv, eventId: string, teamId: string = DEFA
           return null
         })
       }
-      const live = liveGameFromSummary(sum, coreSit, nowIso(), teamId)
-      return { data: validate(liveGameSchema, live, 'live'), source: 'espn' }
+      // '' = a team that isn't playing: the neutral view, both sides' local listings.
+      const live = validate(liveGameSchema, liveGameFromSummary(sum, coreSit, nowIso(), ''), 'live')
+      const tv = Object.fromEntries([live.home.id, live.away.id].map((id) => [id, liveBroadcastsFor(sum, id)]))
+      return { data: live, source: 'espn', tv }
     },
   )
+  const { data, source, tv } = r.value
+  return { ...r, value: { data: tv[teamId] ? { ...data, broadcasts: tv[teamId] } : data, source } }
 }
 
-export function getNews(env: UpstreamEnv): Promise<CacheResult<Sourced<NewsItem[]>>> {
-  return cached('news', TTL.news, async () => {
-    const [club, espnNews] = await Promise.allSettled([rss.bengalsNews(env), espn.news(env)])
-    if (club.status === 'rejected' && espnNews.status === 'rejected') throw club.reason
+/**
+ * The team's news: ESPN for every team, plus Bengals.com for the Bengals (other clubs' sites are
+ * added in Phase 5, once each source is checked).
+ */
+export function getNews(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<NewsItem[]>>> {
+  return cached(`news:${teamId}`, TTL.news, async () => {
+    const clubSite = teamId === DEFAULT_TEAM_ID ? rss.bengalsNews(env) : Promise.resolve(null)
+    const [club, espnNews] = await Promise.allSettled([clubSite, espn.news(env, teamId)])
+    if (espnNews.status === 'rejected' && (club.status === 'rejected' || club.value === null)) throw espnNews.reason
     const lists: NewsItem[][] = []
     const sources: string[] = []
-    if (club.status === 'fulfilled') {
+    if (club.status === 'fulfilled' && club.value !== null) {
       lists.push(newsFromRss(club.value))
       sources.push('bengals.com')
     }
@@ -321,7 +344,7 @@ export function getNews(env: UpstreamEnv): Promise<CacheResult<Sourced<NewsItem[
 }
 
 export function getInjuries(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<InjuryItem[]>>> {
-  return cached('injuries', TTL.injuries, async () => {
+  return cached(`injuries:${teamId}`, TTL.injuries, async () => {
     const raw = await espn.injuries(env, teamId)
     return { data: validate(injuryListSchema, injuriesFromEspn(raw, teamId), 'injuries'), source: 'espn' }
   })
@@ -341,10 +364,10 @@ export async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i:
   return out
 }
 
-/** One game's odds, cached by game state (final 7 days, live 5 min, upcoming 15 min). Null = no line listed. */
-function getGameOdds(env: UpstreamEnv, g: Game): Promise<GameOdds | null> {
+/** One game's odds from `teamId`'s side (settled results depend on it), cached by game state (final 7 days, live 5 min, upcoming 15 min). Null = no line listed. */
+function getGameOdds(env: UpstreamEnv, g: Game, teamId: string): Promise<GameOdds | null> {
   return cached(
-    `odds:game:v2:${g.id}`,
+    `odds:game:${teamId}:${g.id}`,
     (v: GameOdds | null) => TTL.oddsGame(g, v !== null),
     async () => {
       let raw: unknown
@@ -368,7 +391,7 @@ function getGameOdds(env: UpstreamEnv, g: Game): Promise<GameOdds | null> {
 export function getOdds(env: UpstreamEnv, season: number, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<OddsResponse>>> {
   let short = false
   return cached(
-    `odds:v2:${season}`,
+    `odds:${teamId}:${season}`,
     () => (short ? TTL.oddsShort : TTL.odds),
     async () => {
       const sched = (await getSchedule(env, season, teamId)).value.data
@@ -376,7 +399,7 @@ export function getOdds(env: UpstreamEnv, season: number, teamId: string = DEFAU
       let failed = 0
       let firstErr: unknown = null
       const list = await mapLimit(games, 2, (g) =>
-        getGameOdds(env, g).catch((e) => {
+        getGameOdds(env, g, teamId).catch((e) => {
           failed++
           firstErr ??= e
           console.warn(`[odds] game ${g.id} failed`, e)
@@ -484,7 +507,7 @@ export function getRosterLeaders(
   afterGame = false,
   teamId: string = DEFAULT_TEAM_ID,
 ): Promise<CacheResult<LeadersEntry>> {
-  return cached(`roster-leaders:${season}`, afterGame ? TTL.rosterAfterGame : TTL.roster, async () => {
+  return cached(`roster-leaders:${teamId}:${season}`, afterGame ? TTL.rosterAfterGame : TTL.roster, async () => {
     let found: { season: number; leaders: RawLeader[] } | null = null
     let lastErr: unknown = null
     for (const s of [season, season - 1]) {
@@ -515,7 +538,7 @@ export function getRosterLeaders(
 export function getRoster(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<Roster>>> {
   // The day after a game ESPN's season leaders catch up late: re-check every 30 min instead of 6 h.
   let afterGame = false
-  return cached('roster:v2', (v: Sourced<Roster>) => (!v.data.leaders.length ? TTL.rosterPartial : afterGame ? TTL.rosterAfterGame : TTL.roster), async () => {
+  return cached(`roster:${teamId}`, (v: Sourced<Roster>) => (!v.data.leaders.length ? TTL.rosterPartial : afterGame ? TTL.rosterAfterGame : TTL.roster), async () => {
     const raw = await espn.roster(env, teamId)
     const fetchedAt = nowIso()
     const base = rosterFromEspn(raw, fetchedAt)
@@ -531,7 +554,7 @@ export function getRoster(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): P
     )
     const leaders = entry ? joinLeaders(entry.leaders, base.players, entry.athletes) : []
     // Depth chart orders each position (starter first). Optional: without it players sort by number.
-    const depth = await cached(`roster-depth:${base.season}`, TTL.roster, async () => depthFromEspn(await espn.depthChart(env, base.season, teamId))).then(
+    const depth = await cached(`roster-depth:${teamId}:${base.season}`, TTL.roster, async () => depthFromEspn(await espn.depthChart(env, base.season, teamId))).then(
       (r) => r.value,
       (e) => {
         console.warn('[roster] depth chart failed', e)

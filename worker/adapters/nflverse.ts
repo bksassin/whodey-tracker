@@ -2,7 +2,7 @@
 // Columns verified in docs/research/alternative-data-sources.md §2.2. gameday+gametime are
 // Eastern wall clock. No TV column and no preseason rows exist in this file.
 import type { Game, GameStatus, LeagueGame, LeagueGames, LeagueSeasonType, OddsHistory, OddsHistoryGame, RecordSummary, RoofKind, Schedule, SeasonType } from '../../src/lib/types'
-import { DEFAULT_TEAM_ID, teamByAbbr, teamProfile, teamRef } from '../../src/lib/teams'
+import { DEFAULT_TEAM_ID, nflverseAbbrs, teamByAbbr, teamProfile, teamRef } from '../../src/lib/teams'
 import { easternToUtcIso } from '../../src/lib/eastern'
 import { weekLabel } from './common'
 
@@ -45,6 +45,7 @@ const POST_WEEK: Record<string, number> = { WC: 1, DIV: 2, CON: 3, SB: 4 }
 /** `teamId`'s games of `season` from nflverse games.csv (ESPN schedule fallback). */
 export function scheduleFromNflverse(csv: string, season: number, now: number, fetchedAt: string, teamId: string = DEFAULT_TEAM_ID): Schedule {
   const mine = teamProfile(teamId).team
+  const abbrs = nflverseAbbrs(mine)
   const rows = parseCsv(csv)
   const header = rows[0] ?? []
   const col = (name: string) => header.indexOf(name)
@@ -71,7 +72,7 @@ export function scheduleFromNflverse(csv: string, season: number, now: number, f
     if (get(r, idx.season) !== String(season)) continue
     const homeAbbr = get(r, idx.home)
     const awayAbbr = get(r, idx.away)
-    if (homeAbbr !== mine.nflverseAbbr && awayAbbr !== mine.nflverseAbbr) continue
+    if (!abbrs.includes(homeAbbr) && !abbrs.includes(awayAbbr)) continue
     const homeInfo = teamByAbbr(homeAbbr)
     const awayInfo = teamByAbbr(awayAbbr)
     if (!homeInfo || !awayInfo) continue
@@ -266,11 +267,12 @@ export function favoriteOf(spread: number | null): OddsHistoryGame['favorite'] {
  * (scores and results null). Only lines whose game_id names the team are parsed. Pure.
  */
 export function oddsHistoryFromNflverse(csv: string, fetchedAt: string, teamId: string = DEFAULT_TEAM_ID): OddsHistory {
-  // Current abbreviation only: a relocated team's older rows (OAK, SD, STL) are not matched yet.
-  const mine = teamProfile(teamId).team.nflverseAbbr
+  // Includes a relocated team's older abbreviations (OAK, SD, STL).
+  const abbrs = nflverseAbbrs(teamProfile(teamId).team)
+  const mine = new Set(abbrs)
   const nl = csv.indexOf('\n')
   const headerLine = (nl >= 0 ? csv.slice(0, nl) : csv).replace(/\r$/, '')
-  const idRe = new RegExp(`^\\d{4}_\\d{2}_(${mine}_[A-Z]+|[A-Z]+_${mine}),`)
+  const idRe = new RegExp(`^\\d{4}_\\d{2}_(?:(?:${abbrs.join('|')})_[A-Z]+|[A-Z]+_(?:${abbrs.join('|')})),`)
   const body = csv
     .slice(nl + 1)
     .split(/\r?\n/)
@@ -323,8 +325,8 @@ export function oddsHistoryFromNflverse(csv: string, fetchedAt: string, teamId: 
   for (const r of rows.slice(1)) {
     const homeRaw = get(r, c.home)
     const awayRaw = get(r, c.away)
-    const home = homeRaw === mine
-    if (!home && awayRaw !== mine) continue
+    const home = mine.has(homeRaw)
+    if (!home && !mine.has(awayRaw)) continue
     const gt = get(r, c.type)
     if (gt !== 'REG' && !(gt in POST_WEEK)) continue // preseason (and anything unknown)
     const season = Number(get(r, c.season))

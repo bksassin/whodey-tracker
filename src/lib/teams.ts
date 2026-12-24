@@ -78,6 +78,18 @@ export function teamRef(t: TeamInfo): TeamRef {
   return { id, abbr, name, location, displayName }
 }
 
+/** nflverse abbreviations a team's older rows use (before it moved), by ESPN id. nflverse data starts in 1999. */
+const FORMER_NFLVERSE_ABBRS: Record<string, readonly string[]> = {
+  '13': ['OAK'], // Raiders, Oakland to 2019
+  '14': ['STL'], // Rams, St. Louis to 2015
+  '24': ['SD'], // Chargers, San Diego to 2016
+}
+
+/** Every nflverse abbreviation that means this team, current one first. */
+export function nflverseAbbrs(t: TeamInfo): string[] {
+  return [t.nflverseAbbr, ...(FORMER_NFLVERSE_ABBRS[t.id] ?? [])]
+}
+
 /** Ids of the four teams in a division, in table order. */
 export function divisionTeamIds(conference: Conference, division: Division): string[] {
   return TEAMS.filter((t) => t.conference === conference && t.division === division).map((t) => t.id)

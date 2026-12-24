@@ -1,6 +1,6 @@
 # Plan: follow any NFL team (team picker)
 
-Status: name chosen (First Down); Phase 1 built on `multi-team` (2026-12-23). Each phase needs Brandon's OK before it starts.
+Status: name chosen (First Down); Phases 1 and 2 built on `multi-team` and on the preview (2026-12-23). Each phase needs Brandon's OK before it starts.
 Written 2026-12-23.
 
 ## Goal
@@ -39,12 +39,26 @@ no change.
 ## Found while checking Phase 1 (with teamId set to the Bears)
 
 - Works: division, seeds, path line, magic numbers, root-for games, bracket.
-- Phase 2: Home, schedule, news etc. still load the Bengals. Cache keys must include the team BEFORE
-  any other team is requested, or teams' data would mix.
-- Phase 2: odds history misses old rows for teams that moved (Raiders OAK, Chargers SD, Rams STL).
 - Phase 4: road-to-playoffs sentences mix names ("Every Bengals win" beside "Bears win"). The clinch
   line also reads oddly: "if Bears win or tie vs Packers or Bears lose vs Packers (if tiebreakers fall
   right)". Check the logic as well as the wording.
+
+## Phase 2 notes (2026-12-23)
+
+- `?team=<ESPN id>` on schedule, odds, odds-history, roster, injuries, news, live and pregame. Missing =
+  Bengals; unknown = 400 before any upstream call. Team routes have the team in their cache key; season,
+  standings, league games, bracket, live games, pregame and weather are shared.
+- Checked live for all 32 teams: record matches the standings, 17 regular-season games, roster with
+  starters and leaders, news, injuries, history since 1999 (Texans 2002). No errors; slowest 2.6 s.
+- HTTP max-age now follows our own copy's remaining life. Before, browsers kept the schedule 15 min and
+  standings 10 min, which defeated the one-minute re-checks after a final. Who Dey Tracker (main) still
+  has that problem.
+- Standings re-check every minute for up to 6 h after any team's kickoff once its game is final.
+- Bengals.com news is only used for the Bengals; other teams get ESPN news until Phase 5.
+- Left for later: past opponents that moved show under the old code (OAK, SD, STL) in odds history, so
+  a Chiefs fan sees "OAK" and "LV" apart. Field names bengalsLine/bengalsScore mean "the team's".
+- Seen once, not reproduced: Schedule was blank 4 s after opening it with the Bears set; the next seven
+  loads took about 0.5 s.
 
 ## Decide first
 
