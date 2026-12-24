@@ -13,11 +13,11 @@ export function TipTiers({ onPick }: { onPick?: () => void }) {
           const body = (
             <>
               <span className="font-display text-3xl font-black tabular text-stripe">${t.amount}</span>
-              <span className="font-semibold text-ink-0">{t.name}</span>
+              <span className="text-sm font-semibold text-ink-0 sm:text-base">{t.name}</span>
               <span className="text-xs text-ink-2">{live ? t.blurb : 'Link not set yet'}</span>
             </>
           )
-          const box = 'flex h-full min-h-11 flex-col items-center gap-0.5 rounded-card border px-3 py-3 text-center'
+          const box = 'flex h-full min-h-11 flex-col items-center gap-0.5 rounded-card border px-1.5 py-3 text-center sm:px-3'
           return (
             <li key={t.amount}>
               {live ? (
