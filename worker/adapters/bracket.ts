@@ -6,6 +6,7 @@
 //     "AFC Championship", "Super Bowl LX"); TBD games say just "Wild Card Playoffs".
 //   - Week 4 is the Pro Bowl ("NFC at AFC"), which is not part of the bracket.
 import type { Bracket, BracketGame, BracketRound, BracketSeed, BracketTeam, Conference, GameState } from '../../src/lib/types'
+import { teamById } from '../../src/lib/teams'
 import { arr, int, str, type Raw } from './util'
 
 export const FIRST_BRACKET_SEASON = 2002
@@ -85,7 +86,15 @@ export function bracketGamesFromScoreboards(boards: Raw[], seeds: Map<string, { 
       const home = team(cs.find((c) => c?.homeAway === 'home'), seeds)
       const away = team(cs.find((c) => c?.homeAway === 'away'), seeds)
       const conference =
-        round === 'superbowl' ? null : conferenceFromNote(note) ?? seeds.get(home?.id ?? '')?.conference ?? seeds.get(away?.id ?? '')?.conference ?? null
+        round === 'superbowl'
+          ? null
+          : (conferenceFromNote(note) ??
+            seeds.get(home?.id ?? '')?.conference ??
+            seeds.get(away?.id ?? '')?.conference ??
+            // Older seasons' notes can say just "Divisional Playoffs": conferences haven't changed since 2002.
+            teamById(home?.id ?? '')?.conference ??
+            teamById(away?.id ?? '')?.conference ??
+            null)
       games.push({
         id,
         round,
@@ -102,12 +111,47 @@ export function bracketGamesFromScoreboards(boards: Raw[], seeds: Map<string, { 
   return games.sort((a, b) => order[a.round] - order[b.round] || a.date.localeCompare(b.date))
 }
 
+/**
+ * ESPN's seeds hold up against the games: exactly seeds 1..n, every team that played in this
+ * conference's bracket is one of them, and no bye seed played a Wild Card game. Older seasons fail
+ * this (2005 AFC: only 3 seeds and CIN listed 5th when it was 3rd; 2010: none at all).
+ */
+export function seedsValid(seeds: readonly BracketSeed[], games: readonly BracketGame[], conference: Conference, n: number): boolean {
+  if (seeds.length !== n || seeds.some((s, i) => s.seed !== i + 1)) return false
+  const ids = new Set(seeds.map((s) => s.id))
+  const mine = games.filter((g) => g.conference === conference)
+  const played = mine.flatMap((g) => [g.home, g.away]).filter((t): t is BracketTeam => !!t)
+  if (played.some((t) => !ids.has(t.id))) return false
+  const byes = new Set(seeds.filter((s) => s.seed <= (n >= 7 ? 1 : 2)).map((s) => s.id))
+  return !mine.some((g) => g.round === 'wildcard' && [g.home?.id, g.away?.id].some((id) => id && byes.has(id)))
+}
+
 export function bracketFromEspn(season: number, boards: Raw[], afc: Raw | null, nfc: Raw | null, fetchedAt: string, source = 'espn'): Bracket {
   const max = seedsPerConference(season)
   const seeds = { AFC: afc ? seedsFromStandings(afc, max) : [], NFC: nfc ? seedsFromStandings(nfc, max) : [] }
-  const byId = new Map<string, { seed: number; conference: Conference }>()
-  for (const conf of ['AFC', 'NFC'] as const) for (const s of seeds[conf]) byId.set(s.id, { seed: s.seed, conference: conf })
-  return { season, seedsPerConference: max, games: bracketGamesFromScoreboards(boards, byId), seeds, fetchedAt, source }
+  const byId = (s: typeof seeds) => {
+    const m = new Map<string, { seed: number; conference: Conference }>()
+    for (const conf of ['AFC', 'NFC'] as const) for (const x of s[conf]) m.set(x.id, { seed: x.seed, conference: conf })
+    return m
+  }
+  let games = bracketGamesFromScoreboards(boards, byId(seeds))
+  // Only keep seeds that match who actually played; otherwise show no seed numbers rather than wrong ones.
+  const anyPlayed = games.some((g) => g.home || g.away)
+  if (anyPlayed) {
+    let dropped = false
+    for (const conf of ['AFC', 'NFC'] as const) {
+      if (!seedsValid(seeds[conf], games, conf, max)) {
+        seeds[conf] = []
+        dropped = true
+      }
+    }
+    if (dropped) {
+      const keep = byId(seeds)
+      const strip = (t: BracketTeam | null) => (t && !keep.has(t.id) ? { ...t, seed: null } : t)
+      games = games.map((g) => ({ ...g, home: strip(g.home), away: strip(g.away) }))
+    }
+  }
+  return { season, seedsPerConference: max, games, seeds, fetchedAt, source }
 }
 
 /** The Super Bowl is final: nothing about this bracket will change. */

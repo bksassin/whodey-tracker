@@ -84,3 +84,29 @@ describe('GET /api/bracket', () => {
     expect(res.status).toBe(400)
   })
 })
+
+describe('2005 playoffs (real capture: ESPN seeds incomplete and wrong)', () => {
+  const ps = J('espn-postseason-2005.json')
+  const b = bracketFromEspn(2005, Object.values(ps.weeks), ps.afc, ps.nfc, T)
+
+  it('drops the seeds instead of showing wrong ones (ESPN had CIN 5th; it was 3rd)', () => {
+    expect(b.seedsPerConference).toBe(6)
+    expect(b.seeds.AFC).toEqual([])
+    expect(b.games.flatMap((g) => [g.home?.seed, g.away?.seed]).every((s) => s == null)).toBe(true)
+  })
+
+  it('places every game in a conference, even when the note names none', () => {
+    const div = b.games.filter((g) => g.round === 'divisional')
+    expect(div).toHaveLength(4)
+    expect(div.every((g) => g.conference === 'AFC' || g.conference === 'NFC')).toBe(true)
+    expect(div.filter((g) => g.conference === 'AFC')).toHaveLength(2)
+  })
+
+  it('finds the bye teams from the games', async () => {
+    const { actualBracket } = await import('../../src/lib/bracket')
+    const v = actualBracket(b)
+    expect(v.afc.byes.map((t) => t.abbr).sort()).toEqual(['DEN', 'IND'])
+    expect(v.nfc.byes.map((t) => t.abbr).sort()).toEqual(['CHI', 'SEA'])
+    expect(v.champion?.abbr).toBe('PIT')
+  })
+})

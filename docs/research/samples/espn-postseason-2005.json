@@ -1,0 +1,1800 @@
+{
+ "season": 2005,
+ "weeks": {
+  "1": {
+   "events": [
+    {
+     "id": "260107027",
+     "date": "2006-01-07T21:30Z",
+     "name": "Washington Redskins at Tampa Bay Buccaneers",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "WILD CARD PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "27",
+         "homeAway": "home",
+         "winner": false,
+         "score": "10",
+         "team": {
+          "id": "27",
+          "abbreviation": "TB",
+          "displayName": "Tampa Bay Buccaneers",
+          "shortDisplayName": "Buccaneers",
+          "name": "Buccaneers",
+          "location": "Tampa Bay"
+         }
+        },
+        {
+         "id": "28",
+         "homeAway": "away",
+         "winner": true,
+         "score": "17",
+         "team": {
+          "id": "28",
+          "abbreviation": "WSH",
+          "displayName": "Washington Redskins",
+          "shortDisplayName": "Redskins",
+          "name": "Redskins",
+          "location": "Washington"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260107017",
+     "date": "2006-01-08T01:00Z",
+     "name": "Jacksonville Jaguars at New England Patriots",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "WILD CARD PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "17",
+         "homeAway": "home",
+         "winner": true,
+         "score": "28",
+         "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots",
+          "shortDisplayName": "Patriots",
+          "name": "Patriots",
+          "location": "New England"
+         }
+        },
+        {
+         "id": "30",
+         "homeAway": "away",
+         "winner": false,
+         "score": "3",
+         "team": {
+          "id": "30",
+          "abbreviation": "JAX",
+          "displayName": "Jacksonville Jaguars",
+          "shortDisplayName": "Jaguars",
+          "name": "Jaguars",
+          "location": "Jacksonville"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260108019",
+     "date": "2006-01-08T18:00Z",
+     "name": "Carolina Panthers at New York Giants",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "WILD CARD PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "19",
+         "homeAway": "home",
+         "winner": false,
+         "score": "0",
+         "team": {
+          "id": "19",
+          "abbreviation": "NYG",
+          "displayName": "New York Giants",
+          "shortDisplayName": "Giants",
+          "name": "Giants",
+          "location": "New York"
+         }
+        },
+        {
+         "id": "29",
+         "homeAway": "away",
+         "winner": true,
+         "score": "23",
+         "team": {
+          "id": "29",
+          "abbreviation": "CAR",
+          "displayName": "Carolina Panthers",
+          "shortDisplayName": "Panthers",
+          "name": "Panthers",
+          "location": "Carolina"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260108004",
+     "date": "2006-01-08T21:30Z",
+     "name": "Pittsburgh Steelers at Cincinnati Bengals",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "WILD CARD PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "4",
+         "homeAway": "home",
+         "winner": false,
+         "score": "17",
+         "team": {
+          "id": "4",
+          "abbreviation": "CIN",
+          "displayName": "Cincinnati Bengals",
+          "shortDisplayName": "Bengals",
+          "name": "Bengals",
+          "location": "Cincinnati"
+         }
+        },
+        {
+         "id": "23",
+         "homeAway": "away",
+         "winner": true,
+         "score": "31",
+         "team": {
+          "id": "23",
+          "abbreviation": "PIT",
+          "displayName": "Pittsburgh Steelers",
+          "shortDisplayName": "Steelers",
+          "name": "Steelers",
+          "location": "Pittsburgh"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "events": [
+    {
+     "id": "260114026",
+     "date": "2006-01-14T21:30Z",
+     "name": "Washington Redskins at Seattle Seahawks",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "DIVISIONAL PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "26",
+         "homeAway": "home",
+         "winner": true,
+         "score": "20",
+         "team": {
+          "id": "26",
+          "abbreviation": "SEA",
+          "displayName": "Seattle Seahawks",
+          "shortDisplayName": "Seahawks",
+          "name": "Seahawks",
+          "location": "Seattle"
+         }
+        },
+        {
+         "id": "28",
+         "homeAway": "away",
+         "winner": false,
+         "score": "10",
+         "team": {
+          "id": "28",
+          "abbreviation": "WSH",
+          "displayName": "Washington Redskins",
+          "shortDisplayName": "Redskins",
+          "name": "Redskins",
+          "location": "Washington"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260114007",
+     "date": "2006-01-15T01:00Z",
+     "name": "New England Patriots at Denver Broncos",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "DIVISIONAL PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "7",
+         "homeAway": "home",
+         "winner": true,
+         "score": "27",
+         "team": {
+          "id": "7",
+          "abbreviation": "DEN",
+          "displayName": "Denver Broncos",
+          "shortDisplayName": "Broncos",
+          "name": "Broncos",
+          "location": "Denver"
+         }
+        },
+        {
+         "id": "17",
+         "homeAway": "away",
+         "winner": false,
+         "score": "13",
+         "team": {
+          "id": "17",
+          "abbreviation": "NE",
+          "displayName": "New England Patriots",
+          "shortDisplayName": "Patriots",
+          "name": "Patriots",
+          "location": "New England"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260115011",
+     "date": "2006-01-15T18:00Z",
+     "name": "Pittsburgh Steelers at Indianapolis Colts",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "DIVISIONAL PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "11",
+         "homeAway": "home",
+         "winner": false,
+         "score": "18",
+         "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "displayName": "Indianapolis Colts",
+          "shortDisplayName": "Colts",
+          "name": "Colts",
+          "location": "Indianapolis"
+         }
+        },
+        {
+         "id": "23",
+         "homeAway": "away",
+         "winner": true,
+         "score": "21",
+         "team": {
+          "id": "23",
+          "abbreviation": "PIT",
+          "displayName": "Pittsburgh Steelers",
+          "shortDisplayName": "Steelers",
+          "name": "Steelers",
+          "location": "Pittsburgh"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260115003",
+     "date": "2006-01-15T21:30Z",
+     "name": "Carolina Panthers at Chicago Bears",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "DIVISIONAL PLAYOFFS"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "3",
+         "homeAway": "home",
+         "winner": false,
+         "score": "21",
+         "team": {
+          "id": "3",
+          "abbreviation": "CHI",
+          "displayName": "Chicago Bears",
+          "shortDisplayName": "Bears",
+          "name": "Bears",
+          "location": "Chicago"
+         }
+        },
+        {
+         "id": "29",
+         "homeAway": "away",
+         "winner": true,
+         "score": "29",
+         "team": {
+          "id": "29",
+          "abbreviation": "CAR",
+          "displayName": "Carolina Panthers",
+          "shortDisplayName": "Panthers",
+          "name": "Panthers",
+          "location": "Carolina"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "events": [
+    {
+     "id": "260122007",
+     "date": "2006-01-22T20:00Z",
+     "name": "Pittsburgh Steelers at Denver Broncos",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 3
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "AFC CHAMPIONSHIP"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "7",
+         "homeAway": "home",
+         "winner": false,
+         "score": "17",
+         "team": {
+          "id": "7",
+          "abbreviation": "DEN",
+          "displayName": "Denver Broncos",
+          "shortDisplayName": "Broncos",
+          "name": "Broncos",
+          "location": "Denver"
+         }
+        },
+        {
+         "id": "23",
+         "homeAway": "away",
+         "winner": true,
+         "score": "34",
+         "team": {
+          "id": "23",
+          "abbreviation": "PIT",
+          "displayName": "Pittsburgh Steelers",
+          "shortDisplayName": "Steelers",
+          "name": "Steelers",
+          "location": "Pittsburgh"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "260122026",
+     "date": "2006-01-22T23:30Z",
+     "name": "Carolina Panthers at Seattle Seahawks",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 3
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "NFC CHAMPIONSHIP"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "26",
+         "homeAway": "home",
+         "winner": true,
+         "score": "34",
+         "team": {
+          "id": "26",
+          "abbreviation": "SEA",
+          "displayName": "Seattle Seahawks",
+          "shortDisplayName": "Seahawks",
+          "name": "Seahawks",
+          "location": "Seattle"
+         }
+        },
+        {
+         "id": "29",
+         "homeAway": "away",
+         "winner": false,
+         "score": "14",
+         "team": {
+          "id": "29",
+          "abbreviation": "CAR",
+          "displayName": "Carolina Panthers",
+          "shortDisplayName": "Panthers",
+          "name": "Panthers",
+          "location": "Carolina"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "events": [
+    {
+     "id": "260205023",
+     "date": "2006-02-05T23:30Z",
+     "name": "Seattle Seahawks at Pittsburgh Steelers",
+     "season": {
+      "year": 2005,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 4
+     },
+     "status": {
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Super Bowl XL"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "23",
+         "homeAway": "home",
+         "winner": true,
+         "score": "21",
+         "team": {
+          "id": "23",
+          "abbreviation": "PIT",
+          "displayName": "Pittsburgh Steelers",
+          "shortDisplayName": "Steelers",
+          "name": "Steelers",
+          "location": "Pittsburgh"
+         }
+        },
+        {
+         "id": "26",
+         "homeAway": "away",
+         "winner": false,
+         "score": "10",
+         "team": {
+          "id": "26",
+          "abbreviation": "SEA",
+          "displayName": "Seattle Seahawks",
+          "shortDisplayName": "Seahawks",
+          "name": "Seahawks",
+          "location": "Seattle"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "events": []
+  }
+ },
+ "afc": {
+  "children": [
+   {
+    "id": "4",
+    "name": "AFC East",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "17",
+        "abbreviation": "NE",
+        "displayName": "New England Patriots",
+        "name": "Patriots",
+        "location": "New England"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 6
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.625
+        },
+        {
+         "name": "wins",
+         "value": 10
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "15",
+        "abbreviation": "MIA",
+        "displayName": "Miami Dolphins",
+        "name": "Dolphins",
+        "location": "Miami"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 7
+        },
+        {
+         "name": "playoffSeed",
+         "value": 15
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5625
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "2",
+        "abbreviation": "BUF",
+        "displayName": "Buffalo Bills",
+        "name": "Bills",
+        "location": "Buffalo"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 11
+        },
+        {
+         "name": "playoffSeed",
+         "value": 23
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.3125
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "20",
+        "abbreviation": "NYJ",
+        "displayName": "New York Jets",
+        "name": "Jets",
+        "location": "New York"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 28
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.25
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "12",
+    "name": "AFC North",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals",
+        "name": "Bengals",
+        "location": "Cincinnati"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 5
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "23",
+        "abbreviation": "PIT",
+        "displayName": "Pittsburgh Steelers",
+        "name": "Steelers",
+        "location": "Pittsburgh"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 9
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "33",
+        "abbreviation": "BAL",
+        "displayName": "Baltimore Ravens",
+        "name": "Ravens",
+        "location": "Baltimore"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 19
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.375
+        },
+        {
+         "name": "wins",
+         "value": 6
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "5",
+        "abbreviation": "CLE",
+        "displayName": "Cleveland Browns",
+        "name": "Browns",
+        "location": "Cleveland"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 20
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.375
+        },
+        {
+         "name": "wins",
+         "value": 6
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "13",
+    "name": "AFC South",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "30",
+        "abbreviation": "JAX",
+        "displayName": "Jacksonville Jaguars",
+        "name": "Jaguars",
+        "location": "Jacksonville"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 4
+        },
+        {
+         "name": "playoffSeed",
+         "value": 7
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.75
+        },
+        {
+         "name": "wins",
+         "value": 12
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "11",
+        "abbreviation": "IND",
+        "displayName": "Indianapolis Colts",
+        "name": "Colts",
+        "location": "Indianapolis"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 2
+        },
+        {
+         "name": "playoffSeed",
+         "value": 11
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.875
+        },
+        {
+         "name": "wins",
+         "value": 14
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "10",
+        "abbreviation": "TEN",
+        "displayName": "Tennessee Titans",
+        "name": "Titans",
+        "location": "Tennessee"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 27
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.25
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "34",
+        "abbreviation": "HOU",
+        "displayName": "Houston Texans",
+        "name": "Texans",
+        "location": "Houston"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 14
+        },
+        {
+         "name": "playoffSeed",
+         "value": 32
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.125
+        },
+        {
+         "name": "wins",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "6",
+    "name": "AFC West",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "7",
+        "abbreviation": "DEN",
+        "displayName": "Denver Broncos",
+        "name": "Broncos",
+        "location": "Denver"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 3
+        },
+        {
+         "name": "playoffSeed",
+         "value": 1
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.8125
+        },
+        {
+         "name": "wins",
+         "value": 13
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs",
+        "name": "Chiefs",
+        "location": "Kansas City"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 13
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.625
+        },
+        {
+         "name": "wins",
+         "value": 10
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "24",
+        "abbreviation": "SD",
+        "displayName": "San Diego Chargers",
+        "name": "Chargers",
+        "location": "San Diego"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 7
+        },
+        {
+         "name": "playoffSeed",
+         "value": 17
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5625
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "13",
+        "abbreviation": "OAK",
+        "displayName": "Oakland Raiders",
+        "name": "Raiders",
+        "location": "Oakland"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 30
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.25
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "nfc": {
+  "children": [
+   {
+    "id": "1",
+    "name": "NFC East",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "19",
+        "abbreviation": "NYG",
+        "displayName": "New York Giants",
+        "name": "Giants",
+        "location": "New York"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 4
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "28",
+        "abbreviation": "WSH",
+        "displayName": "Washington Redskins",
+        "name": "Redskins",
+        "location": "Washington"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 10
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.625
+        },
+        {
+         "name": "wins",
+         "value": 10
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "6",
+        "abbreviation": "DAL",
+        "displayName": "Dallas Cowboys",
+        "name": "Cowboys",
+        "location": "Dallas"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 7
+        },
+        {
+         "name": "playoffSeed",
+         "value": 16
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5625
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "21",
+        "abbreviation": "PHI",
+        "displayName": "Philadelphia Eagles",
+        "name": "Eagles",
+        "location": "Philadelphia"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 22
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.375
+        },
+        {
+         "name": "wins",
+         "value": 6
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "10",
+    "name": "NFC North",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "3",
+        "abbreviation": "CHI",
+        "displayName": "Chicago Bears",
+        "name": "Bears",
+        "location": "Chicago"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 2
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "16",
+        "abbreviation": "MIN",
+        "displayName": "Minnesota Vikings",
+        "name": "Vikings",
+        "location": "Minnesota"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 7
+        },
+        {
+         "name": "playoffSeed",
+         "value": 14
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5625
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions",
+        "name": "Lions",
+        "location": "Detroit"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 11
+        },
+        {
+         "name": "playoffSeed",
+         "value": 25
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.3125
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "9",
+        "abbreviation": "GB",
+        "displayName": "Green Bay Packers",
+        "name": "Packers",
+        "location": "Green Bay"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 26
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.25
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "11",
+    "name": "NFC South",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "27",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Buccaneers",
+        "name": "Buccaneers",
+        "location": "Tampa Bay"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 3
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "29",
+        "abbreviation": "CAR",
+        "displayName": "Carolina Panthers",
+        "name": "Panthers",
+        "location": "Carolina"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 8
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.6875
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "1",
+        "abbreviation": "ATL",
+        "displayName": "Atlanta Falcons",
+        "name": "Falcons",
+        "location": "Atlanta"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 8
+        },
+        {
+         "name": "playoffSeed",
+         "value": 18
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "18",
+        "abbreviation": "NO",
+        "displayName": "New Orleans Saints",
+        "name": "Saints",
+        "location": "New Orleans"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 13
+        },
+        {
+         "name": "playoffSeed",
+         "value": 31
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.1875
+        },
+        {
+         "name": "wins",
+         "value": 3
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "3",
+    "name": "NFC West",
+    "standings": {
+     "season": 2005,
+     "entries": [
+      {
+       "team": {
+        "id": "26",
+        "abbreviation": "SEA",
+        "displayName": "Seattle Seahawks",
+        "name": "Seahawks",
+        "location": "Seattle"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 3
+        },
+        {
+         "name": "playoffSeed",
+         "value": 12
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.8125
+        },
+        {
+         "name": "wins",
+         "value": 13
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "14",
+        "abbreviation": "STL",
+        "displayName": "St. Louis Rams",
+        "name": "Rams",
+        "location": "St. Louis"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 21
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.375
+        },
+        {
+         "name": "wins",
+         "value": 6
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "22",
+        "abbreviation": "ARI",
+        "displayName": "Arizona Cardinals",
+        "name": "Cardinals",
+        "location": "Arizona"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 11
+        },
+        {
+         "name": "playoffSeed",
+         "value": 24
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.3125
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "25",
+        "abbreviation": "SF",
+        "displayName": "San Francisco 49ers",
+        "name": "49ers",
+        "location": "San Francisco"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 29
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.25
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

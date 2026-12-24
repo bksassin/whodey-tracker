@@ -192,7 +192,7 @@ export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Stan
  * AFC/NFC standings for the seeds. A missing week or conference only leaves that part out.
  */
 export function getBracket(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<Bracket>>> {
-  return cached(`bracket:${season}`, (v: Sourced<Bracket>) => TTL.bracket(v.data), async () => {
+  return cached(`bracket:v2:${season}`, (v: Sourced<Bracket>) => TTL.bracket(v.data), async () => {
     const weeks = await Promise.allSettled([1, 2, 3, 4, 5].map((w) => espn.postseasonWeek(env, season, w)))
     const boards = weeks.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
     if (!boards.length) throw weeks[0]?.status === 'rejected' ? weeks[0].reason : new UpstreamError('espn postseason empty', 502, 'bracket')

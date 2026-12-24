@@ -21,10 +21,17 @@ export interface ViewGame {
   note: string | null
 }
 
+export interface ByeTeam {
+  id: string
+  abbr: string
+  name: string
+  seed: number | null
+}
+
 export interface ConferenceBracket {
   conference: Conference
-  /** Seeds that skip the Wild Card round (1 since 2020, 1-2 before). */
-  byes: BracketSeed[]
+  /** Teams that skip the Wild Card round (1 since 2020, 1-2 before). Seed null when unknown. */
+  byes: ByeTeam[]
   wildcard: ViewGame[]
   divisional: ViewGame[]
   championship: ViewGame[]
@@ -125,6 +132,21 @@ function toView(g: BracketGame): ViewGame {
 
 const bestSeed = (g: ViewGame) => Math.min(g.home?.seed ?? 99, g.away?.seed ?? 99)
 
+/**
+ * Bye teams: from the seeds when they're known, else (older seasons with bad seed data) the teams
+ * that play a Divisional game without having played on Wild Card weekend.
+ */
+function byesFor(b: Bracket, conference: Conference, n: number): ByeTeam[] {
+  const fromSeeds = b.seeds[conference].filter((s) => s.seed <= byeCount(n))
+  if (fromSeeds.length) return fromSeeds
+  const mine = b.games.filter((g) => g.conference === conference)
+  const wc = new Set(mine.filter((g) => g.round === 'wildcard').flatMap((g) => [g.home?.id, g.away?.id]))
+  const out = new Map<string, ByeTeam>()
+  for (const g of mine.filter((x) => x.round === 'divisional'))
+    for (const t of [g.home, g.away]) if (t && !wc.has(t.id)) out.set(t.id, { id: t.id, abbr: t.abbr, name: t.name, seed: t.seed })
+  return [...out.values()]
+}
+
 /** ESPN's real bracket. Slots ESPN hasn't filled (or can't place in a conference) are shown as "To be decided". */
 export function actualBracket(b: Bracket): BracketView {
   const n = b.seedsPerConference
@@ -141,7 +163,7 @@ export function actualBracket(b: Bracket): BracketView {
     }
     return {
       conference,
-      byes: b.seeds[conference].filter((s) => s.seed <= byeCount(n)),
+      byes: byesFor(b, conference, n),
       wildcard: pick('wildcard', () => 'To be decided'),
       divisional: pick('divisional', (i) => DIV_NOTES[i] ?? 'To be decided'),
       championship: pick('conference', () => champNote(conference)),
