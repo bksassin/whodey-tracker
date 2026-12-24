@@ -96,7 +96,7 @@ no change.
   Bengals wording. New wording that names a team must take it from `useMyTeam()`.
 - Where to watch: only the Bengals' TV area is known, so other teams never see "Confirmed local" or
   "Likely out of market", and radio shows the national options (`watchTables`). Phase 5 fills this in.
-- Road to the playoffs, also wrong for the Bengals in Who Dey Tracker:
+- Road to the playoffs (also ported to Who Dey Tracker, 23d18ba):
   - ESPN's official "eliminated" or "clinched" letter now wins over our cautious math (the Jets, Texans,
     Raiders and Buccaneers said "In the hunt" after being ruled out).
   - "Even winning out still needs 1 Lions loss" ignored that the Bears still play the Lions. The engine now
@@ -105,7 +105,7 @@ no change.
   - Same answers, faster (Patriots about 2.5 s to under 0.2 s on a desktop). In a week with 9 or more games
     that matter, tie results are no longer listed.
 - Hosting: /roster, /odds, /learn, /privacy, /tip and /thanks were cached for an hour, so an update showed
-  late there. Who Dey Tracker still has this.
+  late there. Also ported to Who Dey Tracker.
 
 ## Decide first
 
