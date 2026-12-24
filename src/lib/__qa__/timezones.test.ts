@@ -12,6 +12,16 @@ const at = (iso: string) => Date.parse(iso)
 describe('kickoff formatting', () => {
   const kick = '2026-12-20T18:00:00.000Z' // CIN @ CAR
   it('Los Angeles 10:00 AM PST', () => expect(fmtTimeWithZone(kick, 'America/Los_Angeles')).toBe('10:00 AM PST'))
+  it.each([
+    ['Australia/Sydney', 'AEDT'],
+    ['Australia/Brisbane', 'AEST'],
+    ['Australia/Perth', 'AWST'],
+    ['Pacific/Auckland', 'NZDT'],
+    ['Europe/Berlin', 'CET'],
+    ['America/New_York', 'EST'],
+    ['America/Los_Angeles', 'PST'],
+    ['America/Sao_Paulo', 'GMT-3'],
+  ])('%s reads %s', (tz, name) => expect(fmtTimeWithZone('2026-12-26T21:30Z', tz).endsWith(` ${name}`)).toBe(true))
   it('London 6:00 PM GMT', () => expect(fmtTimeWithZone(kick, 'Europe/London')).toBe('6:00 PM GMT'))
   it('Eastern 1:00 PM EST', () => expect(fmtTimeWithZone(kick, 'America/New_York')).toBe('1:00 PM EST'))
 })

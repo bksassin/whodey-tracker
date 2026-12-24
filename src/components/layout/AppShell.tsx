@@ -1,3 +1,4 @@
+import { zoneName } from '@/lib/time'
 import { lazy, Suspense, useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { Globe, Heart, MapPin } from 'lucide-react'
@@ -112,8 +113,7 @@ export interface AppShellProps {
 
 function tzShort(tz: string): string {
   try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date())
-    return parts.find((p) => p.type === 'timeZoneName')?.value ?? tz
+    return zoneName(new Date(), tz)
   } catch {
     return tz
   }

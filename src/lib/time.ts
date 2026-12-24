@@ -14,9 +14,20 @@ export function fmtTime(iso: string | Date, tz: string): string {
   return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d)
 }
 
+/** Short zone name as people there write it: ET zones "EST", Sydney "AEDT", Berlin "CET"; "GMT-3" where no common short name exists. */
+export function zoneName(d: Date, tz: string): string {
+  let name = ''
+  // US English only knows US names and says "GMT+11" for Sydney; Australian and British English know the rest.
+  for (const locale of ['en-US', 'en-AU', 'en-GB']) {
+    name = new Intl.DateTimeFormat(locale, { timeZone: tz, timeZoneName: 'short' }).formatToParts(d).find((p) => p.type === 'timeZoneName')?.value ?? name
+    if (name && !/^(GMT|UTC)[+-]/.test(name)) return name
+  }
+  return name || tz
+}
+
 export function fmtTimeWithZone(iso: string | Date, tz: string): string {
   const d = typeof iso === 'string' ? new Date(iso) : iso
-  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: 'short' }).format(d)
+  return `${fmtTime(d, tz)} ${zoneName(d, tz)}`
 }
 
 export function fmtDate(iso: string | Date, tz: string, opts: Intl.DateTimeFormatOptions = {}): string {

@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { Card, SegmentedControl } from '@/components/ui'
 import { useSettings } from '@/store/settings'
-import { deviceTimeZone, EASTERN } from '@/lib/time'
+import { deviceTimeZone, EASTERN, zoneName } from '@/lib/time'
 import { Toggle } from './Toggle'
 
 type Mode = 'auto' | 'eastern' | 'custom'
@@ -28,7 +28,7 @@ function allZones(): string[] {
 
 function shortName(tz: string): string {
   try {
-    return new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName')?.value ?? tz
+    return zoneName(new Date(), tz)
   } catch {
     return tz
   }
