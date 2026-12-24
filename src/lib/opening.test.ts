@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { OPENING_REST_MS, openingFor, REEL, REEL_COUNT, REEL_SRC, reelStops, type OpeningInput } from './opening'
+import { OPENING_REST_MS, openingFor, openingLogo, REEL, REEL_EXTRA, REEL_STRIP, type OpeningInput } from './opening'
 import { TEAMS } from './teams'
 
 const now = 1_800_000_000_000
@@ -27,17 +27,11 @@ describe('opening animation', () => {
     expect(at({ search: '?intro=full', reducedMotion: true })).toBeNull()
   })
 
-  it('stops on the right ball, inside the three laps it draws', async () => {
-    // @ts-expect-error plain JS, only used by the icon script
-    const { TEAM_ICON_COLORS } = (await import('../../scripts/team-icons/colors.mjs')) as { TEAM_ICON_COLORS: Record<string, unknown> }
-    expect(REEL).toEqual(Object.keys(TEAM_ICON_COLORS).sort())
-    expect(existsSync(join(process.cwd(), 'public', REEL_SRC))).toBe(true)
-    for (const t of TEAMS) {
-      const { from, to } = reelStops(t.id)
-      expect(REEL[to % REEL_COUNT]).toBe(t.abbr)
-      expect(from).toBeGreaterThanOrEqual(2)
-      expect(to).toBeLessThan(REEL_COUNT * 3 - 4)
-    }
-    expect(reelStops(null).to % REEL_COUNT).toBe(REEL.length)
+  it('rolls every team logo by once and stops on the football', () => {
+    expect(new Set(REEL).size).toBe(TEAMS.length)
+    for (const src of REEL) expect(existsSync(join(process.cwd(), 'public', src)), src).toBe(true)
+    expect(REEL_STRIP.indexOf(null)).toBe(REEL_EXTRA + REEL.length)
+    expect(REEL_STRIP).toHaveLength(REEL.length + 1 + REEL_EXTRA * 2)
+    expect(openingLogo('4')).toBe('/logos/cin.webp')
   })
 })

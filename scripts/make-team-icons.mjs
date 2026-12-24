@@ -1,5 +1,5 @@
 // Makes every app icon: the 3D football in each team's colors, plus the neutral one (no team picked).
-//   node scripts/make-team-icons.mjs          (--reel: only the opening animation's strip, from the icons already made)
+//   node scripts/make-team-icons.mjs
 // Neutral goes to public/icons/, teams to public/icons/teams/<abbr>-*.  Uses `sharp` (already in
 // node_modules through wrangler) for resizing and PNG/WebP output. Takes about a minute.
 import sharp from 'sharp'
@@ -11,22 +11,6 @@ import { NEUTRAL, TEAM_ICON_COLORS } from './team-icons/colors.mjs'
 
 const out = fileURLToPath(new URL('../public/icons/', import.meta.url))
 mkdirSync(`${out}teams`, { recursive: true })
-
-/** Every ball side by side, alphabetical by abbreviation, then the neutral one (src/lib/opening.ts REEL). */
-async function reel() {
-  const CELL = 135
-  const BALL = 120
-  const files = [...Object.keys(TEAM_ICON_COLORS).sort().map((a) => `teams/${a.toLowerCase()}-512.png`), 'icon-512.png']
-  const balls = await Promise.all(files.map((f) => sharp(out + f).resize(BALL, BALL).png().toBuffer()))
-  await sharp({ create: { width: CELL * files.length, height: CELL, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite(balls.map((input, i) => ({ input, left: i * CELL + 7, top: 7 })))
-    .webp({ quality: 80 })
-    .toFile(`${out}teams/reel.webp`)
-}
-if (process.argv.includes('--reel')) {
-  await reel()
-  process.exit(0)
-}
 
 const SIZE = 512
 const full = render(SIZE, 3)
@@ -60,8 +44,6 @@ async function set(colors, name) {
 const NEUTRAL_FILES = { '96.webp': 'icon-96.webp', '192.png': 'icon-192.png', '512.png': 'icon-512.png', 'maskable-512.png': 'icon-maskable-512.png', 'touch.png': 'apple-touch-icon.png', 'favicon.svg': 'favicon.svg' }
 await set(NEUTRAL, (f) => NEUTRAL_FILES[f])
 for (const [abbr, colors] of Object.entries(TEAM_ICON_COLORS)) await set(colors, (f) => `teams/${abbr.toLowerCase()}-${f}`)
-
-await reel()
 
 // Android's status bar uses only the alpha channel: a white ball with the stripes and laces cut out.
 const cut = (d, w) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round"/>`

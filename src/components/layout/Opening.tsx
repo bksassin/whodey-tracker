@@ -1,11 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { APP_NAME } from '@/lib/config'
-import { REEL_COUNT, REEL_SRC, reelStops, useOpening, type OpeningKind } from '@/lib/opening'
+import { openingLogo, REEL, REEL_EXTRA, REEL_STRIP, useOpening, type OpeningKind } from '@/lib/opening'
 import { iconPaths } from '@/lib/teamIcon'
 import { teamById } from '@/lib/teams'
 
 /** How long each one stays before it fades out (app.css has the steps inside). */
-const PLAY_MS: Record<OpeningKind, number> = { full: 5200, short: 1650 }
+const PLAY_MS: Record<OpeningKind, number> = { full: 5200, short: 1850 }
 const LEAVE_MS = 260
 /** On a slow connection, don't hold the app for the pictures. */
 const PICTURES_MS = 1500
@@ -30,21 +30,24 @@ export function Opening() {
 
 function Play({ kind, teamId, onDone }: { kind: OpeningKind; teamId: string | null; onDone: () => void }) {
   const ball = iconPaths(teamId).large
-  /** null until the pictures are in; falls back to the short one if the reel is too slow. */
-  const [show, setShow] = useState<OpeningKind | null>(null)
+  /** What the football starts as: every team's logo, or the followed team's. */
+  const logos = useMemo(() => (kind === 'full' ? REEL : teamId ? [openingLogo(teamId)] : []), [kind, teamId])
+  /** null until the pictures are in; if they are too slow, the short one with only the football. */
+  const [play, setPlay] = useState<{ kind: OpeningKind; logos: boolean } | null>(null)
+  const show = play?.kind
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
     let live = true
     const late = new Promise<never>((_, no) => setTimeout(() => no(new Error('late')), PICTURES_MS))
-    Promise.race([Promise.all([loaded(ball), kind === 'full' ? loaded(REEL_SRC) : null]), late]).then(
-      () => live && setShow(kind),
-      () => live && setShow('short'),
+    Promise.race([Promise.all([ball, ...logos].map(loaded)), late]).then(
+      () => live && setPlay({ kind, logos: logos.length > 0 }),
+      () => live && setPlay({ kind: 'short', logos: false }),
     )
     return () => {
       live = false
     }
-  }, [ball, kind])
+  }, [ball, kind, logos])
 
   useEffect(() => {
     if (!show) return
@@ -64,7 +67,6 @@ function Play({ kind, teamId, onDone }: { kind: OpeningKind; teamId: string | nu
     return () => window.removeEventListener('keydown', skip)
   }, [])
 
-  const { from, to } = reelStops(teamId)
   const [first, ...rest] = APP_NAME.split(' ')
   const name = teamId ? teamById(teamId)?.displayName : null
 
@@ -72,15 +74,26 @@ function Play({ kind, teamId, onDone }: { kind: OpeningKind; teamId: string | nu
     <div
       aria-hidden="true"
       onClick={() => setLeaving(true)}
-      data-kind={show ?? undefined}
+      data-kind={show}
+      data-logos={play?.logos || undefined}
       data-leaving={leaving || undefined}
       className="opening fixed inset-0 z-[100] flex touch-none flex-col items-center justify-center overflow-hidden bg-bg-0 select-none"
-      style={{ '--reel-from': from, '--reel-to': to, '--reel-count': REEL_COUNT } as CSSProperties}
+      style={{ '--reel-from': REEL_EXTRA, '--reel-to': REEL_EXTRA + REEL.length } as CSSProperties}
     >
       {show ? (
         <>
           <div className="opening-stage relative h-36 w-full max-w-2xl">
-            {show === 'full' ? <div className="opening-reel" style={{ backgroundImage: `url(${REEL_SRC})` }} /> : null}
+            {show === 'full' ? (
+              <div className="opening-reel">
+                {REEL_STRIP.map((src, i) => (
+                  <span key={i}>
+                    <img src={src ?? ball} alt="" decoding="sync" draggable={false} className={src ? 'size-[88px] object-contain' : 'size-24'} />
+                  </span>
+                ))}
+              </div>
+            ) : play?.logos ? (
+              <img src={logos[0]} alt="" width={128} height={128} decoding="sync" draggable={false} className="opening-logo absolute top-1/2 left-1/2 size-32 object-contain" />
+            ) : null}
             <img src={ball} alt="" width={136} height={136} draggable={false} className="opening-ball absolute top-1/2 left-1/2 size-[136px]" />
           </div>
           <div className="relative mt-5 px-2">

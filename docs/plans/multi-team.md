@@ -142,8 +142,8 @@ Done for the website:
 - Everyone has to pick a team (the owner's call): `teamPicked` in settings; until then only TeamGate shows and no team
   data loads. Then a how-to (tabs, how to change teams), football help and alerts. The how-to is also under More.
   Installs that still held the old Bengals default are asked once. Before a pick the app is grass green.
-- Opening animation (the owner's idea; src/lib/opening.ts, Opening.tsx): first open rolls all 32 balls (5.2 s),
-  later opens show only the team's ball (1.7 s), nothing within an hour of last use, on direct links or with
+- Opening animation (the owner's idea; src/lib/opening.ts, Opening.tsx): first open rolls all 32 real logos and stops on the football (5.2 s),
+  later opens flip the team's logo into its football (1.9 s), nothing within an hour of last use, on direct links or with
   reduced motion. Tap skips; switch in Settings. Replay it with /?intro=full or /?intro=short.
 
 - Real team logos in place of our badges, built into the app (public/logos, scripts/fetch-team-logos.mjs). The owner

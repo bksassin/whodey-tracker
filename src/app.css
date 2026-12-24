@@ -261,8 +261,8 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
 }
 
 /* ---- Opening animation (Opening.tsx). Under reduced motion it never plays (src/lib/opening.ts). ----
-   short: the ball rolls in, the name follows a first-down line, then the team's name.
-   full: first the reel of all the team balls rolls by and stops on one, then the same. */
+   short: the team's logo flips over into its football, the name follows a first-down line, then the team's name.
+   full: first the reel of all the team logos rolls by and stops on the football, then the same. */
 .opening {
   --start: 0ms;
   --pitch: 108px;
@@ -283,19 +283,33 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: flex;
   height: var(--pitch);
-  width: calc(var(--reel-count) * 3 * var(--pitch));
   margin-top: calc(var(--pitch) / -2);
-  background-repeat: repeat-x;
-  background-size: calc(var(--reel-count) * var(--pitch)) var(--pitch);
   will-change: transform;
   animation:
     opening-roll 2550ms cubic-bezier(0.3, 0.35, 0.15, 1) both,
     fade-out 220ms ease-out var(--start) forwards;
 }
+.opening-reel > span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--pitch);
+}
+.opening-logo {
+  translate: -50% -50%;
+  animation:
+    opening-logo-in 380ms cubic-bezier(0.2, 1.3, 0.4, 1) both,
+    opening-flip-out 130ms ease-in 720ms forwards;
+}
 .opening-ball {
   translate: -50% -50%;
   animation: opening-ball-in 650ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.opening[data-kind="short"][data-logos] .opening-ball {
+  animation: opening-flip-in 380ms cubic-bezier(0.2, 1.3, 0.4, 1) 850ms both;
 }
 /* Takes over from the reel's ball at the same size (96 of 136 px), then grows. */
 .opening[data-kind="full"] .opening-ball {
@@ -315,6 +329,9 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
   to { transform: translateX(calc((var(--reel-to) + 0.5) * var(--pitch) * -1)); }
 }
 @keyframes opening-ball-in { from { opacity: 0; transform: rotate(-50deg) scale(0.55); } 45% { opacity: 1; } }
+@keyframes opening-logo-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes opening-flip-out { to { transform: scaleX(0); } }
+@keyframes opening-flip-in { from { transform: scaleX(0); } }
 @keyframes opening-ball-grow {
   0% { opacity: 0; transform: scale(0.706); }
   1% { opacity: 1; }

@@ -1,11 +1,12 @@
-// The opening animation (src/components/layout/Opening.tsx): when it plays, and the reel of team icons.
+// The opening animation (src/components/layout/Opening.tsx): when it plays, and the reel of team logos.
 import { create } from 'zustand'
 import { useSettings } from '@/store/settings'
 import { prefersReducedMotion } from './motion'
-import { pickedTeamId } from './teamIcon'
+import { iconPaths, pickedTeamId } from './teamIcon'
+import { teamLogoUrl } from './teamLogo'
 import { TEAMS, teamById } from './teams'
 
-/** `full`: every team's ball rolls past (the first time only). `short`: just the followed team's ball, about a second and a half. */
+/** `full`: every team's logo rolls past, then the football (the first time only). `short`: the followed team's logo turns into its football, under two seconds. */
 export type OpeningKind = 'full' | 'short'
 
 /** When the app was last used (ms); there once the opening has played on this device. */
@@ -39,24 +40,22 @@ export function openingFor(i: OpeningInput): OpeningKind | null {
   return away >= 0 && away < OPENING_REST_MS ? null : 'short'
 }
 
-/** Order of the balls in /icons/teams/reel.webp (scripts/make-team-icons.mjs), then the neutral one. */
-export const REEL = [...TEAMS.map((t) => t.abbr)].sort()
-export const REEL_COUNT = REEL.length + 1
-export const REEL_SRC = '/icons/teams/reel.webp'
-/** How far the reel rolls: almost all the way round, so every team comes by. */
-export const REEL_ROLL = REEL_COUNT - 2
-
-/** Reel positions to start from and stop at, so it lands on this team (or the neutral ball). */
-export function reelStops(teamId: string | null): { from: number; to: number } {
-  const abbr = teamId ? teamById(teamId)?.abbr : undefined
-  const at = abbr ? REEL.indexOf(abbr) : REEL.length
-  const to = at + REEL_COUNT
-  return { from: to - REEL_ROLL, to }
+/** The team's logo for the opening; our own ball in its colors when logos are off. */
+export function openingLogo(teamId: string): string {
+  const team = teamById(teamId)
+  return (team && teamLogoUrl(team.abbr)) ?? iconPaths(teamId).small
 }
+
+/** Every team's logo, alphabetical by abbreviation, in the order they roll by. */
+export const REEL = [...TEAMS].sort((a, b) => a.abbr.localeCompare(b.abbr)).map((t) => openingLogo(t.id))
+/** Extra logos at each end, so the edges are never empty while it starts and stops. */
+export const REEL_EXTRA = 3
+/** What the reel draws: null is the football it stops on, after all the teams. */
+export const REEL_STRIP: (string | null)[] = [...REEL.slice(-REEL_EXTRA), ...REEL, null, ...REEL.slice(0, REEL_EXTRA)]
 
 interface OpeningState {
   kind: OpeningKind | null
-  /** The team it lands on, fixed at the start. */
+  /** The followed team, fixed at the start. */
   teamId: string | null
   /** True once it is over, or when it doesn't play: the welcome sheet waits for this. */
   done: boolean
