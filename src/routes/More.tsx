@@ -1,6 +1,6 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
-import { useTipSheet } from '@/store/ui'
+import { Bell, ChevronRight, CircleHelp, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
+import { useHowToSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { APP_NAME, APP_TAGLINE, attributionFor, DEVELOPER, unofficialNotice } from '@/lib/config'
 import { useMyTeam } from '@/hooks/useMyTeam'
@@ -72,6 +72,20 @@ function NavRow({ to, label, Icon, hash, description }: { to: '/settings' | '/mo
   )
 }
 
+function HowToRow() {
+  const show = useHowToSheet((s) => s.show)
+  return (
+    <button type="button" onClick={show} aria-haspopup="dialog" className="press-row flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left text-sm font-medium text-ink-0 hover:bg-bg-2">
+      <CircleHelp aria-hidden="true" className="size-5 shrink-0 text-ink-1" />
+      <span className="min-w-0 flex-1">
+        How it works
+        <span className="mt-0.5 block text-xs font-normal text-ink-1">What each tab does and how to change teams</span>
+      </span>
+      <ChevronRight aria-hidden="true" className="size-4 text-ink-2" />
+    </button>
+  )
+}
+
 function SupportRow() {
   const show = useTipSheet((s) => s.show)
   if (!tipsVisible()) return null
@@ -114,6 +128,7 @@ export default function More() {
         <NavRow to="/roster" label="Roster" Icon={Users} description="Players, numbers, positions and team leaders" />
         <NavRow to="/learn" label="Football 101" Icon={GraduationCap} description="Scoring, downs, penalties and how the playoffs work" />
         <NavRow to="/odds" label="Odds history" Icon={LineChart} />
+        <HowToRow />
         <NavRow to="/settings" hash="alerts" label="Game alerts" Icon={Bell} />
         <NavRow to="/settings" label="Settings" Icon={SettingsIcon} />
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />

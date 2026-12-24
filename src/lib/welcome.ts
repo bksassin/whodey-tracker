@@ -1,4 +1,4 @@
-// First-open welcome sheet (src/components/welcome/WelcomeSheet.tsx): pure rules, kept here so
+// First open: the team picker (src/components/welcome/TeamGate.tsx), then the welcome sheet (WelcomeSheet.tsx): pure rules, kept here so
 // they can be tested without a DOM.
 import type { Platform } from './install'
 
@@ -39,21 +39,26 @@ export function storageWorks(): boolean {
   }
 }
 
-/** Pages that never show the welcome: the tip thank-you page and the privacy policy. */
-export const NO_WELCOME_PATHS: readonly string[] = ['/thanks', '/privacy']
+/** Pages that never ask for a team or show the welcome: the tip pages and the privacy policy. */
+export const NO_WELCOME_PATHS: readonly string[] = ['/tip', '/thanks', '/privacy']
 
-export function shouldShowWelcome(i: { welcomed: boolean; pathname: string; storageOk: boolean }): boolean {
-  if (i.welcomed || !i.storageOk) return false
-  const path = i.pathname.replace(/\/+$/, '') || '/'
-  return !NO_WELCOME_PATHS.includes(path)
+const skipsWelcome = (pathname: string) => NO_WELCOME_PATHS.includes(pathname.replace(/\/+$/, '') || '/')
+
+/** Only the team picker shows until a team is picked, whichever page was opened (even when nothing can be saved). */
+export function needsTeam(i: { teamPicked: boolean; pathname: string }): boolean {
+  return !i.teamPicked && !skipsWelcome(i.pathname)
 }
 
-export type WelcomeStep = 'team' | 'intro' | 'alerts'
+export function shouldShowWelcome(i: { welcomed: boolean; pathname: string; storageOk: boolean }): boolean {
+  return !i.welcomed && i.storageOk && !skipsWelcome(i.pathname)
+}
+
+export type WelcomeStep = 'howto' | 'intro' | 'alerts'
 
 /**
- * The steps to show. iPhone/iPad in the browser skips alerts: Apple only allows them once the
+ * The steps to show once a team is picked. iPhone/iPad in the browser skips alerts: Apple only allows them once the
  * app is added to the Home Screen, so offering them here would lead nowhere.
  */
 export function welcomeSteps(i: { platform: Platform; installed: boolean }): WelcomeStep[] {
-  return i.platform === 'ios' && !i.installed ? ['team', 'intro'] : ['team', 'intro', 'alerts']
+  return i.platform === 'ios' && !i.installed ? ['howto', 'intro'] : ['howto', 'intro', 'alerts']
 }

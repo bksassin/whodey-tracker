@@ -143,6 +143,9 @@ function mix(hex: string, to: string, amount: number): string {
 /** The Bengals' accent, exactly as the design tokens in app.css define it. */
 export const DEFAULT_ACCENT: Accent = { base: '#FB4F14', hover: '#FF6A35', deep: '#C23A05' }
 
+/** Before a team is picked: grass green, like the neutral icon, so it doesn't look like anyone's app. */
+export const NEUTRAL_ACCENT: Accent = { base: '#57B45A', hover: '#6FBF71', deep: '#2F7A32' }
+
 /** The accent for a team; unknown teams get the default. */
 export function teamAccent(abbr: string | null | undefined): Accent {
   const base = abbr ? TEAM_ACCENTS[teamByAbbr(abbr)?.abbr ?? abbr.toUpperCase()] : undefined

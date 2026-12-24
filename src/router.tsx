@@ -15,6 +15,8 @@ import { useMyTeamId } from '@/hooks/useMyTeam'
 import { PRIMARY_NAV } from '@/components/layout/nav'
 import { prefersReducedMotion, routeTransition, supportsViewTransitionTypes } from '@/lib/motion'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
+import { needsTeam } from '@/lib/welcome'
+import { useSettings } from '@/store/settings'
 import { parseScheduleSearch, type ScheduleSearch } from '@/lib/scheduleSearch'
 import { parseStandingsView, type StandingsView } from '@/lib/standingsView'
 import { RANGES as ODDS_RANGES, SPLITS as ODDS_SPLITS, type OddsRange, type SplitKey } from '@/components/odds/history/splits'
@@ -33,6 +35,7 @@ const Learn = lazy(() => import('./routes/Learn'))
 const Privacy = lazy(() => import('./routes/Privacy'))
 const Tip = lazy(() => import('./routes/Tip'))
 const Roster = lazy(() => import('./routes/Roster'))
+const TeamGate = lazy(() => import('./components/welcome/TeamGate'))
 
 // True while a page's code is still loading (its skeleton is up), so the page fades in when it lands.
 let pageWasLoading = false
@@ -73,7 +76,19 @@ const page = (C: ComponentType) =>
     return <C />
   }
 
+/** Nothing but the team picker until a team is picked, so no other team's data is ever loaded or shown. */
 function RootLayout() {
+  const { pathname } = useLocation()
+  const teamPicked = useSettings((s) => s.teamPicked)
+  if (!needsTeam({ teamPicked, pathname })) return <AppLayout />
+  return (
+    <Suspense fallback={null}>
+      <TeamGate />
+    </Suspense>
+  )
+}
+
+function AppLayout() {
   const { pathname } = useLocation()
   const liveDot = useLiveDot()
   // A new team starts every page fresh (scroll position, search text, open sections). Settings is

@@ -5,7 +5,7 @@ import { iconPaths } from '@/lib/teamIcon'
 import { teamById } from '@/lib/teams'
 
 /** How long each one stays before it fades out (app.css has the steps inside). */
-const PLAY_MS: Record<OpeningKind, number> = { full: 3300, short: 1050 }
+const PLAY_MS: Record<OpeningKind, number> = { full: 5200, short: 1650 }
 const LEAVE_MS = 260
 /** On a slow connection, don't hold the app for the pictures. */
 const PICTURES_MS = 1500

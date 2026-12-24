@@ -8,7 +8,7 @@ import { haptic } from '@/lib/haptics'
 import { tabIndexFor } from '@/lib/motion'
 import { AdSlot, ConsentBanner } from '@/ads'
 import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
-import { useMarketSheet, useTipSheet } from '@/store/ui'
+import { useHowToSheet, useMarketSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { useOpening } from '@/lib/opening'
 import { shouldShowWelcome, storageWorks } from '@/lib/welcome'
@@ -25,6 +25,8 @@ import { AlertsKeeper } from './AlertsKeeper'
 const MarketSheet = lazy(() => import('@/components/settings/OnboardingPrompt'))
 
 const TipSheet = lazy(() => import('@/components/tips/TipSheet'))
+
+const HowToSheet = lazy(() => import('@/components/welcome/HowTo'))
 
 // First-open welcome: its code loads only on a device that hasn't been welcomed yet.
 const WelcomeSheet = lazy(() => import('@/components/welcome/WelcomeSheet'))
@@ -55,6 +57,16 @@ function TipSheetHost() {
   return (
     <Suspense fallback={null}>
       <TipSheet />
+    </Suspense>
+  )
+}
+
+function HowToSheetHost() {
+  const requested = useHowToSheet((s) => s.requested)
+  if (!requested) return null
+  return (
+    <Suspense fallback={null}>
+      <HowToSheet />
     </Suspense>
   )
 }
@@ -337,6 +349,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
       <ConsentBanner />
       <MarketSheetHost />
       <TipSheetHost />
+      <HowToSheetHost />
       <WelcomeHost />
       <AlertsKeeper />
     </RightRailContext.Provider>

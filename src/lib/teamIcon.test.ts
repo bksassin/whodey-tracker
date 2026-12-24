@@ -28,9 +28,8 @@ describe('team icons', () => {
   })
 
   it('stays neutral until a team is picked', () => {
-    expect(pickedTeamId({ teamId: '4', welcomed: false })).toBeNull()
-    expect(pickedTeamId({ teamId: '4', welcomed: true })).toBe('4')
-    expect(pickedTeamId({ teamId: '9', welcomed: false })).toBe('9')
+    expect(pickedTeamId({ teamId: '4', teamPicked: false })).toBeNull()
+    expect(pickedTeamId({ teamId: '4', teamPicked: true })).toBe('4')
     expect(iconPaths(null).small).toBe('/icons/icon-96.webp')
     expect(iconPaths('nope')).toEqual(iconPaths(null))
   })

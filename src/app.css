@@ -264,7 +264,7 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
   transition: opacity 240ms ease-in, transform 240ms ease-in;
 }
 .opening[data-kind="full"] {
-  --start: 1750ms;
+  --start: 2600ms;
 }
 .opening[data-leaving] {
   opacity: 0;
@@ -285,25 +285,25 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
   background-size: calc(var(--reel-count) * var(--pitch)) var(--pitch);
   will-change: transform;
   animation:
-    opening-roll 1700ms cubic-bezier(0.3, 0.35, 0.15, 1) both,
+    opening-roll 2550ms cubic-bezier(0.3, 0.35, 0.15, 1) both,
     fade-out 220ms ease-out var(--start) forwards;
 }
 .opening-ball {
   translate: -50% -50%;
-  animation: opening-ball-in 460ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation: opening-ball-in 650ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 /* Takes over from the reel's ball at the same size (96 of 136 px), then grows. */
 .opening[data-kind="full"] .opening-ball {
-  animation: opening-ball-grow 420ms cubic-bezier(0.2, 1.4, 0.4, 1) var(--start) both;
+  animation: opening-ball-grow 560ms cubic-bezier(0.2, 1.4, 0.4, 1) var(--start) both;
 }
 .opening-name {
-  animation: opening-name 380ms var(--ease-out-quick) calc(var(--start) + 200ms) both;
+  animation: opening-name 560ms var(--ease-out-quick) calc(var(--start) + 320ms) both;
 }
 .opening-line {
-  animation: opening-line 460ms var(--ease-out-quick) calc(var(--start) + 200ms) both;
+  animation: opening-line 680ms var(--ease-out-quick) calc(var(--start) + 320ms) both;
 }
 .opening-word {
-  animation: opening-word 260ms ease-out calc(var(--start) + 480ms + var(--i, 0) * 130ms) both;
+  animation: opening-word 340ms ease-out calc(var(--start) + 780ms + var(--i, 0) * 210ms) both;
 }
 @keyframes opening-roll {
   from { transform: translateX(calc((var(--reel-from) + 0.5) * var(--pitch) * -1)); }

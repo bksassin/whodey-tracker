@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveWelcomed, shouldShowWelcome, welcomeSteps } from './welcome'
+import { needsTeam, resolveWelcomed, shouldShowWelcome, welcomeSteps } from './welcome'
 
 describe('resolveWelcomed (first-run detection)', () => {
   it('uses a saved answer as is', () => {
@@ -36,13 +36,23 @@ describe('shouldShowWelcome', () => {
   })
 })
 
+describe('needsTeam', () => {
+  it('asks on every page until a team is picked, except the tip and privacy pages', () => {
+    for (const pathname of ['/', '/schedule', '/game/401873141', '/settings']) {
+      expect(needsTeam({ teamPicked: false, pathname })).toBe(true)
+      expect(needsTeam({ teamPicked: true, pathname })).toBe(false)
+    }
+    for (const pathname of ['/tip', '/thanks', '/privacy/']) expect(needsTeam({ teamPicked: false, pathname })).toBe(false)
+  })
+})
+
 describe('welcomeSteps', () => {
   it('skips the alerts step on iPhone/iPad in the browser', () => {
-    expect(welcomeSteps({ platform: 'ios', installed: false })).toEqual(['team', 'intro'])
+    expect(welcomeSteps({ platform: 'ios', installed: false })).toEqual(['howto', 'intro'])
   })
   it('offers alerts from the Home Screen on iOS, and on Android and desktop', () => {
-    expect(welcomeSteps({ platform: 'ios', installed: true })).toEqual(['team', 'intro', 'alerts'])
-    expect(welcomeSteps({ platform: 'android', installed: false })).toEqual(['team', 'intro', 'alerts'])
-    expect(welcomeSteps({ platform: 'desktop', installed: false })).toEqual(['team', 'intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'ios', installed: true })).toEqual(['howto', 'intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'android', installed: false })).toEqual(['howto', 'intro', 'alerts'])
+    expect(welcomeSteps({ platform: 'desktop', installed: false })).toEqual(['howto', 'intro', 'alerts'])
   })
 })

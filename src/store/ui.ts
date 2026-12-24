@@ -17,6 +17,14 @@ export const useMarketSheet = create<MarketSheetState>()((set) => ({
   hide: () => set({ open: false }),
 }))
 
+/** "How it works", opened from More (src/components/welcome/HowTo.tsx). */
+export const useHowToSheet = create<MarketSheetState>()((set) => ({
+  open: false,
+  requested: false,
+  show: () => set({ open: true, requested: true }),
+  hide: () => set({ open: false }),
+}))
+
 /** The "Tip the developer" sheet (src/components/tips/TipSheet.tsx). */
 export const useTipSheet = create<MarketSheetState>()((set) => ({
   open: false,

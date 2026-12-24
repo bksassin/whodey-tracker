@@ -1,6 +1,6 @@
 // The app icon in the followed team's colors (files made by scripts/make-team-icons.mjs).
 // The server uses alertIcon() too, so nothing here may touch the page at import time.
-import { DEFAULT_TEAM_ID, teamById } from './teams'
+import { teamById } from './teams'
 
 export interface IconPaths {
   /** 96 px, for the app's own screens. */
@@ -36,9 +36,9 @@ export function iconPaths(teamId: string | null): IconPaths {
   }
 }
 
-/** The team whose icon to show: null until the fan has picked one (the default team doesn't count as a pick). */
-export function pickedTeamId(s: { teamId: string; welcomed: boolean }): string | null {
-  return s.welcomed || s.teamId !== DEFAULT_TEAM_ID ? s.teamId : null
+/** The team whose icon and color to show: null until the fan has picked one. */
+export function pickedTeamId(s: { teamId: string; teamPicked: boolean }): string | null {
+  return s.teamPicked ? s.teamId : null
 }
 
 /** Picture on a game alert. */

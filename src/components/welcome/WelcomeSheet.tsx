@@ -2,15 +2,14 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { Bell, BookOpen } from 'lucide-react'
 import { Button, Sheet } from '@/components/ui'
-import { TeamPicker } from '@/components/team/TeamPicker'
 import { useMyTeam } from '@/hooks/useMyTeam'
-import { APP_NAME } from '@/lib/config'
 import { useInstall } from '@/lib/install'
 import { welcomeSteps } from '@/lib/welcome'
 import { useSettings } from '@/store/settings'
+import { HowTo } from './HowTo'
 
 /** Saves `patch`; a storage failure never blocks the app (the sheet just closes). */
-function save(patch: { welcomed?: boolean; simpleMode?: boolean; teamId?: string }) {
+function save(patch: { welcomed?: boolean; simpleMode?: boolean; teamPicked?: boolean }) {
   try {
     useSettings.getState().set(patch)
   } catch {
@@ -19,8 +18,8 @@ function save(patch: { welcomed?: boolean; simpleMode?: boolean; teamId?: string
 }
 
 /**
- * First-open welcome (once per device): which team the app should follow, an optional plain-English mode for fans
- * new to football, and a pointer to game alerts. Closing it any way (X, Esc, backdrop) counts as done.
+ * First-open welcome (once per device), right after picking a team: how the app works, an optional plain-English
+ * mode for fans new to football, and a pointer to game alerts. Closing it any way (X, Esc, backdrop) counts as done.
  */
 export default function WelcomeSheet() {
   const [open, setOpen] = useState(true)
@@ -28,7 +27,7 @@ export default function WelcomeSheet() {
   const { platform, installed } = useInstall()
   // Fixed when the sheet opens, so installing mid-way can't reshuffle the steps.
   const [steps] = useState(() => welcomeSteps({ platform, installed }))
-  const step = steps[index] ?? 'team'
+  const step = steps[index] ?? 'howto'
   const { team } = useMyTeam()
   const navigate = useNavigate()
   const headingId = useId()
@@ -93,16 +92,19 @@ export default function WelcomeSheet() {
     )
   }
 
-  if (step === 'team') {
+  if (step === 'howto') {
     return (
-      <Sheet open={open} onClose={finish} title={`Welcome to ${APP_NAME}`} description="Who do you follow? Pick a team and the whole app follows it. Free, with no ads and no account.">
+      <Sheet open={open} onClose={finish} title={`You're following the ${team.name}`} description="Find this again under More.">
         {counter}
-        <TeamPicker
-          onPick={(t) => {
-            save({ teamId: t.id })
-            next()
-          }}
-        />
+        <HowTo />
+        <div className="mt-4 flex flex-col gap-1 sm:flex-row-reverse sm:gap-2">
+          <Button block onClick={next}>
+            Next
+          </Button>
+          <Button variant="ghost" block onClick={() => save({ teamPicked: false })}>
+            Wrong team? Pick again
+          </Button>
+        </div>
       </Sheet>
     )
   }

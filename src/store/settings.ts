@@ -9,8 +9,10 @@ import { DEFAULT_TEAM_ID, teamById } from '@/lib/teams'
 export type MarketConfidence = 'exact' | 'approximate' | 'user'
 
 export interface SettingsState {
-  /** ESPN id of the team the app follows (src/lib/teams.ts). Defaults to the Bengals. */
+  /** ESPN id of the team the app follows (src/lib/teams.ts). Means nothing until `teamPicked`. */
   teamId: string
+  /** The fan picked `teamId`. Until then the app only shows the team picker (TeamGate). Setting `teamId` sets it. */
+  teamPicked: boolean
   /** IANA zone, or 'auto' to follow the device. */
   timeZone: string
   showEastern: boolean
@@ -53,6 +55,7 @@ export interface SettingsActions {
 
 export const DEFAULT_SETTINGS: SettingsState = {
   teamId: DEFAULT_TEAM_ID,
+  teamPicked: false,
   timeZone: 'auto',
   showEastern: false,
   marketId: null,
@@ -79,13 +82,15 @@ export const DEFAULT_SETTINGS: SettingsState = {
  * Stored settings over the defaults. `alerts` is merged key by key, so settings saved before an
  * alert kind existed (halftime, close) get it with its default (on) instead of losing it.
  * `teamId` is kept only when it names a real team: settings saved before it existed (or a bad
- * value) follow the default team.
+ * value) have no picked team. Settings from before `teamPicked` count as picked unless they hold the
+ * old default, which may never have been chosen: those fans are asked once.
  */
 export function mergeStoredSettings(persisted: Partial<SettingsState> | undefined): Partial<SettingsState> {
   if (!persisted || typeof persisted !== 'object') return {}
   const alerts = persisted.alerts && typeof persisted.alerts === 'object' ? { ...DEFAULT_SETTINGS.alerts, ...persisted.alerts } : DEFAULT_SETTINGS.alerts
-  const { teamId, ...rest } = persisted
-  return typeof teamId === 'string' && teamById(teamId) ? { ...rest, teamId, alerts } : { ...rest, alerts }
+  const { teamId, teamPicked, ...rest } = persisted
+  if (typeof teamId !== 'string' || !teamById(teamId)) return { ...rest, teamPicked: false, alerts }
+  return { ...rest, teamId, teamPicked: typeof teamPicked === 'boolean' ? teamPicked : teamId !== DEFAULT_TEAM_ID, alerts }
 }
 
 /** Set while hydrating when `welcomed` had to be worked out (not in storage yet), so it gets saved once. */
@@ -95,10 +100,10 @@ export const useSettings = create<SettingsState & SettingsActions>()(
   persist(
     (set) => ({
       ...DEFAULT_SETTINGS,
-      set: (patch) => set(patch),
+      set: (patch) => set(patch.teamId ? { teamPicked: true, ...patch } : patch),
       clearMarket: () => set({ marketId: null, marketConfidence: null, marketLabel: null, zip: null }),
-      // Keeps `welcomed`: clearing saved data should not pop the welcome up before the reload.
-      reset: () => set((s) => ({ ...DEFAULT_SETTINGS, welcomed: s.welcomed })),
+      // Keeps `welcomed` and `teamPicked`: clearing saved data should not pop the welcome up before the reload.
+      reset: () => set((s) => ({ ...DEFAULT_SETTINGS, welcomed: s.welcomed, teamPicked: s.teamPicked })),
     }),
     {
       name: 'cg.settings.v1',

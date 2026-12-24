@@ -13,6 +13,7 @@ import {
   contrastRatio,
   matchupFills,
   readableText,
+  NEUTRAL_ACCENT,
   teamAccent,
   teamColors,
   teamFill,
@@ -109,6 +110,8 @@ describe('accent colors', () => {
     expect(Object.keys(TEAM_ACCENTS).sort()).toEqual(Object.keys(TEAM_COLORS).sort())
   })
   it('keeps the Bengals exactly as they are', () => {
+    expect(contrastRatio(NEUTRAL_ACCENT.base, '#1E1E22')).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(NEUTRAL_ACCENT.deep, '#F5F5F4')).toBeGreaterThanOrEqual(4.5)
     expect(teamAccent('CIN')).toEqual({ base: '#FB4F14', hover: '#FF6A35', deep: '#C23A05' })
     expect(teamAccent('XYZ')).toEqual(teamAccent('CIN'))
     const css = readFileSync('src/app.css', 'utf8')

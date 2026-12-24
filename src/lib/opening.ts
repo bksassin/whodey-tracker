@@ -5,7 +5,7 @@ import { prefersReducedMotion } from './motion'
 import { pickedTeamId } from './teamIcon'
 import { TEAMS, teamById } from './teams'
 
-/** `full`: every team's ball rolls past (the first time only). `short`: just the followed team's ball, about a second. */
+/** `full`: every team's ball rolls past (the first time only). `short`: just the followed team's ball, about a second and a half. */
 export type OpeningKind = 'full' | 'short'
 
 /** When the app was last used (ms); there once the opening has played on this device. */
