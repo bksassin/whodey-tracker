@@ -2,7 +2,7 @@
   "name": "whodey-tracker-functions",
   "private": true,
   "version": "0.1.0",
-  "description": "Firebase Cloud Function (2nd gen) that runs the Who Dey Tracker Hono API. Built from ../worker by the root `npm run build:functions`.",
+  "description": "Firebase Cloud Function (2nd gen) that runs the First Down Hono API. Built from ../worker by the root `npm run build:functions`.",
   "type": "module",
   "main": "lib/index.js",
   "engines": {

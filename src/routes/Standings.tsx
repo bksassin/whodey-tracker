@@ -42,6 +42,7 @@ const GROUPINGS: { value: Grouping; label: string }[] = [
   { value: 'division', label: 'By division' },
 ]
 
+// Saved-setting names, never shown; kept so saved choices carry over.
 const VIEW_KEY = 'whodey.standings.view'
 const GROUP_KEY = 'whodey.standings.grouping'
 function readSessionRaw(key: string): string | null {

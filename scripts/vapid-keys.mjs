@@ -19,7 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const targets = [join(root, '.dev.vars'), join(root, 'functions', '.env')]
 const args = process.argv.slice(2)
 const subjectIdx = args.indexOf('--subject')
-const subject = subjectIdx >= 0 ? args[subjectIdx + 1] : 'https://whodey-tracker.web.app/'
+const subject = subjectIdx >= 0 ? args[subjectIdx + 1] : 'https://firstdown-app.web.app/'
 if (!subject || !/^(mailto:|https:\/\/)/.test(subject)) {
   console.error('VAPID subject must start with mailto: or https://')
   process.exit(1)

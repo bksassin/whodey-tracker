@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { APP_NAME, DEVELOPER, PRIVACY_EFFECTIVE } from '@/lib/config'
+import { APP_NAME, DEVELOPER, PRIVACY_EFFECTIVE, SITE_URL } from '@/lib/config'
 
 // Written from the code: src/store/settings.ts and src/main.tsx (on-device storage), src/lib/geo.ts
 // (ZIP lookup, one-shot location), worker/push/store.ts and native.ts (Firestore `pushSubs` and
@@ -30,7 +30,7 @@ export default function Privacy() {
       <PageHeader
         eyebrow={`Effective ${PRIVACY_EFFECTIVE}`}
         title="Privacy policy"
-        description={`How ${APP_NAME} handles your data, on the website (whodey-tracker.web.app) and in the Android app.`}
+        description={`How ${APP_NAME} handles your data, on the website (${SITE_URL.replace('https://', '')}) and in the Android app.`}
       />
       <div className="space-y-4">
         <Block title="The short version">

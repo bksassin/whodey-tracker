@@ -11,7 +11,7 @@ export interface VapidConfig {
   subject: string
 }
 
-export const DEFAULT_VAPID_SUBJECT = 'https://whodey-tracker.web.app/'
+export const DEFAULT_VAPID_SUBJECT = 'https://firstdown-app.web.app/'
 
 /** VAPID settings from an env-like record, or null when a key is missing. */
 export function vapidFrom(env: Record<string, string | undefined>): VapidConfig | null {

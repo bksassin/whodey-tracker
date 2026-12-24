@@ -11,8 +11,8 @@ describe('tips', () => {
   })
   it('hides the button in production until a link is set, shows it on local dev', () => {
     const none = [tier(3, ''), tier(5, '')]
-    expect(tipsVisible(none, 'whodey-tracker.web.app')).toBe(false)
+    expect(tipsVisible(none, 'firstdown-app.web.app')).toBe(false)
     expect(tipsVisible(none, 'localhost')).toBe(true)
-    expect(tipsVisible([tier(3, 'https://buy.stripe.com/abc')], 'whodey-tracker.web.app')).toBe(true)
+    expect(tipsVisible([tier(3, 'https://buy.stripe.com/abc')], 'firstdown-app.web.app')).toBe(true)
   })
 })

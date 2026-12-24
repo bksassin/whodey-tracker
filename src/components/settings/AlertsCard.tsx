@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Bell, BellOff, Loader2 } from 'lucide-react'
+import { APP_NAME } from '@/lib/config'
 import { Button, Card, Chip } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useInstall } from '@/lib/install'
@@ -190,10 +191,10 @@ export function AlertsCard() {
           {note(
             platform === 'android'
               ? installed
-                ? 'Notifications are blocked. Long-press the Who Dey icon, tap App info, then Notifications, and turn them on.'
+                ? `Notifications are blocked. Long-press the ${APP_NAME} icon, tap App info, then Notifications, and turn them on.`
                 : 'Notifications are blocked for this site. In Chrome, tap the icon left of the address, then Permissions, and allow Notifications.'
               : platform === 'ios'
-                ? 'Notifications are blocked. Open iPhone Settings, then Notifications, Who Dey, and turn on Allow Notifications.'
+                ? `Notifications are blocked. Open iPhone Settings, then Notifications, ${APP_NAME}, and turn on Allow Notifications.`
                 : 'Notifications are blocked for this site. Click the icon left of the address bar and allow Notifications.',
           )}
         </div>

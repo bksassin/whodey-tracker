@@ -1,10 +1,10 @@
 # `src/ads`: ad slot scaffold
 
 A small, dormant, copy-paste module that reserves sponsor/ad placements. By default the provider is
-`'house'`: each slot shows a static house card, either a link card or (as in Who Dey Tracker) a share-the-app card using the Web Share API with a copy-link fallback. **No third-party script loads and no ads are
+`'house'`: each slot shows a static house card, either a link card or (as in First Down) a share-the-app card using the Web Share API with a copy-link fallback. **No third-party script loads and no ads are
 served** unless you switch to a real network and fill in its ids.
 
-Who Dey Tracker intentionally stays on `'house'`. It is a free, ad-free, non-commercial fan app.
+First Down intentionally stays on `'house'`. It is a free, ad-free, non-commercial fan app.
 
 ## Files
 

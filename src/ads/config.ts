@@ -5,6 +5,8 @@
  * and no ads are served unless `provider` is set to 'adsense' AND a client id is filled in.
  */
 
+import { APP_NAME, SITE_URL } from '../lib/config'
+
 export type AdProvider = 'none' | 'house' | 'adsense'
 export type PlacementId = 'rail-bottom' | 'rail-right' | 'mobile-bottom'
 export type AdSize = readonly [width: number, height: number]
@@ -33,9 +35,9 @@ export interface AdsConfig {
 export const ADS_CONFIG: AdsConfig = {
   provider: 'house',
   placements: {
-    'rail-bottom': { enabled: true, sizes: { desktop: [240, 200] }, label: 'Who Dey Tracker' },
-    'rail-right': { enabled: true, sizes: { desktop: [300, 250] }, label: 'Who Dey Tracker' },
-    'mobile-bottom': { enabled: true, sizes: { mobile: [320, 100] }, label: 'Who Dey Tracker' },
+    'rail-bottom': { enabled: true, sizes: { desktop: [240, 200] }, label: APP_NAME },
+    'rail-right': { enabled: true, sizes: { desktop: [300, 250] }, label: APP_NAME },
+    'mobile-bottom': { enabled: true, sizes: { mobile: [320, 100] }, label: APP_NAME },
   },
   house: {
     kind: 'share',
@@ -43,8 +45,8 @@ export const ADS_CONFIG: AdsConfig = {
     body: 'A fan project with no ads, no account and no tracking. Know another {team} fan? Send them the link.',
     href: '/more',
     cta: 'Share the app',
-    shareUrl: 'https://whodey-tracker.web.app/',
-    shareText: 'Who Dey Tracker: a free, ad-free {team} schedule, scores and live game companion.',
+    shareUrl: `${SITE_URL}/`,
+    shareText: `${APP_NAME}: free {team} schedule, live scores and where to watch. No ads. Pick any NFL team.`,
   },
   adsense: {
     client: null, // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'; never commit a real id to a fork that should stay ad-free

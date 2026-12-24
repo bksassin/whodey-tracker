@@ -1,4 +1,4 @@
-/* Who Dey Tracker: game alert handlers, loaded into the Workbox service worker with
+/* First Down: game alert handlers, loaded into the Workbox service worker with
  * importScripts('push-sw.js') (see workbox.importScripts in vite.config.ts). Plain JS, no imports.
  * Payload: { kind: 'pregame'|'score'|'halftime'|'close'|'final'|'test', title, body, tag, url, renotify }. */
 /* eslint-disable no-restricted-globals */
@@ -6,7 +6,7 @@
 
 const ALERT_ICON = '/icons/icon-192.png'
 const ALERT_BADGE = '/icons/badge-96.png'
-const ALERT_FALLBACK_TITLE = 'Who Dey Tracker'
+const ALERT_FALLBACK_TITLE = 'First Down'
 
 function alertPayload(event) {
   if (!event.data) return {}

@@ -85,7 +85,7 @@ function devApi(): Plugin {
             body = Buffer.concat(chunks).toString('utf8')
           }
           const env = {
-            UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; WhoDeyTracker/0.1)',
+            UPSTREAM_USER_AGENT: process.env.UPSTREAM_USER_AGENT ?? 'Mozilla/5.0 (compatible; FootballFanApp/0.1)',
             // ?sim= fixtures are always allowed in dev (the production Worker gates them).
             ALLOW_FIXTURES: 'true',
             PUSH: req.url.startsWith('/api/push/') ? await devPush() : undefined,
@@ -115,10 +115,10 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/*.svg', 'icons/*.png'],
       manifest: {
-        name: 'Who Dey Tracker',
-        short_name: 'Who Dey',
+        name: 'First Down',
+        short_name: 'First Down',
         description:
-          'Independent, unofficial fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.',
+          'Independent, unofficial fan app for following any NFL team: schedule, live game tracker, standings and where to watch.',
         theme_color: '#0B0B0C',
         background_color: '#0B0B0C',
         display: 'standalone',

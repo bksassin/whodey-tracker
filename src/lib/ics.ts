@@ -3,14 +3,16 @@
 import { createEvents, type DateArray, type EventAttributes } from 'ics'
 import type { Game } from './types'
 import { EASTERN, dayKey } from './time'
+import { APP_NAME } from './config'
 import { teamProfile } from './teams'
 
-export const ICS_PRODUCT_ID = 'whodeytracker/ics'
+export const ICS_PRODUCT_ID = 'firstdown/ics'
 const notice = (teamId?: string) =>
-  `Who Dey Tracker is an independent, unofficial fan app. Not affiliated with the ${teamProfile(teamId).team.displayName} or the NFL. Kickoff times and networks can change; check official sources.`
+  `${APP_NAME} is an independent, unofficial fan app. Not affiliated with the ${teamProfile(teamId).team.displayName} or the NFL. Kickoff times and networks can change; check official sources.`
 
 const DURATION = { hours: 3, minutes: 15 } as const
 
+/** Never shown. Kept from Who Dey Tracker: a new suffix would duplicate events in calendars that already have them. */
 export function gameUid(game: Game): string {
   return `cg-${game.id}@whodeytracker`
 }
@@ -81,7 +83,7 @@ export function buildIcs(games: Game[], opts: { calName?: string; now?: number; 
     games.map((g) => gameToEvent(g, now, opts.teamId)),
     {
       productId: ICS_PRODUCT_ID,
-      calName: opts.calName ?? `${teamProfile(opts.teamId).team.name} games (Who Dey Tracker, unofficial)`,
+      calName: opts.calName ?? `${teamProfile(opts.teamId).team.name} games (${APP_NAME}, unofficial)`,
     },
   )
   if (error || !value) throw error ?? new Error('Could not build calendar file')
@@ -105,7 +107,7 @@ export function icsFileName(games: Game[], season?: number, teamId?: string): st
 export function downloadIcs(games: Game[], season?: number, teamId?: string): void {
   const text = buildIcs(games, {
     teamId,
-    calName: season ? `${teamProfile(teamId).team.name} ${season} (Who Dey Tracker, unofficial)` : undefined,
+    calName: season ? `${teamProfile(teamId).team.name} ${season} (${APP_NAME}, unofficial)` : undefined,
   })
   const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)

@@ -105,31 +105,16 @@ function tzShort(tz: string): string {
 
 function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
   const [first, ...rest] = APP_NAME.split(' ')
-  const last = rest.pop() ?? ''
-  const middle = rest.join(' ')
   return (
-    <Link
-      to="/"
-      className={cn('group inline-flex min-h-11 min-w-0 flex-col justify-center rounded-lg', className)}
-      aria-label={`${APP_NAME} home`}
-    >
+    <Link to="/" className={cn('group inline-flex min-h-11 min-w-0 items-center rounded-lg', className)} aria-label={`${APP_NAME} home`}>
       <span
         aria-hidden="true"
         className={cn(
           'font-display leading-none font-black whitespace-nowrap uppercase tracking-tight text-ink-0',
-          compact ? 'text-[20px]' : 'text-[22px] min-[400px]:text-[24px]',
+          compact ? 'text-[22px]' : 'text-[24px] min-[400px]:text-[27px]',
         )}
       >
-        {first} <span className="text-stripe">{middle}</span>
-      </span>
-      <span
-        aria-hidden="true"
-        className={cn(
-          'mt-0.5 font-sans leading-none font-semibold whitespace-nowrap uppercase text-stripe',
-          compact ? 'text-[8px] tracking-[0.3em]' : 'text-[9px] tracking-[0.32em] min-[400px]:text-[10px]',
-        )}
-      >
-        {last}
+        {first} <span className="text-stripe">{rest.join(' ')}</span>
       </span>
     </Link>
   )

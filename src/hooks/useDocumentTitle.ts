@@ -3,7 +3,7 @@ import { APP_NAME } from '@/lib/config'
 import { clockLabel } from '@/lib/time'
 import type { TeamRef } from '@/lib/types'
 
-/** "Schedule · Who Dey Tracker"; empty parts are dropped; no parts → the app name alone. */
+/** "Schedule · First Down"; empty parts are dropped; no parts → the app name alone. */
 export function pageTitle(...parts: Array<string | null | undefined | false>): string {
   return [...parts.filter((p): p is string => !!p), APP_NAME].join(' · ')
 }

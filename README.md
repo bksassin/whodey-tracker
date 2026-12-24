@@ -1,8 +1,8 @@
-# Who Dey Tracker
+# First Down
 
-An independent, unofficial, free fan companion for following the Cincinnati Bengals: schedule, live game tracker, standings and where to watch.
+An independent, unofficial, free fan companion for following any NFL team (branch `multi-team`; the Bengals edition, Who Dey Tracker, is on `main`): schedule, live game tracker, standings and where to watch.
 
-- **Unofficial.** Not affiliated with, endorsed by or sponsored by the Cincinnati Bengals or the NFL.
+- **Unofficial.** Not affiliated with, endorsed by or sponsored by the NFL or any team.
 - **Free.** No ads, no betting links or betting calls to action, no paid features. Point spreads and totals are shown for information only (via ESPN, DraftKings lines), and Settings > "Show betting lines" hides them everywhere. `src/ads` is a dormant ad slot scaffold that defaults to a static house "Sponsor slot" card; no ad network script is loaded and no ads are served.
 - **No accounts.** Settings and cached data live only in your browser (localStorage and IndexedDB). There is no user database.
 - **Installable.** It is a Progressive Web App (PWA): add it to your home screen and the last-loaded schedule opens offline.
@@ -177,4 +177,4 @@ _To be decided by the owner._ MIT is suggested for the code. Whatever is chosen,
 
 ## Disclaimer
 
-Who Dey Tracker is an independent fan project. It is not affiliated with, endorsed by or sponsored by the Cincinnati Bengals, the National Football League, ESPN or any broadcaster. Team names are used only to identify teams. Scores can lag the broadcast; the broadcast is the source of truth. Broadcast and streaming information is a best-effort guide; check the official listing before relying on it.
+First Down is an independent fan project. It is not affiliated with, endorsed by or sponsored by the National Football League, any of its teams, ESPN or any broadcaster. Team names are used only to identify teams. Scores can lag the broadcast; the broadcast is the source of truth. Broadcast and streaming information is a best-effort guide; check the official listing before relying on it.

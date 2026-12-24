@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Check, Share2 } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
+import { APP_NAME } from '@/lib/config'
 import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { cn } from '@/lib/cn'
@@ -100,7 +101,7 @@ function ShareCard() {
     timer.current = window.setTimeout(() => setState('idle'), 2000)
   }
   const share = async () => {
-    const data = { title: 'Who Dey Tracker', text: forTeam(shareText, name), url: shareUrl }
+    const data = { title: APP_NAME, text: forTeam(shareText, name), url: shareUrl }
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
         await navigator.share(data)

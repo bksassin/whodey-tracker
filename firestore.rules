@@ -1,5 +1,5 @@
 rules_version = '2';
-// Who Dey Tracker uses Firestore only from Cloud Functions (Admin SDK, which bypasses these rules)
+// First Down uses Firestore only from Cloud Functions (Admin SDK, which bypasses these rules)
 // for game alerts: `pushSubs/{sha256(endpoint)}` (Web Push), `fcmTokens/{sha256(token)}` (Android
 // app, FCM) and `alerts/games`.
 // No browser or client SDK may read or write anything.

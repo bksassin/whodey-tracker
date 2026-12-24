@@ -1,7 +1,8 @@
 import { clubFeed } from './clubSites'
 
-// App-wide constants. Rename the app by changing APP_NAME only.
-export const APP_NAME = 'Who Dey Tracker'
+// App-wide constants. The name and address also appear in files that can't import this one (index.html,
+// vite.config.ts manifest, public/push-sw.js, worker/push/webpush.ts); appName.test.ts keeps them in step.
+export const APP_NAME = 'First Down'
 export const APP_TAGLINE = 'Schedule, live scores, standings and where to watch. Free, no ads, no account.'
 /** The short legal notice, naming the followed team ("Chicago Bears"). */
 export const unofficialNotice = (teamDisplayName: string) => `Independent fan app. Not affiliated with the ${teamDisplayName} or the NFL.`
@@ -42,7 +43,7 @@ export const FEEDBACK_URL = ''
 /** The privacy policy's effective date (also the Google Play privacy policy URL: /privacy). */
 export const PRIVACY_EFFECTIVE = 'December 20, 2026'
 
-export const SITE_URL = 'https://whodey-tracker.web.app'
+export const SITE_URL = 'https://firstdown-app.web.app'
 /** The website's tip page. The Android app links here (opened in the phone's browser), never to Stripe. */
 export const TIP_PAGE_URL = `${SITE_URL}/tip`
 /** Said next to every tip option. Matches Google Play's wording for tips: all to the developer, nothing unlocked. */
@@ -61,7 +62,7 @@ export const LINKS = {
  * Optional tips through Stripe Payment Links (one-time, no account). Paste each link's
  * https://buy.stripe.com/... URL here. A tier with no URL is shown as not set; with none set
  * the tip button is hidden everywhere except local development. Set each link's
- * after-payment redirect to https://whodey-tracker.web.app/thanks.
+ * after-payment redirect to a /thanks page (today they are shared with, and return to, Who Dey Tracker).
  */
 export interface TipTier {
   amount: number

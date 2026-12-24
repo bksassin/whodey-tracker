@@ -55,7 +55,7 @@ describe('text helpers name the followed team', () => {
     it(name, () => {
       const divisionMate = teamProfile(id).rivalIds.includes('4')
       const lines = textFor(id)
-      expect(lines.filter((l) => /Cincinnati|who dey(?! tracker)/i.test(l))).toEqual([])
+      expect(lines.filter((l) => /Cincinnati|who dey/i.test(l))).toEqual([])
       const bengals = lines.filter((l) => /bengals/i.test(l))
       // The Ravens', Browns' and Steelers' division really includes the Bengals: two lines say so.
       expect(bengals).toHaveLength(divisionMate ? 2 : 0)

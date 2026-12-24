@@ -1,4 +1,4 @@
-// Who Dey Tracker API Worker (Hono). Serves /api/* from ESPN (unofficial) with nflverse and
+// First Down API Worker (Hono). Serves /api/* from ESPN (unofficial) with nflverse and
 // Bengals.com RSS. Runs in three places, so keep it free of Workers-only APIs (or guard them):
 //   - Cloudflare Worker (wrangler.jsonc; static assets via Workers Assets)
 //   - Firebase Cloud Function on Node 22 (functions/src/index.ts, behind Hosting `/api/**` rewrite)
