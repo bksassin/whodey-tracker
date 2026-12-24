@@ -117,6 +117,13 @@ no change.
   owner reports the team said it's fine (Dec 23, 2026).
 - Stations and radio change most summers: re-check every August.
 
+## Phase 6 notes (2026-12-23)
+
+- The app is First Down everywhere (config.ts APP_NAME and SITE_URL; appName.test.ts guards the rest).
+- Kept on purpose, never shown: calendar event ids and two saved-setting keys with the old name.
+- Icon: four options shown to the owner; the old orange band stays until one is picked.
+- Open: the tip links are shared with Who Dey Tracker, and Stripe returns people to its /thanks page.
+
 ## Decide first
 
 1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.
