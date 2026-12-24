@@ -31,6 +31,21 @@ no change.
   Firebase Hosting site with its own server function and no alert sender until Phase 3; Android test
   build with its own app id so it installs next to Who Dey Tracker. (Second site needs Brandon's OK.)
 
+- **Everything follows the picked team** (Brandon, 2026-12-23): real team name on every screen (never
+  "My Team"), news, standings and division, schedule, roster, odds and history, radio, home markets,
+  alerts, colors, icon. Nothing Bengals- or Cincinnati-specific may reach another team's fans. Before
+  release, walk every screen with several teams picked, including an NFC team.
+
+## Found while checking Phase 1 (with teamId set to the Bears)
+
+- Works: division, seeds, path line, magic numbers, root-for games, bracket.
+- Phase 2: Home, schedule, news etc. still load the Bengals. Cache keys must include the team BEFORE
+  any other team is requested, or teams' data would mix.
+- Phase 2: odds history misses old rows for teams that moved (Raiders OAK, Chargers SD, Rams STL).
+- Phase 4: road-to-playoffs sentences mix names ("Every Bengals win" beside "Bears win"). The clinch
+  line also reads oddly: "if Bears win or tie vs Packers or Bears lose vs Packers (if tiebreakers fall
+  right)". Check the logic as well as the wording.
+
 ## Decide first
 
 1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.
