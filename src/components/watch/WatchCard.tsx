@@ -1,5 +1,6 @@
+import { useId, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Globe, MapPin, Radio, Smartphone, Tv } from 'lucide-react'
+import { ChevronDown, Globe, MapPin, Radio, Smartphone, Tv } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
@@ -15,6 +16,35 @@ import { buttonStyles } from '@/components/ui/Button'
 export interface WatchCardProps {
   game: Game
   compact?: boolean
+  /** Home: show the network and market up front, with streaming, radio and links behind a dropdown. */
+  collapsible?: boolean
+}
+
+/** "More ways to watch" toggle; the content stays in the page (hidden) so the card height animates. */
+function MoreWaysToWatch({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <div className="mt-2 border-t border-line">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="press-fade flex min-h-11 w-full items-center justify-between gap-2 pt-2 text-sm font-semibold text-stripe"
+      >
+        {open ? 'Fewer details' : 'Stream, radio and more'}
+        <ChevronDown aria-hidden="true" className={cn('size-5 transition-transform duration-200 motion-reduce:transition-none', open && 'rotate-180')} />
+      </button>
+      <div
+        id={id}
+        className={cn('grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}
+        inert={!open}
+      >
+        <div className="min-h-0 overflow-hidden">{children}</div>
+      </div>
+    </div>
+  )
 }
 
 const KIND: Record<Exclude<WatchKind, 'unknown'>, { label: string; variant: ChipVariant }> = {
@@ -87,7 +117,7 @@ export function WatchCard(props: WatchCardProps) {
   return region === 'intl' ? <IntlWatchCard {...props} /> : <UsWatchCard {...props} />
 }
 
-function UsWatchCard({ game, compact }: WatchCardProps) {
+function UsWatchCard({ game, compact, collapsible }: WatchCardProps) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
   const marketLabel = useSettings((s) => s.marketLabel)
@@ -103,6 +133,78 @@ function UsWatchCard({ game, compact }: WatchCardProps) {
   const onboardingDone = useSettings((s) => s.onboardingDone)
   // One clear inline invite while nothing is set; after "Skip for now" it drops back to the quiet link below.
   const invite = !marketId && !otherMarket && !onboardingDone
+
+  const details = (
+    <>
+        {w.streaming.length || w.inMarketStreaming.length ? (
+          <div className="mt-3 flex items-start gap-3">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-bg-2 text-ink-1">
+              <Smartphone aria-hidden="true" className="size-5" />
+            </span>
+            <div className="min-w-0 text-sm">
+              {w.streaming.length ? (
+                <p>
+                  <span className="text-ink-1">Stream: </span>
+                  {w.streaming.join(', ')}
+                </p>
+              ) : null}
+              {w.inMarketStreaming.length ? (
+                <p>
+                  <span className="text-ink-1">In-market streaming: </span>
+                  {w.inMarketStreaming.join(', ')}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+
+        {!compact ? (
+          <div className="mt-3 flex items-start gap-3">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-bg-2 text-ink-1">
+              <Radio aria-hidden="true" className="size-5" />
+            </span>
+            <p className="min-w-0 text-sm">
+              <span className="text-ink-1">Radio: </span>
+              {w.radio.join(' · ')}
+            </p>
+          </div>
+        ) : null}
+
+        {notes.length && !compact ? (
+          <ul className="mt-3 space-y-1 text-sm text-ink-1">
+            {notes.map((n) => (
+              <li key={n}>
+                <Note text={n} />
+              </li>
+            ))}
+          </ul>
+        ) : compact && notes[0] ? (
+          <p className="mt-3 text-sm text-ink-1">
+            <Note text={notes[0]} />
+          </p>
+        ) : null}
+
+        <div className={cn('mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm')}>
+          <ExternalLink href={w.officialLookupUrl} className="min-h-11">
+            NFL.com Ways to Watch
+          </ExternalLink>
+          {link506 ? (
+            <ExternalLink href={link506} className="min-h-11">
+              506sports coverage map
+            </ExternalLink>
+          ) : null}
+          {otherMarket ? (
+            <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
+              Change TV market
+            </Link>
+          ) : !marketId && !invite ? (
+            <button type="button" onClick={showSheet} className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
+              Set your TV market
+            </button>
+          ) : null}
+        </div>
+    </>
+  )
 
   return (
     <Card aria-label="Where to watch">
@@ -138,73 +240,7 @@ function UsWatchCard({ game, compact }: WatchCardProps) {
         </button>
       ) : null}
 
-      {w.streaming.length || w.inMarketStreaming.length ? (
-        <div className="mt-3 flex items-start gap-3">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-bg-2 text-ink-1">
-            <Smartphone aria-hidden="true" className="size-5" />
-          </span>
-          <div className="min-w-0 text-sm">
-            {w.streaming.length ? (
-              <p>
-                <span className="text-ink-1">Stream: </span>
-                {w.streaming.join(', ')}
-              </p>
-            ) : null}
-            {w.inMarketStreaming.length ? (
-              <p>
-                <span className="text-ink-1">In-market streaming: </span>
-                {w.inMarketStreaming.join(', ')}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
-
-      {!compact ? (
-        <div className="mt-3 flex items-start gap-3">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-bg-2 text-ink-1">
-            <Radio aria-hidden="true" className="size-5" />
-          </span>
-          <p className="min-w-0 text-sm">
-            <span className="text-ink-1">Radio: </span>
-            {w.radio.join(' · ')}
-          </p>
-        </div>
-      ) : null}
-
-      {notes.length && !compact ? (
-        <ul className="mt-3 space-y-1 text-sm text-ink-1">
-          {notes.map((n) => (
-            <li key={n}>
-              <Note text={n} />
-            </li>
-          ))}
-        </ul>
-      ) : compact && notes[0] ? (
-        <p className="mt-3 text-sm text-ink-1">
-          <Note text={notes[0]} />
-        </p>
-      ) : null}
-
-      <div className={cn('mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm')}>
-        <ExternalLink href={w.officialLookupUrl} className="min-h-11">
-          NFL.com Ways to Watch
-        </ExternalLink>
-        {link506 ? (
-          <ExternalLink href={link506} className="min-h-11">
-            506sports coverage map
-          </ExternalLink>
-        ) : null}
-        {otherMarket ? (
-          <Link to="/settings" className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
-            Change TV market
-          </Link>
-        ) : !marketId && !invite ? (
-          <button type="button" onClick={showSheet} className="inline-flex min-h-11 items-center font-semibold text-stripe hover:underline press-fade">
-            Set your TV market
-          </button>
-        ) : null}
-      </div>
+      {collapsible ? <MoreWaysToWatch>{details}</MoreWaysToWatch> : details}
     </Card>
   )
 }

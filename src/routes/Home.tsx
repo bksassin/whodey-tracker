@@ -103,7 +103,7 @@ function Regular({ d }: { d: Dashboard }) {
   return (
     <div className="space-y-4">
       {s.playoffPending ? <PlayoffPendingHero record={d.schedule?.record ?? null} /> : <RegularSeasonHero game={game} reason={s.reason} record={d.schedule?.record ?? null} />}
-      {game && !s.playoffPending ? <WatchCard game={game} /> : null}
+      {game && !s.playoffPending ? <WatchCard game={game} collapsible /> : null}
       {d.schedule ? <RecordStrip schedule={d.schedule} /> : null}
       {s.lastGame ? <LastResultCard game={s.lastGame} /> : null}
       <SideContent />
@@ -117,7 +117,7 @@ function Pregame({ d }: { d: Dashboard }) {
   return (
     <div className="space-y-4">
       <GameDayPregameHero game={game} live={d.live} record={d.schedule?.record ?? null} />
-      <WatchCard game={game} />
+      <WatchCard game={game} collapsible />
       <InjuryList />
       <SideContent />
       <QuickLinks />
