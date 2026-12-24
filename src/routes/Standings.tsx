@@ -12,6 +12,7 @@ import { useOnline } from '@/components/layout/OfflineBanner'
 import { QueryStatus } from '@/components/schedule/QueryStatus'
 import { StandingsTable } from '@/components/standings/StandingsTable'
 import { PlayoffPicture } from '@/components/standings/PlayoffPicture'
+import { PlayoffBracket } from '@/components/standings/PlayoffBracket'
 import { StandingsLegend } from '@/components/standings/Legend'
 import { HowToRead } from '@/components/standings/HowToRead'
 import { LeagueGrid, DIVISION_NAMES, divisionRows } from '@/components/standings/LeagueGrid'
@@ -24,11 +25,12 @@ import type { Conference, Standings as StandingsData } from '@/lib/types'
 import type { StandingsSearch } from '@/router'
 
 type View = NonNullable<StandingsSearch['view']>
-const VIEWS: { value: View; label: string }[] = [
-  { value: 'afc-north', label: 'AFC North' },
+const VIEWS: { value: View; label: string; shortLabel?: string }[] = [
+  { value: 'afc-north', label: 'AFC North', shortLabel: 'North' },
   { value: 'afc', label: 'AFC' },
   { value: 'nfc', label: 'NFC' },
   { value: 'league', label: 'League' },
+  { value: 'bracket', label: 'Bracket' },
 ]
 type Grouping = 'seed' | 'division'
 const GROUPINGS: { value: Grouping; label: string }[] = [
@@ -161,6 +163,14 @@ export default function Standings() {
           </Section>
           <StandingsLegend rows={[...data.division, ...data.conference, ...data.nfc]} odds={!!data.fpi} />
         </div>
+      ) : view === 'bracket' ? (
+        <Section title="Playoff bracket">
+          <PlayoffBracket
+            standings={data}
+            year={search.year ?? data.season}
+            onYear={(y) => navigate({ search: (prev) => ({ ...prev, year: y === data.season ? undefined : y }), replace: true, resetScroll: false })}
+          />
+        </Section>
       ) : view === 'afc' || view === 'nfc' ? (
         <ConferenceView key={view} data={data} conference={view === 'afc' ? 'AFC' : 'NFC'} />
       ) : (

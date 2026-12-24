@@ -1,5 +1,5 @@
 // Route data producers: upstream fetch → adapter → zod-validated domain object, cached.
-import type { Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Roster, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
+import type { Bracket, Game, GameOdds, KickoffWeather, LeagueGames, OddsHistory, LiveGame, NewsItem, InjuryItem, OddsResponse, PregameInfo, Predictor, Roster, Schedule, SeasonInfo, Standings, TeamFpi } from '../src/lib/types'
 import { recentlyPlayed, scheduleCatchingUp, standingsBehind, STATS_LAG_MS } from '../src/lib/afterGame'
 import {
   gameOddsSchema,
@@ -8,6 +8,7 @@ import {
   oddsHistorySchema,
   oddsResponseSchema,
   pregameInfoSchema,
+  bracketSchema,
   rosterSchema,
   liveGameSchema,
   newsListSchema,
@@ -36,6 +37,7 @@ import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
 import { openMeteo } from './upstream/openmeteo'
+import { bracketComplete, bracketFromEspn } from './adapters/bracket'
 import { depthFromEspn, joinLeaders, leaderFromAthlete, rawLeadersFromEspn, rosterFromEspn, type LeaderAthlete, type RawLeader } from './adapters/roster'
 import { arr, type Raw } from './adapters/util'
 
@@ -48,6 +50,8 @@ export const TTL = {
   leagueGames: 3600,
   /** Bengals closing-line history since 1999 (nflverse; one parse per fill). */
   oddsHistory: 12 * 3600,
+  /** Playoff bracket: a finished season never changes (30 days); live games 1 min; otherwise 15 min. */
+  bracket: (b: Bracket) => (bracketComplete(b) ? 30 * 86400 : b.games.some((g) => g.state === 'in') ? 60 : 900),
   /** Merged view (nflverse + this season from ESPN/Open-Meteo); short so new finals appear the same day. */
   oddsHistoryMerged: 900,
   /** Browser/CDN max-age for /api/odds-history. */
@@ -180,6 +184,28 @@ export function getStandings(env: UpstreamEnv): Promise<CacheResult<Sourced<Stan
     const sched = await getSchedule(env, s.season).then((r) => r.value.data, () => null)
     behind = recentlyPlayed(sched) && standingsBehind(s, sched)
     return { data: validate(standingsSchema, s, 'standings'), source }
+  })
+}
+
+/**
+ * Playoff bracket for `season`: ESPN postseason weeks 1-5 (Pro Bowl dropped) plus that season's
+ * AFC/NFC standings for the seeds. A missing week or conference only leaves that part out.
+ */
+export function getBracket(env: UpstreamEnv, season: number): Promise<CacheResult<Sourced<Bracket>>> {
+  return cached(`bracket:${season}`, (v: Sourced<Bracket>) => TTL.bracket(v.data), async () => {
+    const weeks = await Promise.allSettled([1, 2, 3, 4, 5].map((w) => espn.postseasonWeek(env, season, w)))
+    const boards = weeks.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+    if (!boards.length) throw weeks[0]?.status === 'rejected' ? weeks[0].reason : new UpstreamError('espn postseason empty', 502, 'bracket')
+    const [afc, nfc] = await Promise.allSettled([espn.standingsFor(env, season, 8), espn.standingsFor(env, season, 7)])
+    const b = bracketFromEspn(
+      season,
+      boards,
+      afc.status === 'fulfilled' ? afc.value : null,
+      nfc.status === 'fulfilled' ? nfc.value : null,
+      nowIso(),
+    )
+    const partial = boards.length < 5 || afc.status === 'rejected' || nfc.status === 'rejected'
+    return { data: validate(bracketSchema, b, 'bracket'), source: partial ? 'espn(partial)' : 'espn' }
   })
 }
 

@@ -8,6 +8,8 @@ import { cacheStats } from './cache'
 import { breakerState, UpstreamError, type UpstreamEnv } from './upstream/http'
 import { fixtureNames, loadFixture } from './fixtures'
 import type { FixtureRoute } from '../fixtures/index'
+import { getBracket } from './services'
+import { FIRST_BRACKET_SEASON } from './adapters/bracket'
 import { findGame, getInjuries, getLeagueGames, getLive, getNews, getOdds, getOddsHistory, getPregame, getRoster, getSchedule, getSeason, getStandings, TTL, type Sourced } from './services'
 import { emptyOddsResponse } from './adapters/odds'
 import { emptyPregame } from './adapters/pregame'
@@ -145,6 +147,19 @@ app.get('/api/league-games', async (c) => {
   const season = q ? Number(q) : await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
   if (!Number.isInteger(season) || season < 2000 || season > 2100) return json({ error: 'bad season', status: 400 }, 400)
   return getLeagueGames(env, season).then((r) => ok(r, TTL.leagueGames), errorResponse)
+})
+
+// Playoff bracket for any season since 2002 (?season=YYYY; default this season).
+app.get('/api/bracket', async (c) => {
+  const s = sim(c, 'bracket')
+  if (s) return s
+  const env = c.env ?? {}
+  const q = c.req.query('season')
+  if (q && !(Number(q) >= FIRST_BRACKET_SEASON)) return json({ error: 'bad season', status: 400 }, 400)
+  const current = await getSeason(env).then((r) => r.value.data.year, () => currentSeasonGuess())
+  const season = q ? Number(q) : current
+  if (!Number.isInteger(season) || season < FIRST_BRACKET_SEASON || season > current) return json({ error: 'bad season', status: 400 }, 400)
+  return getBracket(env, season).then((r) => ok(r, Math.min(TTL.bracket(r.value.data), 3600)), errorResponse)
 })
 
 // Bengals closing lines since 1999 (nflverse games.csv; information only). Parsed once per 12 h fill.

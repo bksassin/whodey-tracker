@@ -385,6 +385,27 @@ export const rosterSchema = z.object({
   source: z.string(),
 })
 
+const bracketTeamSchema = z.object({ id: z.string(), abbr: z.string(), name: z.string(), seed: nint, score: nint, winner: z.boolean() })
+export const bracketGameSchema = z.object({
+  id: z.string(),
+  round: z.enum(['wildcard', 'divisional', 'conference', 'superbowl']),
+  conference: z.nullable(z.enum(['AFC', 'NFC'])),
+  date: z.string(),
+  state: gameStateSchema,
+  statusDetail: z.string(),
+  home: z.nullable(bracketTeamSchema),
+  away: z.nullable(bracketTeamSchema),
+})
+const bracketSeedSchema = z.object({ seed: z.int(), id: z.string(), abbr: z.string(), name: z.string(), record: z.string() })
+export const bracketSchema = z.object({
+  season: z.int(),
+  seedsPerConference: z.int(),
+  games: z.array(bracketGameSchema),
+  seeds: z.object({ AFC: z.array(bracketSeedSchema), NFC: z.array(bracketSeedSchema) }),
+  fetchedAt: z.string(),
+  source: z.string(),
+})
+
 const nnum = z.nullable(z.number())
 export const oddsLineSchema = z.object({ favoriteTeamId: nstr, spread: nnum, total: nnum })
 export const gameOddsSchema = z.object({
@@ -491,6 +512,7 @@ export type _SchemaChecks = [
   Assert<Same<z.infer<typeof rosterPlayerSchema>, T.RosterPlayer>>,
   Assert<Same<z.infer<typeof rosterLeaderSchema>, T.RosterLeader>>,
   Assert<Same<z.infer<typeof rosterSchema>, T.Roster>>,
+  Assert<Same<z.infer<typeof bracketSchema>, T.Bracket>>,
   Assert<Same<z.infer<typeof gameOddsSchema>, T.GameOdds>>,
   Assert<Same<z.infer<typeof oddsResponseSchema>, T.OddsResponse>>,
   Assert<Same<z.infer<typeof venueInfoSchema>, T.VenueInfo>>,

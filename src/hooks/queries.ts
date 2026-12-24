@@ -17,6 +17,7 @@ export const qk = {
   news: () => ['news', sim()] as const,
   injuries: () => ['injuries', sim()] as const,
   roster: () => ['roster', sim()] as const,
+  bracket: (season: number) => ['bracket', season, sim()] as const,
   odds: (season: number) => ['odds', season, sim()] as const,
   oddsHistory: () => ['odds-history', sim()] as const,
   leagueGames: (season: number) => ['league-games', season, sim()] as const,
@@ -60,6 +61,17 @@ export function useLeagueGames(season: number | undefined) {
     queryFn: ({ signal }) => api.leagueGames(season!, signal),
     enabled: !!season,
     staleTime: 30 * MS.minute,
+  })
+}
+
+/** Playoff bracket for a season. Re-checks every 30 s while a playoff game is on. */
+export function useBracket(season: number | undefined, enabled = true) {
+  return useQuery({
+    queryKey: qk.bracket(season ?? 0),
+    queryFn: ({ signal }) => api.bracket(season!, signal),
+    enabled: enabled && !!season,
+    staleTime: 10 * MS.minute,
+    refetchInterval: (q) => (q.state.data?.games.some((g) => g.state === 'in') ? 30 * MS.second : false),
   })
 }
 

@@ -608,3 +608,49 @@ export interface PushConfig {
    */
   native?: boolean
 }
+
+/** Playoff round. Pro Bowl games in ESPN's postseason weeks are left out. */
+export type BracketRound = 'wildcard' | 'divisional' | 'conference' | 'superbowl'
+
+export interface BracketTeam {
+  id: string
+  abbr: string
+  name: string
+  /** Playoff seed in its conference (from that season's standings); null if unknown. */
+  seed: number | null
+  score: number | null
+  winner: boolean
+}
+
+export interface BracketGame {
+  id: string
+  round: BracketRound
+  /** Null for the Super Bowl (and for a not-yet-set game whose conference ESPN doesn't name). */
+  conference: Conference | null
+  date: string
+  state: GameState
+  /** "Final", "Final/OT", "Q3 8:42", "Sat, January 9th at 4:30 PM EST" */
+  statusDetail: string
+  /** Null = not decided yet (ESPN "TBD"). */
+  home: BracketTeam | null
+  away: BracketTeam | null
+}
+
+export interface BracketSeed {
+  seed: number
+  id: string
+  abbr: string
+  name: string
+  record: string
+}
+
+export interface Bracket {
+  season: number
+  /** Playoff teams per conference: 7 since the 2020 season, 6 before. */
+  seedsPerConference: number
+  games: BracketGame[]
+  /** That season's seeds (final once the regular season is over). */
+  seeds: { AFC: BracketSeed[]; NFC: BracketSeed[] }
+  fetchedAt: string
+  source: string
+}

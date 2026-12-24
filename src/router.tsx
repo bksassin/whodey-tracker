@@ -139,15 +139,20 @@ const gameRoute = createRoute({
   component: page(Game),
 })
 
-export const STANDINGS_VIEWS = ['afc-north', 'afc', 'nfc', 'league'] as const
+export const STANDINGS_VIEWS = ['afc-north', 'afc', 'nfc', 'league', 'bracket'] as const
 export interface StandingsSearch {
   view?: (typeof STANDINGS_VIEWS)[number]
+  /** Bracket season (2002+); absent = this season. */
+  year?: number
 }
 
 const standingsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/standings',
-  validateSearch: (s: Record<string, unknown>): StandingsSearch => ({ view: oneOf(s.view, STANDINGS_VIEWS) }),
+  validateSearch: (s: Record<string, unknown>): StandingsSearch => {
+    const y = Number(s.year)
+    return { view: oneOf(s.view, STANDINGS_VIEWS), year: Number.isInteger(y) && y >= 2002 && y <= 2100 ? y : undefined }
+  },
   component: page(Standings),
 })
 export interface OddsSearch {
