@@ -89,7 +89,7 @@
         ]
       },
       {
-        "regex": "^/((schedule|game-center|standings|more|settings)/?|game/[^/.]+/?)?$",
+        "regex": "^/((schedule|game-center|standings|more|settings|roster|odds|learn|privacy|thanks|tip)/?|game/[^/.]+/?)?$",
         "headers": [
           {
             "key": "Cache-Control",

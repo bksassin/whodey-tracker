@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { TEAMS } from './teams'
 import {
   needsPanelOutline,
   CLASH_DISTANCE,
   FALLBACK_COLORS,
+  TEAM_ACCENTS,
   TEAM_COLORS,
   TEXT_DARK,
   TEXT_LIGHT,
@@ -11,6 +13,7 @@ import {
   contrastRatio,
   matchupFills,
   readableText,
+  teamAccent,
   teamColors,
   teamFill,
 } from './teamColors'
@@ -95,5 +98,31 @@ describe('needsPanelOutline', () => {
     expect(needsPanelOutline(matchupFills('DEN', 'CIN', 'CIN'))).toBe(true)
     expect(needsPanelOutline(matchupFills('CIN', 'CAR', 'CIN'))).toBe(false)
     expect(needsPanelOutline(matchupFills('KC', 'CIN', 'CIN'))).toBe(false)
+  })
+})
+
+describe('accent colors', () => {
+  const BACKGROUNDS = ['#0B0B0C', '#141416', '#1E1E22'] // bg-0, bg-1, bg-2 (app.css)
+  const STATUS = { loss: '#FF5C5C', live: '#FF2D55', win: '#3DD68C', tie: '#C9A227' }
+
+  it('covers all 32 teams', () => {
+    expect(Object.keys(TEAM_ACCENTS).sort()).toEqual(Object.keys(TEAM_COLORS).sort())
+  })
+  it('keeps the Bengals exactly as they are', () => {
+    expect(teamAccent('CIN')).toEqual({ base: '#FB4F14', hover: '#FF6A35', deep: '#C23A05' })
+    expect(teamAccent('XYZ')).toEqual(teamAccent('CIN'))
+    const css = readFileSync('src/app.css', 'utf8')
+    for (const v of Object.values(teamAccent('CIN'))) expect(css).toContain(v)
+  })
+  it.each(Object.keys(TEAM_ACCENTS))('%s is readable and not mistaken for a status color', (abbr) => {
+    const { base, hover, deep } = teamAccent(abbr)
+    for (const bg of BACKGROUNDS) expect(contrastRatio(base, bg)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(hover, BACKGROUNDS[0]!)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(deep, '#F5F5F4')).toBeGreaterThanOrEqual(4.5)
+    expect(colorDistance(base, STATUS.loss)).toBeGreaterThan(70)
+    expect(colorDistance(base, STATUS.live)).toBeGreaterThan(100)
+    expect(colorDistance(base, STATUS.win)).toBeGreaterThan(70)
+    expect(colorDistance(base, STATUS.tie)).toBeGreaterThan(90)
+    expect(colorDistance(base, '#A8A8AD')).toBeGreaterThan(70) // ink-1 body text
   })
 })

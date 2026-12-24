@@ -6,7 +6,8 @@ import { Section } from '@/components/layout/Section'
 import { Card } from '@/components/ui/Card'
 import { SimpleModeToggle } from '@/components/settings/SimpleModeCard'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { GLOSSARY, PENALTIES, POSITIONS, type GlossaryId, type PositionEntry } from '@/lib/glossary'
+import { glossaryEntry, PENALTIES, POSITIONS, type GlossaryId, type PositionEntry } from '@/lib/glossary'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { ODDS_DISCLAIMER } from '@/lib/odds'
 
 const SECTIONS = [
@@ -32,14 +33,15 @@ function Part({ id, title, children }: { id: SectionId; title: string; children:
 
 /** Glossary terms as a definition list: term in bold, definition beside it. */
 function Terms({ ids, lead }: { ids: GlossaryId[]; lead?: (id: GlossaryId) => ReactNode }) {
+  const team = useMyTeam()
   return (
     <dl className="divide-y divide-line">
       {ids.map((id) => (
         <div key={id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
           {lead ? <div className="w-12 shrink-0">{lead(id)}</div> : null}
           <div className="min-w-0">
-            <dt className="font-semibold text-ink-0">{GLOSSARY[id].term}</dt>
-            <dd className="mt-0.5 text-sm text-ink-1">{GLOSSARY[id].definition}</dd>
+            <dt className="font-semibold text-ink-0">{glossaryEntry(id, team).term}</dt>
+            <dd className="mt-0.5 text-sm text-ink-1">{glossaryEntry(id, team).definition}</dd>
           </div>
         </div>
       ))}
@@ -86,6 +88,7 @@ function PositionGroup({ title, side }: { title: string; side: PositionEntry['si
 }
 
 export default function Learn() {
+  const { team } = useMyTeam()
   useDocumentTitle(pageTitle('Football 101'))
   return (
     <div className="mx-auto max-w-3xl">
@@ -181,7 +184,7 @@ export default function Learn() {
             <Terms ids={['division', 'conference', 'wild-card', 'seed', 'first-round-bye', 'clinch', 'magic-number', 'bye-week']} />
           </div>
           <Link to="/standings" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
-            See the Bengals in the standings <ChevronRight aria-hidden="true" className="size-4" />
+            See the {team.name} in the standings <ChevronRight aria-hidden="true" className="size-4" />
           </Link>
         </Card>
       </Part>

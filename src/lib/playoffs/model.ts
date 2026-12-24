@@ -110,6 +110,25 @@ export function bounds(m: Model, res: Res[]): Bounds {
   return { min, max, unplayed }
 }
 
+/** `base` after some of its unplayed games (`changed`) got the results in `res`. Much cheaper than recounting the season. */
+export function boundsAfter(m: Model, base: Bounds, res: Res[], changed: number[]): Bounds {
+  const min = new Map(base.min)
+  const max = new Map(base.max)
+  const unplayed = new Map(base.unplayed)
+  const add = (id: string, won: number) => {
+    min.set(id, min.get(id)! + won)
+    max.set(id, max.get(id)! + won - 1)
+    unplayed.set(id, unplayed.get(id)! - 1)
+  }
+  for (const i of changed) {
+    const g = m.games[i]!
+    const r = res[i]
+    add(g.homeId, r === 'H' ? 1 : r === 'T' ? 0.5 : 0)
+    add(g.awayId, r === 'A' ? 1 : r === 'T' ? 0.5 : 0)
+  }
+  return { min, max, unplayed }
+}
+
 export const label = (m: Model, id: string) => {
   const t = m.team.get(id)
   return t?.name ?? t?.abbr ?? id

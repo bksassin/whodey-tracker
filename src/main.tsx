@@ -12,6 +12,7 @@ import './lib/install'
 import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
 import { prefetchRoutes } from './lib/prefetchRoutes'
+import { installAccent } from './lib/accent'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,6 +45,8 @@ document.addEventListener('touchstart', () => {}, { passive: true })
 // Fixture (?sim=) data must never be shown as real data later: a different buster
 // invalidates the persisted cache whenever the mode changes.
 const sim = simFixture()
+
+installAccent()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

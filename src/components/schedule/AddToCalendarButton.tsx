@@ -1,14 +1,17 @@
 import { CalendarPlus } from 'lucide-react'
 import type { Game } from '@/lib/types'
 import { cn } from '@/lib/cn'
+import { useMyTeam } from '@/hooks/useMyTeam'
+import { useSettings } from '@/store/settings'
 
 /** Load the .ics generator (and the `ics` package) only when a download is requested. */
 export function downloadGamesIcs(games: Game[], season?: number) {
-  void import('@/lib/ics').then((m) => m.downloadIcs(games, season))
+  void import('@/lib/ics').then((m) => m.downloadIcs(games, season, useSettings.getState().teamId))
 }
 
 export function AddToCalendarButton({ game, className }: { game: Game; className?: string }) {
-  const label = `Add ${game.weekLabel}, Bengals ${game.isHome || game.neutralSite ? 'vs' : 'at'} ${game.opponent.name}, to calendar`
+  const { team } = useMyTeam()
+  const label = `Add ${game.weekLabel}, ${team.name} ${game.isHome || game.neutralSite ? 'vs' : 'at'} ${game.opponent.name}, to calendar`
   return (
     <button
       type="button"

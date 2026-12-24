@@ -72,7 +72,7 @@ export function WinChanceBar({ predictor, home, away, className }: { predictor: 
         <span className={cn('font-display text-2xl leading-none font-bold tabular', isMine && 'text-stripe')}>{pct}%</span>
         <span className="mt-1 text-xs text-ink-1">
           <span className="font-semibold text-ink-0">{t.abbr}</span>
-          {isMine ? ' · Bengals' : ` · ${t.name}`}
+          {` · ${t.name}`}
         </span>
       </span>
     )

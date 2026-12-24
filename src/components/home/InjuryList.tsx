@@ -5,6 +5,7 @@ import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { useInjuries } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 /** Chip color for an injury designation (also used by the Roster page). */
 export const injuryChipVariant = (code: string | null, status: string): ChipVariant => {
@@ -16,6 +17,7 @@ export const injuryChipVariant = (code: string | null, status: string): ChipVari
 
 export function InjuryList({ limit = 12, className }: { limit?: number; className?: string }) {
   const q = useInjuries()
+  const { team } = useMyTeam()
   if (q.isPending) return <SkeletonBlock shape="row" count={2} label="Loading injury report" />
   if (!q.data) {
     return (
@@ -29,7 +31,7 @@ export function InjuryList({ limit = 12, className }: { limit?: number; classNam
     <Card className={className} aria-label="Injury report" padded={false}>
       <div className="flex items-baseline justify-between px-4 pt-4 sm:px-5">
         <h3 className="font-display text-lg font-bold uppercase tracking-wide">Injury report</h3>
-        <p className="text-xs text-ink-2">Bengals · source ESPN</p>
+        <p className="text-xs text-ink-2">{team.name} · source ESPN</p>
       </div>
       {items.length === 0 ? (
         <p className="px-4 pt-2 pb-4 text-sm text-ink-1 sm:px-5">No players listed.</p>

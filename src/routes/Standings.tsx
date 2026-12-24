@@ -87,7 +87,7 @@ function ConferenceView({ data, conference }: { data: StandingsData; conference:
         {grouping === 'seed' ? (
           <>
             <StandingsTable rows={rows} caption={`${conference} standings by playoff seed, ${data.season}`} cutLineAfter={7} fpi={data.fpi} />
-            <p className="mt-2 text-xs text-ink-2">The orange line marks the playoff cut (seeds 1–7).</p>
+            <p className="mt-2 text-xs text-ink-2">The colored line marks the playoff cut (seeds 1–7).</p>
           </>
         ) : (
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
@@ -141,7 +141,7 @@ export default function Standings() {
         description={
           mine ? (
             <span className="tabular">
-              Bengals {mine.wins}-{mine.losses}
+              {team.team.name} {mine.wins}-{mine.losses}
               {mine.ties ? `-${mine.ties}` : ''}
               {mine.playoffSeed ? ` · ${team.conference} seed ${mine.playoffSeed}` : ''}
             </span>
@@ -152,7 +152,7 @@ export default function Standings() {
 
       <QueryStatus query={q} noun="standings" />
 
-      <SegmentedControl label="Standings view" options={viewOptions(team)} value={view} onChange={setView} className="mb-4 w-full *:whitespace-nowrap max-sm:*:px-1.5 sm:w-auto" />
+      <SegmentedControl label="Standings view" options={viewOptions(team)} value={view} onChange={setView} className="mb-4 w-full *:whitespace-nowrap max-sm:*:px-1.5 sm:w-auto sm:*:flex-auto!" />
 
       {!data ? (
         q.isPending ? (

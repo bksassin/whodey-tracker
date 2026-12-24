@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn'
 import { Term } from '@/components/ui/Term'
 import { bucketLabel, pctText, rec2, rec3, share, type SplitRow } from './splits'
 import { useUnits } from '@/store/settings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 const th = 'py-2 px-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-2 whitespace-nowrap sm:px-2'
 const td = 'py-2 px-1.5 tabular whitespace-nowrap sm:px-2'
@@ -11,6 +12,7 @@ const R = 'text-right'
 /** value · G · SU · ATS · cover % · O/U · avg line · avg total. */
 export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column: string; caption: string }) {
   const units = useUnits()
+  const { team } = useMyTeam()
   return (
     <div className="relative overflow-x-auto rounded-card border border-line bg-bg-1">
       <table className="w-full border-collapse text-[13px] sm:text-sm">
@@ -46,7 +48,7 @@ export function SplitTable({ rows, column, caption }: { rows: SplitRow[]; column
               </abbr>
             </th>
             <th scope="col" className={cn(th, R)}>
-              <abbr title="Average Bengals closing spread (negative = favored)" className="no-underline">
+              <abbr title={`Average ${team.name} closing spread (negative = favored)`} className="no-underline">
                 Avg line
               </abbr>
             </th>

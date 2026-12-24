@@ -1,6 +1,7 @@
 // Pure helpers for the Bengals odds history page: range filters, summary records and splits.
 // Lines are closing lines from nflverse, shown as information only.
 import type { OddsHistoryGame } from '@/lib/types'
+import { teamByAbbr } from '@/lib/teams'
 
 // ---- ranges ----
 
@@ -192,11 +193,13 @@ export const SPLIT_LABEL: Record<SplitKey, string> = {
   overtime: 'Overtime',
 }
 
-/** Column header for the dimension value in each split table. */
-export const SPLIT_COLUMN: Record<SplitKey, string> = {
+/** Column header for the dimension value in each split table. `team`: the followed team's name. */
+export const splitColumn = (key: SplitKey, team: string): string =>
+  key === 'spread' ? `${team} line` : key === 'qb' ? `${team} QB` : SPLIT_COLUMN[key]
+
+const SPLIT_COLUMN: Record<Exclude<SplitKey, 'spread' | 'qb'>, string> = {
   venue: 'Venue',
   role: 'Role',
-  spread: 'Bengals line',
   opponent: 'Opponent',
   stadium: 'Stadium',
   roof: 'Roof',
@@ -205,7 +208,6 @@ export const SPLIT_COLUMN: Record<SplitKey, string> = {
   wind: 'Wind',
   month: 'Month',
   slot: 'Slot',
-  qb: 'Bengals QB',
   coach: 'Head coach',
   division: 'Game type',
   primetime: 'Kickoff',
@@ -319,7 +321,8 @@ const DIMS: Record<SplitKey, Dim> = {
     order: ['Fav by 7+', 'Fav by 3–6.5', 'Fav by < 3', 'Pick’em', 'Dog by < 3', 'Dog by 3–6.5', 'Dog by 7+'],
   },
   opponent: {
-    value: (g) => g.opponentAbbr,
+    // Moved teams' old codes (OAK, SD, STL) count as the same opponent.
+    value: (g) => teamByAbbr(g.opponentAbbr)?.abbr ?? g.opponentAbbr,
     pin: (abbr, _g, rivals) => {
       const i = rivals.indexOf(abbr)
       return i < 0 ? rivals.length : i

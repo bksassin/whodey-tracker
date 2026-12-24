@@ -1,0 +1,20 @@
+// Puts the followed team's accent color into the CSS variables every orange detail reads
+// (--color-stripe and its hover / pressed shades, src/app.css). The app icon keeps its own color.
+import { useSettings } from '@/store/settings'
+import { teamAccent } from './teamColors'
+import { teamProfile } from './teams'
+
+export function applyAccent(teamId: string, root: HTMLElement = document.documentElement): void {
+  const a = teamAccent(teamProfile(teamId).team.abbr)
+  root.style.setProperty('--color-stripe', a.base)
+  root.style.setProperty('--color-stripe-hover', a.hover)
+  root.style.setProperty('--color-stripe-deep', a.deep)
+}
+
+/** Call once before the first render, so the page never flashes another team's color. */
+export function installAccent(): void {
+  applyAccent(useSettings.getState().teamId)
+  useSettings.subscribe((s, prev) => {
+    if (s.teamId !== prev.teamId) applyAccent(s.teamId)
+  })
+}

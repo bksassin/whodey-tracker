@@ -2,7 +2,8 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
-import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, UNOFFICIAL_NOTICE } from '@/lib/config'
+import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, unofficialNotice } from '@/lib/config'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
 import { feedbackHref } from '@/lib/feedback'
@@ -103,6 +104,7 @@ function FeedbackRow() {
 }
 
 export default function More() {
+  const { team } = useMyTeam()
   const feedback = feedbackHref()
   useDocumentTitle(pageTitle('More'))
   return (
@@ -135,7 +137,7 @@ export default function More() {
         <Card>
           <h3 className="font-display text-2xl font-black uppercase tracking-tight">{APP_NAME}</h3>
           <p className="mt-2 text-sm text-ink-1">{APP_TAGLINE}</p>
-          <p className="mt-3 text-sm text-ink-0">{UNOFFICIAL_NOTICE}</p>
+          <p className="mt-3 text-sm text-ink-0">{unofficialNotice(team.displayName)}</p>
           <p className="mt-2 text-sm text-ink-1">
             Made by <ExternalLink href={DEVELOPER.url}>{DEVELOPER.name}</ExternalLink>
           </p>
@@ -165,7 +167,7 @@ export default function More() {
         <div id="sources" className="scroll-mt-24" />
         <Card padded={false}>
           <ul className="divide-y divide-line">
-            {DATA_ATTRIBUTION.map((a) => (
+            {DATA_ATTRIBUTION.filter((a) => !a.teamId || a.teamId === team.id).map((a) => (
               <li key={a.name} className="px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <ExternalLink href={a.url} className="font-semibold">

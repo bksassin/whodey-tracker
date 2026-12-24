@@ -11,6 +11,7 @@ import { LeadersStrip } from '@/components/roster/LeadersStrip'
 import { PlayerRow } from '@/components/roster/PlayerRow'
 import { PlayerSheet } from '@/components/roster/PlayerSheet'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { useRoster } from '@/hooks/queries'
 import { groupRoster, LIST_HELP, positionHelp, searchPlayers, UNITS } from '@/lib/roster'
 import type { RosterPlayer, RosterUnit } from '@/lib/types'
@@ -47,6 +48,7 @@ export default function Roster() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const close = useCallback(() => setSelectedId(null), [])
 
+  const { team } = useMyTeam()
   const data = q.data
   const view = useMemo(() => (data ? groupRoster(data.players, unit) : null), [data, unit])
   const searching = query.trim() !== ''
@@ -64,7 +66,7 @@ export default function Roster() {
   return (
     <>
       <PageHeader
-        eyebrow={data ? `${data.season} season` : 'Bengals'}
+        eyebrow={data ? `${data.season} season` : team.name}
         title="Roster"
         description={
           data && counts ? (

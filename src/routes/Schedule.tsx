@@ -17,6 +17,7 @@ import { useOdds, useSchedule, useSeason } from '@/hooks/queries'
 import { OddsRecordStrip, useOddsIndex } from '@/components/odds'
 import { lastCompletedGame, nextGame } from '@/lib/season'
 import { weekAt } from '@/lib/scheduleSearch'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Term } from '@/components/ui/Term'
@@ -145,9 +146,10 @@ export default function Schedule() {
   const setPhase = (p: SeasonType) =>
     navigate({ search: (prev) => ({ ...prev, phase: p, week: undefined }), replace: true })
 
+  const { team } = useMyTeam()
   const fade = useFadeInAfterLoad(!data)
   const allGames = data?.games ?? []
-  const caption = `Bengals ${season} ${PHASE_NAME[phase].toLowerCase()} schedule`
+  const caption = `${team.name} ${season} ${PHASE_NAME[phase].toLowerCase()} schedule`
 
   return (
     <>
@@ -203,7 +205,7 @@ export default function Schedule() {
           {phase === 'post'
             ? allGames.some((g) => g.seasonType === 'reg' && g.state !== 'post')
               ? 'The regular season is still in progress. Playoff games appear here once matchups are set.'
-              : `No Bengals postseason games are listed for the ${season} season.`
+              : `No ${team.name} postseason games are listed for the ${season} season.`
             : `No ${PHASE_NAME[phase].toLowerCase()} games are listed for ${season}.`}
         </EmptyState>
       ) : (

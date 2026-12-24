@@ -10,6 +10,7 @@ import type { AtsResult, OddsHistoryGame } from '@/lib/types'
 import { isIndoors, surfaceLabel } from './splits'
 import { tempValue, windText, type Units } from '@/lib/region'
 import { useUnits } from '@/store/settings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { ScorePair } from '@/components/ui/ScorePair'
 
 const PAGE = 25
@@ -41,9 +42,10 @@ function Result({ g }: { g: OddsHistoryGame }) {
 }
 
 function LineCell({ g }: { g: OddsHistoryGame }) {
+  const { abbr } = useMyTeam().team
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5 tabular">
-      <span className="text-ink-0">{g.spread != null ? `CIN ${signedLine(g.spread)}` : '–'}</span>
+      <span className="text-ink-0">{g.spread != null ? `${abbr} ${signedLine(g.spread)}` : '–'}</span>
       {g.ats ? <AtsBadge ats={ATS[g.ats]} /> : null}
     </span>
   )
@@ -61,15 +63,16 @@ function TotalCell({ g }: { g: OddsHistoryGame }) {
 
 function Details({ g }: { g: OddsHistoryGame }) {
   const units = useUnits()
+  const { team } = useMyTeam()
   const items: Array<[string, ReactNode]> = [
-    ['Bengals QB', g.qb],
+    [`${team.name} QB`, g.qb],
     ['Opponent QB', g.oppQb],
-    ['Bengals coach', g.coach],
+    [`${team.name} coach`, g.coach],
     ['Opponent coach', g.oppCoach],
     ['Referee', g.referee],
     ['Stadium', g.stadium],
     ['Surface', surfaceLabel(g.surface)],
-    ['Moneyline', moneylineText(g.moneyline) ? `CIN ${moneylineText(g.moneyline)}` : null],
+    ['Moneyline', moneylineText(g.moneyline) ? `${team.abbr} ${moneylineText(g.moneyline)}` : null],
     ['Weather', weatherText(g, units) === '–' ? null : weatherText(g, units)],
   ]
   return (
@@ -107,6 +110,7 @@ const td = 'py-2 px-1.5 align-middle whitespace-nowrap'
 
 /** Games in range, newest first: 25 at a time. Phone: two-line rows; md+: a table. */
 export function GameLog({ games }: { games: OddsHistoryGame[] }) {
+  const { team } = useMyTeam()
   const units = useUnits()
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState<Set<string>>(() => new Set())
@@ -166,7 +170,7 @@ export function GameLog({ games }: { games: OddsHistoryGame[] }) {
       {/* Desktop */}
       <div className="relative hidden overflow-x-auto rounded-card border border-line bg-bg-1 md:block">
         <table className="w-full border-collapse text-sm">
-          <caption className="sr-only">Bengals games with closing lines, newest first</caption>
+          <caption className="sr-only">{team.name} games with closing lines, newest first</caption>
           <thead className="border-b border-line bg-bg-2/40">
             <tr>
               <th scope="col" className={cn(th, 'pl-3')}>

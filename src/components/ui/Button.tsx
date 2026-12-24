@@ -9,7 +9,7 @@ export const buttonStyles = (variant: ButtonVariant = 'primary', size: 'md' | 's
     'press disabled:pointer-events-none disabled:opacity-50',
     size === 'md' ? 'px-4 text-sm' : 'px-3 text-[13px]',
     block && 'w-full',
-    variant === 'primary' && 'bg-stripe text-bg-0 hover:bg-[#ff6a35] active:bg-stripe-deep',
+    variant === 'primary' && 'bg-stripe text-bg-0 hover:bg-stripe-hover active:bg-stripe-deep',
     variant === 'secondary' && 'border border-line bg-bg-2 text-ink-0 hover:border-ink-2 active:bg-bg-1',
     variant === 'ghost' && 'text-ink-1 hover:bg-bg-2 hover:text-ink-0',
   )

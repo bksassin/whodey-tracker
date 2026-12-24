@@ -9,9 +9,11 @@
   --color-ink-0: #F5F5F4;
   --color-ink-1: #A8A8AD;
   --color-ink-2: #8A8A93; /* >= 4.5:1 on bg-0 (5.8), bg-1 (5.4) and bg-2 (4.9) */
+  /* The followed team's accent. These are the Bengals' values; src/lib/accent.ts swaps the first three per team. */
   --color-stripe: #FB4F14;
+  --color-stripe-hover: #FF6A35;
   --color-stripe-deep: #C23A05;
-  --color-stripe-glow: rgba(251, 79, 20, 0.25);
+  --color-stripe-glow: color-mix(in srgb, var(--color-stripe) 25%, transparent);
   --color-win: #3DD68C;
   --color-loss: #FF5C5C;
   --color-tie: #C9A227;
@@ -25,7 +27,7 @@
 
   --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   --shadow-elevated: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 16px 40px -16px rgba(0, 0, 0, 0.8);
-  --shadow-glow: 0 0 0 1px rgba(251, 79, 20, 0.35), 0 0 32px -6px rgba(251, 79, 20, 0.45);
+  --shadow-glow: 0 0 0 1px color-mix(in srgb, var(--color-stripe) 35%, transparent), 0 0 32px -6px color-mix(in srgb, var(--color-stripe) 45%, transparent);
 
   /* Motion: short, transform/opacity only; off or opacity-only under reduced motion (bottom of file). */
   --ease-out-quick: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -80,7 +82,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
-  /* Solid 2 px stripe outline: 5.8:1 on bg-0, 5.5:1 on bg-1 cards, 4.9:1 on bg-2 (WCAG 1.4.11 >= 3:1).
+  /* Solid 2 px stripe outline (every team's accent passes 4.5:1, teamColors.test.ts): Bengals 5.8:1 on bg-0, 5.5:1 on bg-1 cards, 4.9:1 on bg-2 (WCAG 1.4.11 >= 3:1).
      The glow is decorative; utilities that set box-shadow may replace it, the outline stays. */
   :focus-visible {
     outline: 2px solid var(--color-stripe);

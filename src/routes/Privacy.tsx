@@ -47,8 +47,8 @@ export default function Privacy() {
 
         <Block title="Who we are">
           <p>
-            {APP_NAME} is a free, unofficial Cincinnati Bengals fan app made by {DEVELOPER.name}. It is not affiliated with the
-            Cincinnati Bengals or the NFL. This policy covers the website and the Android app.
+            {APP_NAME} is a free, unofficial football fan app made by {DEVELOPER.name}. It is not affiliated with the NFL or any
+            NFL team. This policy covers the website and the Android app.
           </p>
         </Block>
 
@@ -104,14 +104,14 @@ export default function Privacy() {
         <Block title="Other services">
           <p>
             <B>Our server</B> runs on Google Firebase (Hosting and Cloud Functions). It fetches scores, schedules, standings,
-            news and past results from ESPN, Bengals.com and nflverse, and kickoff weather from Open-Meteo. Those requests come from our
+            news and past results from ESPN, nflverse and (for Bengals news) Bengals.com, and kickoff weather from Open-Meteo. Those requests come from our
             server, not your device, and carry nothing about you.
           </p>
           <p>Your device connects directly to:</p>
           <List>
             <li>Our server on Firebase, to load the website and the app's game data.</li>
             <li>
-              ESPN and Bengals.com, to load news photos. Turn off <B>Show article images</B> in Settings to stop this.
+              ESPN and (for Bengals news) Bengals.com, to load news photos. Turn off <B>Show article images</B> in Settings to stop this.
             </li>
             <li>Zippopotam.us, only when you look up a ZIP code.</li>
             <li>Your push service, only if alerts are on.</li>

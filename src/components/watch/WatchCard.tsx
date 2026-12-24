@@ -6,11 +6,12 @@ import { Chip, type ChipVariant } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { KickoffLine } from '@/components/home/Kickoff'
 import { cn } from '@/lib/cn'
-import { cardNotes, resolveWatch, type WatchInfo, type WatchKind } from '@/lib/watch'
+import { cardNotes, resolveWatch, watchTables, type WatchInfo, type WatchKind } from '@/lib/watch'
 import type { Game } from '@/lib/types'
 import { useRegion, useSettings } from '@/store/settings'
 import { LINKS } from '@/lib/config'
 import { useMarketSheet } from '@/store/ui'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { buttonStyles } from '@/components/ui/Button'
 
 export interface WatchCardProps {
@@ -120,8 +121,9 @@ export function WatchCard(props: WatchCardProps) {
 function UsWatchCard({ game, compact, collapsible }: WatchCardProps) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
+  const teamId = useMyTeamId()
   const marketLabel = useSettings((s) => s.marketLabel)
-  const w = resolveWatch(game, { marketId, marketConfidence })
+  const w = resolveWatch(game, { marketId, marketConfidence }, watchTables(teamId))
   const hasTv = game.broadcasts.some((b) => b.kind !== 'radio')
   const otherMarket = !marketId && marketConfidence === 'user'
   const badge = kindBadge(w, !!marketId || otherMarket, hasTv)
@@ -268,7 +270,8 @@ export function WatchLine(props: { game: Game; className?: string }) {
 function UsWatchLine({ game, className }: { game: Game; className?: string }) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
-  const w = resolveWatch(game, { marketId, marketConfidence })
+  const teamId = useMyTeamId()
+  const w = resolveWatch(game, { marketId, marketConfidence }, watchTables(teamId))
   const station = w.station
   const radio = w.radio[0]
   if (!w.network && !radio) return null

@@ -3,6 +3,7 @@ import { List, X } from 'lucide-react'
 import { Button, Card, ExternalLink, Sheet } from '@/components/ui'
 import { ZIP_ATTRIBUTION } from '@/lib/geo'
 import { useSettings } from '@/store/settings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { MarketList } from './MarketList'
 import { MarketStatus } from './MarketStatus'
 import { UseLocationButton } from './UseLocationButton'
@@ -10,6 +11,7 @@ import { ZipForm } from './ZipForm'
 
 export function LocationCard() {
   const id = useId()
+  const { team } = useMyTeam()
   const label = useSettings((s) => s.marketLabel)
   const zip = useSettings((s) => s.zip)
   const clearMarket = useSettings((s) => s.clearMarket)
@@ -25,7 +27,7 @@ export function LocationCard() {
       <h2 id={`${id}-h`} className="font-display text-xl font-bold uppercase tracking-wide text-ink-0">
         Broadcast location
       </h2>
-      <p className="mt-0.5 text-sm text-ink-1">Used to show which local channel carries each Bengals game.</p>
+      <p className="mt-0.5 text-sm text-ink-1">Used to show which local channel carries each {team.name} game.</p>
 
       <div className="mt-3">
         <MarketStatus ref={statusRef} />

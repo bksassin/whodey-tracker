@@ -13,13 +13,13 @@ import { SummaryTiles } from '@/components/odds/history/SummaryTiles'
 import {
   RANGES,
   RANGE_LABEL,
-  SPLIT_COLUMN,
   SPLIT_LABEL,
   computeSplit,
   defaultRange,
   gamesInRange,
   isPlayed,
   rec3,
+  splitColumn,
   summarize,
   type OddsRange,
   type SplitKey,
@@ -44,7 +44,6 @@ const SPLIT_GROUPS: { label: string; keys: SplitKey[] }[] = [
 ]
 
 const SPLIT_NOTE: Partial<Record<SplitKey, string>> = {
-  spread: 'Buckets use the Bengals’ closing spread: “Fav by 3–6.5” means the Bengals were favored by 3 to 6.5 points.',
   stadium: 'Stadiums with at least 2 games in this range.',
   temp: 'Domes and closed roofs count as indoors.',
   wind: 'Domes and closed roofs count as indoors.',
@@ -98,14 +97,20 @@ export default function Odds() {
   const team = useMyTeam()
   const rivalAbbrs = useMemo(() => team.rivalIds.map((id) => teamById(id)?.abbr ?? id), [team])
   const rows = useMemo(() => computeSplit(games, split, rivalAbbrs), [games, split, rivalAbbrs])
-  const splitNote = split === 'opponent' ? `${team.divisionLabel} rivals first, then by games played.` : SPLIT_NOTE[split]
+  const name = team.team.name
+  const splitNote =
+    split === 'opponent'
+      ? `${team.divisionLabel} rivals first, then by games played.`
+      : split === 'spread'
+        ? `Buckets use the ${name}’ closing spread: “Fav by 3–6.5” means the ${name} were favored by 3 to 6.5 points.`
+        : SPLIT_NOTE[split]
   const played = games.filter(isPlayed).length
   const allTime = useMemo(() => (all ? summarize(gamesInRange(all, 'all')) : null), [all])
 
   return (
     <>
       <PageHeader
-        eyebrow="Bengals · closing lines"
+        eyebrow={`${name} · closing lines`}
         title="Odds history"
         description={
           allTime && allTime.games ? (
@@ -113,7 +118,7 @@ export default function Odds() {
               {rec3(allTime.ats)} against the spread since {q.data?.seasons.from ?? 1999}
             </span>
           ) : (
-            'Every Bengals game since 1999 against the closing line.'
+            `Every ${name} game since 1999 against the closing line.`
           )
         }
       />
@@ -154,7 +159,7 @@ export default function Odds() {
 
           {played === 0 ? (
             <EmptyState title="No lined games" icon={LineChart}>
-              No finished Bengals games with a closing line in this range yet. Try a longer range.
+              No finished {name} games with a closing line in this range yet. Try a longer range.
             </EmptyState>
           ) : (
             <>
@@ -186,7 +191,7 @@ export default function Odds() {
                   ))}
                 </select>
                 {rows.length ? (
-                  <SplitTable rows={rows} column={SPLIT_COLUMN[split]} caption={`Bengals results by ${SPLIT_LABEL[split].toLowerCase()}, ${RANGE_LABEL[range].toLowerCase()}`} />
+                  <SplitTable rows={rows} column={splitColumn(split, name)} caption={`${name} results by ${SPLIT_LABEL[split].toLowerCase()}, ${RANGE_LABEL[range].toLowerCase()}`} />
                 ) : (
                   <p className="rounded-card border border-line bg-bg-1 p-4 text-sm text-ink-2">No data for this split in this range.</p>
                 )}

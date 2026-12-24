@@ -113,13 +113,13 @@ export function gameStory(g: StoryGame, teamId: string): string | null {
   if (mine == null) first = `The ${nick(winner)} beat the ${nick(loser)} ${final}${ot}.`
   else if (mineWon)
     first = ot
-      ? `The Bengals beat the ${nick(loser)} ${final}${ot}.`
+      ? `The ${nick(winner)} beat the ${nick(loser)} ${final}${ot}.`
       : margin >= BLOWOUT
-        ? `The Bengals rolled past the ${nick(loser)} ${final}.`
+        ? `The ${nick(winner)} rolled past the ${nick(loser)} ${final}.`
         : margin <= 3
-          ? `The Bengals edged the ${nick(loser)} ${final}.`
-          : `The Bengals beat the ${nick(loser)} ${final}.`
-  else first = !ot && margin <= 3 ? `The Bengals lost a close one to the ${nick(winner)}, ${final}.` : `The Bengals lost to the ${nick(winner)} ${final}${ot}.`
+          ? `The ${nick(winner)} edged the ${nick(loser)} ${final}.`
+          : `The ${nick(winner)} beat the ${nick(loser)} ${final}.`
+  else first = !ot && margin <= 3 ? `The ${nick(loser)} lost a close one to the ${nick(winner)}, ${final}.` : `The ${nick(loser)} lost to the ${nick(winner)} ${final}${ot}.`
 
   const plays = consistentPlays(g)
   if (!plays?.length) return first
@@ -135,7 +135,7 @@ export function gameStory(g: StoryGame, teamId: string): string | null {
   const at = when(dp)
   const maxDeficit = Math.max(0, ...lead.map((l) => -l))
   const maxLead = Math.max(...lead)
-  // Who the second sentence is about: "They" when the Bengals (or the neutral winner) won.
+  // Who the second sentence is about: "They" when the followed team (or the neutral winner) won.
   const they = mine == null || mineWon ? 'They' : `The ${nick(winner)}`
   const forThem = mine == null || mineWon ? '' : ` for the ${nick(winner)}`
   let second: string
@@ -144,7 +144,7 @@ export function gameStory(g: StoryGame, teamId: string): string | null {
   else if (maxDeficit >= COMEBACK)
     second =
       mine != null && !mineWon
-        ? `The Bengals led by ${maxDeficit} before the ${nick(winner)} came back, taking the lead for good on ${join(play, at)}.`
+        ? `The ${nick(loser)} led by ${maxDeficit} before the ${nick(winner)} came back, taking the lead for good on ${join(play, at)}.`
         : `${they} came back from ${maxDeficit} points down and took the lead for good on ${join(play, at)}.`
   else if (maxDeficit === 0 && margin >= BLOWOUT) second = `${they} never trailed and led by as many as ${maxLead}.`
   else if (maxDeficit === 0)
@@ -168,7 +168,8 @@ export function halftimeLine(g: Pick<LiveGame, 'state' | 'status' | 'home' | 'aw
   if (!side) return null
   const cin = side === 'home' ? g.homeScore : g.awayScore
   const opp = side === 'home' ? g.awayScore : g.homeScore
+  const us = nick(side === 'home' ? g.home : g.away)
   const o = nick(side === 'home' ? g.away : g.home)
-  if (cin === opp) return cin === 0 ? `The Bengals and the ${o} are scoreless at halftime.` : `The Bengals and the ${o} are tied ${cin}–${opp} at halftime.`
-  return `The Bengals ${cin > opp ? 'lead' : 'trail'} the ${o} ${score(cin, opp)} at halftime.`
+  if (cin === opp) return cin === 0 ? `The ${us} and the ${o} are scoreless at halftime.` : `The ${us} and the ${o} are tied ${cin}–${opp} at halftime.`
+  return `The ${us} ${cin > opp ? 'lead' : 'trail'} the ${o} ${score(cin, opp)} at halftime.`
 }

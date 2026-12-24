@@ -1,7 +1,7 @@
 // "New to football" notes for the standings and the Road to the playoffs. Short sentences built
 // only from what the data and the playoff engine already prove; used only when the mode is on.
 import type { Prize, RoadToPlayoffs } from './playoffs'
-import type { TeamProfile } from './teams'
+import { teamById, teamProfile, type TeamProfile } from './teams'
 import type { StandingRow } from './types'
 
 /** Where the followed team plays (from teamProfile / useMyTeam): "AFC", "AFC North". */
@@ -135,16 +135,17 @@ function streakMeaning(streak: string | null | undefined): string {
 }
 
 /**
- * "How to read this" lines for a standings table, using the Bengals row (when present) as the
+ * "How to read this" lines for a standings table, using the followed team's row (when present) as the
  * example. `compact` is the league grid (record and playoff chance only).
  */
-export function standingsHowTo(opts: { example?: Example | null; odds: boolean; compact?: boolean }): HowToItem[] {
-  const { example, odds, compact } = opts
+export function standingsHowTo(opts: { example?: Example | null; odds: boolean; compact?: boolean; team?: TeamProfile }): HowToItem[] {
+  const { example, odds, compact, team = teamProfile(null) } = opts
+  const rivals = team.rivalIds.map((id) => teamById(id)!.name).join(', ')
   const items: HowToItem[] = [{ label: compact ? 'Record' : 'W-L-T', meaning: recordMeaning(example) }]
   if (!compact) {
     items.push(
       { label: 'Pct', meaning: pctMeaning(example) },
-      { label: 'Div', meaning: 'Record against teams in their own division (for the Bengals: Ravens, Steelers, Browns). It breaks ties for the division title.' },
+      { label: 'Div', meaning: `Record against teams in their own division (for the ${team.team.name}: ${rivals}). It breaks ties for the division title.` },
       { label: 'Conf', meaning: 'Record against teams in their own conference (AFC or NFC). It breaks ties for wild-card spots.' },
       { label: 'Strk', meaning: streakMeaning(example?.streak) },
       { label: 'PF / PA', meaning: 'Points scored and points allowed this season.' },

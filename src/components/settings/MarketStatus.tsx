@@ -3,6 +3,8 @@ import { MapPin } from 'lucide-react'
 import { Chip } from '@/components/ui'
 import { isFootprintMarket } from '@/lib/markets'
 import type { MarketConfidence } from '@/store/settings'
+import { hasLocalTv } from '@/lib/watch'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { useSettings } from '@/store/settings'
 
 const CONFIDENCE: Record<MarketConfidence, { text: string; title: string }> = {
@@ -16,7 +18,8 @@ export const MarketStatus = forwardRef<HTMLDivElement>(function MarketStatus(_pr
   const label = useSettings((s) => s.marketLabel)
   const id = useSettings((s) => s.marketId)
   const conf = useSettings((s) => s.marketConfidence)
-  const outside = label && !isFootprintMarket(id)
+  const { id: teamId, team } = useMyTeam()
+  const outside = label && hasLocalTv(teamId) && !isFootprintMarket(id)
   return (
     <div ref={ref} tabIndex={-1} aria-live="polite" className="rounded-card border border-line bg-bg-0 p-3 outline-none focus-visible:ring-2 focus-visible:ring-stripe">
       <div className="flex flex-wrap items-center gap-2">
@@ -32,7 +35,7 @@ export const MarketStatus = forwardRef<HTMLDivElement>(function MarketStatus(_pr
       {!label ? (
         <p className="mt-0.5 text-xs text-ink-1">Set a location to see which local channel carries each game.</p>
       ) : outside ? (
-        <p className="mt-0.5 text-xs text-ink-1">Outside the Bengals broadcast area: local channel listings are only known for Bengals-area markets.</p>
+        <p className="mt-0.5 text-xs text-ink-1">Outside the {team.name} broadcast area: local channel listings are only known for {team.name}-area markets.</p>
       ) : null}
     </div>
   )

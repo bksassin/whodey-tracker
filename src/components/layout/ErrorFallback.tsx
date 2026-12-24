@@ -2,13 +2,15 @@ import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { buttonStyles } from '@/components/ui/Button'
-import { UNOFFICIAL_NOTICE } from '@/lib/config'
+import { unofficialNotice } from '@/lib/config'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 /**
  * Friendly crash card shown inside the AppShell, so navigation keeps working.
  * "Go home" is a plain link (full navigation) on purpose: it also clears any broken in-memory state.
  */
 export function ErrorCard({ title = 'Something went wrong', onReset }: { title?: string; onReset?: () => void }) {
+  const team = useMyTeam().team
   return (
     <Card role="alert" aria-labelledby="app-error-title" className="mx-auto max-w-xl">
       <div className="flex items-start gap-3">
@@ -33,7 +35,7 @@ export function ErrorCard({ title = 'Something went wrong', onReset }: { title?:
               Go home
             </a>
           </div>
-          <p className="mt-4 text-xs text-ink-2">{UNOFFICIAL_NOTICE}</p>
+          <p className="mt-4 text-xs text-ink-2">{unofficialNotice(team.displayName)}</p>
         </div>
       </div>
     </Card>

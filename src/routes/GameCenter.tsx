@@ -46,7 +46,7 @@ function GameCenterPage() {
   const refreshFollowed = useLiveRefresh(followed?.id)
   // Live: "CIN 17-13 KC · Q3 4:12 · Who Dey Tracker"; after a final today: "FINAL CIN 30-20 KC · …".
   const l = followed && (s?.phase === 'live' || s?.phase === 'postgame') ? d.live : null
-  const myAbbr = useMyTeam().team.abbr
+  const { abbr: myAbbr, name: myName } = useMyTeam().team
   const score = l ? scoreTitle(l, myAbbr) : null
   useDocumentTitle(pageTitle(score ?? 'Game Center'))
   useLiveAppBadge(l?.state === 'in')
@@ -120,7 +120,7 @@ function GameCenterPage() {
           </Section>
         ) : (
           <EmptyState icon={Radio} title="No games yet">
-            The live tracker lights up when the Bengals play.
+            The live tracker lights up when the {myName} play.
           </EmptyState>
         )}
       </div>

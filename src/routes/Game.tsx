@@ -41,7 +41,7 @@ import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { buttonStyles } from '@/components/ui/Button'
 import { countdownLabel } from '@/components/ui/Countdown'
 import { finalShareText, pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
-import { resolveWatch } from '@/lib/watch'
+import { resolveWatch, watchTables } from '@/lib/watch'
 import { useSettings } from '@/store/settings'
 import { useSeason } from '@/hooks/queries'
 import { useMyTeam } from '@/hooks/useMyTeam'
@@ -85,7 +85,8 @@ function PregameCountdown({ game }: { game: Game }) {
 function TvLine({ game }: { game: Game }) {
   const marketId = useSettings((s) => s.marketId)
   const marketConfidence = useSettings((s) => s.marketConfidence)
-  const w = resolveWatch(game, { marketId, marketConfidence })
+  const teamId = useMyTeam().id
+  const w = resolveWatch(game, { marketId, marketConfidence }, watchTables(teamId))
   if (!w.network) return null
   return (
     <p className="flex items-center gap-1.5 text-sm text-ink-1">
@@ -250,7 +251,7 @@ export default function GameDetails() {
                 <button
                   type="button"
                   onClick={() => downloadGamesIcs([game])}
-                  aria-label={`Add ${game.weekLabel}, Bengals ${game.isHome || game.neutralSite ? 'vs' : 'at'} ${game.opponent.name}, to calendar`}
+                  aria-label={`Add ${game.weekLabel}, ${my.team.name} ${game.isHome || game.neutralSite ? 'vs' : 'at'} ${game.opponent.name}, to calendar`}
                   title="Add to calendar (.ics)"
                   className={buttonStyles('secondary', 'sm')}
                 >

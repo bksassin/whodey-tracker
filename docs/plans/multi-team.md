@@ -86,6 +86,27 @@ no change.
   settings don't know about is sent to the server again, so it can't stay on the old team.
 - Still to do in Phase 6: the First Down name, icon, share text and SITE_URL.
 
+## Phase 4 notes (2026-12-23)
+
+- Accents: `TEAM_ACCENTS` in src/lib/teamColors.ts, put on the page by src/lib/accent.ts before the first
+  render and on every switch. Tests check all 32 for 4.5:1 contrast and for distance from the win, loss,
+  tie and live colors. Red teams use their gold, silver, orange or blue, because red already means a loss
+  or "live". The Bengals' orange is unchanged.
+- Wording: src/lib/teamWording.test.ts runs the text helpers for all 32 teams and scans the source for
+  Bengals wording. New wording that names a team must take it from `useMyTeam()`.
+- Where to watch: only the Bengals' TV area is known, so other teams never see "Confirmed local" or
+  "Likely out of market", and radio shows the national options (`watchTables`). Phase 5 fills this in.
+- Road to the playoffs, also wrong for the Bengals in Who Dey Tracker:
+  - ESPN's official "eliminated" or "clinched" letter now wins over our cautious math (the Jets, Texans,
+    Raiders and Buccaneers said "In the hunt" after being ruled out).
+  - "Even winning out still needs 1 Lions loss" ignored that the Bears still play the Lions. The engine now
+    proves what winning out does for each goal.
+  - Results that need tiebreakers have their own line.
+  - Same answers, faster (Patriots about 2.5 s to under 0.2 s on a desktop). In a week with 9 or more games
+    that matter, tie results are no longer listed.
+- Hosting: /roster, /odds, /learn, /privacy, /tip and /thanks were cached for an hour, so an update showed
+  late there. Who Dey Tracker still has this.
+
 ## Decide first
 
 1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.

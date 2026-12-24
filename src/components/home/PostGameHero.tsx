@@ -4,6 +4,7 @@ import { Chip } from '@/components/ui/Chip'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { ScoreNumber } from '@/components/live/Scoreboard'
 import { cn } from '@/lib/cn'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import type { Game, LiveGame, RecordSummary } from '@/lib/types'
 import { HeroShell } from './HeroShell'
 import { TeamPath } from './TeamPath'
@@ -12,6 +13,7 @@ import { loserSide } from '@/components/live/field'
 import { WinMark } from '@/components/ui/ScorePair'
 
 export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGame; record: RecordSummary | null }) {
+  const { team } = useMyTeam()
   const homeScore = live?.homeScore ?? game.homeScore
   const awayScore = live?.awayScore ?? game.awayScore
   let result = game.result
@@ -52,7 +54,7 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-ink-1">
-          Bengals record: <span className="font-semibold text-ink-0 tabular">{record?.summary ?? '—'}</span>
+          {team.name} record: <span className="font-semibold text-ink-0 tabular">{record?.summary ?? '—'}</span>
           {record?.standingSummary ? ` · ${record.standingSummary}` : ''}
         </p>
         <Link to="/game/$gameId" params={{ gameId: game.id }} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">

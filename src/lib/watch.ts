@@ -5,6 +5,7 @@
 import type { Broadcast, Game } from './types'
 import streamingData from '../data/streaming.json'
 import radioData from '../data/radio.json'
+import { DEFAULT_TEAM_ID } from './teams'
 import {
   AFFILIATES,
   haversineKm,
@@ -68,6 +69,11 @@ export interface RadioTable {
 }
 
 export interface WatchTables {
+  /**
+   * The team's broadcast area (home markets, stations known to carry it) is in the tables. False: no
+   * market is called home, local or out of market, only "your local station may carry it".
+   */
+  localTv: boolean
   streaming: StreamingTable
   affiliates: Readonly<Record<string, MarketAffiliates>>
   homeMarkets: readonly string[]
@@ -76,12 +82,29 @@ export interface WatchTables {
 }
 
 export const defaultTables: WatchTables = {
+  localTv: true,
   streaming: streamingData as StreamingTable,
   affiliates: AFFILIATES,
   homeMarkets: HOME_MARKETS,
   markets: MARKETS,
   radio: radioData as RadioTable,
 }
+
+/** National radio options that carry every team's games. */
+const NATIONAL_RADIO = ['NFL+ audio', 'SiriusXM']
+
+const generalTables: WatchTables = {
+  ...defaultTables,
+  localTv: false,
+  homeMarkets: [],
+  radio: { ...defaultTables.radio, flagships: NATIONAL_RADIO.map((label) => ({ label })) },
+}
+
+/** True when the app knows this team's TV area. Only the Bengals' has been researched so far. */
+export const hasLocalTv = (teamId: string) => teamId === DEFAULT_TEAM_ID
+
+/** The tables to resolve "where to watch" with for a followed team. */
+export const watchTables = (teamId: string): WatchTables => (hasLocalTv(teamId) ? defaultTables : generalTables)
 
 const PRESEASON_NETWORK = 'Bengals Preseason TV Network'
 const REGIONAL = new Set(['CBS', 'FOX'])
@@ -173,6 +196,14 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
   const def = network ? tables.streaming.networks[network] : undefined
 
   // --- Preseason: club-produced network unless a national network has the game.
+  if (!tables.localTv && game.seasonType === 'pre' && !(network && network !== PRESEASON_NETWORK)) {
+    return done({
+      kind: 'unknown',
+      network: 'Local TV',
+      streaming: ['NFL+ (out of market)'],
+      notes: ['Preseason games without a national network air on local stations in each team’s area.', lookupNote],
+    })
+  }
   if (game.seasonType === 'pre' && !(network && network !== PRESEASON_NETWORK)) {
     const pre = marketId ? tables.streaming.preseasonNetwork.stations[marketId] : undefined
     if (pre && market) {
@@ -245,6 +276,15 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
     lookupNote,
     ...(game.seasonType === 'reg' ? [`506sports coverage map: ${link506(game)}`] : []),
   ]
+  if (!tables.localTv) {
+    return done({
+      kind: 'regional_unconfirmed',
+      network,
+      station,
+      inMarketStreaming: inMarket,
+      notes: [...verifyNote(station), 'If your station shows a different game: NFL Sunday Ticket (YouTube / YouTube TV).', ...regionalNotes],
+    })
+  }
   if (market?.footprint) {
     return done({
       kind: 'regional_unconfirmed',

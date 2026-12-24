@@ -123,7 +123,7 @@ export function resolveDashboardMode(input: {
   // 1. A game in progress is game day regardless of date (e.g. overtime past midnight).
   const inProgress = games.find((g) => g.state === 'in' && !isDead(g))
   if (inProgress) {
-    return { mode: 'gameday', phase: 'live', game: inProgress, ...base, playoffPending: false, reason: 'Bengals game in progress' }
+    return { mode: 'gameday', phase: 'live', game: inProgress, ...base, playoffPending: false, reason: 'Game in progress' }
   }
 
   // 2. A game scheduled for, or finished on, today's local date.
@@ -137,14 +137,14 @@ export function resolveDashboardMode(input: {
       game: todayGame,
       ...base,
       playoffPending: false,
-      reason: phase === 'postgame' ? 'Bengals game finished today' : 'Bengals game today',
+      reason: phase === 'postgame' ? 'Game finished today' : 'Game today',
     }
   }
   // 2b. Live feed says the game ended today (it started yesterday, e.g. late overtime).
   if (live && live.state === 'post' && live.lastUpdatedUpstream && dayKey(live.lastUpdatedUpstream, tz) === today) {
     const g = games.find((x) => x.id === live.gameId)
     if (g && !isDead(g)) {
-      return { mode: 'gameday', phase: 'postgame', game: g, ...base, playoffPending: false, reason: 'Bengals game ended after midnight' }
+      return { mode: 'gameday', phase: 'postgame', game: g, ...base, playoffPending: false, reason: 'Game ended after midnight' }
     }
   }
 
@@ -159,7 +159,7 @@ export function resolveDashboardMode(input: {
       game: upcoming,
       ...base,
       playoffPending: false,
-      reason: upcoming ? `Next game in ${Math.floor(gapDays)} days` : 'No Bengals game scheduled',
+      reason: upcoming ? `Next game in ${Math.floor(gapDays)} days` : 'No game scheduled',
     }
   }
   let reason = 'Regular season'

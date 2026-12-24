@@ -121,6 +121,12 @@ export interface RoadToPlayoffs {
     /** Winning out is not proven enough, but would be if ties in wins broke their way (lenient test). */
     winOutNeedsTiebreakers: boolean
   }
+  /**
+   * The same count for each prize: fewest further wins that clinch it whichever remaining games they
+   * come from. null when winning out is not proven enough. Unlike the magic number it knows a win over
+   * the rival is also a rival loss.
+   */
+  winsToClinch: Record<Prize, number | null>
   /** Seed if the season ended today (implemented tiebreakers), null if outside the top 7. */
   seedIfEndedToday: number | null
   notes: string[]

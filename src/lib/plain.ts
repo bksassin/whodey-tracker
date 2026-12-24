@@ -2,7 +2,7 @@
 // (ESPN situation, plays, scoring plays). Deterministic, no network, no guessing beyond the data:
 // ESPN's own play text is always shown next to anything produced here.
 import type { AtsResult, LiveGame, OddsLine, Play, ScoringPlay, Situation, TeamRef, TotalResult } from './types'
-import { teamByAbbr, teamById as leagueTeamById } from './teams'
+import { teamByAbbr, teamById as leagueTeamById, teamProfile } from './teams'
 import { penaltyByName, type GlossaryId } from './glossary'
 
 // ---------------------------------------------------------------- small helpers
@@ -689,8 +689,8 @@ export function plainOuRecord(r: { w: number; l: number; t: number }): string | 
 // ---------------------------------------------------------------- home / away
 
 /** "Away game: the Bengals travel to Kansas City." for the next-game cards. */
-export function plainHomeAway(g: { isHome: boolean; neutralSite: boolean; opponent: Pick<TeamRef, 'name'>; venue: { city?: string } | null }): string {
+export function plainHomeAway(g: { isHome: boolean; neutralSite: boolean; opponent: Pick<TeamRef, 'name'>; venue: { city?: string } | null }, us: Pick<TeamRef, 'name' | 'location'> = teamProfile(null).team): string {
   if (g.neutralSite) return 'Neutral site: neither team’s home stadium.'
-  if (g.isHome) return 'Home game: played in Cincinnati, in front of Bengals fans.'
-  return `Away game: the Bengals travel to ${g.venue?.city ? g.venue.city : `the ${g.opponent.name}`}.`
+  if (g.isHome) return `Home game: played in ${g.venue?.city ?? us.location}, in front of ${us.name} fans.`
+  return `Away game: the ${us.name} travel to ${g.venue?.city ? g.venue.city : `the ${g.opponent.name}`}.`
 }

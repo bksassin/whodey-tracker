@@ -12,7 +12,7 @@ import type {
   SeedRow,
   EngineConference,
 } from './types'
-import { buildModel, initialResults, label, opponent, recordOf, type Model, type Res } from './model'
+import { boundsAfter, buildModel, initialResults, label, opponent, recordOf, type Model, type Res } from './model'
 import {
   byeClinched,
   byeEliminated,
@@ -34,8 +34,8 @@ import { seedConference as seedConf } from './tiebreakers'
 /** "Any k more wins clinch" is checked over every k-subset of the games left up to this many (2^6 = 64); beyond it only "win out". */
 const MAX_OWN_WIN_GAMES = 6
 
-/** With more games than this, ties are not enumerated this week (3^n gets large). */
-const MAX_GAMES_WITH_TIES = 9
+/** With more games than this, ties are not enumerated this week: 3^9 outcomes took over 2 s on a desktop. */
+const MAX_GAMES_WITH_TIES = 8
 /** Hard cap on enumerated games (2^14 = 16k outcomes). */
 const MAX_GAMES = 14
 
@@ -195,7 +195,7 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
   for (let p = 0; p < total; p++) {
     const vals = pointValues(p, n, withTies)
     gameIdx.forEach((gi, k) => (branch[gi] = vals[k] === H ? 'H' : vals[k] === A ? 'A' : 'T'))
-    const bc = makeCtx(m, branch, F)
+    const bc: Ctx = { m, res: branch, b: boundsAfter(m, ctx.b, branch, gameIdx), F }
     for (const prize of PRIZES) {
       if (already[prize]) continue
       const strict = clinched(bc, prize, 'strict')
@@ -262,6 +262,11 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     .map((g) => ({ gameId: g.id, week: g.week, opponentId: opponent(g, F), home: g.homeId === F }))
 
   const ownWins = ownWinsToClinch(m, res, F, playoffStatus)
+  const winsToClinch = {
+    playoffs: ownWins.playoffs,
+    division: fewestWins(m, res, F, divisionStatus, (c) => divisionClinched(c, 'strict')),
+    bye: fewestWins(m, res, F, byeStatus, (c) => byeClinched(c, 'strict')),
+  }
 
   // ---- seed if the season ended today ---------------------------------------
   const seeding = seedConf({ m, res, requireComplete: false }, focus.conference)
@@ -302,6 +307,7 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     rootFor,
     remaining,
     ownWins,
+    winsToClinch,
     seedIfEndedToday,
     notes,
   }
@@ -313,34 +319,40 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
  * is the smallest k for which EVERY choice of k games clinches; k = games left means "win out".
  */
 function ownWinsToClinch(m: Model, res: Res[], F: string, playoffStatus: PrizeStatus): RoadToPlayoffs['ownWins'] {
-  const none = { playoffs: null, winOutNeedsTiebreakers: false }
-  if (playoffStatus !== 'alive') return none
-  const left = (m.gamesOf.get(F) ?? []).filter((i) => res[i] == null)
-  if (!left.length) return none
-  const winsIn = (idx: number[]) => {
-    const b = [...res]
-    for (const gi of idx) b[gi] = m.games[gi]!.homeId === F ? 'H' : 'A'
-    return makeCtx(m, b, F)
-  }
   // The wild-card-only test (floor given, no exact division race) is cheap and never claims more
   // than the full test, so try it first; the full test enumerates a two-team division race.
-  const clinches = (idx: number[]) => {
-    const c = winsIn(idx)
-    return playoffClinched(c, 'strict', c.b.min.get(F)!) || playoffClinched(c, 'strict')
-  }
-  const all = winsIn(left)
-  if (!clinches(left)) return { playoffs: null, winOutNeedsTiebreakers: playoffClinched(all, 'lenient') }
+  const playoffs = fewestWins(m, res, F, playoffStatus, (c) => playoffClinched(c, 'strict', c.b.min.get(F)!) || playoffClinched(c, 'strict'))
+  if (playoffs != null || playoffStatus !== 'alive') return { playoffs, winOutNeedsTiebreakers: false }
+  const left = ownGamesLeft(m, res, F)
+  return { playoffs, winOutNeedsTiebreakers: left.length > 0 && playoffClinched(withWins(m, res, F, left), 'lenient') }
+}
+
+const ownGamesLeft = (m: Model, res: Res[], F: string) => (m.gamesOf.get(F) ?? []).filter((i) => res[i] == null)
+
+/** The league with these games marked as wins of the focus team. */
+function withWins(m: Model, res: Res[], F: string, idx: number[]): Ctx {
+  const b = [...res]
+  for (const gi of idx) b[gi] = m.games[gi]!.homeId === F ? 'H' : 'A'
+  return makeCtx(m, b, F)
+}
+
+/** Smallest k for which every choice of k own wins passes `test`; null when winning out does not. */
+function fewestWins(m: Model, res: Res[], F: string, status: PrizeStatus, test: (c: Ctx) => boolean): number | null {
+  if (status !== 'alive') return null
+  const left = ownGamesLeft(m, res, F)
   const n = left.length
-  if (n > MAX_OWN_WIN_GAMES) return { playoffs: n, winOutNeedsTiebreakers: false }
+  const clinches = (idx: number[]) => test(withWins(m, res, F, idx))
+  if (!n || !clinches(left)) return null
+  if (n > MAX_OWN_WIN_GAMES) return n
   for (let k = 1; k < n; k++) {
     let every = true
     for (let mask = 1; mask < 1 << n && every; mask++) {
       if (popcount(mask) !== k) continue
       if (!clinches(left.filter((_, j) => mask & (1 << j)))) every = false
     }
-    if (every) return { playoffs: k, winOutNeedsTiebreakers: false }
+    if (every) return k
   }
-  return { playoffs: n, winOutNeedsTiebreakers: false }
+  return n
 }
 
 function popcount(x: number): number {

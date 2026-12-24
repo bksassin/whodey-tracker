@@ -115,7 +115,7 @@ export function TimeZoneCard() {
       <div className="mt-4 border-t border-line pt-3">
         <Toggle
           label="Also show Eastern Time"
-          description="Adds the ET kickoff next to your local time, handy when following Cincinnati media."
+          description="Adds the ET kickoff next to your local time. The NFL and most TV listings use Eastern."
           checked={showEastern}
           onChange={(v) => set({ showEastern: v })}
         />

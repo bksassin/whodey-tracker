@@ -21,6 +21,7 @@ export interface AdsConfig {
   provider: AdProvider
   placements: Record<PlacementId, PlacementConfig>
   /** `kind: 'share'` renders a share-the-app card (Web Share API, clipboard fallback) and ignores href. */
+  /** `{team}` in the text is replaced by the followed team's name ("Bears"). */
   house: { kind: 'link' | 'share'; title: string; body: string; href: string; cta: string; shareUrl: string; shareText: string }
   adsense: { client: string | null; slots: Record<PlacementId, string | null> }
   /** Hide every slot when the user turned on reduced data mode. */
@@ -39,11 +40,11 @@ export const ADS_CONFIG: AdsConfig = {
   house: {
     kind: 'share',
     title: 'Free and ad-free',
-    body: 'A fan project with no ads, no account and no tracking. Know another Bengals fan? Send them the link.',
+    body: 'A fan project with no ads, no account and no tracking. Know another {team} fan? Send them the link.',
     href: '/more',
     cta: 'Share the app',
     shareUrl: 'https://whodey-tracker.web.app/',
-    shareText: 'Who Dey Tracker: a free, ad-free Bengals schedule, scores and live game companion.',
+    shareText: 'Who Dey Tracker: a free, ad-free {team} schedule, scores and live game companion.',
   },
   adsense: {
     client: null, // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'; never commit a real id to a fork that should stay ad-free
@@ -52,6 +53,9 @@ export const ADS_CONFIG: AdsConfig = {
   respectReducedData: true,
   requireConsent: true,
 }
+
+/** Fills in `{team}`. */
+export const forTeam = (text: string, teamName: string) => text.replaceAll('{team}', teamName)
 
 const PROVIDERS: readonly AdProvider[] = ['none', 'house', 'adsense']
 export const ADS_OFF_SESSION_KEY = 'cg.ads-off'

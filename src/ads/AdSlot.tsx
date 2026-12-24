@@ -4,7 +4,8 @@ import { Link } from '@tanstack/react-router'
 import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { cn } from '@/lib/cn'
-import { ADS_CONFIG, activeProvider, type PlacementId } from './config'
+import { useMyTeam } from '@/hooks/useMyTeam'
+import { ADS_CONFIG, activeProvider, forTeam, type PlacementId } from './config'
 import { useAdConsent } from './consent'
 import { useHostAdPrefs } from './host'
 import { loadProviderScript } from './loader'
@@ -65,13 +66,14 @@ export function AdSlot({ placement, className }: AdSlotProps) {
 
 function HouseCard() {
   const { kind, title, body, href, cta } = ADS_CONFIG.house
+  const { name } = useMyTeam().team
   if (kind === 'share') return <ShareCard />
   const internal = href.startsWith('/')
   const linkCls = 'mt-2 inline-flex min-h-11 items-center text-sm text-ink-1 underline decoration-line underline-offset-4 hover:text-ink-0 hover:decoration-stripe'
   return (
     <Card padded={false} className="flex flex-1 flex-col justify-center border-dashed p-4 shadow-none">
       <p className="text-sm font-semibold text-ink-1">{title}</p>
-      <p className="mt-1 text-xs leading-relaxed text-ink-2">{body}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-2">{forTeam(body, name)}</p>
       {internal ? (
         <Link to={href as '/'} className={cn(linkCls, 'self-start')}>
           {cta}
@@ -88,6 +90,7 @@ function HouseCard() {
 /** Share-the-app house card: Web Share API where available, otherwise copies the link. Nothing is loaded or tracked. */
 function ShareCard() {
   const { title, body, cta, shareUrl, shareText } = ADS_CONFIG.house
+  const { name } = useMyTeam().team
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<number | null>(null)
   useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current) }, [])
@@ -97,7 +100,7 @@ function ShareCard() {
     timer.current = window.setTimeout(() => setState('idle'), 2000)
   }
   const share = async () => {
-    const data = { title: 'Who Dey Tracker', text: shareText, url: shareUrl }
+    const data = { title: 'Who Dey Tracker', text: forTeam(shareText, name), url: shareUrl }
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
         await navigator.share(data)
@@ -116,7 +119,7 @@ function ShareCard() {
   return (
     <Card padded={false} className="flex flex-1 flex-col justify-center p-4 shadow-none">
       <p className="text-sm font-semibold text-ink-1">{title}</p>
-      <p className="mt-1 text-xs leading-relaxed text-ink-2">{body}</p>
+      <p className="mt-1 text-xs leading-relaxed text-ink-2">{forTeam(body, name)}</p>
       <button
         type="button"
         onClick={share}

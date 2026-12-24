@@ -1,7 +1,8 @@
 // App-wide constants. Rename the app by changing APP_NAME only.
 export const APP_NAME = 'Who Dey Tracker'
 export const APP_TAGLINE = 'Schedule, live scores, standings and where to watch. Free, no ads, no account.'
-export const UNOFFICIAL_NOTICE = 'Independent fan app. Not affiliated with the Cincinnati Bengals or the NFL.'
+/** The short legal notice, naming the followed team ("Chicago Bears"). */
+export const unofficialNotice = (teamDisplayName: string) => `Independent fan app. Not affiliated with the ${teamDisplayName} or the NFL.`
 
 /** Who makes the app (footer and About credit). */
 export const DEVELOPER = { name: 'Sassin Solutions', url: 'https://brandonsassin.com/' } as const
@@ -11,13 +12,15 @@ export interface Attribution {
   use: string
   license?: string
   url: string
+  /** Only used when the app follows this team (ESPN id). */
+  teamId?: string
 }
 
 export const DATA_ATTRIBUTION: Attribution[] = [
   { name: 'ESPN', use: 'Scores, schedules, standings, news', url: 'https://www.espn.com/nfl/' },
   { name: 'ESPN (DraftKings)', use: 'Betting lines', url: 'https://www.espn.com/nfl/' },
   { name: 'nflverse', use: 'Past results and lines', license: 'CC-BY 4.0', url: 'https://github.com/nflverse/nflverse-data' },
-  { name: 'Bengals.com RSS', use: 'Team news', url: 'https://www.bengals.com/' },
+  { name: 'Bengals.com RSS', use: 'Team news', url: 'https://www.bengals.com/', teamId: '4' },
   { name: 'Open-Meteo', use: 'Kickoff weather', license: 'CC BY 4.0', url: 'https://open-meteo.com/' },
   { name: 'Zippopotam.us / GeoNames', use: 'ZIP to TV market', license: 'ODbL / CC BY', url: 'https://www.zippopotam.us/' },
   { name: 'FCC and Wikipedia', use: 'Local TV stations', license: 'Public domain / CC BY-SA', url: 'https://www.fcc.gov/media/engineering/dtvmaps' },

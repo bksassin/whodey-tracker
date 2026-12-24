@@ -2,8 +2,9 @@ import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
-import { GLOSSARY, type GlossaryId } from '@/lib/glossary'
+import { glossaryEntry, type GlossaryId } from '@/lib/glossary'
 import { cn } from '@/lib/cn'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { useSimpleMode } from '@/store/settings'
 import { Sheet } from './Sheet'
 
@@ -22,13 +23,14 @@ export interface TermProps {
  */
 export function Term({ id, children, className }: TermProps) {
   const simple = useSimpleMode()
+  const team = useMyTeam()
   const [open, setOpen] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
   const close = useCallback(() => {
     setOpen(false)
     btn.current?.focus()
   }, [])
-  const entry = GLOSSARY[id]
+  const entry = glossaryEntry(id, team)
   const text = children ?? entry.term
   if (!simple) return <>{text}</>
   return (

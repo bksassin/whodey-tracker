@@ -2,6 +2,8 @@
 // the Football 101 page (/learn) and the play explanations in ./plain.ts.
 // Betting entries describe what a number means. They are information only, never encouragement to bet.
 
+import { teamById, teamProfile, type TeamProfile } from './teams'
+
 export interface GlossaryEntry {
   /** Display name, e.g. "Red zone". */
   term: string
@@ -9,6 +11,28 @@ export interface GlossaryEntry {
   definition: string
 }
 
+const BENGALS = teamProfile(null)
+
+/** Definitions with an example that names the followed team. */
+const forTeam = {
+  'home-away': ({ team }: TeamProfile) => {
+    const host = teamById(team.id === '12' ? '2' : '12')!
+    return `The home team plays in its own stadium; the away team travels. “${team.abbr} at ${host.abbr}” means the ${team.name} are away in ${host.location}.`
+  },
+  division: ({ team, divisionLabel, rivalIds }: TeamProfile) => {
+    const [a, b, c] = rivalIds.map((id) => teamById(id)!.name)
+    return `A group of 4 rival teams that play each other twice a year. The ${team.name} are in the ${divisionLabel} with the ${a}, ${b} and ${c}.`
+  },
+  conference: ({ team, conference }: TeamProfile) => {
+    const side = (c: string) => (c === conference ? `the ${c} (the ${team.name}’ side)` : `the ${c}`)
+    return `The NFL’s two halves of 16 teams: ${side('AFC')} and ${side('NFC')}. Their champions meet in the Super Bowl.`
+  },
+  'magic-number': ({ team }: TeamProfile) => `How many more ${team.name} wins (or losses by the teams chasing them) it takes to lock up a goal.`,
+  spread: ({ team }: TeamProfile) =>
+    `“${team.abbr} -3.5” means the ${team.name} are expected to win by about 3.5 points. A plus number means a team is expected to lose by about that much.`,
+} as const
+
+/** Wording for the default team; use glossaryEntry(id, team) for the followed one. */
 export const GLOSSARY = {
   // ---- scoring
   touchdown: {
@@ -120,7 +144,7 @@ export const GLOSSARY = {
   },
   'home-away': {
     term: 'Home / away',
-    definition: 'The home team plays in its own stadium; the away team travels. “CIN at KC” means the Bengals are away in Kansas City.',
+    definition: forTeam['home-away'](BENGALS),
   },
   // ---- season and playoffs
   'bye-week': {
@@ -129,11 +153,11 @@ export const GLOSSARY = {
   },
   division: {
     term: 'Division',
-    definition: 'A group of 4 rival teams that play each other twice a year. The Bengals are in the AFC North with the Ravens, Steelers and Browns.',
+    definition: forTeam.division(BENGALS),
   },
   conference: {
     term: 'Conference',
-    definition: 'The NFL’s two halves of 16 teams: the AFC (the Bengals’ side) and the NFC. Their champions meet in the Super Bowl.',
+    definition: forTeam.conference(BENGALS),
   },
   'wild-card': {
     term: 'Wild card',
@@ -153,7 +177,7 @@ export const GLOSSARY = {
   },
   'magic-number': {
     term: 'Magic number',
-    definition: 'How many more Bengals wins (or losses by the teams chasing them) it takes to lock up a goal.',
+    definition: forTeam['magic-number'](BENGALS),
   },
   'playoff-picture': {
     term: 'Playoff picture',
@@ -166,7 +190,7 @@ export const GLOSSARY = {
   },
   spread: {
     term: 'Spread',
-    definition: '“CIN -3.5” means the Bengals are expected to win by about 3.5 points. A plus number means a team is expected to lose by about that much.',
+    definition: forTeam.spread(BENGALS),
   },
   'over-under': {
     term: 'Over/under (O/U)',
@@ -196,8 +220,10 @@ export const GLOSSARY = {
 
 export type GlossaryId = keyof typeof GLOSSARY
 
-export function glossaryEntry(id: GlossaryId): GlossaryEntry {
-  return GLOSSARY[id]
+/** A term with its examples naming `team` (the followed team). */
+export function glossaryEntry(id: GlossaryId, team: TeamProfile = BENGALS): GlossaryEntry {
+  const base: GlossaryEntry = GLOSSARY[id]
+  return id in forTeam ? { ...base, definition: forTeam[id as keyof typeof forTeam](team) } : base
 }
 
 // ---------------------------------------------------------------- positions (Football 101)

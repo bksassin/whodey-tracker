@@ -43,6 +43,48 @@ export const TEAM_COLORS: Record<string, TeamColors> = {
   WSH: { primary: '#5A1414', secondary: '#FFB612' },
 }
 
+/**
+ * The app's accent color (links, buttons, the selected tab) when it follows each team. Many main
+ * team colors are too dark to read on the near-black background, so these are lighter versions of
+ * the team's color, or its second color. Red teams use their gold, silver, orange or blue: red here
+ * already means a loss, an error or "live". teamColors.test.ts checks every one for contrast (4.5:1
+ * as text and as a button background) and for distance from the win/loss/tie/live colors.
+ */
+export const TEAM_ACCENTS: Record<string, string> = {
+  ARI: '#FFB612', // gold
+  ATL: '#C3CACE', // silver
+  BAL: '#A493FF', // purple, lightened
+  BUF: '#5C96FF', // royal blue, lightened
+  CAR: '#1FA3E8', // process blue, lightened
+  CHI: '#F26A2E', // orange, lightened
+  CIN: '#FB4F14',
+  CLE: '#FF5A1F', // orange, lightened
+  DAL: '#86ACE8', // blue, lightened
+  DEN: '#FB4F14',
+  DET: '#3BA7E5', // Honolulu blue, lightened
+  GB: '#FFB612', // gold
+  HOU: '#4DA3E0', // light blue
+  IND: '#6BA3F0', // blue, lightened
+  JAX: '#22B0C4', // teal, lightened
+  KC: '#FFB81C', // gold
+  LAC: '#FFC20E', // gold
+  LAR: '#FFA300', // gold
+  LV: '#C6D0D6', // silver
+  MIA: '#14B5BF', // aqua, lightened
+  MIN: '#B78CF0', // purple, lightened
+  NE: '#8FB0DC', // navy, lightened
+  NO: '#D3BC8D', // gold
+  NYG: '#7A9BFF', // blue, lightened
+  NYJ: '#4FB37A', // green, lightened
+  PHI: '#3FB3AE', // midnight green, lightened
+  PIT: '#FFB612', // gold
+  SEA: '#69BE28', // action green
+  SF: '#D4B06A', // gold, lightened
+  TB: '#FF7900', // orange
+  TEN: '#4B92DB', // light blue
+  WSH: '#FFB612', // gold
+}
+
 /** Unknown / TBD team: the app's neutral surface (bg-2) and line colors. */
 export const FALLBACK_COLORS: TeamColors = { primary: '#1E1E22', secondary: '#2A2A2F' }
 
@@ -80,6 +122,34 @@ export function readableText(bg: string): { color: string; ratio: number } {
   const dark = contrastRatio(bg, TEXT_DARK)
   const light = contrastRatio(bg, TEXT_LIGHT)
   return dark >= light ? { color: TEXT_DARK, ratio: dark } : { color: TEXT_LIGHT, ratio: light }
+}
+
+export interface Accent {
+  /** Text, borders and button backgrounds. */
+  base: string
+  /** Button hover: a little lighter. */
+  hover: string
+  /** Button press and the field's end zone: dark enough for white text. */
+  deep: string
+}
+
+/** `hex` moved `amount` (0..1) of the way to `to`. */
+function mix(hex: string, to: string, amount: number): string {
+  const a = rgb(hex)
+  const b = rgb(to)
+  return `#${a.map((v, i) => Math.round(v + (b[i]! - v) * amount).toString(16).padStart(2, '0')).join('')}`.toUpperCase()
+}
+
+/** The Bengals' accent, exactly as the design tokens in app.css define it. */
+export const DEFAULT_ACCENT: Accent = { base: '#FB4F14', hover: '#FF6A35', deep: '#C23A05' }
+
+/** The accent for a team; unknown teams get the default. */
+export function teamAccent(abbr: string | null | undefined): Accent {
+  const base = abbr ? TEAM_ACCENTS[teamByAbbr(abbr)?.abbr ?? abbr.toUpperCase()] : undefined
+  if (!base || base === DEFAULT_ACCENT.base) return DEFAULT_ACCENT
+  let deep = base
+  for (let k = 0.05; k < 1 && contrastRatio(deep, '#F5F5F4') < 4.6; k += 0.05) deep = mix(base, TEXT_DARK, k)
+  return { base, hover: mix(base, TEXT_LIGHT, 0.14), deep }
 }
 
 /** "Redmean" color distance (0..~765): a cheap perceptual approximation. */
