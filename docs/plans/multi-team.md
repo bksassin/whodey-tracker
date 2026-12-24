@@ -1,6 +1,6 @@
 # Plan: follow any NFL team (team picker)
 
-Status: proposal, nothing built. Each phase needs Brandon's OK before it starts.
+Status: name chosen (First Down), nothing built. Each phase needs Brandon's OK before it starts.
 Written 2026-12-23.
 
 ## Goal
@@ -8,6 +8,22 @@ Written 2026-12-23.
 Someone who isn't a Bengals fan can pick their team and get the same app: same screens, design and
 free setup, with their team's name, colors, division, games, alerts, radio and news. Bengals fans see
 no change.
+
+## Decided
+
+- **Name: First Down** (2026-12-23). One app with a team picker (option A below); Who Dey Tracker
+  stays as it is until this is ready. Checks so far: the old FIRST DOWN football-information
+  registration (3826397) was cancelled in 2017; FIRSTDOWN PLAYBOOK (coaching software, class 9) is
+  live, a different product in the same field; a small "First Down" iPhone app (Portuguese, updated
+  yearly) exists. Google Play allows duplicate names; Apple doesn't, so an iPhone version would need
+  e.g. "First Down: Team Tracker". Do a USPTO TSDR search for "first down" in class 9 before the
+  store listing.
+- **Icon:** our own color-band icon in the chosen team's colors (no logos). The Android app switches
+  its home-screen icon when the team changes (activity-alias, 32 bundled icons; check the plugin is
+  free and open source, or write it ourselves). An installed website keeps its install-time icon.
+- **Separate:** built on branch `multi-team` in `../whodey-tracker-teams`. Preview on a second
+  Firebase Hosting site with its own server function and no alert sender until Phase 3; Android test
+  build with its own app id so it installs next to Who Dey Tracker. (Second site needs Brandon's OK.)
 
 ## Decide first
 
