@@ -58,12 +58,15 @@ function errorResponse(err: unknown): Response {
 
 /**
  * Success response. `public` + `max-age` lets browsers and shared caches (Firebase Hosting CDN,
- * which only caches function responses marked public) reuse it for the TTL. `cacheControl`
+ * which only caches function responses marked public) reuse it for as long as our own copy stays
+ * fresh, at most `ttl`. (A fixed max-age let browsers sit on a copy we kept for only a minute, e.g.
+ * the standings right after a final.) `cacheControl`
  * overrides that, e.g. for an in-progress game: browsers always revalidate, the CDN holds 10 s.
  */
 function ok<T>(r: CacheResult<Sourced<T>>, ttl: number, cacheControl?: string): Response {
+  const maxAge = Math.max(5, Math.min(ttl, Math.ceil((r.expiresAt - Date.now()) / 1000)))
   const headers: Record<string, string> = {
-    'cache-control': r.stale ? 'public, max-age=30' : (cacheControl ?? `public, max-age=${ttl}`),
+    'cache-control': r.stale ? 'public, max-age=30' : (cacheControl ?? `public, max-age=${maxAge}`),
     'x-data-source': r.value.source,
     'x-fetched-at': new Date(r.fetchedAt).toISOString(),
   }

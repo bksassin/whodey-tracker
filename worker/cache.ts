@@ -7,6 +7,7 @@
 export interface CacheResult<T> {
   value: T
   fetchedAt: number // epoch ms when the value was produced
+  expiresAt: number // epoch ms when this copy stops being fresh (HTTP max-age must not outlive it)
   stale: boolean // true when served past TTL because the fetcher failed
   hit: boolean // true when no upstream call was made for this request
 }
@@ -91,7 +92,7 @@ export async function cached<T>(
   }
   if (entry && entry.expiresAt > now()) {
     stats.hits++
-    return { value: entry.value as T, fetchedAt: entry.fetchedAt, stale: false, hit: true }
+    return { value: entry.value as T, fetchedAt: entry.fetchedAt, expiresAt: entry.expiresAt, stale: false, hit: true }
   }
 
   const pending = inflight.get(key)
@@ -110,12 +111,12 @@ export async function cached<T>(
       const fresh: Entry = { value, fetchedAt: t, expiresAt: t + ttl * 1000 }
       remember(key, fresh)
       void edgePut(key, fresh)
-      return { value, fetchedAt: t, stale: false, hit: false }
+      return { value, fetchedAt: t, expiresAt: fresh.expiresAt, stale: false, hit: false }
     } catch (err) {
       stats.errors++
       if (previous && now() - previous.fetchedAt <= MAX_STALE_MS) {
         stats.stale++
-        return { value: previous.value as T, fetchedAt: previous.fetchedAt, stale: true, hit: true }
+        return { value: previous.value as T, fetchedAt: previous.fetchedAt, expiresAt: previous.expiresAt, stale: true, hit: true }
       }
       throw err
     } finally {
