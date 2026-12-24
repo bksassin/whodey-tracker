@@ -46,18 +46,32 @@ function cubePoints(cube: Cube, withTies: boolean): number[] {
   return pts
 }
 
-const allTrue = (t: Table, cube: Cube) => cubePoints(cube, t.withTies).every((p) => t.f[p] === 1)
+/** True when every outcome in the cube is true. Stops at the first false one; `memo` is per table. */
+function allTrue(t: Table, cube: Cube, memo: Map<number, boolean>): boolean {
+  const id = cube.reduce((k, mask) => k * 8 + mask, 1)
+  const hit = memo.get(id)
+  if (hit !== undefined) return hit
+  const r = radix(t.withTies)
+  const walk = (k: number, base: number, mul: number): boolean => {
+    if (k === cube.length) return t.f[base] === 1
+    for (let d = 0; d < r; d++) if (cube[k]! & VALUES[d]! && !walk(k + 1, base + d * mul, mul * r)) return false
+    return true
+  }
+  const out = walk(0, 0, 1)
+  memo.set(id, out)
+  return out
+}
 
-function expand(t: Table, point: number, order: number[]): Cube {
+function expand(t: Table, point: number, order: number[], memo: Map<number, boolean>): Cube {
   const full = t.withTies ? ANY : H | A
   const cube = pointValues(point, t.n, t.withTies)
   for (const k of order) {
     const orig = cube[k]!
     cube[k] = full
-    if (allTrue(t, cube)) continue
+    if (allTrue(t, cube, memo)) continue
     if (t.withTies && orig !== T) {
       cube[k] = orig | T
-      if (allTrue(t, cube)) continue
+      if (allTrue(t, cube, memo)) continue
     }
     cube[k] = orig
   }
@@ -72,8 +86,9 @@ export function minimize(t: Table, priority: number[] = []): Cube[] {
   const rest = [...Array(t.n).keys()].filter((k) => !priority.includes(k))
   const orders = [[...rest, ...priority], [...rest.slice().reverse(), ...priority], [...priority, ...rest]]
   const seen = new Map<string, Cube>()
+  const memo = new Map<number, boolean>()
   for (const p of trues) for (const o of orders) {
-    const c = expand(t, p, o)
+    const c = expand(t, p, o, memo)
     seen.set(c.join(','), c)
   }
   const cand = [...seen.values()].map((c) => ({ c, pts: new Set(cubePoints(c, t.withTies)) }))

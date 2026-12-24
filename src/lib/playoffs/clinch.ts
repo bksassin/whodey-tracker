@@ -156,6 +156,8 @@ export function playoffClinched(c: Ctx, mode: Mode, floorOverride?: number): boo
   return blockers < wildCards(c)
 }
 
+const simultaneousCache = new WeakMap<Model, Map<string, number>>()
+
 /**
  * How many of these same-division teams can reach the floor at the same time, given the
  * games they still play against each other (enumerated; games against anyone else are
@@ -177,6 +179,13 @@ export function maxSimultaneous(c: Ctx, ids: string[], floor: number, mode: Mode
     external.set(g.homeId, external.get(g.homeId)! - 1)
     external.set(g.awayId, external.get(g.awayId)! - 1)
   }
+  // Thousands of outcomes of this week's games ask the same question: answer each distinct one once.
+  let cache = simultaneousCache.get(c.m)
+  if (!cache) simultaneousCache.set(c.m, (cache = new Map()))
+  // All that matters is how many wins each team still needs from the games among them (-1: none).
+  const key = `${mode}|${internal.join()}|${ids.map((id) => `${id}:${Math.max(-1, gap.get(id)! - external.get(id)!)}`).join()}`
+  const hit = cache.get(key)
+  if (hit != null) return hit
   const reaches = (id: string, w: number) => (mode === "strict" ? w >= gap.get(id)! - 1e-9 : w > gap.get(id)! + 1e-9)
   let best = 0
   const total = 3 ** internal.length
@@ -198,6 +207,7 @@ export function maxSimultaneous(c: Ctx, ids: string[], floor: number, mode: Mode
     const n = ids.filter((id) => reaches(id, wins.get(id)!)).length
     if (n > best) best = n
   }
+  cache.set(key, best)
   return best
 }
 

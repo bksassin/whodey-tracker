@@ -53,13 +53,31 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : (word.
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 const asWord = (n: number) => WORDS[n] ?? String(n)
 
+export interface GoalInput {
+  /** The magic number. */
+  n: number
+  /** The rival it is counted against. */
+  rival: string | null
+  /** Own games left. */
+  left: number
+  /** Fewest own wins the engine has proven enough; null when winning out is not. */
+  wins: number | null
+  /** Games left against that rival: winning one is also a rival loss. */
+  headToHead?: number
+  exact: boolean
+  team: string
+}
+
 /** Plain-English explanation of a magic number. Exported for tests. */
-export function goalSentence(n: number, rival: string | null, left: number, exact: boolean): string {
-  const counts = rival ? `Every Bengals win or ${rival} loss counts one.` : 'Every Bengals win counts one.'
+export function goalSentence({ n, rival, left, wins, headToHead = 0, exact, team }: GoalInput): string {
+  const counts = rival ? `Every ${team} win or ${rival} loss counts one.` : `Every ${team} win counts one.`
   let path: string
   if (n <= 0) path = ''
-  else if (n <= left) path = n === left ? 'Win out and it is done.' : `${asWord(n)[0]!.toUpperCase()}${asWord(n).slice(1)} more Bengals ${n === 1 ? 'win does' : 'wins do'} it on their own.`
-  else path = rival ? `Even winning out still needs ${plural(n - left, `${rival} loss`)}.` : 'Out of the Bengals\' hands.'
+  else if (wins != null) path = wins >= left ? 'Win out and it is done.' : `${asWord(wins)[0]!.toUpperCase()}${asWord(wins).slice(1)} more ${team} ${wins === 1 ? 'win does' : 'wins do'} it on their own.`
+  else {
+    const help = n - left - headToHead
+    path = !rival ? `Out of the ${team}' hands.` : help > 0 ? `Even winning out still needs ${plural(help, `${headToHead ? 'other ' : ''}${rival} loss`)}.` : 'Even winning out still needs some help.'
+  }
   const tb = exact ? '' : ' Tiebreakers could make it sooner.'
   return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
 }
@@ -70,6 +88,7 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
   const rival = nick(road.magicRival[prize])
   const exact = road.magicExact[prize]
   const left = road.remaining.length
+  const headToHead = road.remaining.filter((g) => g.opponentId === road.magicRival[prize]).length
   const gone = status === 'eliminated' || (status !== 'clinched' && n === null)
   return (
     <li className="flex items-start justify-between gap-3 px-3 py-2.5">
@@ -77,7 +96,7 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
         <p className={cn('text-sm font-semibold', gone ? 'text-ink-2' : 'text-ink-0')}>{label}</p>
         {simple && status !== 'clinched' ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{PRIZE_PLAIN[prize]}</p> : null}
         <p className="mt-0.5 text-xs leading-snug text-ink-2">
-          {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence(n!, rival, left, exact)}
+          {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence({ n: n!, rival, left, wins: road.winsToClinch[prize], headToHead, exact, team: 'Bengals' })}
         </p>
       </div>
       <div className="shrink-0 text-right">
@@ -104,6 +123,53 @@ function scenarioText(s: Scenario) {
   return s.conditions.map((c) => c.text).join(' and ')
 }
 
+/** Tiebreaker-only ways in to spell out before it becomes a wall of text. */
+const MAX_MAYBE = 2
+
+/**
+ * What clinches a prize this week. Results that settle it come first; results that also need a
+ * tiebreaker to go the team's way get their own line, so "win" and "lose" never read as equals.
+ */
+export function ClinchLine({ prize, list }: { prize: string; list: Scenario[] }) {
+  const sure = list.filter((s) => s.certain)
+  // Simplest first.
+  const maybe = list.filter((s) => !s.certain).sort((a, b) => a.conditions.length - b.conditions.length)
+  const shown = maybe.slice(0, MAX_MAYBE)
+  const others = maybe.length > shown.length ? ', or other mixes of results' : ''
+  const options = (items: Scenario[]) =>
+    items.map((s, i) => (
+      <span key={i}>
+        {i > 0 ? <span className="font-semibold text-ink-2">, or </span> : null}
+        {scenarioText(s)}
+      </span>
+    ))
+  return (
+    <>
+      <span className="font-semibold text-ink-0">
+        <Term id="clinch">Clinch</Term>
+        {prize}
+      </span>
+      <span className="text-ink-1"> if </span>
+      <span className="text-ink-0">
+        {options(sure.length ? sure : shown)}
+        {sure.length ? '' : others}
+      </span>
+      {maybe.length ? (
+        <span className="mt-0.5 block text-xs text-ink-2">
+          {sure.length ? (
+            <>
+              Also possible, if tiebreakers go their way: {options(shown)}
+              {others}.
+            </>
+          ) : (
+            'Tiebreakers would have to go their way too.'
+          )}
+        </span>
+      ) : null}
+    </>
+  )
+}
+
 function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
   const tw = road.thisWeek
   const byOutcome = (['bye', 'division', 'playoffs'] as Prize[])
@@ -116,18 +182,7 @@ function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
         <ul className="mt-1.5 space-y-1.5 text-sm">
           {byOutcome.map(({ o, list }) => (
             <li key={o}>
-              <span className="font-semibold text-ink-0">
-                <Term id="clinch">Clinch</Term>
-                {OUTCOME[o]}
-              </span>
-              <span className="text-ink-1"> if </span>
-              {list.map((s, i) => (
-                <span key={i}>
-                  {i > 0 ? <span className="font-semibold text-ink-2"> or </span> : null}
-                  <span className="text-ink-0">{scenarioText(s)}</span>
-                  {!s.certain ? <span className="text-ink-2"> (if tiebreakers fall right)</span> : null}
-                </span>
-              ))}
+              <ClinchLine prize={OUTCOME[o]} list={list} />
             </li>
           ))}
         </ul>

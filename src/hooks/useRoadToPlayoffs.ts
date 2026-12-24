@@ -47,6 +47,47 @@ export function buildEngineInput(
   return { season: standings.season, teams, games, focusTeamId, currentWeek }
 }
 
+/**
+ * The league's own word (ESPN's clincher letter) wins when it is ahead of the engine: the engine is
+ * conservative, so it can call a team alive a week or two after the NFL has ruled it out or in.
+ */
+export function withOfficialStatus(road: RoadToPlayoffs, code: string | null | undefined): RoadToPlayoffs {
+  if (code === 'e') {
+    if (road.status === 'eliminated') return road
+    return {
+      ...road,
+      status: 'eliminated',
+      playoffStatus: 'eliminated',
+      divisionStatus: 'eliminated',
+      byeStatus: 'eliminated',
+      magic: { playoffs: null, division: null, bye: null },
+      thisWeek: { ...road.thisWeek, canClinchPlayoffs: false, canClinchDivision: false, canClinchBye: false, canBeEliminated: false, scenarios: [] },
+      rootFor: [],
+    }
+  }
+  const bye = code === '*' || road.byeStatus === 'clinched'
+  const division = bye || code === 'z' || road.divisionStatus === 'clinched'
+  const playoffs = division || code === 'x' || code === 'y' || road.playoffStatus === 'clinched'
+  if (!playoffs) return road
+  const done = { bye, division, playoffs }
+  return {
+    ...road,
+    status: bye ? 'clinched-bye' : division ? 'clinched-division' : 'clinched-playoffs',
+    playoffStatus: 'clinched',
+    divisionStatus: division ? 'clinched' : road.divisionStatus,
+    byeStatus: bye ? 'clinched' : road.byeStatus,
+    magic: { playoffs: null, division: division ? null : road.magic.division, bye: bye ? null : road.magic.bye },
+    thisWeek: {
+      ...road.thisWeek,
+      canClinchPlayoffs: false,
+      canClinchDivision: !division && road.thisWeek.canClinchDivision,
+      canClinchBye: !bye && road.thisWeek.canClinchBye,
+      canBeEliminated: false,
+      scenarios: road.thisWeek.scenarios.filter((s) => !done[s.outcome]),
+    },
+  }
+}
+
 // The engine takes ~0.2 s, so it runs once per distinct data set and is shared by every caller (Home + Standings).
 let cache: { s: unknown; g: unknown; w: number | null | undefined; r: RoadToPlayoffs | null } | null = null
 
@@ -56,7 +97,10 @@ function compute(standings: Standings, league: LeagueGames, season: SeasonInfo |
   let r: RoadToPlayoffs | null = null
   try {
     const input = buildEngineInput(standings, league, season)
-    if (input.teams.some((t) => t.id === input.focusTeamId) && input.games.length) r = roadToPlayoffs(input)
+    if (input.teams.some((t) => t.id === input.focusTeamId) && input.games.length) {
+      const code = standings.league.find((x) => x.team.id === BENGALS_ID)?.clincher?.code
+      r = withOfficialStatus(roadToPlayoffs(input), code)
+    }
   } catch (e) {
     console.warn('road to the playoffs failed', e)
   }
