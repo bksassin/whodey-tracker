@@ -28,7 +28,7 @@ The Bengals' own research is in broadcast-and-local-markets.md. This file covers
 ## News (src/lib/clubSites.ts)
 
 - Every club publishes `https://www.<club>/rss/news` in the same format as Bengals.com.
-- 21 clubs' terms of use have the "Modular Content" clause: content the club provides "via an RSS feed or
+- 20 clubs' terms of use have the "Modular Content" clause: content the club provides "via an RSS feed or
   similar technology" for other sites and services. Conditions: no edits, credit the club, never next to
   advertising or commercial content, remove within 24 hours if asked. The app reads those feeds.
 - ATL, BUF, CLE, IND, JAX, MIA, NE, NYJ, TB, TEN, WSH: no such clause was found (for ATL and JAX no website
