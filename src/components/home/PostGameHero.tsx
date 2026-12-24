@@ -1,3 +1,4 @@
+import { TeamLogo } from '@/components/ui/TeamLogo'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import { Chip } from '@/components/ui/Chip'
@@ -44,6 +45,7 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
           <div key={t.id} className={i === 1 ? 'flex flex-1 flex-row-reverse items-center gap-3 text-right' : 'flex flex-1 items-center gap-3'}>
             <TeamMark abbr={t.abbr} size="lg" className="max-sm:hidden" />
             <div className="min-w-0">
+              <TeamLogo abbr={t.abbr} size={44} className="mb-1.5 sm:hidden" />
               <p className="font-display text-xl leading-none font-bold uppercase">{t.abbr}</p>
               <p className="mt-1 truncate text-xs text-ink-2">{t.name}</p>
             </div>

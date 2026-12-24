@@ -255,6 +255,11 @@ html:active-view-transition-type(pop)::view-transition-new(root) {
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 
+/* A team's badge while its logo loads (TeamMark.tsx): only if that takes a while, so it doesn't flash. */
+.team-logo-wait {
+  animation: fade-in 160ms ease-out 900ms both;
+}
+
 /* ---- Opening animation (Opening.tsx). Under reduced motion it never plays (src/lib/opening.ts). ----
    short: the ball rolls in, the name follows a first-down line, then the team's name.
    full: first the reel of all the team balls rolls by and stops on one, then the same. */

@@ -2,6 +2,7 @@ import { useCallback, useId, useState, type CSSProperties, type ReactNode } from
 import { MapPin } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
+import { TeamLogo } from '@/components/ui/TeamLogo'
 import { Countdown } from '@/components/ui/Countdown'
 import { OddsLineChip, OddsPlainNote } from '@/components/odds'
 import { PregameChips } from '@/components/live/PregameCard'
@@ -56,6 +57,7 @@ function Side({ team, fill, record, tag }: { team: TeamRef; fill: TeamFill; reco
   const style: CSSProperties = { color: fill.fg }
   return (
     <div className="flex min-w-0 flex-col items-center text-center" style={style}>
+      <TeamLogo abbr={team.abbr} size={64} className="mb-2 sm:mb-3" />
       <span aria-hidden="true" className="font-display text-[44px] leading-[0.9] font-black tracking-tight uppercase sm:text-6xl">
         {team.abbr}
       </span>

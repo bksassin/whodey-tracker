@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
 import { teamColors, teamFill } from '@/lib/teamColors'
+import { useTeamLogo } from './TeamLogo'
 
 export interface TeamMarkProps {
   abbr: string
@@ -18,11 +19,33 @@ const sizes = {
 }
 
 /**
- * Original team mark: the abbreviation on the team's main color, with two thin "jersey" stripes
- * in its second color along the bottom. Colors only, no logos. Text color is picked by computed
+ * A team's logo (src/lib/teamLogo.ts), or our own badge when there is none to show: the abbreviation on the team's main color, with two thin "jersey" stripes
+ * in its second color along the bottom. While a slow logo loads, the badge steps in. Text color is picked by computed
  * contrast (see teamColors.ts), so it stays readable on every team.
  */
 export function TeamMark({ abbr, size = 'md', label, className }: TeamMarkProps) {
+  const logo = useTeamLogo(abbr)
+  if (!logo.src) return <Badge abbr={abbr} size={size} label={label} className={className} />
+  return (
+    <span role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cn('relative inline-flex shrink-0', sizes[size].box, className)}>
+      {logo.loaded ? null : <Badge abbr={abbr} size={size} className="team-logo-wait absolute inset-0" />}
+      <img
+        src={logo.src}
+        alt=""
+        width={120}
+        height={120}
+        decoding="async"
+        draggable={false}
+        referrerPolicy="no-referrer"
+        onLoad={logo.onLoad}
+        onError={logo.onError}
+        className={cn('relative size-full object-contain', !logo.loaded && 'opacity-0')}
+      />
+    </span>
+  )
+}
+
+function Badge({ abbr, size = 'md', label, className }: TeamMarkProps) {
   const fill = teamFill(abbr)
   const stripe = teamColors(abbr).secondary
   const s = sizes[size]

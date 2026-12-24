@@ -1,3 +1,4 @@
+import { TeamLogo } from '@/components/ui/TeamLogo'
 import { useEffect, useRef, useState } from 'react'
 import { Chip } from '@/components/ui/Chip'
 import { TeamMark } from '@/components/ui/TeamMark'
@@ -74,6 +75,7 @@ function TeamBlock({
     <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
       <TeamMark abbr={team.abbr} size="lg" className="max-sm:hidden" />
       <div className="min-w-0">
+        <TeamLogo abbr={team.abbr} size={44} className="mb-1.5 sm:hidden" />
         <p className={cn('flex items-center gap-1.5 font-display text-xl leading-none font-bold uppercase', align === 'right' && 'justify-end')}>
           <span>{team.abbr}</span>
           {hasBall ? (

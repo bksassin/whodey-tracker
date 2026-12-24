@@ -25,6 +25,7 @@ export default function TeamGate() {
           All of {APP_NAME} follows the team you pick: scores, schedule, standings, news and alerts. You can change it any time.
         </p>
         <TeamPicker onPick={(t) => pick(t.id)} />
+        <p className="mt-6 text-xs text-ink-2">Independent fan app. Not affiliated with the NFL or any team. Team logos belong to their teams.</p>
       </div>
     </main>
   )
