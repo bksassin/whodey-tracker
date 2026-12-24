@@ -1,6 +1,6 @@
 /* First Down: game alert handlers, loaded into the Workbox service worker with
  * importScripts('push-sw.js') (see workbox.importScripts in vite.config.ts). Plain JS, no imports.
- * Payload: { kind: 'pregame'|'score'|'halftime'|'close'|'final'|'test', title, body, tag, url, renotify }. */
+ * Payload: { kind: 'pregame'|'score'|'halftime'|'close'|'final'|'test', title, body, tag, url, renotify, icon }. */
 /* eslint-disable no-restricted-globals */
 'use strict'
 
@@ -38,7 +38,8 @@ self.addEventListener('push', (event) => {
   const tag = typeof data.tag === 'string' && data.tag ? data.tag : undefined
   const options = {
     body: typeof data.body === 'string' ? data.body : '',
-    icon: ALERT_ICON,
+    // The followed team's icon, only ever one of our own files.
+    icon: typeof data.icon === 'string' && /^\/icons\/teams\/[a-z]+-192\.png$/.test(data.icon) ? data.icon : ALERT_ICON,
     badge: ALERT_BADGE,
     data: { url: sameOriginUrl(data.url), kind: typeof data.kind === 'string' ? data.kind : null },
   }

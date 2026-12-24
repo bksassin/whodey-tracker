@@ -134,7 +134,8 @@ describe('push routes', () => {
     expect((await post('test', { endpoint: sub.endpoint })).status).toBe(404)
     await post('subscribe', { subscription: sub, prefs })
     expect((await post('test', { endpoint: sub.endpoint })).status).toBe(200)
-    expect(sent).toEqual(samplePayloads(null))
+    // The team's icon goes on each one.
+    expect(sent).toEqual(samplePayloads(null).map((p) => ({ ...p, icon: '/icons/teams/cin-192.png' })))
     const again = await post('test', { endpoint: sub.endpoint })
     expect(again.status).toBe(429)
     expect(Number(again.headers.get('retry-after'))).toBeGreaterThan(0)

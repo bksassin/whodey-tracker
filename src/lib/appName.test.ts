@@ -14,7 +14,7 @@ describe('app name', () => {
     expect(html).toContain(`property="og:url" content="${SITE_URL}/"`)
     expect(html).toContain(`property="og:image" content="${SITE_URL}/icons/`)
     const vite = read('vite.config.ts')
-    expect(vite).toContain(`        name: '${APP_NAME}',`)
+    expect(vite).toContain(`    name: '${APP_NAME}',`)
     expect(vite).toContain(`short_name: '${APP_NAME}'`)
     expect(read('public/push-sw.js')).toContain(`ALERT_FALLBACK_TITLE = '${APP_NAME}'`)
     expect(read('worker/push/webpush.ts')).toContain(`DEFAULT_VAPID_SUBJECT = '${SITE_URL}/'`)

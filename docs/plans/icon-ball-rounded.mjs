@@ -1,5 +1,0 @@
-let n=0
-// Same design as docs/plans/icon-curved-ball.mjs with a fuller ball and rounded tips.
-export const SHAPE='M3.500,32 C3.500,28 6,25 9.500,21.800 C15.500,15.800 23,12 32,12 C41,12 48.500,15.800 54.500,21.800 C58,25 60.500,28 60.500,32 C60.500,36 58,39 54.500,42.200 C48.500,48.200 41,52 32,52 C23,52 15.500,48.200 9.500,42.200 C6,39 3.500,36 3.500,32 Z'
-export function round([b,c,s,t,l]){const i='r'+n++;const band=(x1,x2,f)=>{const L=`M${x1+9},-4 Q${x1-9},32 ${x1+9},68 H${x2+9} Q${x2-9},32 ${x2+9},-4 Z`;return `<path d="${L}" fill="${f}"/><path d="${L}" transform="matrix(-1 0 0 1 64 0)" fill="${f}"/>`}
-return `<clipPath id="${i}"><path d="${SHAPE}"/></clipPath><g transform="rotate(-32 32 32)"><g clip-path="url(#${i})"><path d="M29.500,-4 Q11.500,32 29.500,68 H34.500 Q52.500,32 34.500,-4 Z" fill="${c}"/>${band(10.8,17.500,s)}${band(-14,7.8,t)}</g><path d="M24.500,32 H39.500 M28,28.300 V35.700 M32,28.300 V35.700 M36,28.300 V35.700" fill="none" stroke="${l??b}" stroke-width="2.500" stroke-linecap="round"/></g>`}

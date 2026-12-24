@@ -14,6 +14,8 @@ export interface PushPayload {
   url: string
   /** Buzz again even though the tag replaces an existing notification. */
   renotify: boolean
+  /** Picture on the card: the app icon in the followed team's colors (web push; the Android app uses its own). */
+  icon?: string
 }
 
 export interface SendOpts {

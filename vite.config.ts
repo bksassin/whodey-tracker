@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 import { readFileSync } from 'node:fs'
+import { TEAMS } from './src/lib/teams'
 
 /** KEY=VALUE lines of `.dev.vars` (gitignored; `node scripts/vapid-keys.mjs` writes the VAPID keys). */
 function readDevVars(): Record<string, string> {
@@ -106,47 +107,70 @@ function devApi(): Plugin {
   }
 }
 
+/** The install manifest, with the icons that start with `icon` (`icons/icon-` is the neutral set). */
+function installManifest(icon: string) {
+  const png = (size: string, file = size) => ({ src: `/${icon}${file}.png`, sizes: `${size}x${size}`, type: 'image/png' })
+  const shortcut = (name: string, url: string) => ({ name, short_name: name, url, icons: [png('192')] })
+  return {
+    // The same id in every team's manifest: switching teams is still the same app.
+    id: '/',
+    name: 'First Down',
+    short_name: 'First Down',
+    description: 'Independent, unofficial fan app for following any NFL team: schedule, live game tracker, standings and where to watch.',
+    lang: 'en',
+    theme_color: '#0B0B0C',
+    background_color: '#0B0B0C',
+    display: 'standalone' as const,
+    orientation: 'any' as const,
+    start_url: '/',
+    scope: '/',
+    categories: ['sports'],
+    icons: [png('192'), png('512'), { ...png('512', 'maskable-512'), purpose: 'maskable' as const }],
+    shortcuts: [shortcut('Schedule', '/schedule'), shortcut('Game Center', '/game-center'), shortcut('Standings', '/standings')],
+  }
+}
+
+/** One manifest per team (/manifests/<abbr>.webmanifest), so the installed icon has its colors (src/lib/teamIcon.ts). */
+function teamManifests(): Plugin {
+  return {
+    name: 'team-manifests',
+    apply: 'build',
+    generateBundle() {
+      for (const t of TEAMS) {
+        const abbr = t.abbr.toLowerCase()
+        this.emitFile({ type: 'asset', fileName: `manifests/${abbr}.webmanifest`, source: JSON.stringify(installManifest(`icons/teams/${abbr}-`)) })
+      }
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     devApi(),
+    teamManifests(),
     react(),
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icons/*.svg', 'icons/*.png'],
-      manifest: {
-        name: 'First Down',
-        short_name: 'First Down',
-        description:
-          'Independent, unofficial fan app for following any NFL team: schedule, live game tracker, standings and where to watch.',
-        theme_color: '#0B0B0C',
-        background_color: '#0B0B0C',
-        display: 'standalone',
-        orientation: 'any',
-        start_url: '/',
-        scope: '/',
-        categories: ['sports'],
-        icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-        shortcuts: [
-          { name: 'Schedule', short_name: 'Schedule', url: '/schedule', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
-          { name: 'Game Center', short_name: 'Game Center', url: '/game-center', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
-          { name: 'Standings', short_name: 'Standings', url: '/standings', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
-        ],
-      },
+      includeAssets: ['icons/*.svg', 'icons/*.png', 'icons/*.webp'],
+      manifest: installManifest('icons/icon-'),
       workbox: {
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // Precache only the latin font subsets; other scripts still load on demand via unicode-range.
-        globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
+        // Team icons (32 sets, 4 MB) are cached when used, below.
+        globIgnores: ['icons/teams/**', '**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
         // Game alert push + notificationclick handlers (public/push-sw.js, plain JS). It is also in the
         // precache list as an ordinary asset, so an edit to it changes sw.js and triggers an update.
         importScripts: ['push-sw.js'],
         runtimeCaching: [
+          {
+            // The followed team's icon in the header, kept for offline.
+            urlPattern: ({ url }) => url.pathname.startsWith('/icons/teams/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'team-icons', expiration: { maxEntries: 24 } },
+          },
           {
             // Core data: network first so fresh data shows on first paint when online (and the
             // refetch after a final is not answered from cache); cached copy after 4 s or offline.

@@ -84,7 +84,6 @@ no change.
 - A switch restarts the open page (scroll, search text, open sections) and moves game alerts.
 - "Clear saved data" now asks for the team again after the reload, and an alert subscription the
   settings don't know about is sent to the server again, so it can't stay on the old team.
-- Still to do in Phase 6: the First Down name, icon, share text and SITE_URL.
 
 ## Phase 4 notes (2026-12-23)
 
@@ -121,8 +120,11 @@ no change.
 
 - The app is First Down everywhere (config.ts APP_NAME and SITE_URL; appName.test.ts guards the rest).
 - Kept on purpose, never shown: calendar event ids and two saved-setting keys with the old name.
-- Icon: the owner wants a football or helmet that recolors per team. Drawings and team palettes are in
-  docs/plans/icon-ideas.mjs (icon-options.json has the first, rejected set). The old band stays until one is picked.
+- Icon: a 3D football rendered in code (scripts/make-team-icons.mjs; team colors the owner approved are in
+  scripts/team-icons/colors.mjs; all 32 in football-3d-all-teams.png). Leather on grass until a team is picked.
+  It follows the team in the header, tab, web alerts, the iPhone touch icon and a manifest per team
+  (src/lib/teamIcon.ts). A home-screen icon keeps the colors it was added with; Chrome may update it later.
+  The Android app's icon switch is Phase 7.
 - Open: the tip links are shared with Who Dey Tracker, and Stripe returns people to its /thanks page.
 
 ## Decide first

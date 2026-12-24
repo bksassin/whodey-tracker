@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Bell, CheckCircle2, Download, EllipsisVertical, Share, SquarePlus } from 'lucide-react'
+import { AppIcon } from '@/components/ui/AppIcon'
 import { Button } from '@/components/ui/Button'
 import { useInstall } from '@/lib/install'
 
@@ -47,7 +48,12 @@ export function InstallCard() {
 
   return (
     <div>
-      <p className="text-sm text-ink-1">Add it to your home screen. It opens full screen like a regular app, works offline and stays free.</p>
+      <div className="flex items-start gap-3">
+        <AppIcon size={48} />
+        <p className="min-w-0 text-sm text-ink-1">
+          Add it to your home screen. It opens full screen like a regular app, works offline and stays free. The icon uses your team's colors, so pick your team first.
+        </p>
+      </div>
       {canPrompt ? (
         <Button variant="primary" className="mt-3" onClick={() => void install()}>
           <Download aria-hidden="true" className="size-4" />

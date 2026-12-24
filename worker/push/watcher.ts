@@ -10,6 +10,7 @@
 // score), final. Wording (plain English, for fans who don't follow every detail) is in ./text.ts.
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
+import { alertIcon } from '../../src/lib/teamIcon'
 import { getLive, getNflGames, mapLimit } from '../services'
 import type { PushEnv, PushKind, PushPayload, SendOpts } from './sender'
 import type { AlertState, AlertStates } from './store'
@@ -350,9 +351,10 @@ function sameState(a: AlertState | null, b: AlertState): boolean {
 /** Send one alert to every subscription of `teamId` that wants it; delete subscriptions the push service says are gone. */
 export async function fanOut(push: PushEnv, o: Outgoing, teamId: string): Promise<Tally> {
   const subs = await push.store.listFor(o.pref, teamId)
+  const payload: PushPayload = { ...o.payload, icon: alertIcon(teamId) }
   const tally: Tally = { ok: 0, gone: 0, error: 0 }
   await mapLimit(subs, SEND_CONCURRENCY, async (s) => {
-    const r = await push.sender.send(s, o.payload, o.opts).catch(() => 'error' as const)
+    const r = await push.sender.send(s, payload, o.opts).catch(() => 'error' as const)
     tally[r]++
     if (r === 'gone') await push.store.remove(s.endpoint).catch((e) => console.warn('[push] remove failed', e))
   })

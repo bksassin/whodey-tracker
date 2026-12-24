@@ -85,7 +85,7 @@ describe('alerts watcher', () => {
     await t.tick(KICK - 29 * MIN)
     await t.tick(KICK - 28 * MIN)
     expect(t.sent.map((s) => s.payload)).toEqual([
-      { kind: 'pregame', title: 'Bengals at Panthers', body: 'Kickoff in 30 minutes · Fox', tag: 'game-401873129', url: '/game/401873129', renotify: false },
+      { kind: 'pregame', title: 'Bengals at Panthers', body: 'Kickoff in 30 minutes · Fox', tag: 'game-401873129', url: '/game/401873129', renotify: false, icon: '/icons/teams/cin-192.png' },
     ])
   })
 
@@ -133,6 +133,7 @@ describe('alerts watcher', () => {
     expect(t.sent).toHaveLength(4)
     expect(t.sent.at(-1)?.payload).toEqual({
       kind: 'final', title: 'Bengals win! 27-20', body: 'at Panthers · Tap for the game story', tag: 'game-401873129', url: '/game/401873129', renotify: true,
+      icon: '/icons/teams/cin-192.png',
     })
     expect(t.sent.at(-1)?.ttl).toBe(6 * 3600)
   })
@@ -243,8 +244,8 @@ describe('alerts watcher', () => {
     const r = await t.tickWith(KICK - 15 * MIN, native)
     expect(t.sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/all'])
     expect(nsent.map((s) => s.token).sort()).toEqual(['tok-error-ddddddddddddddd', 'tok-gone-ccccccccccccccc', 'tok-pregame-aaaaaaaaaaaa'])
-    // Same payload and options on both channels.
-    expect(nsent[0]?.payload).toEqual(t.sent[0]?.payload)
+    // Same payload and options on both channels; only web push names the picture.
+    expect({ ...nsent[0]?.payload, icon: '/icons/teams/cin-192.png' }).toEqual(t.sent[0]?.payload)
     expect(nsent[0]?.ttl).toBe(30 * 60)
     expect(nsent[0]?.topic).toBe('g401873129')
     expect(r.sent).toEqual([{ eventId: '401873129', teamId: '4', kind: 'pregame', ok: 2, gone: 1, error: 1, native: { ok: 1, gone: 1, error: 1 } }])

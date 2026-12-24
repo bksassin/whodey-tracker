@@ -6,6 +6,7 @@ import { Hono, type Context } from 'hono'
 import { pushPrefsSchema } from '../../src/lib/schemas'
 import { DEFAULT_TEAM_ID, teamById } from '../../src/lib/teams'
 import type { PushConfig, PushPrefs } from '../../src/lib/types'
+import { alertIcon } from '../../src/lib/teamIcon'
 import { pushEnvOf, type PushPayload } from './sender'
 import { followedTeam, normalizePrefs, type PushSubscriptionInput } from './store'
 import type { UpstreamEnv } from '../upstream/http'
@@ -182,7 +183,7 @@ pushRoutes.post('/test', async (c) => {
   await push.store.markTested(endpoint, new Date(now).toISOString())
   // Hold the request open while waiting: work after the response may be throttled on Cloud Functions.
   const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv, followedTeam(sub)), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
-  const result = await sendSamples((p) => push.sender.send(sub, p, SAMPLE_OPTS), samplePayloads(game, followedTeam(sub)))
+  const result = await sendSamples((p) => push.sender.send(sub, { ...p, icon: alertIcon(followedTeam(sub)) }, SAMPLE_OPTS), samplePayloads(game, followedTeam(sub)))
   if (result === 'gone') {
     await push.store.remove(endpoint)
     return fail(c, 404, 'subscription expired')

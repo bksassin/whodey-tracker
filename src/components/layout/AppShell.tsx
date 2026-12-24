@@ -11,6 +11,7 @@ import { useRegion, useResolvedTimeZone, useSettings } from '@/store/settings'
 import { useMarketSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
 import { shouldShowWelcome, storageWorks } from '@/lib/welcome'
+import { AppIcon } from '@/components/ui/AppIcon'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { PRIMARY_NAV, SETTINGS_NAV, type NavItem } from './nav'
 import { RightRailContext } from './RightRail'
@@ -106,7 +107,8 @@ function tzShort(tz: string): string {
 function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
   const [first, ...rest] = APP_NAME.split(' ')
   return (
-    <Link to="/" className={cn('group inline-flex min-h-11 min-w-0 items-center rounded-lg', className)} aria-label={`${APP_NAME} home`}>
+    <Link to="/" className={cn('group inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg', className)} aria-label={`${APP_NAME} home`}>
+      <AppIcon size={30} />
       <span
         aria-hidden="true"
         className={cn(
