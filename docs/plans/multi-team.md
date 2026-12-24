@@ -146,6 +146,8 @@ Done for the website:
   later opens show only the team's ball (1.7 s), nothing within an hour of last use, on direct links or with
   reduced motion. Tap skips; switch in Settings. Replay it with /?intro=full or /?intro=short.
 
+First Down is the main app since 2026-12-24 (the owner). Who Dey Tracker stays live as it is.
+
 Later, when they ask:
 - Android app for First Down: own app id, sends `teamId`, icon switching per team, new APK.
 - USPTO class 9 search, store listing and the $25 fee.
