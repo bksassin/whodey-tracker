@@ -9,8 +9,7 @@
 // - `close` is present only after kickoff. Top-level `spread`/`overUnder`/`details` mirror the
 //   current (or, for finals, closing) line and are used only as a fallback.
 import type { Game, GameOdds, GameOddsResult, OddsLine, OddsResponse } from '../../src/lib/types'
-import { BENGALS_ID } from '../../src/lib/teams'
-import { bengalsLineOf, spreadText } from '../../src/lib/odds'
+import { teamLineOf, spreadText } from '../../src/lib/odds'
 import { arr, num, str, type Raw } from './util'
 
 type Key = 'open' | 'close' | 'current'
@@ -86,14 +85,19 @@ function pickItem(raw: Raw): Raw | null {
   return [...items].sort((x, y) => (num(x?.provider?.priority) ?? 99) - (num(y?.provider?.priority) ?? 99))[0]
 }
 
-/** ATS / over-under outcome of a FINAL game against `line` (null fields otherwise). */
+/** The team a schedule game belongs to (schedule games are from that team's side: `isHome`, `opponent`). */
+function scheduleTeamId(game: Pick<Game, 'isHome' | 'home' | 'away'>): string {
+  return game.isHome ? game.home.id : game.away.id
+}
+
+/** ATS / over-under outcome of a FINAL game against `line`, from the schedule team's side (null fields otherwise). */
 export function oddsResult(line: OddsLine | null, game: Game): GameOddsResult {
   const none: GameOddsResult = { ats: null, total: null, finalMargin: null }
   if (game.state !== 'post' || game.status !== 'final' || game.homeScore == null || game.awayScore == null) return none
   const us = game.isHome ? game.homeScore : game.awayScore
   const them = game.isHome ? game.awayScore : game.homeScore
   const margin = us - them
-  const bl = bengalsLineOf(line)
+  const bl = teamLineOf(line, scheduleTeamId(game))
   const v = bl == null ? null : margin + bl
   const sum = game.homeScore + game.awayScore
   const t = line?.total
@@ -126,7 +130,8 @@ export function oddsFromEspn(raw: Raw, game: Game, fetchedAt: string): GameOdds 
     open,
     close,
     current,
-    bengalsLine: bengalsLineOf(head, BENGALS_ID),
+    // Wire name kept (cached responses and installed apps read it): the schedule team's line.
+    bengalsLine: teamLineOf(head, scheduleTeamId(game)),
     homeMoneyline: moneyline(item?.homeTeamOdds, !!close),
     awayMoneyline: moneyline(item?.awayTeamOdds, !!close),
     result: oddsResult(settle, game),

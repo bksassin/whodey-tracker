@@ -172,58 +172,58 @@ describe('field position', () => {
 
 describe('liveStatusSentence', () => {
   it('lead with the ball', () => {
-    expect(liveStatusSentence(game({ situation: sit({ possessionTeamId: '4' }) }))).toBe('Bengals lead by 7 in the 3rd quarter and have the ball.')
+    expect(liveStatusSentence(game({ situation: sit({ possessionTeamId: '4' }) }), '4')).toBe('Bengals lead by 7 in the 3rd quarter and have the ball.')
   })
   it('trail late in the 4th, other team has the ball', () => {
-    expect(liveStatusSentence(game({ period: 4, clock: '2:00', homeScore: 20, awayScore: 23, situation: sit({ possessionTeamId: '12' }) }))).toBe(
+    expect(liveStatusSentence(game({ period: 4, clock: '2:00', homeScore: 20, awayScore: 23, situation: sit({ possessionTeamId: '12' }) }), '4')).toBe(
       'Bengals trail by 3 with 2:00 left in the 4th. Chiefs have the ball.',
     )
   })
   it('trail late in the 4th, no possession known', () => {
-    expect(liveStatusSentence(game({ period: 4, clock: '2:00', homeScore: 20, awayScore: 23 }))).toBe('Bengals trail by 3 with 2:00 left in the 4th.')
+    expect(liveStatusSentence(game({ period: 4, clock: '2:00', homeScore: 20, awayScore: 23 }), '4')).toBe('Bengals trail by 3 with 2:00 left in the 4th.')
   })
   it('early 4th still says the quarter', () => {
-    expect(liveStatusSentence(game({ period: 4, clock: '9:00' }))).toBe('Bengals lead by 7 in the 4th quarter.')
+    expect(liveStatusSentence(game({ period: 4, clock: '9:00' }), '4')).toBe('Bengals lead by 7 in the 4th quarter.')
   })
   it('end of the first half', () => {
-    expect(liveStatusSentence(game({ period: 2, clock: '1:30' }))).toBe('Bengals lead by 7 with 1:30 left before halftime.')
+    expect(liveStatusSentence(game({ period: 2, clock: '1:30' }), '4')).toBe('Bengals lead by 7 with 1:30 left before halftime.')
   })
   it('tied at halftime (status), and from the halftime fixture', () => {
-    expect(liveStatusSentence(game({ status: 'halftime', period: 2, clock: '0:00', homeScore: 10, awayScore: 10 }))).toBe('Tied at halftime.')
-    expect(liveStatusSentence(halftime as unknown as LiveGame)).toBe('Bengals lead by 7 at halftime.')
+    expect(liveStatusSentence(game({ status: 'halftime', period: 2, clock: '0:00', homeScore: 10, awayScore: 10 }), '4')).toBe('Tied at halftime.')
+    expect(liveStatusSentence(halftime as unknown as LiveGame, '4')).toBe('Bengals lead by 7 at halftime.')
   })
   it('tie with the ball names the team', () => {
-    expect(liveStatusSentence(game({ period: 2, clock: '9:00', homeScore: 3, awayScore: 3, situation: sit({ possessionTeamId: '4' }) }))).toBe('Tied in the 2nd quarter. Bengals have the ball.')
+    expect(liveStatusSentence(game({ period: 2, clock: '9:00', homeScore: 3, awayScore: 3, situation: sit({ possessionTeamId: '4' }) }), '4')).toBe('Tied in the 2nd quarter. Bengals have the ball.')
   })
   it('no score yet', () => {
-    expect(liveStatusSentence(game({ period: 1, clock: '12:00', homeScore: 0, awayScore: 0 }))).toBe('No score yet in the 1st quarter.')
+    expect(liveStatusSentence(game({ period: 1, clock: '12:00', homeScore: 0, awayScore: 0 }), '4')).toBe('No score yet in the 1st quarter.')
   })
   it('end of a quarter, and end of regulation tied', () => {
-    expect(liveStatusSentence(game({ status: 'end_period', period: 1 }))).toBe('Bengals lead by 7 at the end of the 1st quarter.')
-    expect(liveStatusSentence(game({ status: 'end_period', period: 2 }))).toBe('Bengals lead by 7 at halftime.')
-    expect(liveStatusSentence(game({ status: 'end_period', period: 4, homeScore: 24, awayScore: 24 }))).toBe('Tied after four quarters, with overtime next.')
+    expect(liveStatusSentence(game({ status: 'end_period', period: 1 }), '4')).toBe('Bengals lead by 7 at the end of the 1st quarter.')
+    expect(liveStatusSentence(game({ status: 'end_period', period: 2 }), '4')).toBe('Bengals lead by 7 at halftime.')
+    expect(liveStatusSentence(game({ status: 'end_period', period: 4, homeScore: 24, awayScore: 24 }), '4')).toBe('Tied after four quarters, with overtime next.')
   })
   it('overtime clock', () => {
-    expect(liveStatusSentence(game({ period: 5, clock: '6:10', homeScore: 27, awayScore: 24 }))).toBe('Bengals lead by 3 with 6:10 left in overtime.')
+    expect(liveStatusSentence(game({ period: 5, clock: '6:10', homeScore: 27, awayScore: 24 }), '4')).toBe('Bengals lead by 3 with 6:10 left in overtime.')
   })
   it('delayed', () => {
-    expect(liveStatusSentence(game({ status: 'delayed' }))).toBe('Play is paused for a delay. Bengals lead by 7 in the 3rd quarter.')
+    expect(liveStatusSentence(game({ status: 'delayed' }), '4')).toBe('Play is paused for a delay. Bengals lead by 7 in the 3rd quarter.')
   })
   it('Bengals away are still the subject', () => {
-    expect(liveStatusSentence(game({ home: KC, away: CIN, homeScore: 14, awayScore: 21 }))).toBe('Bengals lead by 7 in the 3rd quarter.')
+    expect(liveStatusSentence(game({ home: KC, away: CIN, homeScore: 14, awayScore: 21 }), '4')).toBe('Bengals lead by 7 in the 3rd quarter.')
   })
   it('a game without the Bengals is told from the leader', () => {
-    expect(liveStatusSentence(game({ home: KC, away: BAL, homeScore: 14, awayScore: 21 }))).toBe('Ravens lead by 7 in the 3rd quarter.')
+    expect(liveStatusSentence(game({ home: KC, away: BAL, homeScore: 14, awayScore: 21 }), '4')).toBe('Ravens lead by 7 in the 3rd quarter.')
   })
   it('finals', () => {
-    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 30, awayScore: 27, overtime: true }))).toBe('Bengals won by 3 in overtime.')
-    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 10, awayScore: 17 }))).toBe('Bengals lost by 7.')
-    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 20, awayScore: 20, overtime: true }))).toBe('Final: tied 20–20 after overtime.')
-    expect(liveStatusSentence(finalOt as unknown as LiveGame)).toMatch(/^Bengals (won|lost) by \d+ in overtime\.$/)
+    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 30, awayScore: 27, overtime: true }), '4')).toBe('Bengals won by 3 in overtime.')
+    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 10, awayScore: 17 }), '4')).toBe('Bengals lost by 7.')
+    expect(liveStatusSentence(game({ state: 'post', status: 'final', homeScore: 20, awayScore: 20, overtime: true }), '4')).toBe('Final: tied 20–20 after overtime.')
+    expect(liveStatusSentence(finalOt as unknown as LiveGame, '4')).toMatch(/^Bengals (won|lost) by \d+ in overtime\.$/)
   })
   it('nothing before kickoff or for postponed games', () => {
-    expect(liveStatusSentence(game({ state: 'pre', status: 'scheduled' }))).toBeNull()
-    expect(liveStatusSentence(game({ status: 'postponed' }))).toBeNull()
+    expect(liveStatusSentence(game({ state: 'pre', status: 'scheduled' }), '4')).toBeNull()
+    expect(liveStatusSentence(game({ status: 'postponed' }), '4')).toBeNull()
   })
 })
 

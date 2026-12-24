@@ -14,6 +14,7 @@ import { WatchCard } from '@/components/watch/WatchCard'
 import { useDashboard } from '@/hooks/useDashboard'
 import { pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
 import { RATE_LIMIT_TEXT, useLiveFor, type LiveFor } from '@/hooks/useLiveFor'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 function ErrorLine({ q }: { q: LiveFor }) {
   if (!q.isError) return null
@@ -45,7 +46,8 @@ function GameCenterPage() {
   const refreshFollowed = useLiveRefresh(followed?.id)
   // Live: "CIN 17-13 KC · Q3 4:12 · Who Dey Tracker"; after a final today: "FINAL CIN 30-20 KC · …".
   const l = followed && (s?.phase === 'live' || s?.phase === 'postgame') ? d.live : null
-  const score = l ? scoreTitle(l) : null
+  const myAbbr = useMyTeam().team.abbr
+  const score = l ? scoreTitle(l, myAbbr) : null
   useDocumentTitle(pageTitle(score ?? 'Game Center'))
   useLiveAppBadge(l?.state === 'in')
   const liveFade = useFadeInAfterLoad(!d.live)

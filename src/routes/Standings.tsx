@@ -17,16 +17,20 @@ import { StandingsLegend } from '@/components/standings/Legend'
 import { HowToRead } from '@/components/standings/HowToRead'
 import { LeagueGrid, DIVISION_NAMES, divisionRows } from '@/components/standings/LeagueGrid'
 import { RoadToPlayoffs } from '@/components/standings/RoadToPlayoffs'
-import { isBengals } from '@/components/standings/format'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useStandings } from '@/hooks/queries'
 import { useRoadToPlayoffs } from '@/hooks/useRoadToPlayoffs'
+import { useMyTeam } from '@/hooks/useMyTeam'
+import { divisionRowsFor, teamRowFor } from '@/lib/myStandings'
+import type { TeamProfile } from '@/lib/teams'
+import { parseStandingsView } from '@/lib/standingsView'
 import type { Conference, Standings as StandingsData } from '@/lib/types'
 import type { StandingsSearch } from '@/router'
 
 type View = NonNullable<StandingsSearch['view']>
-const VIEWS: { value: View; label: string; shortLabel?: string }[] = [
-  { value: 'afc-north', label: 'AFC North', shortLabel: 'North' },
+/** The view options; the first is the followed team's division ("AFC North" / "North"). */
+const viewOptions = (team: TeamProfile): { value: View; label: string; shortLabel?: string }[] => [
+  { value: 'division', label: team.divisionLabel, shortLabel: team.divisionShort },
   { value: 'afc', label: 'AFC' },
   { value: 'nfc', label: 'NFC' },
   { value: 'league', label: 'League' },
@@ -40,6 +44,13 @@ const GROUPINGS: { value: Grouping; label: string }[] = [
 
 const VIEW_KEY = 'whodey.standings.view'
 const GROUP_KEY = 'whodey.standings.grouping'
+function readSessionRaw(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
 function readSession<T extends string>(key: string, allowed: readonly T[]): T | undefined {
   try {
     const v = sessionStorage.getItem(key)
@@ -81,7 +92,9 @@ function ConferenceView({ data, conference }: { data: StandingsData; conference:
         ) : (
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {DIVISION_NAMES.map((d) => {
-              const list = conference === 'AFC' && d === 'North' && data.division.length ? data.division : divisionRows(rows, conference, d)
+              // The response's own `division` list (already in standing order) when it is this one.
+              const own = data.division[0]
+              const list = own && own.conference === conference && own.division === d ? data.division : divisionRows(rows, conference, d)
               return list.length ? (
                 <div key={d} className="min-w-0">
                   <h3 className="mb-2 font-display text-base font-bold uppercase tracking-wide text-ink-1">
@@ -106,13 +119,15 @@ export default function Standings() {
   const online = useOnline()
   const search = useSearch({ from: '/standings' })
   const navigate = useNavigate({ from: '/standings' })
-  const view: View = search.view ?? readSession(VIEW_KEY, VIEWS.map((v) => v.value)) ?? 'afc-north'
+  const team = useMyTeam()
+  const view: View = search.view ?? parseStandingsView(readSessionRaw(VIEW_KEY)) ?? 'division'
   const setView = (v: View) => {
     writeSession(VIEW_KEY, v)
-    navigate({ search: (prev) => ({ ...prev, view: v === 'afc-north' ? undefined : v }), replace: true, resetScroll: false })
+    navigate({ search: (prev) => ({ ...prev, view: v === 'division' ? undefined : v }), replace: true, resetScroll: false })
   }
   const data = q.data
-  const cin = data?.division.find(isBengals)
+  const division = data ? divisionRowsFor(data, team.id) : []
+  const mine = data ? teamRowFor(data, team.id) : undefined
   const fade = useFadeInAfterLoad(!data)
 
   const freshness = !online ? 'offline' : q.isError ? 'error' : 'live'
@@ -124,11 +139,11 @@ export default function Standings() {
         eyebrow={data ? `${data.season} season` : 'Season'}
         title="Standings"
         description={
-          cin ? (
+          mine ? (
             <span className="tabular">
-              Bengals {cin.wins}-{cin.losses}
-              {cin.ties ? `-${cin.ties}` : ''}
-              {cin.playoffSeed ? ` · AFC seed ${cin.playoffSeed}` : ''}
+              Bengals {mine.wins}-{mine.losses}
+              {mine.ties ? `-${mine.ties}` : ''}
+              {mine.playoffSeed ? ` · ${team.conference} seed ${mine.playoffSeed}` : ''}
             </span>
           ) : null
         }
@@ -137,7 +152,7 @@ export default function Standings() {
 
       <QueryStatus query={q} noun="standings" />
 
-      <SegmentedControl label="Standings view" options={VIEWS} value={view} onChange={setView} className="mb-4 w-full *:whitespace-nowrap max-sm:*:px-1.5 sm:w-auto" />
+      <SegmentedControl label="Standings view" options={viewOptions(team)} value={view} onChange={setView} className="mb-4 w-full *:whitespace-nowrap max-sm:*:px-1.5 sm:w-auto" />
 
       {!data ? (
         q.isPending ? (
@@ -146,12 +161,12 @@ export default function Standings() {
             <SkeletonBlock shape="table" count={8} label="Loading standings" />
           </div>
         ) : null
-      ) : view === 'afc-north' ? (
+      ) : view === 'division' ? (
         // mt-8: the first Section inside this wrapper loses its own top margin (first:mt-0).
         <div className={cn('mt-8', fade)}>
-          <Section title="AFC North">
-            <HowToRead rows={data.division} odds={!!data.fpi} />
-            <StandingsTable rows={data.division} caption={`AFC North standings, ${data.season}`} fpi={data.fpi} />
+          <Section title={team.divisionLabel}>
+            <HowToRead rows={division} odds={!!data.fpi} />
+            <StandingsTable rows={division} caption={`${team.divisionLabel} standings, ${data.season}`} fpi={data.fpi} />
           </Section>
           {road.inSeason || road.pending ? (
             <div className="mt-6">
@@ -161,7 +176,7 @@ export default function Standings() {
           <Section title="Playoff picture">
             <PlayoffPicture afc={data.conference} nfc={data.nfc} />
           </Section>
-          <StandingsLegend rows={[...data.division, ...data.conference, ...data.nfc]} odds={!!data.fpi} />
+          <StandingsLegend rows={[...division, ...data.conference, ...data.nfc]} odds={!!data.fpi} />
         </div>
       ) : view === 'bracket' ? (
         <Section title="Playoff bracket">

@@ -43,6 +43,7 @@ describe('buildEngineInput', () => {
         ],
       },
       { currentType: 'reg', currentWeek: 2 },
+      '4',
     )
     expect(input.teams).toEqual([
       { id: '4', abbr: 'CIN', name: 'Bengals', conference: 'AFC', division: 'North' },
@@ -58,7 +59,7 @@ describe('buildEngineInput', () => {
 
   it('falls back to the first week with an unplayed game outside the regular season', () => {
     const games = [game({ id: 'a', week: 1, final: true, homeScore: 1, awayScore: 0 }), game({ id: 'b', week: 2 }), game({ id: 'c', week: 3 })]
-    expect(buildEngineInput({ season: 2026, league }, { games }, { currentType: 'post', currentWeek: 1 }).currentWeek).toBe(2)
-    expect(buildEngineInput({ season: 2026, league }, { games }, null).currentWeek).toBe(2)
+    expect(buildEngineInput({ season: 2026, league }, { games }, { currentType: 'post', currentWeek: 1 }, '4').currentWeek).toBe(2)
+    expect(buildEngineInput({ season: 2026, league }, { games }, null, '4').currentWeek).toBe(2)
   })
 })

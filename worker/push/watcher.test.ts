@@ -417,3 +417,39 @@ describe('halftime and close-game alerts', () => {
     expect(t.sent.map((s) => `${s.endpoint.split('/').pop()} ${s.payload.kind}`)).toEqual(['old close'])
   })
 })
+
+describe('alerts for another team (the schedule game’s side is "us")', () => {
+  const NOW = KICK + 90 * MIN
+  // The same game as the Panthers' schedule lists it: CAR at home.
+  const g = game({ state: 'in', status: 'in_progress', isHome: true, opponent: CIN })
+  const seen: AlertState = { eventId: g.id, pregameSent: true, kickoffSent: true, scoringIds: ['a'], halftimeSent: false, closeSent: false, finalSent: false, updatedAt: '' }
+
+  it('score, halftime and close-game lines put the Panthers first', () => {
+    const half = live({ status: 'halftime', statusDetail: 'Halftime', period: 2, clock: '0:00', homeScore: 10, awayScore: 14, scoringPlays: [play('a', 1, '9:00', 0, 7)] })
+    const r = decide(g, half, seen, NOW)
+    expect(r.out[0]!.payload).toMatchObject({ kind: 'halftime', title: 'Halftime: Panthers 10, Bengals 14', body: 'Panthers trail by 4 at the break.' })
+    const scored = live({ period: 3, clock: '9:00', homeScore: 17, awayScore: 14, scoringPlays: [play('a', 1, '9:00', 0, 7), { ...play('c', 3, '9:00', 17, 14), teamId: '29' }] })
+    const s = decide(g, scored, { ...seen, halftimeSent: true }, NOW)
+    expect(s.out[0]!.payload.title).toBe('Panthers 17, Bengals 14')
+    expect(s.out[0]!.payload.body).toMatch(/^Touchdown Panthers!/)
+  })
+
+  it('the tick asks for the team’s schedule and live game', async () => {
+    const asked: string[] = []
+    const deps: WatcherDeps = {
+      season: async () => 2026,
+      schedule: async (_e, _s, teamId) => {
+        asked.push(`schedule ${teamId}`)
+        return []
+      },
+      live: async (_e, _id, teamId) => {
+        asked.push(`live ${teamId}`)
+        throw new Error('no live')
+      },
+    }
+    const push = { store: memoryStore(), publicKey: 'k', sender: { send: async () => 'ok' as const } } as PushEnv
+    await runAlertsTick({}, push, KICK, deps, null, '29')
+    await runAlertsTick({}, push, KICK, deps)
+    expect(asked).toEqual(['schedule 29', 'schedule 4'])
+  })
+})

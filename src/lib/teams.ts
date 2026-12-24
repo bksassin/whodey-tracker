@@ -52,9 +52,8 @@ export const TEAMS: TeamInfo[] = [
   T('26', 'SEA', 'Seattle', 'Seahawks', 'NFC', 'West'),
 ]
 
-export const BENGALS_ID = '4'
-export const BENGALS = TEAMS.find((t) => t.id === BENGALS_ID)!
-export const AFC_NORTH_IDS = TEAMS.filter((t) => t.conference === 'AFC' && t.division === 'North').map((t) => t.id)
+/** The team the app follows when none is chosen (the Cincinnati Bengals). Saved settings and the server default to it. */
+export const DEFAULT_TEAM_ID = '4'
 
 const byId = new Map(TEAMS.map((t) => [t.id, t]))
 const byAbbr = new Map<string, TeamInfo>()
@@ -77,4 +76,56 @@ export function teamByAbbr(abbr: string): TeamInfo | undefined {
 export function teamRef(t: TeamInfo): TeamRef {
   const { id, abbr, name, location, displayName } = t
   return { id, abbr, name, location, displayName }
+}
+
+/** Ids of the four teams in a division, in table order. */
+export function divisionTeamIds(conference: Conference, division: Division): string[] {
+  return TEAMS.filter((t) => t.conference === conference && t.division === division).map((t) => t.id)
+}
+
+/** Everything the app needs to know about the team it follows. */
+export interface TeamProfile {
+  id: string
+  team: TeamInfo
+  conference: Conference
+  division: Division
+  /** "AFC North" */
+  divisionLabel: string
+  /** "North" (the short segmented-control label) */
+  divisionShort: string
+  /** All four teams of the division, this team included. */
+  divisionIds: string[]
+  /** The other three teams of the division. */
+  rivalIds: string[]
+}
+
+const profiles = new Map<string, TeamProfile>()
+
+/**
+ * The profile of a team by ESPN id. An unknown id (bad saved setting, old link) falls back to the
+ * default team, so callers always get a real team. Profiles are cached: the same id returns the
+ * same object (stable for React memo/deps).
+ */
+export function teamProfile(teamId: string | null | undefined): TeamProfile {
+  const team = (teamId ? byId.get(teamId) : undefined) ?? byId.get(DEFAULT_TEAM_ID)!
+  const hit = profiles.get(team.id)
+  if (hit) return hit
+  const divisionIds = divisionTeamIds(team.conference, team.division)
+  const p: TeamProfile = {
+    id: team.id,
+    team,
+    conference: team.conference,
+    division: team.division,
+    divisionLabel: `${team.conference} ${team.division}`,
+    divisionShort: team.division,
+    divisionIds,
+    rivalIds: divisionIds.filter((id) => id !== team.id),
+  }
+  profiles.set(team.id, p)
+  return p
+}
+
+/** True when both ids are in the same division (and differ). */
+export function isDivisionRival(teamId: string, otherId: string): boolean {
+  return teamId !== otherId && teamProfile(teamId).rivalIds.includes(otherId)
 }

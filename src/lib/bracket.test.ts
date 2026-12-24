@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { actualBracket, bracketSeasons, bracketStarted, hasBengals, projectedBracket, wildCardPairs } from './bracket'
+import { actualBracket, bracketSeasons, bracketStarted, hasTeam, projectedBracket, wildCardPairs } from './bracket'
 import { bracketFromEspn } from '../../worker/adapters/bracket'
 import { standingsFromEspn } from '../../worker/adapters/espn'
 
@@ -26,7 +26,7 @@ describe('projected bracket (real AFC standings, Dec 22 2026)', () => {
       '3 JAX v 6 PIT',
       '4 CIN v 5 KC',
     ])
-    expect(hasBengals(v.afc.wildcard[2]!)).toBe(true)
+    expect(hasTeam(v.afc.wildcard[2]!, '4')).toBe(true)
   })
 
   it('does not guess later rounds (the NFL re-seeds)', () => {

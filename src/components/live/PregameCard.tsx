@@ -5,6 +5,7 @@ import { Chip } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { usePregame } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { useResolvedTimeZone, useUnits } from '@/store/settings'
 import { tempUnitWords, tempValue, windText } from '@/lib/region'
 import { LINKS } from '@/lib/config'
@@ -13,7 +14,6 @@ import { cn } from '@/lib/cn'
 import type { KickoffWeather, Predictor, TeamRef } from '@/lib/types'
 import { venueLine, weatherDetails, weatherIcon, winSplit } from './weather'
 
-const BENGALS = 'CIN'
 const FPI_CAPTION = 'ESPN FPI model estimate. Not a prediction from this app.'
 
 function Temp({ f, className }: { f: number; className?: string }) {
@@ -59,19 +59,20 @@ function WeatherPart({ weather, kickoff }: { weather: KickoffWeather; kickoff: s
   )
 }
 
-/** Split bar: Bengals side orange, opponent neutral. Away on the left, as in the hero. */
+/** Split bar: the followed team's side orange, opponent neutral. Away on the left, as in the hero. */
 export function WinChanceBar({ predictor, home, away, className }: { predictor: Predictor; home: TeamRef; away: TeamRef; className?: string }) {
   const s = winSplit(predictor)
-  const hasCin = home.abbr === BENGALS || away.abbr === BENGALS
-  const sideClass = (abbr: string, fallback: string) => (abbr === BENGALS ? 'bg-stripe' : hasCin ? 'bg-bg-2' : fallback)
+  const mine = useMyTeam().team.abbr
+  const hasMine = home.abbr === mine || away.abbr === mine
+  const sideClass = (abbr: string, fallback: string) => (abbr === mine ? 'bg-stripe' : hasMine ? 'bg-bg-2' : fallback)
   const label = (t: TeamRef, pct: number, align: 'left' | 'right') => {
-    const cin = t.abbr === BENGALS
+    const isMine = t.abbr === mine
     return (
       <span className={cn('flex flex-col', align === 'right' && 'items-end text-right')}>
-        <span className={cn('font-display text-2xl leading-none font-bold tabular', cin && 'text-stripe')}>{pct}%</span>
+        <span className={cn('font-display text-2xl leading-none font-bold tabular', isMine && 'text-stripe')}>{pct}%</span>
         <span className="mt-1 text-xs text-ink-1">
           <span className="font-semibold text-ink-0">{t.abbr}</span>
-          {cin ? ' · Bengals' : ` · ${t.name}`}
+          {isMine ? ' · Bengals' : ` · ${t.name}`}
         </span>
       </span>
     )
@@ -151,15 +152,17 @@ export function PregameCard({ eventId, home, away, className }: { eventId: strin
   )
 }
 
-function fpiText(predictor: Predictor, home: TeamRef, away: TeamRef, prefix = 'ESPN FPI'): string {
+/** The followed team's (`myAbbr`) FPI win chance, else the away team's. */
+function fpiText(predictor: Predictor, home: TeamRef, away: TeamRef, myAbbr: string, prefix = 'ESPN FPI'): string {
   const s = winSplit(predictor)
-  const team = home.abbr === BENGALS ? home : away
+  const team = home.abbr === myAbbr ? home : away
   return `${prefix}: ${team.abbr} ${team === home ? s.homePct : s.awayPct}%`
 }
 
 /** Compact one-liner for the Home game-day hero: "51° Clear · Wind 9 mph · ESPN FPI: CIN 62%". */
 export function PregameTeaser({ eventId, home, away, className }: { eventId: string; home: TeamRef; away: TeamRef; className?: string }) {
   const q = usePregame(eventId)
+  const myAbbr = useMyTeam().team.abbr
   const units = useUnits()
   const p = q.data
   if (!p || q.isError || (!p.weather && !p.predictor)) return null
@@ -184,7 +187,7 @@ export function PregameTeaser({ eventId, home, away, className }: { eventId: str
           {wind ? ` · ${wind}` : ''}
         </span>
       ) : null}
-      {p.predictor ? <span className="tabular">{w ? '· ' : ''}{fpiText(p.predictor, home, away)}</span> : null}
+      {p.predictor ? <span className="tabular">{w ? '· ' : ''}{fpiText(p.predictor, home, away, myAbbr)}</span> : null}
     </Link>
   )
 }
@@ -195,6 +198,7 @@ export function PregameTeaser({ eventId, home, away, className }: { eventId: str
  */
 export function PregameChips({ eventId, home, away }: { eventId: string; home: TeamRef; away: TeamRef }) {
   const q = usePregame(eventId)
+  const myAbbr = useMyTeam().team.abbr
   const units = useUnits()
   const p = q.data
   if (!p || q.isError || (!p.weather && !p.predictor)) return null
@@ -220,7 +224,7 @@ export function PregameChips({ eventId, home, away }: { eventId: string; home: T
       ) : null}
       {p.predictor ? (
         <Chip variant="info" className={chip} title={FPI_CAPTION}>
-          {fpiText(p.predictor, home, away)}
+          {fpiText(p.predictor, home, away, myAbbr)}
         </Chip>
       ) : null}
     </>
@@ -251,6 +255,7 @@ export function KickoffWeatherLine({ eventId, className }: { eventId: string | u
 /** Final game pages: one compact card with the conditions at kickoff and the pre-game FPI number. */
 export function FinalConditions({ eventId, home, away, className }: { eventId: string; home: TeamRef; away: TeamRef; className?: string }) {
   const q = usePregame(eventId)
+  const myAbbr = useMyTeam().team.abbr
   const units = useUnits()
   const p = q.data
   if (!p || q.isError || (!p.weather && !p.predictor && !p.weatherNote)) return null
@@ -274,7 +279,7 @@ export function FinalConditions({ eventId, home, away, className }: { eventId: s
       ) : null}
       {p.predictor ? (
         <p className="mt-1 text-sm text-ink-1 tabular">
-          {fpiText(p.predictor, home, away, 'ESPN FPI pre-game win chance')}
+          {fpiText(p.predictor, home, away, myAbbr, 'ESPN FPI pre-game win chance')}
         </p>
       ) : null}
       {w ? <OpenMeteoCredit className="mt-2" /> : null}

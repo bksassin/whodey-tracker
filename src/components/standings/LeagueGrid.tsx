@@ -1,8 +1,9 @@
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { cn } from '@/lib/cn'
 import type { Conference, Division, StandingRow, TeamFpi } from '@/lib/types'
-import { fmtOdds, fmtRecord, isBengals, isEliminated } from './format'
+import { fmtOdds, fmtRecord, isTeamRow, isEliminated } from './format'
 import { teamColors } from '@/lib/teamColors'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 /** Small two-color team swatch (main color, then second color). Decorative: the row names the team. */
 function TeamSwatch({ abbr, faded }: { abbr: string; faded: boolean }) {
@@ -24,7 +25,8 @@ export function divisionRows(rows: StandingRow[], conference: Conference, divisi
 }
 
 function DivisionCard({ conference, division, rows, fpi }: { conference: Conference; division: Division; rows: StandingRow[]; fpi: Record<string, TeamFpi> | null }) {
-  const ours = conference === 'AFC' && division === 'North'
+  const team = useMyTeam()
+  const ours = conference === team.conference && division === team.division
   const title = `${conference} ${division}`
   return (
     <div className={cn('min-w-0 rounded-card border bg-bg-1 p-3', ours ? 'border-stripe/70 ring-1 ring-stripe/30' : 'border-line')}>
@@ -39,11 +41,11 @@ function DivisionCard({ conference, division, rows, fpi }: { conference: Confere
         </thead>
         <tbody>
           {rows.map((r) => {
-            const cin = isBengals(r)
+            const mine = isTeamRow(r, team.id)
             const out = isEliminated(r)
             return (
-              <tr key={r.team.id} aria-current={cin ? 'true' : undefined} className={cn('border-b border-line last:border-0', cin && 'bg-stripe/12', out && 'text-ink-2')}>
-                <th scope="row" className={cn('py-1.5 pl-2 text-left font-normal whitespace-nowrap', cin && 'shadow-[inset_3px_0_0_var(--color-stripe)]')}>
+              <tr key={r.team.id} aria-current={mine ? 'true' : undefined} className={cn('border-b border-line last:border-0', mine && 'bg-stripe/12', out && 'text-ink-2')}>
+                <th scope="row" className={cn('py-1.5 pl-2 text-left font-normal whitespace-nowrap', mine && 'shadow-[inset_3px_0_0_var(--color-stripe)]')}>
                   <TeamSwatch abbr={r.team.abbr} faded={out} />
                   <abbr title={r.team.displayName} className={cn('font-bold no-underline', out ? 'text-ink-2' : 'text-ink-0')}>
                     {r.team.abbr}
@@ -68,7 +70,7 @@ function DivisionCard({ conference, division, rows, fpi }: { conference: Confere
 }
 
 /** Clincher letters are ESPN's (`*` bye, `z` division, `y` wild card, `x` playoff berth, `e` eliminated). */
-/** All eight divisions: 1 column on phones, 2 at md, 4 at xl. AFC North outlined in orange. */
+/** All eight divisions: 1 column on phones, 2 at md, 4 at xl. The followed team's division outlined in orange. */
 export function LeagueGrid({ afc, nfc, fpi }: { afc: StandingRow[]; nfc: StandingRow[]; fpi: Record<string, TeamFpi> | null }) {
   const confs: [Conference, StandingRow[]][] = [
     ['AFC', afc],

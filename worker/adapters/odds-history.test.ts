@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { atsResult, bengalsSpread, espnAbbr, favoriteOf, oddsHistoryFromNflverse, ouResult } from './nflverse'
+import { atsResult, teamSpread, espnAbbr, favoriteOf, oddsHistoryFromNflverse, ouResult } from './nflverse'
 import { oddsHistorySchema } from '../../src/lib/schemas'
 
 const dir = join(__dirname, '../../docs/research/samples')
@@ -22,10 +22,10 @@ describe('odds history (nflverse)', () => {
     const away = h.games.find((g) => g.id === '401772774')! // 2025_11_CIN_PIT, spread_line 5.5, CIN ML +205
     expect(away).toMatchObject({ home: false, spread: 5.5, favorite: 'opponent', moneyline: 205, margin: -22, ats: 'miss', ou: 'under' })
     expect(away).toMatchObject({ qb: 'Joe Flacco', oppQb: 'Aaron Rodgers', coach: 'Zac Taylor', oppCoach: 'Mike Tomlin', stadium: 'Acrisure Stadium', surface: 'grass', roof: 'outdoors', divisionGame: true })
-    expect(bengalsSpread(-3, true)).toBe(3)
-    expect(bengalsSpread(-3, false)).toBe(-3)
-    expect(Object.is(bengalsSpread(0, true), 0)).toBe(true)
-    expect(bengalsSpread(null, true)).toBeNull()
+    expect(teamSpread(-3, true)).toBe(3)
+    expect(teamSpread(-3, false)).toBe(-3)
+    expect(Object.is(teamSpread(0, true), 0)).toBe(true)
+    expect(teamSpread(null, true)).toBeNull()
   })
 
   it('derives ATS, over/under and favorite including pushes', () => {

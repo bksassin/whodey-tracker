@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { buildOddsResponse, emptyOddsResponse, oddsFromEspn, oddsResult } from './odds'
 import { gamesFromSchedule } from './espn'
 import { gameOddsSchema, oddsResponseSchema } from '../../src/lib/schemas'
-import { bengalsLineOf, lineSummary, recordText, spreadText } from '../../src/lib/odds'
+import { teamLineOf, lineSummary, recordText, spreadText } from '../../src/lib/odds'
 import type { Game, GameOdds, OddsLine } from '../../src/lib/types'
 import app from '../index'
 import { mapLimit } from '../services'
@@ -99,10 +99,10 @@ describe('oddsFromEspn', () => {
 
 describe('bengalsLine sign', () => {
   it('home and away, favored and underdog', () => {
-    expect(bengalsLineOf(line('4', 3.5, null))).toBe(-3.5)
-    expect(bengalsLineOf(line('12', 1.5, null))).toBe(1.5)
-    expect(bengalsLineOf(line(null, 0, null))).toBe(0)
-    expect(bengalsLineOf(line(null, 2, null))).toBeNull()
+    expect(teamLineOf(line('4', 3.5, null))).toBe(-3.5)
+    expect(teamLineOf(line('12', 1.5, null))).toBe(1.5)
+    expect(teamLineOf(line(null, 0, null))).toBe(0)
+    expect(teamLineOf(line(null, 2, null))).toBeNull()
     // Same raw line with the Bengals as the home side (sample has them away):
     const swapped = { ...CAR, home: CAR.away, away: CAR.home, isHome: true }
     const raw = structuredClone(NEXT)

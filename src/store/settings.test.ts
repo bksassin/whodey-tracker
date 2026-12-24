@@ -18,3 +18,17 @@ describe('mergeStoredSettings', () => {
     expect(DEFAULT_SETTINGS.alerts).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
   })
 })
+
+describe('teamId', () => {
+  it('defaults to the Bengals; settings saved before it existed load with the default', () => {
+    expect(DEFAULT_SETTINGS.teamId).toBe('4')
+    const merged = { ...DEFAULT_SETTINGS, ...mergeStoredSettings({ zip: '45202', showOdds: false }) }
+    expect(merged).toMatchObject({ teamId: '4', zip: '45202', showOdds: false })
+  })
+  it('keeps a saved team; drops an unknown or malformed one', () => {
+    expect(mergeStoredSettings({ teamId: '23' }).teamId).toBe('23')
+    expect('teamId' in mergeStoredSettings({ teamId: '999' })).toBe(false)
+    expect('teamId' in mergeStoredSettings({ teamId: 4 as unknown as string })).toBe(false)
+    expect({ ...DEFAULT_SETTINGS, ...mergeStoredSettings({ teamId: '999' }) }.teamId).toBe('4')
+  })
+})

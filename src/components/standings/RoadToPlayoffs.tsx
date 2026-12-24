@@ -6,20 +6,25 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { cn } from '@/lib/cn'
 import { Term } from '@/components/ui/Term'
 import { playoffHeadline, type Prize, type PrizeStatus, type RoadStatus, type RoadToPlayoffs as Road, type Scenario } from '@/lib/playoffs'
-import { BENGALS_ID, teamByAbbr, teamById } from '@/lib/teams'
+import { teamByAbbr, teamById, type TeamProfile } from '@/lib/teams'
+import { teamRowFor } from '@/lib/myStandings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import type { LeagueGame, StandingRow, TeamFpi } from '@/lib/types'
 import type { RoadState } from '@/hooks/useRoadToPlayoffs'
 import { fmtOdds } from './format'
 import { fmtDate, fmtTime } from '@/lib/time'
 import { useResolvedTimeZone, useSimpleMode } from '@/store/settings'
-import { NOTHING_THIS_WEEK, PRIZE_PLAIN, remainingGameNote, roadWhatThisMeans } from '@/lib/plainStandings'
+import { NOTHING_THIS_WEEK, prizePlain, remainingGameNote, roadWhatThisMeans } from '@/lib/plainStandings'
 
-const STATUS: Record<RoadStatus, { text: string; variant: ChipVariant }> = {
-  'clinched-bye': { text: 'Clinched bye', variant: 'win' },
-  'clinched-division': { text: 'Clinched AFC North', variant: 'win' },
-  'clinched-playoffs': { text: 'Clinched playoff spot', variant: 'win' },
-  alive: { text: 'In the hunt', variant: 'info' },
-  eliminated: { text: 'Eliminated', variant: 'loss' },
+function statusChip(status: RoadStatus, team: TeamProfile): { text: string; variant: ChipVariant } {
+  const chips: Record<RoadStatus, { text: string; variant: ChipVariant }> = {
+    'clinched-bye': { text: 'Clinched bye', variant: 'win' },
+    'clinched-division': { text: `Clinched ${team.divisionLabel}`, variant: 'win' },
+    'clinched-playoffs': { text: 'Clinched playoff spot', variant: 'win' },
+    alive: { text: 'In the hunt', variant: 'info' },
+    eliminated: { text: 'Eliminated', variant: 'loss' },
+  }
+  return chips[status]
 }
 
 /** Status from ESPN's clincher letter when the engine has no data (ESPN: * bye, z division, y wild card, x playoff berth, e eliminated). */
@@ -40,11 +45,8 @@ function statusFromRow(r: StandingRow | undefined): RoadStatus {
 }
 
 /** Each reads "Clinch …"; the word "Clinch" is a tap-to-explain term in "New to football" mode. */
-const OUTCOME: Record<Prize, string> = {
-  playoffs: ' a playoff spot',
-  division: ' the AFC North',
-  bye: ' the first-round bye',
-}
+const outcome = (prize: Prize, team: TeamProfile): string =>
+  prize === 'playoffs' ? ' a playoff spot' : prize === 'division' ? ` the ${team.divisionLabel}` : ' the first-round bye'
 
 const nick = (id: string | null) => (id ? (teamById(id)?.name ?? id) : null)
 const nickAbbr = (abbr: string) => teamByAbbr(abbr)?.name ?? abbr
@@ -65,6 +67,7 @@ export function goalSentence(n: number, rival: string | null, left: number, exac
 }
 
 function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Prize; road: Road; simple: boolean }) {
+  const team = useMyTeam()
   const status: PrizeStatus = prize === 'playoffs' ? road.playoffStatus : prize === 'division' ? road.divisionStatus : road.byeStatus
   const n = road.magic[prize]
   const rival = nick(road.magicRival[prize])
@@ -75,7 +78,7 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
     <li className="flex items-start justify-between gap-3 px-3 py-2.5">
       <div className="min-w-0">
         <p className={cn('text-sm font-semibold', gone ? 'text-ink-2' : 'text-ink-0')}>{label}</p>
-        {simple && status !== 'clinched' ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{PRIZE_PLAIN[prize]}</p> : null}
+        {simple && status !== 'clinched' ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{prizePlain(team)[prize]}</p> : null}
         <p className="mt-0.5 text-xs leading-snug text-ink-2">
           {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence(n!, rival, left, exact)}
         </p>
@@ -105,6 +108,7 @@ function scenarioText(s: Scenario) {
 }
 
 function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
+  const team = useMyTeam()
   const tw = road.thisWeek
   const byOutcome = (['bye', 'division', 'playoffs'] as Prize[])
     .map((o) => ({ o, list: tw.scenarios.filter((s) => s.outcome === o) }))
@@ -118,7 +122,7 @@ function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
             <li key={o}>
               <span className="font-semibold text-ink-0">
                 <Term id="clinch">Clinch</Term>
-                {OUTCOME[o]}
+                {outcome(o, team)}
               </span>
               <span className="text-ink-1"> if </span>
               {list.map((s, i) => (
@@ -183,6 +187,7 @@ function RootForList({ road, games, simple }: { road: Road; games: Map<string, L
 }
 
 function FpiLine({ fpi }: { fpi: TeamFpi | undefined }) {
+  const team = useMyTeam()
   if (!fpi) return null
   const proj =
     fpi.projectedWins != null && fpi.projectedLosses != null
@@ -190,8 +195,8 @@ function FpiLine({ fpi }: { fpi: TeamFpi | undefined }) {
       : null
   const odds = [
     fpi.playoffPct != null ? `${fmtOdds(fpi.playoffPct)} to make the playoffs` : null,
-    fpi.divisionPct != null ? `${fmtOdds(fpi.divisionPct)} to win the AFC North` : null,
-    fpi.confChampPct != null ? `${fmtOdds(fpi.confChampPct)} to reach the AFC title game` : null,
+    fpi.divisionPct != null ? `${fmtOdds(fpi.divisionPct)} to win the ${team.divisionLabel}` : null,
+    fpi.confChampPct != null ? `${fmtOdds(fpi.confChampPct)} to reach the ${team.conference} title game` : null,
   ].filter(Boolean)
   return (
     <p className="mt-2 text-xs leading-relaxed text-ink-1">
@@ -203,7 +208,7 @@ function FpiLine({ fpi }: { fpi: TeamFpi | undefined }) {
 
 /** "New to football": the current situation in a few sentences, under the headline. */
 function WhatThisMeans({ road }: { road: Road }) {
-  const lines = roadWhatThisMeans(road)
+  const lines = roadWhatThisMeans(road, useMyTeam())
   if (!lines.length) return null
   return (
     <div className="mt-2 rounded-lg border-l-2 border-stripe/60 bg-bg-2/40 py-2 pr-3 pl-3 text-sm leading-snug text-ink-1">
@@ -217,17 +222,18 @@ function WhatThisMeans({ road }: { road: Road }) {
   )
 }
 
-/** Bengals-only "Road to the playoffs": status, magic numbers, this week's scenarios, who to root for. */
+/** The followed team's "Road to the playoffs": status, magic numbers, this week's scenarios, who to root for. */
 export function RoadToPlayoffs({ state }: { state: RoadState }) {
   const tz = useResolvedTimeZone()
   const simple = useSimpleMode()
+  const team = useMyTeam()
   const { road, standings, gamesById, pending, gamesFailed } = state
   if (pending && !road) return <SkeletonBlock shape="row" count={3} label="Loading the road to the playoffs" />
   if (!standings) return null
-  const row = standings.league.find((r) => r.team.id === BENGALS_ID) ?? standings.division.find((r) => r.team.id === BENGALS_ID)
+  const row = teamRowFor(standings, team.id)
   const status = road?.status ?? statusFromRow(row)
-  const fpi = standings.fpi?.[BENGALS_ID]
-  const st = STATUS[status]
+  const fpi = standings.fpi?.[team.id]
+  const st = statusChip(status, team)
   return (
     <section aria-labelledby="road-title" className="rounded-card border border-line bg-bg-1 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -242,11 +248,11 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
 
       {road ? (
         <>
-          <p className="mt-2 text-base leading-snug font-semibold text-ink-0">{playoffHeadline(road).text}</p>
+          <p className="mt-2 text-base leading-snug font-semibold text-ink-0">{playoffHeadline(road, team.divisionLabel).text}</p>
           {simple ? <WhatThisMeans road={road} /> : null}
           <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-bg-2/40" aria-label="What the Bengals still need">
             <GoalRow label="A playoff spot" prize="playoffs" road={road} simple={simple} />
-            <GoalRow label="The AFC North" prize="division" road={road} simple={simple} />
+            <GoalRow label={`The ${team.divisionLabel}`} prize="division" road={road} simple={simple} />
             <GoalRow label={<>A <Term id="first-round-bye">first-round bye</Term></>} prize="bye" road={road} simple={simple} />
           </ul>
           <div className="mt-4 space-y-4">
@@ -282,11 +288,11 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
             {road.remaining.map((g) => {
               const opp = teamById(g.opponentId)
               const row = state.standings?.league.find((r) => r.team.id === g.opponentId)
-              const cin = state.standings?.league.find((r) => r.team.id === BENGALS_ID)
-              const divGame = !!row && !!cin && row.conference === cin.conference && row.division === cin.division
+              const mine = state.standings?.league.find((r) => r.team.id === team.id)
+              const divGame = !!row && !!mine && row.conference === mine.conference && row.division === mine.division
               const lg = state.gamesById.get(g.gameId)
               const when = lg?.kickoff ? `${fmtDate(lg.kickoff, tz)} · ${fmtTime(lg.kickoff, tz)}` : `Week ${g.week}`
-              const note = road ? remainingGameNote(road, g.opponentId, opp?.name ?? 'rival', divGame, simple) : null
+              const note = road ? remainingGameNote(road, team, g.opponentId, opp?.name ?? 'rival', divGame, simple) : null
               return (
                 <li key={g.gameId} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0">

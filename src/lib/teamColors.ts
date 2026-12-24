@@ -1,6 +1,6 @@
 // Team colors (publicly known hex values) for the Home matchup panel. Colors only: never logos,
 // helmets or wordmarks. Text on a team color is picked by computed WCAG contrast, not by eye.
-import { BENGALS, teamByAbbr } from './teams'
+import { teamByAbbr } from './teams'
 
 export interface TeamColors {
   primary: string
@@ -118,14 +118,14 @@ export function teamFill(abbr: string | null | undefined, which: keyof TeamColor
 }
 
 /**
- * Fills for a matchup panel. Each side uses its primary color; when the two clash, the
- * non-Bengals side (else the home side) switches to its secondary color.
+ * Fills for a matchup panel. Each side uses its primary color; when the two clash, the side that
+ * isn't the followed team (`myAbbr`; else the home side) switches to its secondary color.
  */
-export function matchupFills(awayAbbr: string, homeAbbr: string): { away: TeamFill; home: TeamFill } {
+export function matchupFills(awayAbbr: string, homeAbbr: string, myAbbr: string): { away: TeamFill; home: TeamFill } {
   let away = teamFill(awayAbbr)
   let home = teamFill(homeAbbr)
   if (colorDistance(away.bg, home.bg) < CLASH_DISTANCE) {
-    if (homeAbbr.toUpperCase() === BENGALS.abbr) away = teamFill(awayAbbr, 'secondary')
+    if (homeAbbr.toUpperCase() === myAbbr.toUpperCase()) away = teamFill(awayAbbr, 'secondary')
     else home = teamFill(homeAbbr, 'secondary')
   }
   return { away, home }

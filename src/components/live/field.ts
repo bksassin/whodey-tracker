@@ -1,5 +1,4 @@
 import type { LiveGame } from '@/lib/types'
-import { BENGALS_ID } from '@/lib/teams'
 
 /**
  * Field-position convention (derived from the fixtures' real plays and situation):
@@ -71,14 +70,17 @@ export function periodLabel(p: number): string {
   return p <= 4 ? `Q${p}` : p === 5 ? 'OT' : `${p - 4}OT`
 }
 
-/** The Bengals' result for a finished game ('W' | 'L' | 'T'), or null if not final / not a Bengals game. */
-export function bengalsResultOf(g: { state?: string; home: { id: string }; away: { id: string }; homeScore: number | null; awayScore: number | null }): 'W' | 'L' | 'T' | null {
+/** `teamId`'s result for a finished game ('W' | 'L' | 'T'), or null if not final / that team didn't play. */
+export function teamResultOf(
+  g: { state?: string; home: { id: string }; away: { id: string }; homeScore: number | null; awayScore: number | null },
+  teamId: string,
+): 'W' | 'L' | 'T' | null {
   if (g.state !== 'post' || g.homeScore == null || g.awayScore == null) return null
-  const cinHome = g.home.id === BENGALS_ID
-  if (!cinHome && g.away.id !== BENGALS_ID) return null
-  const cin = cinHome ? g.homeScore : g.awayScore
-  const opp = cinHome ? g.awayScore : g.homeScore
-  return cin > opp ? 'W' : cin < opp ? 'L' : 'T'
+  const teamHome = g.home.id === teamId
+  if (!teamHome && g.away.id !== teamId) return null
+  const us = teamHome ? g.homeScore : g.awayScore
+  const opp = teamHome ? g.awayScore : g.homeScore
+  return us > opp ? 'W' : us < opp ? 'L' : 'T'
 }
 
 /** On a final, the side whose score should be dimmed (the loser), or null for ties / not final. */

@@ -6,23 +6,22 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { TeamMark } from '@/components/ui/TeamMark'
 import { useBracket } from '@/hooks/queries'
-import { actualBracket, bracketSeasons, bracketStarted, hasBengals, projectedBracket, ROUND_LABELS, type BracketView, type ConferenceBracket, type ViewGame } from '@/lib/bracket'
+import { actualBracket, bracketSeasons, bracketStarted, hasTeam, projectedBracket, ROUND_LABELS, type BracketView, type ConferenceBracket, type ViewGame } from '@/lib/bracket'
 import { cn } from '@/lib/cn'
 import { fmtDate, fmtTime } from '@/lib/time'
 import type { BracketRound, BracketTeam, Standings } from '@/lib/types'
 import { useResolvedTimeZone, useSimpleMode } from '@/store/settings'
-
-const BENGALS = '4'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 
 function TeamLine({ t, game }: { t: BracketTeam; game: ViewGame }) {
   const done = game.state === 'post'
   const lost = done && !t.winner
-  const cin = t.id === BENGALS
+  const mine = t.id === useMyTeamId()
   return (
     <div className="flex min-h-9 items-center gap-2">
       <span className="w-4 shrink-0 text-right text-xs font-semibold text-ink-2 tabular">{t.seed ?? ''}</span>
       <TeamMark abbr={t.abbr} size="sm" className={cn(lost && 'opacity-60')} />
-      <span className={cn('min-w-0 flex-1 truncate text-sm', lost ? 'text-ink-2' : 'font-semibold text-ink-0', cin && !lost && 'text-stripe')}>
+      <span className={cn('min-w-0 flex-1 truncate text-sm', lost ? 'text-ink-2' : 'font-semibold text-ink-0', mine && !lost && 'text-stripe')}>
         {/* Four narrow columns on wide screens: the team code fits, the full name doesn't. */}
         <span className="lg:sr-only">{t.name}</span>
         <span aria-hidden="true" className="max-lg:hidden">{t.abbr}</span>
@@ -49,7 +48,7 @@ function statusText(g: ViewGame, tz: string, projected: boolean): string {
 }
 
 function GameCard({ g, tz, projected, linkable }: { g: ViewGame; tz: string; projected: boolean; linkable: boolean }) {
-  const cin = hasBengals(g)
+  const mine = hasTeam(g, useMyTeamId())
   const status = statusText(g, tz, projected)
   const body = (
     <>
@@ -71,7 +70,7 @@ function GameCard({ g, tz, projected, linkable }: { g: ViewGame; tz: string; pro
       ) : null}
     </>
   )
-  const cls = cn('block rounded-card border bg-bg-1 p-2.5 shadow-card', cin ? 'border-stripe/60' : 'border-line')
+  const cls = cn('block rounded-card border bg-bg-1 p-2.5 shadow-card', mine ? 'border-stripe/60' : 'border-line')
   return linkable && g.id ? (
     <Link to="/game/$gameId" params={{ gameId: g.id }} className={cn(cls, 'press hover:border-stripe')} aria-label={`${g.away?.name ?? 'TBD'} at ${g.home?.name ?? 'TBD'}, ${status}. Open game.`}>
       {body}
@@ -82,6 +81,7 @@ function GameCard({ g, tz, projected, linkable }: { g: ViewGame; tz: string; pro
 }
 
 function ConferenceBlock({ c, round, tz, projected, linkable }: { c: ConferenceBracket; round: Exclude<BracketRound, 'superbowl'>; tz: string; projected: boolean; linkable: (g: ViewGame) => boolean }) {
+  const teamId = useMyTeamId()
   const games = round === 'wildcard' ? c.wildcard : round === 'divisional' ? c.divisional : c.championship
   return (
     <div className="space-y-2">
@@ -90,7 +90,7 @@ function ConferenceBlock({ c, round, tz, projected, linkable }: { c: ConferenceB
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-card border border-dashed border-line px-2.5 py-2 text-sm text-ink-1">
           <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-2">Bye</span>
           {c.byes.map((s) => (
-            <span key={s.id} className={cn('inline-flex items-center gap-1.5', s.id === BENGALS && 'font-semibold text-stripe')}>
+            <span key={s.id} className={cn('inline-flex items-center gap-1.5', s.id === teamId && 'font-semibold text-stripe')}>
               <span className="text-xs text-ink-2 tabular">{s.seed}</span>
               <TeamMark abbr={s.abbr} size="sm" />
               {s.name}
@@ -106,6 +106,7 @@ function ConferenceBlock({ c, round, tz, projected, linkable }: { c: ConferenceB
 }
 
 function Bracket({ v, tz, linkable }: { v: BracketView; tz: string; linkable: (g: ViewGame) => boolean }) {
+  const teamId = useMyTeamId()
   const projected = v.mode === 'projected'
   const rounds: Exclude<BracketRound, 'superbowl'>[] = ['wildcard', 'divisional', 'conference']
   return (
@@ -123,7 +124,7 @@ function Bracket({ v, tz, linkable }: { v: BracketView; tz: string; linkable: (g
         <h3 className="font-display text-lg font-bold uppercase tracking-wide text-ink-0">Super Bowl</h3>
         <GameCard g={v.superBowl} tz={tz} projected={projected} linkable={linkable(v.superBowl)} />
         {v.champion ? (
-          <p className={cn('flex items-center gap-2 rounded-card border border-stripe/40 bg-bg-1 px-3 py-2.5 text-sm font-semibold', v.champion.id === BENGALS ? 'text-stripe' : 'text-ink-0')}>
+          <p className={cn('flex items-center gap-2 rounded-card border border-stripe/40 bg-bg-1 px-3 py-2.5 text-sm font-semibold', v.champion.id === teamId ? 'text-stripe' : 'text-ink-0')}>
             <Trophy aria-hidden="true" className="size-5 shrink-0 text-stripe" />
             {v.champion.name} won the Super Bowl
           </p>
@@ -146,8 +147,9 @@ export function PlayoffBracket({ standings, year, onYear }: { standings: Standin
   const isCurrent = year === current
   const projected = isCurrent && !bracketStarted(q.data)
   const v: BracketView | null = projected ? projectedBracket(current, standings.conference, standings.nfc) : q.data ? actualBracket(q.data) : null
-  // The game page knows Bengals games from this season and last.
-  const linkable = (g: ViewGame) => !!g.id && hasBengals(g) && year >= current - 1
+  const teamId = useMyTeamId()
+  // The game page knows the followed team's games from this season and last.
+  const linkable = (g: ViewGame) => !!g.id && hasTeam(g, teamId) && year >= current - 1
 
   return (
     <div className="space-y-4">

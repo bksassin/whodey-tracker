@@ -1,7 +1,7 @@
 // Pure helpers for betting lines (shown as information only, never as advice).
 // Shared by the Worker (details text) and the UI.
 import type { AtsResult, GameOdds, OddsLine, OddsResponse, TotalResult } from './types'
-import { BENGALS_ID, teamById } from './teams'
+import { DEFAULT_TEAM_ID, teamById } from './teams'
 
 export const ODDS_ATTRIBUTION = 'Via ESPN (DraftKings). Information only.'
 export const ODDS_DISCLAIMER = 'Lines are shown for information only, via ESPN (DraftKings). Not betting advice.'
@@ -25,12 +25,12 @@ export function lineSummary(line: OddsLine | null | undefined): string | null {
   return parts.length ? parts.join(' · ') : null
 }
 
-/** Signed spread from the Bengals' side (-3.5 = favored by 3.5). Null when unknown. */
-export function bengalsLineOf(line: OddsLine | null | undefined, bengalsId = BENGALS_ID): number | null {
+/** Signed spread from `teamId`'s side (-3.5 = favored by 3.5). Null when unknown. */
+export function teamLineOf(line: OddsLine | null | undefined, teamId: string = DEFAULT_TEAM_ID): number | null {
   if (!line || line.spread == null) return null
   if (line.spread === 0) return 0
   if (!line.favoriteTeamId) return null
-  return line.favoriteTeamId === bengalsId ? -line.spread : line.spread
+  return line.favoriteTeamId === teamId ? -line.spread : line.spread
 }
 
 /** The line the app headlines: closing line once ESPN publishes it, else current, else opening. */

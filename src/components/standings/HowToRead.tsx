@@ -3,16 +3,18 @@ import { cn } from '@/lib/cn'
 import { standingsHowTo } from '@/lib/plainStandings'
 import type { StandingRow } from '@/lib/types'
 import { useSimpleMode } from '@/store/settings'
-import { isBengals } from './format'
+import { useMyTeamId } from '@/hooks/useMyTeam'
+import { isTeamRow } from './format'
 
 /**
  * "New to football": a collapsed "How to read this table" note above a standings table, with the
- * Bengals row as the example. Renders nothing when the mode is off.
+ * followed team's row as the example. Renders nothing when the mode is off.
  */
 export function HowToRead({ rows, odds, compact = false, className }: { rows: StandingRow[]; odds: boolean; compact?: boolean; className?: string }) {
   const simple = useSimpleMode()
+  const teamId = useMyTeamId()
   if (!simple) return null
-  const items = standingsHowTo({ example: rows.find(isBengals) ?? null, odds, compact })
+  const items = standingsHowTo({ example: rows.find((r) => isTeamRow(r, teamId)) ?? null, odds, compact })
   return (
     <details className={cn('group mb-3 rounded-card border border-line bg-bg-1 px-3 text-sm text-ink-1', className)}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-ink-0 hover:text-stripe [&::-webkit-details-marker]:hidden">

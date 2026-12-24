@@ -4,10 +4,13 @@ import { deviceTimeZone } from '@/lib/time'
 import { resolveRegion, resolveUnits, type Region, type RegionSetting, type Units, type UnitsSetting } from '@/lib/region'
 import type { PushPrefs } from '@/lib/types'
 import { hadServiceWorkerAtStart, resolveWelcomed } from '@/lib/welcome'
+import { DEFAULT_TEAM_ID, teamById } from '@/lib/teams'
 
 export type MarketConfidence = 'exact' | 'approximate' | 'user'
 
 export interface SettingsState {
+  /** ESPN id of the team the app follows (src/lib/teams.ts). Defaults to the Bengals. */
+  teamId: string
   /** IANA zone, or 'auto' to follow the device. */
   timeZone: string
   showEastern: boolean
@@ -45,6 +48,7 @@ export interface SettingsActions {
 }
 
 export const DEFAULT_SETTINGS: SettingsState = {
+  teamId: DEFAULT_TEAM_ID,
   timeZone: 'auto',
   showEastern: false,
   marketId: null,
@@ -68,11 +72,14 @@ export const DEFAULT_SETTINGS: SettingsState = {
 /**
  * Stored settings over the defaults. `alerts` is merged key by key, so settings saved before an
  * alert kind existed (halftime, close) get it with its default (on) instead of losing it.
+ * `teamId` is kept only when it names a real team: settings saved before it existed (or a bad
+ * value) follow the default team.
  */
 export function mergeStoredSettings(persisted: Partial<SettingsState> | undefined): Partial<SettingsState> {
   if (!persisted || typeof persisted !== 'object') return {}
   const alerts = persisted.alerts && typeof persisted.alerts === 'object' ? { ...DEFAULT_SETTINGS.alerts, ...persisted.alerts } : DEFAULT_SETTINGS.alerts
-  return { ...persisted, alerts }
+  const { teamId, ...rest } = persisted
+  return typeof teamId === 'string' && teamById(teamId) ? { ...rest, teamId, alerts } : { ...rest, alerts }
 }
 
 /** Set while hydrating when `welcomed` had to be worked out (not in storage yet), so it gets saved once. */

@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import type { Schedule } from '@/lib/types'
-import { bengalsScore, completed, resultVariant, vsAt } from './util'
+import { teamScore, completed, resultVariant, vsAt } from './util'
 
 export function PrevSeasonResults({ schedule }: { schedule: Schedule }) {
   const games = completed(schedule)
@@ -26,7 +26,7 @@ export function PrevSeasonResults({ schedule }: { schedule: Schedule }) {
                   {vsAt(g)} {g.opponent.abbr}
                 </span>
                 <Chip variant={resultVariant(g.result)}>{g.result ?? 'F'}</Chip>
-                <span className="w-14 text-right font-semibold tabular">{bengalsScore(g)}</span>
+                <span className="w-14 text-right font-semibold tabular">{teamScore(g)}</span>
               </Link>
             </li>
           ))}

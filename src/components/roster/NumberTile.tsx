@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { cn } from '@/lib/cn'
 import { teamColors, teamFill } from '@/lib/teamColors'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 export interface NumberTileProps {
   /** Jersey number; null shows a dash. */
@@ -18,12 +19,13 @@ const sizes = {
 }
 
 /**
- * A player's jersey number on Bengals orange with two thin black "jersey" stripes, in the same
+ * A player's jersey number on the followed team's main color with two thin "jersey" stripes in its second color (Bengals: orange and black), in the same
  * style as TeamMark. Stands in for player photos (headshots are licensed, never shown).
  */
 export function NumberTile({ jersey, size = 'sm', label, className }: NumberTileProps) {
-  const fill = teamFill('CIN')
-  const stripe = teamColors('CIN').secondary
+  const myAbbr = useMyTeam().team.abbr
+  const fill = teamFill(myAbbr)
+  const stripe = teamColors(myAbbr).secondary
   const s = sizes[size]
   const style: CSSProperties = { backgroundColor: fill.bg, color: fill.fg }
   return (

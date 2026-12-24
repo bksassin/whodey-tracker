@@ -112,15 +112,15 @@ function touchdownDetail(main: string): string | null {
 
 /**
  * What happened on a scoring play, in plain words. `team` is the scoring team's nickname (null if
- * unknown); Bengals plays get an exclamation mark, the opponent's a full stop.
+ * unknown); the followed team's plays (`isMyTeam`) get an exclamation mark, the opponent's a full stop.
  *   "Touchdown Bengals! Joe Burrow to Ja'Marr Chase, 22 yards."
  *   "Panthers field goal, 41 yards."
  *   "Safety! Bengals get 2 points."
  */
-export function describeScoringPlay(play: Pick<ScoringPlay, 'type' | 'text'>, team: string | null, isBengals: boolean): string {
+export function describeScoringPlay(play: Pick<ScoringPlay, 'type' | 'text'>, team: string | null, isMyTeam: boolean): string {
   const raw = (play.text ?? '').replace(/\s+/g, ' ').trim()
   const type = (play.type ?? '').trim().toUpperCase()
-  const bang = isBengals ? '!' : '.'
+  const bang = isMyTeam ? '!' : '.'
   const paren = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(raw)
   const main = paren ? paren[1]!.trim() : raw
   const pat = paren ? paren[2]!.trim() : null
@@ -137,7 +137,7 @@ export function describeScoringPlay(play: Pick<ScoringPlay, 'type' | 'text'>, te
     const n = fg ? Number(fg[2]) : Number(FG_YARDS_RE.exec(raw)?.[1] ?? NaN)
     const label = team ? `${team} field goal` : 'Field goal'
     if (!Number.isFinite(n)) return `${label}${bang}`
-    return isBengals && who ? `${label}! ${who} from ${yards(n)}.` : `${label}, ${yards(n)}.`
+    return isMyTeam && who ? `${label}! ${who} from ${yards(n)}.` : `${label}, ${yards(n)}.`
   }
 
   const detail = touchdownDetail(main)

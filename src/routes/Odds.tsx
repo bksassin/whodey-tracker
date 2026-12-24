@@ -26,6 +26,8 @@ import {
 } from '@/components/odds/history/splits'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { useOddsHistory } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
+import { teamById } from '@/lib/teams'
 import { cn } from '@/lib/cn'
 import { plainAtsRecord, plainOuRecord } from '@/lib/plain'
 import { useSettings, useSimpleMode } from '@/store/settings'
@@ -48,7 +50,6 @@ const SPLIT_NOTE: Partial<Record<SplitKey, string>> = {
   wind: 'Domes and closed roofs count as indoors.',
   slot: 'Kickoff in Eastern time. Sunday early is before 4 pm, late is 4 to 7 pm, night is 7 pm or later.',
   primetime: 'Primetime means kickoff at 7 pm Eastern or later, any day.',
-  opponent: 'AFC North rivals first, then by games played.',
 }
 
 function RangeChips({ value, onChange }: { value: OddsRange; onChange: (r: OddsRange) => void }) {
@@ -94,7 +95,10 @@ export default function Odds() {
 
   const games = useMemo(() => (all ? gamesInRange(all, range) : []), [all, range])
   const summary = useMemo(() => summarize(games), [games])
-  const rows = useMemo(() => computeSplit(games, split), [games, split])
+  const team = useMyTeam()
+  const rivalAbbrs = useMemo(() => team.rivalIds.map((id) => teamById(id)?.abbr ?? id), [team])
+  const rows = useMemo(() => computeSplit(games, split, rivalAbbrs), [games, split, rivalAbbrs])
+  const splitNote = split === 'opponent' ? `${team.divisionLabel} rivals first, then by games played.` : SPLIT_NOTE[split]
   const played = games.filter(isPlayed).length
   const allTime = useMemo(() => (all ? summarize(gamesInRange(all, 'all')) : null), [all])
 
@@ -186,7 +190,7 @@ export default function Odds() {
                 ) : (
                   <p className="rounded-card border border-line bg-bg-1 p-4 text-sm text-ink-2">No data for this split in this range.</p>
                 )}
-                {SPLIT_NOTE[split] ? <p className="mt-2 text-xs text-ink-2">{SPLIT_NOTE[split]}</p> : null}
+                {splitNote ? <p className="mt-2 text-xs text-ink-2">{splitNote}</p> : null}
               </Section>
             </>
           )}

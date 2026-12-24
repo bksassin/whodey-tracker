@@ -15,6 +15,7 @@ import { PRIMARY_NAV } from '@/components/layout/nav'
 import { prefersReducedMotion, routeTransition, supportsViewTransitionTypes } from '@/lib/motion'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
 import { parseScheduleSearch, type ScheduleSearch } from '@/lib/scheduleSearch'
+import { parseStandingsView, type StandingsView } from '@/lib/standingsView'
 import { RANGES as ODDS_RANGES, SPLITS as ODDS_SPLITS, type OddsRange, type SplitKey } from '@/components/odds/history/splits'
 
 const Home = lazy(() => import('./routes/Home'))
@@ -139,9 +140,9 @@ const gameRoute = createRoute({
   component: page(Game),
 })
 
-export const STANDINGS_VIEWS = ['afc-north', 'afc', 'nfc', 'league', 'bracket'] as const
 export interface StandingsSearch {
-  view?: (typeof STANDINGS_VIEWS)[number]
+  /** 'division' is the followed team's division (older links say 'afc-north', which maps to it). */
+  view?: StandingsView
   /** Bracket season (2002+); absent = this season. */
   year?: number
 }
@@ -151,7 +152,7 @@ const standingsRoute = createRoute({
   path: '/standings',
   validateSearch: (s: Record<string, unknown>): StandingsSearch => {
     const y = Number(s.year)
-    return { view: oneOf(s.view, STANDINGS_VIEWS), year: Number.isInteger(y) && y >= 2002 && y <= 2100 ? y : undefined }
+    return { view: parseStandingsView(s.view), year: Number.isInteger(y) && y >= 2002 && y <= 2100 ? y : undefined }
   },
   component: page(Standings),
 })

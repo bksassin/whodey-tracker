@@ -23,7 +23,7 @@ import type {
   StatLine,
   Venue,
 } from '../../src/lib/types'
-import { BENGALS_ID, teamById } from '../../src/lib/teams'
+import { DEFAULT_TEAM_ID, teamById, teamProfile } from '../../src/lib/teams'
 import {
   broadcastsFromEspn,
   seasonTypeFromNumber,
@@ -81,8 +81,8 @@ function venueFrom(v: Raw): Venue | null {
   return out
 }
 
-/** One team-schedule event → Game. Returns null if the event is not a Bengals game or is malformed. */
-export function gameFromScheduleEvent(ev: Raw, fallbackType: SeasonType): Game | null {
+/** One team-schedule event → Game from `teamId`'s side. Returns null if that team doesn't play in it or it is malformed. */
+export function gameFromScheduleEvent(ev: Raw, fallbackType: SeasonType, teamId: string = DEFAULT_TEAM_ID): Game | null {
   const comp = arr(ev?.competitions)[0]
   if (!comp) return null
   const competitors = arr(comp.competitors)
@@ -91,8 +91,8 @@ export function gameFromScheduleEvent(ev: Raw, fallbackType: SeasonType): Game |
   if (!homeC || !awayC) return null
   const home = teamFromEspn(homeC.team ?? { id: homeC.id })
   const away = teamFromEspn(awayC.team ?? { id: awayC.id })
-  const isHome = home.id === BENGALS_ID
-  if (!isHome && away.id !== BENGALS_ID) return null
+  const isHome = home.id === teamId
+  if (!isHome && away.id !== teamId) return null
 
   const st = comp.status ?? ev.status ?? {}
   const statusName = str(st?.type?.name)
@@ -140,9 +140,9 @@ export function gameFromScheduleEvent(ev: Raw, fallbackType: SeasonType): Game |
   }
 }
 
-export function gamesFromSchedule(raw: Raw, fallbackType: SeasonType): Game[] {
+export function gamesFromSchedule(raw: Raw, fallbackType: SeasonType, teamId: string = DEFAULT_TEAM_ID): Game[] {
   return arr(raw?.events)
-    .map((ev) => gameFromScheduleEvent(ev, fallbackType))
+    .map((ev) => gameFromScheduleEvent(ev, fallbackType, teamId))
     .filter((g): g is Game => g !== null)
 }
 
@@ -247,16 +247,22 @@ export interface StandingsExtras {
 
 /**
  * `standings?group=8` (AFC with 4 division children; id "12" = AFC North), plus optionally the
- * NFC (`group=7`) and ESPN FPI. `league` is AFC then NFC, both in seed/rank order.
+ * NFC (`group=7`) and ESPN FPI. `league` is AFC then NFC, both in seed/rank order. `division` is
+ * `teamId`'s division (the ESPN child that lists the team, else rows with its division name).
  */
-export function standingsFromEspn(raw: Raw, fetchedAt: string, extras: StandingsExtras = {}): Standings {
+export function standingsFromEspn(raw: Raw, fetchedAt: string, extras: StandingsExtras = {}, teamId: string = DEFAULT_TEAM_ID): Standings {
   const afc = conferenceFromEspn(raw, 'AFC')
   const nfc = extras.nfc ? conferenceFromEspn(extras.nfc, 'NFC') : null
-  const north = afc.rowsByDiv.find((d) => d.id === '12')?.rows ?? afc.all.filter((r) => r.division === 'North')
+  const mine = teamProfile(teamId)
+  const conf = mine.conference === 'AFC' ? afc : nfc
+  const division =
+    conf?.rowsByDiv.find((d) => d.rows.some((r) => r.team.id === mine.id))?.rows ??
+    conf?.all.filter((r) => r.conference === mine.conference && r.division === mine.division) ??
+    []
   const nfcRows = nfc ? nfc.bySeed.filter((r) => r.conference === 'NFC') : []
   return {
     season: afc.rowsByDiv.find((d) => d.season !== null)?.season ?? int(raw?.season?.year) ?? new Date(fetchedAt).getUTCFullYear(),
-    division: north,
+    division,
     conference: afc.bySeed,
     nfc: nfcRows,
     league: [...afc.bySeed, ...nfcRows],
@@ -553,7 +559,8 @@ function latestPlayRaw(drives: Raw): Raw | null {
   return null
 }
 
-export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetchedAt: string): LiveGame {
+/** `teamId` decides which side's local TV is kept in `broadcasts` (both teams' markets otherwise). */
+export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetchedAt: string, teamId: string = DEFAULT_TEAM_ID): LiveGame {
   const comp = arr(sum?.header?.competitions)[0] ?? {}
   const competitors = arr(comp.competitors)
   const homeC = competitors.find((c) => c?.homeAway === 'home') ?? competitors[0] ?? {}
@@ -591,7 +598,7 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
   }
   const wp = arr(sum?.winprobability)
   const lastWp = wp.length ? num(wp[wp.length - 1]?.homeWinPercentage) : null
-  const bengalsSide = home.id === BENGALS_ID ? 'home' : away.id === BENGALS_ID ? 'away' : null
+  const teamSide = home.id === teamId ? 'home' : away.id === teamId ? 'away' : null
   const attendance = int(sum?.gameInfo?.attendance)
   return {
     gameId: str(sum?.header?.id) ?? str(comp.id) ?? '',
@@ -616,7 +623,7 @@ export function liveGameFromSummary(sum: Raw, coreSituation: Raw | null, fetched
     leaders: leadersFrom(sum?.leaders),
     winProbabilityHome: lastWp,
     venue: venueFrom(sum?.gameInfo?.venue),
-    broadcasts: broadcastsFromEspn(comp.broadcasts, bengalsSide, bengalsSide === 'home' ? away.name : bengalsSide === 'away' ? home.name : undefined),
+    broadcasts: broadcastsFromEspn(comp.broadcasts, teamSide, teamSide === 'home' ? away.name : teamSide === 'away' ? home.name : undefined),
     attendance: attendance && attendance > 0 ? attendance : null,
     overtime: period > 4 || /OT/.test(statusDetail),
     lastUpdatedUpstream: iso(sum?.meta?.lastUpdatedAt),
@@ -653,15 +660,15 @@ export function newsFromEspn(raw: Raw): NewsItem[] {
 }
 
 /**
- * `injuries?team=4`: flat `injuries[]`. We expose status + body part only; RotoWire-sourced
+ * `injuries?team={id}`: flat `injuries[]`. We expose status + body part only; RotoWire-sourced
  * `longComment`/`shortComment` are licensed editorial text and are deliberately dropped.
  * "Active" entries (returned-from-injury notes) are omitted.
  */
-export function injuriesFromEspn(raw: Raw): InjuryItem[] {
+export function injuriesFromEspn(raw: Raw, teamId: string = DEFAULT_TEAM_ID): InjuryItem[] {
   let list = arr(raw?.injuries)
   // League-wide shape fallback: injuries[] = teams with nested injuries[].
   if (list.length && Array.isArray(list[0]?.injuries)) {
-    list = list.filter((t) => str(t?.id) === BENGALS_ID).flatMap((t) => arr(t?.injuries))
+    list = list.filter((t) => str(t?.id) === teamId).flatMap((t) => arr(t?.injuries))
   }
   const out: InjuryItem[] = []
   for (const i of list) {

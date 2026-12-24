@@ -114,7 +114,7 @@ export const api = {
   season: (signal?: AbortSignal) => getJson<SeasonInfo>(withSim('/api/season'), seasonInfoSchema, signal),
   schedule: (season: number, signal?: AbortSignal) =>
     getJson<Schedule>(withSim(`/api/schedule?season=${season}`), scheduleSchema, signal),
-  /** AFC North, AFC, NFC, all 32 teams, and ESPN FPI (null when unavailable). */
+  /** The default team's division, AFC, NFC, all 32 teams, and ESPN FPI (null when unavailable). */
   standings: (signal?: AbortSignal) => getJson<Standings>(withSim('/api/standings'), standingsSchema, signal),
   /** Every NFL game of the season (nflverse; ESPN team abbreviations). */
   leagueGames: (season: number, signal?: AbortSignal) =>

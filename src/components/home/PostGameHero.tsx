@@ -6,7 +6,7 @@ import { ScoreNumber } from '@/components/live/Scoreboard'
 import { cn } from '@/lib/cn'
 import type { Game, LiveGame, RecordSummary } from '@/lib/types'
 import { HeroShell } from './HeroShell'
-import { BengalsPath } from './BengalsPath'
+import { TeamPath } from './TeamPath'
 import { resultVariant, resultWord } from './util'
 import { loserSide } from '@/components/live/field'
 import { WinMark } from '@/components/ui/ScorePair'
@@ -59,7 +59,7 @@ export function PostGameHero({ game, live, record }: { game: Game; live?: LiveGa
           Box score <ChevronRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
-      <BengalsPath />
+      <TeamPath />
     </HeroShell>
   )
 }

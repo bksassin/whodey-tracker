@@ -6,7 +6,7 @@ import { Chip } from '@/components/ui/Chip'
 import { FreshnessIndicator, type FreshnessStatus } from '@/components/ui/FreshnessIndicator'
 import { Term } from '@/components/ui/Term'
 import { OddsChip } from '@/components/odds'
-import { bengalsResultOf } from '@/components/live/field'
+import { teamResultOf } from '@/components/live/field'
 import { FieldPanel } from '@/components/live/FieldPanel'
 import { LastPlay } from '@/components/live/LastPlay'
 import { LiveStatusLine } from '@/components/live/Plain'
@@ -14,6 +14,7 @@ import { withTeams } from '@/components/live/Scoreboard'
 import { SituationLine } from '@/components/live/SituationLine'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import { WinProbability } from '@/components/live/WinProbability'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { simFixture } from '@/lib/api'
 import { inRedZone, liveHeroHeading } from '@/lib/liveScore'
 import { matchupFills } from '@/lib/teamColors'
@@ -43,11 +44,12 @@ export function HomeLiveHero({
   const live = withTeams(rawLive)
   const refresh = useLiveRefresh(live.gameId)
   const headingId = useId()
-  const fills = matchupFills(live.away.abbr, live.home.abbr)
+  const team = useMyTeam()
+  const fills = matchupFills(live.away.abbr, live.home.abbr, team.team.abbr)
   const isIn = live.state === 'in'
   const s = live.situation
   const sim = simFixture()
-  const result = bengalsResultOf(live)
+  const result = teamResultOf(live, team.id)
 
   return (
     <Card variant="hero" padded={false} aria-labelledby={headingId}>

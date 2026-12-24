@@ -2,7 +2,7 @@
 // (ESPN situation, plays, scoring plays). Deterministic, no network, no guessing beyond the data:
 // ESPN's own play text is always shown next to anything produced here.
 import type { AtsResult, LiveGame, OddsLine, Play, ScoringPlay, Situation, TeamRef, TotalResult } from './types'
-import { BENGALS_ID, teamByAbbr, teamById as leagueTeamById } from './teams'
+import { teamByAbbr, teamById as leagueTeamById } from './teams'
 import { penaltyByName, type GlossaryId } from './glossary'
 
 // ---------------------------------------------------------------- small helpers
@@ -154,9 +154,9 @@ type StatusInput = Pick<LiveGame, 'state' | 'status' | 'period' | 'clock' | 'hom
 /**
  * "Bengals lead by 7 in the 3rd quarter and have the ball." · "Bengals trail by 3 with 2:00 left in the 4th."
  * · "Tied at halftime." · "Bengals won by 3 in overtime." Null before kickoff and for postponed/canceled games.
- * Told from `focusId`'s side (the Bengals) when that team is playing, else from the leader's side.
+ * Told from `focusId`'s side (the followed team) when that team is playing, else from the leader's side.
  */
-export function liveStatusSentence(live: StatusInput, focusId: string = BENGALS_ID): string | null {
+export function liveStatusSentence(live: StatusInput, focusId: string): string | null {
   if (live.state === 'pre' || live.status === 'postponed' || live.status === 'canceled') return null
   const focus = teamById(live, focusId)
   const hs = live.homeScore

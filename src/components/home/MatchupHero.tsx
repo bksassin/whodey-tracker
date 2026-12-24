@@ -6,8 +6,9 @@ import { Countdown } from '@/components/ui/Countdown'
 import { OddsLineChip, OddsPlainNote } from '@/components/odds'
 import { PregameChips } from '@/components/live/PregameCard'
 import { useStandings } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { matchupFills, type TeamFill, needsPanelOutline } from '@/lib/teamColors'
-import { BENGALS_ID } from '@/lib/teams'
+
 import { EASTERN, relativeDayText } from '@/lib/time'
 import type { Game, LiveGame, RecordSummary, StandingRow, TeamRef } from '@/lib/types'
 import { useResolvedTimeZone } from '@/store/settings'
@@ -38,13 +39,14 @@ function recordOf(row: StandingRow | undefined): string | null {
   return row.ties ? `${row.wins}-${row.losses}-${row.ties}` : `${row.wins}-${row.losses}`
 }
 
-/** Records: the live feed first (game day), then the Bengals schedule record, then standings. */
-function useRecords(game: Game, cinRecord: string | null, live?: LiveGame) {
+/** Records: the live feed first (game day), then the followed team's schedule record, then standings. */
+function useRecords(game: Game, teamRecord: string | null, live?: LiveGame) {
   const standings = useStandings()
+  const teamId = useMyTeam().id
   const pre = game.seasonType === 'pre'
   const rows = pre ? [] : (standings.data?.league ?? [])
   const forTeam = (t: TeamRef, liveRecord: string | null | undefined) =>
-    liveRecord ?? (pre ? null : (t.id === BENGALS_ID ? cinRecord : null) ?? recordOf(rows.find((r) => r.team.id === t.id)))
+    liveRecord ?? (pre ? null : (t.id === teamId ? teamRecord : null) ?? recordOf(rows.find((r) => r.team.id === t.id)))
   return { away: forTeam(game.away, live?.awayRecord), home: forTeam(game.home, live?.homeRecord) }
 }
 
@@ -123,7 +125,7 @@ export interface MatchupHeroProps {
 export function MatchupHero({ game, mode, pill, record, live, action }: MatchupHeroProps) {
   const headingId = useId()
   const gameday = mode === 'gameday'
-  const fills = matchupFills(game.away.abbr, game.home.abbr)
+  const fills = matchupFills(game.away.abbr, game.home.abbr, useMyTeam().team.abbr)
   const records = useRecords(game, record?.summary ?? null, live)
   const k = useKickoffText(game)
   const kLong = useKickoffText(game, true)

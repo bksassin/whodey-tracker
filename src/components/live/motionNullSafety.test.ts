@@ -48,7 +48,7 @@ function game(patch: Partial<Record<keyof LiveGame, unknown>> = {}): LiveGame {
 
 const panel = (g: LiveGame) => {
   const live = withTeams(g)
-  return renderToStaticMarkup(createElement(LiveScorePanel, { live, fills: matchupFills(live.away.abbr, live.home.abbr) }))
+  return renderToStaticMarkup(createElement(LiveScorePanel, { live, fills: matchupFills(live.away.abbr, live.home.abbr, 'CIN') }))
 }
 
 describe('LiveScorePanel with rolling scores', () => {

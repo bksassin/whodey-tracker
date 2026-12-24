@@ -74,12 +74,12 @@ describe('team colors', () => {
   it('switches the opponent to its secondary color when the primaries clash', () => {
     expect(colorDistance('#FB4F14', '#FB4F14')).toBe(0)
     // Denver's primary is the same orange: Denver goes navy, the Bengals stay orange.
-    expect(matchupFills('DEN', 'CIN')).toMatchObject({ away: { bg: '#002244' }, home: { bg: '#FB4F14' } })
-    expect(matchupFills('CIN', 'DEN')).toMatchObject({ away: { bg: '#FB4F14' }, home: { bg: '#002244' } })
+    expect(matchupFills('DEN', 'CIN', 'CIN')).toMatchObject({ away: { bg: '#002244' }, home: { bg: '#FB4F14' } })
+    expect(matchupFills('CIN', 'DEN', 'CIN')).toMatchObject({ away: { bg: '#FB4F14' }, home: { bg: '#002244' } })
     // Red is not orange: KC keeps its primary.
     expect(colorDistance('#FB4F14', '#E31837')).toBeGreaterThan(CLASH_DISTANCE)
-    expect(matchupFills('CIN', 'KC').home.bg).toBe('#E31837')
-    expect(matchupFills('CIN', 'CAR')).toMatchObject({ away: { bg: '#FB4F14', fg: TEXT_DARK }, home: { bg: '#0085CA', fg: TEXT_DARK } })
+    expect(matchupFills('CIN', 'KC', 'CIN').home.bg).toBe('#E31837')
+    expect(matchupFills('CIN', 'CAR', 'CIN')).toMatchObject({ away: { bg: '#FB4F14', fg: TEXT_DARK }, home: { bg: '#0085CA', fg: TEXT_DARK } })
     // No other opponent's primary clashes with the Bengals.
     const clashes = Object.entries(TEAM_COLORS)
       .filter(([abbr, c]) => abbr !== 'CIN' && colorDistance(c.primary, '#FB4F14') < CLASH_DISTANCE)
@@ -90,10 +90,10 @@ describe('team colors', () => {
 
 describe('needsPanelOutline', () => {
   it('outlines panels with a very dark side (Browns, Bears, Broncos navy), not bright ones (Panthers, Chiefs)', () => {
-    expect(needsPanelOutline(matchupFills('CLE', 'CIN'))).toBe(true)
-    expect(needsPanelOutline(matchupFills('CHI', 'CIN'))).toBe(true)
-    expect(needsPanelOutline(matchupFills('DEN', 'CIN'))).toBe(true)
-    expect(needsPanelOutline(matchupFills('CIN', 'CAR'))).toBe(false)
-    expect(needsPanelOutline(matchupFills('KC', 'CIN'))).toBe(false)
+    expect(needsPanelOutline(matchupFills('CLE', 'CIN', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('CHI', 'CIN', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('DEN', 'CIN', 'CIN'))).toBe(true)
+    expect(needsPanelOutline(matchupFills('CIN', 'CAR', 'CIN'))).toBe(false)
+    expect(needsPanelOutline(matchupFills('KC', 'CIN', 'CIN'))).toBe(false)
   })
 })

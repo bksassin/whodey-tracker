@@ -1,4 +1,5 @@
-// Game-alert watcher: one tick decides what (if anything) to push for the current Bengals game.
+// Game-alert watcher: one tick decides what (if anything) to push for the followed team's current
+// game (`teamId`, default the Bengals; "us" in the alerts is the team the schedule game belongs to).
 // Called every minute by the Firebase scheduled function `gameAlerts` (3 ticks a minute while a
 // game is live). State per game lives in the store so each alert goes out at most once; it is
 // written BEFORE sending (at-most-once beats duplicate spam if a send or the function dies).
@@ -6,7 +7,7 @@
 // it, the Android app's FCM tokens (env NATIVE_PUSH). The alert state lives in the web store.
 // Alerts: pregame, kickoff, each score, halftime, close game (last 2:00 of the 4th/OT within one
 // score), final. Wording (plain English, for fans who don't follow every detail) is in ./text.ts.
-import { BENGALS_ID } from '../../src/lib/teams'
+import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
 import { getLive, getSchedule, getSeason, mapLimit } from '../services'
@@ -30,8 +31,8 @@ const SKIP_STATUSES = new Set(['postponed', 'canceled', 'suspended'])
 
 export interface WatcherDeps {
   season: (env: UpstreamEnv) => Promise<number>
-  schedule: (env: UpstreamEnv, season: number) => Promise<Game[]>
-  live: (env: UpstreamEnv, eventId: string) => Promise<LiveGame>
+  schedule: (env: UpstreamEnv, season: number, teamId: string) => Promise<Game[]>
+  live: (env: UpstreamEnv, eventId: string, teamId: string) => Promise<LiveGame>
 }
 
 function seasonGuess(now: number): number {
@@ -41,9 +42,9 @@ function seasonGuess(now: number): number {
 
 export const defaultDeps: WatcherDeps = {
   season: (env) => getSeason(env).then((r) => r.value.data.year),
-  schedule: (env, season) => getSchedule(env, season).then((r) => r.value.data.games),
+  schedule: (env, season, teamId) => getSchedule(env, season, teamId).then((r) => r.value.data.games),
   // Live TTL is 15 s while in progress, so 20-s ticks always see a fresh summary.
-  live: (env, id) => getLive(env, id).then((r) => r.value.data),
+  live: (env, id, teamId) => getLive(env, id, teamId).then((r) => r.value.data),
 }
 
 export interface Outgoing {
@@ -94,17 +95,20 @@ function network(g: Game): string | null {
   return b?.network || null
 }
 
-/** Bengals and opponent from the live game, with their scores. */
-function sides(live: LiveGame): { us: LiveGame['home']; them: LiveGame['home']; score: Score } {
-  const bengalsHome = live.home.id === BENGALS_ID
-  return bengalsHome
+/** The team a schedule game belongs to (schedule games are from that team's side). */
+const teamOf = (g: Pick<Game, 'isHome' | 'home' | 'away'>): string => (g.isHome ? g.home.id : g.away.id)
+
+/** The followed team ("us") and the opponent from the live game, with their scores. */
+function sides(live: LiveGame, teamId: string): { us: LiveGame['home']; them: LiveGame['home']; score: Score } {
+  const teamHome = live.home.id === teamId
+  return teamHome
     ? { us: live.home, them: live.away, score: { us: live.homeScore, them: live.awayScore } }
     : { us: live.away, them: live.home, score: { us: live.awayScore, them: live.homeScore } }
 }
 
-/** "Bengals 14, Panthers 10": Bengals first, current score. */
-function liveScoreLine(live: LiveGame): string {
-  const { us, them, score } = sides(live)
+/** "Bengals 14, Panthers 10": the followed team first, current score. */
+function liveScoreLine(live: LiveGame, teamId: string): string {
+  const { us, them, score } = sides(live, teamId)
   return scoreLine(us.name, score.us, them.name, score.them)
 }
 
@@ -138,7 +142,7 @@ export function pregameAlert(g: Game): Outgoing {
 export function kickoffAlert(g: Game, live: LiveGame): Outgoing {
   const early = (live.period || 1) <= 1
   const when = whenText(live.period, live.clock)
-  const title = early ? `Bengals ${vsAt(g)} ${g.opponent.name} is underway` : liveScoreLine(live)
+  const title = early ? `Bengals ${vsAt(g)} ${g.opponent.name} is underway` : liveScoreLine(live, teamOf(g))
   const body = early ? 'Kickoff! Follow along in the app.' : `No score yet${when ? ` · ${when}` : ''}`
   return {
     pref: 'scores',
@@ -150,19 +154,19 @@ export function kickoffAlert(g: Game, live: LiveGame): Outgoing {
 type Play = LiveGame['scoringPlays'][number]
 
 /** The score before `play` (the previous scoring play's score, 0-0 for the first). */
-function scoreBefore(live: LiveGame, play: Play): Score {
+function scoreBefore(live: LiveGame, play: Play, teamId: string): Score {
   const i = live.scoringPlays.findIndex((p) => p.id === play.id)
   const prev = i > 0 ? live.scoringPlays[i - 1] : null
-  const bengalsHome = live.home.id === BENGALS_ID
+  const teamHome = live.home.id === teamId
   const h = prev?.homeScore ?? 0
   const a = prev?.awayScore ?? 0
-  return bengalsHome ? { us: h, them: a } : { us: a, them: h }
+  return teamHome ? { us: h, them: a } : { us: a, them: h }
 }
 
 /** The score right after `play` (its own score; the live score if ESPN left it at 0-0). */
-function scoreAfter(live: LiveGame, play: Play): Score {
-  if (!play.homeScore && !play.awayScore) return sides(live).score
-  return live.home.id === BENGALS_ID ? { us: play.homeScore, them: play.awayScore } : { us: play.awayScore, them: play.homeScore }
+function scoreAfter(live: LiveGame, play: Play, teamId: string): Score {
+  if (!play.homeScore && !play.awayScore) return sides(live, teamId).score
+  return live.home.id === teamId ? { us: play.homeScore, them: play.awayScore } : { us: play.awayScore, them: play.homeScore }
 }
 
 /**
@@ -170,44 +174,45 @@ function scoreAfter(live: LiveGame, play: Play): Score {
  * take the lead! · 2nd quarter, 4:12". `before` is the score before this alert's news (defaults
  * to the score before `play`), so a lead change hidden in a batch of plays is still told.
  */
-export function scoreAlert(g: Game, live: LiveGame, play: Play, before: Score = scoreBefore(live, play)): Outgoing {
-  const { us, them } = sides(live)
+export function scoreAlert(g: Game, live: LiveGame, play: Play, before: Score = scoreBefore(live, play, teamOf(g))): Outgoing {
+  const teamId = teamOf(g)
+  const { us, them } = sides(live, teamId)
   const team = play.teamId === us.id ? us.name : play.teamId === them.id ? them.name : null
-  const what = describeScoringPlay(play, team, play.teamId === BENGALS_ID)
-  const lead = leadNote(before, scoreAfter(live, play), us.name, them.name)
+  const what = describeScoringPlay(play, team, play.teamId === teamId)
+  const lead = leadNote(before, scoreAfter(live, play, teamId), us.name, them.name)
   return {
     pref: 'scores',
-    payload: { kind: 'score', title: liveScoreLine(live), body: scoreBody(what, lead, whenText(play.period, play.clock)), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    payload: { kind: 'score', title: liveScoreLine(live, teamId), body: scoreBody(what, lead, whenText(play.period, play.clock)), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
     opts: LIVE_OPTS(g),
   }
 }
 
 /** "Halftime: Bengals 14, Panthers 10" / "Bengals lead by 4 at the break." */
 export function halftimeAlert(g: Game, live: LiveGame): Outgoing {
-  const { us, score } = sides(live)
+  const { us, score } = sides(live, teamOf(g))
   return {
     pref: 'halftime',
-    payload: { kind: 'halftime', title: `Halftime: ${liveScoreLine(live)}`, body: halftimeBody(us.name, score), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    payload: { kind: 'halftime', title: `Halftime: ${liveScoreLine(live, teamOf(g))}`, body: halftimeBody(us.name, score), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
     opts: { ttl: 15 * 60, urgency: 'high', topic: gameTopic(g.id) },
   }
 }
 
 /** "Close game! Bengals 20, Panthers 17" / "Bengals up 3 with 1:58 left in the 4th." */
 export function closeAlert(g: Game, live: LiveGame, secsLeft: number): Outgoing {
-  const { us, score } = sides(live)
+  const { us, score } = sides(live, teamOf(g))
   return {
     pref: 'close',
-    payload: { kind: 'close', title: `Close game! ${liveScoreLine(live)}`, body: closeBody(us.name, score, secsLeft, live.period), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    payload: { kind: 'close', title: `Close game! ${liveScoreLine(live, teamOf(g))}`, body: closeBody(us.name, score, secsLeft, live.period), tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
     opts: { ttl: 5 * 60, urgency: 'high', topic: gameTopic(g.id) },
   }
 }
 
 /** "Bengals win! 27-20" / "Bengals lose 20-27" / "Tie 20-20", "vs Panthers · Tap for the game story". */
 export function finalAlert(g: Game, live: LiveGame | null): Outgoing {
-  const bengalsHome = (live?.home.id ?? g.home.id) === BENGALS_ID
+  const teamHome = (live?.home.id ?? g.home.id) === teamOf(g)
   const hs = live?.homeScore ?? g.homeScore ?? 0
   const as = live?.awayScore ?? g.awayScore ?? 0
-  const score = bengalsHome ? { us: hs, them: as } : { us: as, them: hs }
+  const score = teamHome ? { us: hs, them: as } : { us: as, them: hs }
   return {
     pref: 'final',
     payload: { kind: 'final', title: finalTitle('Bengals', score), body: `${vsAt(g)} ${g.opponent.name} · Tap for the game story`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
@@ -285,7 +290,7 @@ export function decide(g: Game, live: LiveGame | null, prev: AlertState | null, 
     } else if (fresh.length) {
       // Several new plays in one tick: tell the newest, with the lead change since before the batch.
       const first = fresh[0]!
-      scoreOut = scoreAlert(g, live, fresh[fresh.length - 1]!, scoreBefore(live, first))
+      scoreOut = scoreAlert(g, live, fresh[fresh.length - 1]!, scoreBefore(live, first, teamOf(g)))
     }
     st.scoringIds = [...new Set([...st.scoringIds, ...ids])]
 
@@ -390,11 +395,12 @@ export async function runAlertsTick(
   now = Date.now(),
   deps: WatcherDeps = defaultDeps,
   native: NativePushEnv | null = null,
+  teamId: string = DEFAULT_TEAM_ID,
 ): Promise<TickResult> {
   const season = await deps.season(env).catch(() => seasonGuess(now))
   let games: Game[]
   try {
-    games = await deps.schedule(env, season)
+    games = await deps.schedule(env, season, teamId)
   } catch (e) {
     console.warn('[alerts] schedule unavailable', e instanceof Error ? e.message : e)
     return IDLE
@@ -408,7 +414,7 @@ export async function runAlertsTick(
   const k = Date.parse(g.date)
   let live: LiveGame | null = null
   if (g.state !== 'pre' || now >= k - LIVE_CHECK_BEFORE_MS) {
-    live = await deps.live(env, g.id).catch((e) => {
+    live = await deps.live(env, g.id, teamId).catch((e) => {
       console.warn('[alerts] live unavailable', e instanceof Error ? e.message : e)
       return null
     })

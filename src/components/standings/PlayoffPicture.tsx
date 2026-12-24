@@ -4,15 +4,16 @@ import { cn } from '@/lib/cn'
 import type { StandingRow } from '@/lib/types'
 import { PLAYOFF_FORMAT } from '@/lib/plainStandings'
 import { useSimpleMode } from '@/store/settings'
-import { fmtRecord, isBengals, isEliminated } from './format'
+import { useMyTeamId } from '@/hooks/useMyTeam'
+import { fmtRecord, isTeamRow, isEliminated } from './format'
 
 function SeedLine({ r }: { r: StandingRow }) {
-  const cin = isBengals(r)
+  const mine = isTeamRow(r, useMyTeamId())
   const seed = r.playoffSeed!
   return (
     <li
-      aria-current={cin ? 'true' : undefined}
-      className={cn('flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5', cin && 'bg-stripe/12 shadow-[inset_3px_0_0_var(--color-stripe)]')}
+      aria-current={mine ? 'true' : undefined}
+      className={cn('flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5', mine && 'bg-stripe/12 shadow-[inset_3px_0_0_var(--color-stripe)]')}
     >
       <span className="w-5 text-right font-display text-lg font-black tabular text-ink-1">{seed}</span>
       <TeamMark abbr={r.team.abbr} size="sm" />
@@ -51,21 +52,22 @@ function SeedLine({ r }: { r: StandingRow }) {
 }
 
 function AbbrList({ title, rows, dim }: { title: string; rows: StandingRow[]; dim?: boolean }) {
+  const teamId = useMyTeamId()
   if (!rows.length) return null
   return (
     <div className={cn('mt-3 border-t border-line px-2 pt-3', dim && 'opacity-80')}>
       <h4 className={cn('mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]', dim ? 'text-ink-2' : 'text-ink-1')}>{title}</h4>
       <ul className="flex flex-wrap gap-1.5">
         {rows.map((r) => {
-          const cin = isBengals(r)
+          const mine = isTeamRow(r, teamId)
           return (
             <li
               key={r.team.id}
               title={`${r.team.displayName} ${fmtRecord(r)}`}
-              aria-current={cin ? 'true' : undefined}
+              aria-current={mine ? 'true' : undefined}
               className={cn(
                 'inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs tabular',
-                cin ? 'border-stripe/60 bg-stripe/12 text-ink-0' : 'border-line bg-bg-2/40',
+                mine ? 'border-stripe/60 bg-stripe/12 text-ink-0' : 'border-line bg-bg-2/40',
                 dim ? 'text-ink-2' : 'text-ink-1',
               )}
             >

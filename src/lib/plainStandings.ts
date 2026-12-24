@@ -1,7 +1,11 @@
 // "New to football" notes for the standings and the Road to the playoffs. Short sentences built
 // only from what the data and the playoff engine already prove; used only when the mode is on.
 import type { Prize, RoadToPlayoffs } from './playoffs'
+import type { TeamProfile } from './teams'
 import type { StandingRow } from './types'
+
+/** Where the followed team plays (from teamProfile / useMyTeam): "AFC", "AFC North". */
+export type TeamLeague = Pick<TeamProfile, 'conference' | 'divisionLabel'>
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const word = (n: number) => WORDS[n] ?? String(n)
@@ -11,18 +15,20 @@ export const DIVISION_SEEDS = 4
 
 // ---------------------------------------------------------------- Road to the playoffs
 
-/** One everyday line per goal row: what the prize actually is. */
-export const PRIZE_PLAIN: Record<Prize, string> = {
-  playoffs: 'The 7 best teams in the AFC make the playoffs.',
-  division: 'Best record of the 4 AFC North teams. The winner hosts at least one playoff game.',
-  bye: 'Only the AFC’s No. 1 seed gets it: they skip the first playoff week, then play at home.',
+/** One everyday line per goal row: what the prize actually is, for the team's conference and division. */
+export function prizePlain(t: TeamLeague): Record<Prize, string> {
+  return {
+    playoffs: `The 7 best teams in the ${t.conference} make the playoffs.`,
+    division: `Best record of the 4 ${t.divisionLabel} teams. The winner hosts at least one playoff game.`,
+    bye: `Only the ${t.conference}’s No. 1 seed gets it: they skip the first playoff week, then play at home.`,
+  }
 }
 
-const PRIZE_SHORT: Record<Prize, string> = {
+const prizeShort = (t: TeamLeague): Record<Prize, string> => ({
   playoffs: 'a playoff spot',
-  division: 'the AFC North',
+  division: `the ${t.divisionLabel}`,
   bye: 'the bye',
-}
+})
 
 const PRIZE_STATUS = { playoffs: 'playoffStatus', division: 'divisionStatus', bye: 'byeStatus' } as const
 
@@ -33,10 +39,10 @@ function countingDown(road: RoadSummary): Prize[] {
   return (['playoffs', 'division', 'bye'] as const).filter((p) => road[PRIZE_STATUS[p]] === 'alive' && road.magic[p] != null)
 }
 
-function seedMeaning(seed: number): string {
-  const what = `The No. ${seed} seed is their place in the AFC playoff order; better seeds get more home games.`
+function seedMeaning(seed: number, t: TeamLeague): string {
+  const what = `The No. ${seed} seed is their place in the ${t.conference} playoff order; better seeds get more home games.`
   return seed <= DIVISION_SEEDS
-    ? `${what} Seeds 1 to ${DIVISION_SEEDS} go to division leaders, so right now they lead the AFC North.`
+    ? `${what} Seeds 1 to ${DIVISION_SEEDS} go to division leaders, so right now they lead the ${t.divisionLabel}.`
     : `${what} Seeds ${DIVISION_SEEDS + 1} to 7 are wild cards: the best teams that are not leading a division.`
 }
 
@@ -44,15 +50,15 @@ function seedMeaning(seed: number): string {
  * "What this means" under the playoff headline: the current situation in a few short sentences.
  * Explains the seed when the headline mentions one, and how the big numbers below work.
  */
-export function roadWhatThisMeans(road: RoadSummary): string[] {
+export function roadWhatThisMeans(road: RoadSummary, t: TeamLeague): string[] {
   const out: string[] = []
   const seed = road.seedIfEndedToday
   switch (road.status) {
     case 'clinched-bye':
-      out.push('They’re the AFC’s No. 1 seed: they skip the first playoff week, and every AFC playoff game they play is at home.')
+      out.push(`They’re the ${t.conference}’s No. 1 seed: they skip the first playoff week, and every ${t.conference} playoff game they play is at home.`)
       break
     case 'clinched-division':
-      out.push('They won the AFC North, so they’re in the playoffs and will host at least one playoff game.')
+      out.push(`They won the ${t.divisionLabel}, so they’re in the playoffs and will host at least one playoff game.`)
       break
     case 'clinched-playoffs':
       out.push('Clinched means locked in: they’re in the playoffs whatever happens in their last games.')
@@ -61,7 +67,7 @@ export function roadWhatThisMeans(road: RoadSummary): string[] {
       out.push('They can no longer make the playoffs this season, even if they win every game left.')
       break
     case 'alive':
-      out.push(seed != null ? seedMeaning(seed) : 'Only the top 7 AFC teams make the playoffs, and right now they’re not in that group.')
+      out.push(seed != null ? seedMeaning(seed, t) : `Only the top 7 ${t.conference} teams make the playoffs, and right now they’re not in that group.`)
       break
   }
   if (countingDown(road).length) out.push('Each big number below counts down to a goal. When it reaches zero, that goal is locked in.')
@@ -69,12 +75,13 @@ export function roadWhatThisMeans(road: RoadSummary): string[] {
 }
 
 /**
- * Note for one remaining Bengals game, or null. Only states what follows from the magic numbers:
+ * Note for one remaining game of the followed team (`t`), or null. Only states what follows from the magic numbers:
  * beating the team a magic number is counted against is a Bengals win and a rival loss at once.
  * That "counts double" note shows for everyone; the division-game explanation only in New to football.
  */
 export function remainingGameNote(
   road: Pick<RoadToPlayoffs, 'magic' | 'magicRival' | 'playoffStatus' | 'divisionStatus' | 'byeStatus'>,
+  t: TeamLeague,
   opponentId: string,
   opponentName: string,
   divisionGame: boolean,
@@ -84,11 +91,12 @@ export function remainingGameNote(
     (p) => road[PRIZE_STATUS[p]] === 'alive' && road.magic[p] != null && road.magicRival[p] === opponentId,
   )
   if (prizes.length) {
-    const what = prizes.map((p) => PRIZE_SHORT[p])
+    const short = prizeShort(t)
+    const what = prizes.map((p) => short[p])
     const list = what.length === 1 ? what[0] : `${what.slice(0, -1).join(', ')} and ${what[what.length - 1]}`
     return `Big one: a win here counts double toward ${list}, since it’s also a ${opponentName} loss.`
   }
-  if (simple && divisionGame && road.divisionStatus === 'alive') return 'Division game: these also decide ties for the AFC North title.'
+  if (simple && divisionGame && road.divisionStatus === 'alive') return `Division game: these also decide ties for the ${t.divisionLabel} title.`
   return null
 }
 

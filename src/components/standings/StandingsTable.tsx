@@ -3,7 +3,8 @@ import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
 import { Term } from '@/components/ui/Term'
 import type { StandingRow, TeamFpi } from '@/lib/types'
-import { fmtOdds, fmtPct, fmtRecord, isBengals, isEliminated } from './format'
+import { useMyTeamId } from '@/hooks/useMyTeam'
+import { fmtOdds, fmtPct, fmtRecord, isTeamRow, isEliminated } from './format'
 
 export interface StandingsTableProps {
   rows: StandingRow[]
@@ -20,6 +21,7 @@ const td = 'py-2 tabular whitespace-nowrap'
 const R = 'px-1.5 text-right sm:px-2'
 
 export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: StandingsTableProps) {
+  const teamId = useMyTeamId()
   const showOdds = !!fpi
   return (
     <div className={cn('overflow-x-auto rounded-card border border-line bg-bg-1', className)}>
@@ -85,21 +87,21 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
         </thead>
         <tbody>
           {rows.map((r, i) => {
-            const cin = isBengals(r)
+            const mine = isTeamRow(r, teamId)
             const out = isEliminated(r)
             const belowCut = cutLineAfter !== undefined && i === cutLineAfter && i > 0
             return (
               <tr
                 key={r.team.id}
-                aria-current={cin ? 'true' : undefined}
+                aria-current={mine ? 'true' : undefined}
                 className={cn(
                   'border-b border-line last:border-0',
-                  cin && 'bg-stripe/12',
+                  mine && 'bg-stripe/12',
                   out && 'text-ink-2',
                   belowCut && 'border-t-2 border-t-stripe/60',
                 )}
               >
-                <td className={cn(td, 'pr-1 pl-2.5 text-left text-ink-2 sm:pr-2 sm:pl-3', cin && 'shadow-[inset_3px_0_0_var(--color-stripe)]')}>{i + 1}</td>
+                <td className={cn(td, 'pr-1 pl-2.5 text-left text-ink-2 sm:pr-2 sm:pl-3', mine && 'shadow-[inset_3px_0_0_var(--color-stripe)]')}>{i + 1}</td>
                 <th scope="row" className="px-1.5 py-1.5 text-left font-normal sm:px-2">
                   <span className="flex min-h-9 items-center gap-2">
                     <TeamMark abbr={r.team.abbr} size="sm" className={cn(out && 'opacity-60')} />
@@ -114,7 +116,7 @@ export function StandingsTable({ rows, caption, cutLineAfter, fpi, className }: 
                         ) : null}
                       </span>
                       {r.clincher ? (
-                        <span className={cn('text-[11px] text-ink-2', cin ? 'block' : 'hidden whitespace-nowrap sm:block')}>
+                        <span className={cn('text-[11px] text-ink-2', mine ? 'block' : 'hidden whitespace-nowrap sm:block')}>
                           {r.clincher.code} — {r.clincher.description}
                         </span>
                       ) : null}

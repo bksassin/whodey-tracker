@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { roadToPlayoffs } from './playoffs'
 import { input2026, teamId } from './playoffs/__fixtures__/nflverse'
-import { PLAYOFF_FORMAT, PRIZE_PLAIN, remainingGameNote, roadWhatThisMeans, standingsHowTo } from './plainStandings'
+import { PLAYOFF_FORMAT, prizePlain, remainingGameNote, roadWhatThisMeans, standingsHowTo } from './plainStandings'
 import type { RoadToPlayoffs } from './playoffs'
+import { teamProfile } from './teams'
+
+const CIN = teamProfile('4')
 
 type Summary = Parameters<typeof roadWhatThisMeans>[0]
 const base: Summary = {
@@ -16,36 +19,36 @@ const base: Summary = {
 
 describe('roadWhatThisMeans', () => {
   it('explains a division-leading seed and the countdown numbers', () => {
-    expect(roadWhatThisMeans(base)).toEqual([
+    expect(roadWhatThisMeans(base, CIN)).toEqual([
       'The No. 4 seed is their place in the AFC playoff order; better seeds get more home games. Seeds 1 to 4 go to division leaders, so right now they lead the AFC North.',
       'Each big number below counts down to a goal. When it reaches zero, that goal is locked in.',
     ])
   })
   it('explains a wild-card seed', () => {
-    expect(roadWhatThisMeans({ ...base, seedIfEndedToday: 6 })[0]).toBe(
+    expect(roadWhatThisMeans({ ...base, seedIfEndedToday: 6 }, CIN)[0]).toBe(
       'The No. 6 seed is their place in the AFC playoff order; better seeds get more home games. Seeds 5 to 7 are wild cards: the best teams that are not leading a division.',
     )
   })
   it('outside the top 7', () => {
-    expect(roadWhatThisMeans({ ...base, seedIfEndedToday: null })[0]).toBe('Only the top 7 AFC teams make the playoffs, and right now they’re not in that group.')
+    expect(roadWhatThisMeans({ ...base, seedIfEndedToday: null }, CIN)[0]).toBe('Only the top 7 AFC teams make the playoffs, and right now they’re not in that group.')
   })
   it('clinched and eliminated states; no countdown sentence when nothing is counting down', () => {
     const clinchedAll: Summary = { ...base, magic: { playoffs: null, division: null, bye: null }, playoffStatus: 'clinched', divisionStatus: 'clinched', byeStatus: 'clinched' }
-    expect(roadWhatThisMeans({ ...clinchedAll, status: 'clinched-bye' })).toEqual([
+    expect(roadWhatThisMeans({ ...clinchedAll, status: 'clinched-bye' }, CIN)).toEqual([
       'They’re the AFC’s No. 1 seed: they skip the first playoff week, and every AFC playoff game they play is at home.',
     ])
-    expect(roadWhatThisMeans({ ...base, status: 'clinched-division', playoffStatus: 'clinched', divisionStatus: 'clinched', magic: { playoffs: null, division: null, bye: 2 } })).toEqual([
+    expect(roadWhatThisMeans({ ...base, status: 'clinched-division', playoffStatus: 'clinched', divisionStatus: 'clinched', magic: { playoffs: null, division: null, bye: 2 } }, CIN)).toEqual([
       'They won the AFC North, so they’re in the playoffs and will host at least one playoff game.',
       'Each big number below counts down to a goal. When it reaches zero, that goal is locked in.',
     ])
-    expect(roadWhatThisMeans({ ...base, status: 'clinched-playoffs', playoffStatus: 'clinched', magic: { playoffs: null, division: null, bye: null } })).toEqual([
+    expect(roadWhatThisMeans({ ...base, status: 'clinched-playoffs', playoffStatus: 'clinched', magic: { playoffs: null, division: null, bye: null } }, CIN)).toEqual([
       'Clinched means locked in: they’re in the playoffs whatever happens in their last games.',
     ])
     const out: Summary = { ...base, status: 'eliminated', playoffStatus: 'eliminated', divisionStatus: 'eliminated', byeStatus: 'eliminated', magic: { playoffs: null, division: null, bye: null } }
-    expect(roadWhatThisMeans(out)).toEqual(['They can no longer make the playoffs this season, even if they win every game left.'])
+    expect(roadWhatThisMeans(out, CIN)).toEqual(['They can no longer make the playoffs this season, even if they win every game left.'])
   })
   it('every prize has an everyday line', () => {
-    expect(Object.keys(PRIZE_PLAIN).sort()).toEqual(['bye', 'division', 'playoffs'])
+    expect(Object.keys(prizePlain(CIN)).sort()).toEqual(['bye', 'division', 'playoffs'])
     expect(PLAYOFF_FORMAT).toMatch(/4 division winners/)
   })
 })
@@ -59,28 +62,28 @@ describe('remainingGameNote', () => {
     byeStatus: 'alive',
   }
   it('a game against the magic-number rival counts double', () => {
-    expect(remainingGameNote(road, 'CLE', 'Browns', true)).toBe('Big one: a win here counts double toward the AFC North, since it’s also a Browns loss.')
-    expect(remainingGameNote({ ...road, magicRival: { playoffs: 'CLE', division: 'CLE', bye: 'BUF' } }, 'CLE', 'Browns', true)).toBe(
+    expect(remainingGameNote(road, CIN, 'CLE', 'Browns', true)).toBe('Big one: a win here counts double toward the AFC North, since it’s also a Browns loss.')
+    expect(remainingGameNote({ ...road, magicRival: { playoffs: 'CLE', division: 'CLE', bye: 'BUF' } }, CIN, 'CLE', 'Browns', true)).toBe(
       'Big one: a win here counts double toward a playoff spot and the AFC North, since it’s also a Browns loss.',
     )
   })
   it('other division games while the title is open', () => {
-    expect(remainingGameNote(road, 'BAL', 'Ravens', true)).toBe('Division game: these also decide ties for the AFC North title.')
+    expect(remainingGameNote(road, CIN, 'BAL', 'Ravens', true)).toBe('Division game: these also decide ties for the AFC North title.')
     // Outside New to football: the counts-double note stays, the division explanation goes.
-    expect(remainingGameNote(road, 'BAL', 'Ravens', true, false)).toBeNull()
-    expect(remainingGameNote(road, 'CLE', 'Browns', true, false)).toBe('Big one: a win here counts double toward the AFC North, since it’s also a Browns loss.')
-    expect(remainingGameNote({ ...road, divisionStatus: 'eliminated' }, 'BAL', 'Ravens', true)).toBeNull()
+    expect(remainingGameNote(road, CIN, 'BAL', 'Ravens', true, false)).toBeNull()
+    expect(remainingGameNote(road, CIN, 'CLE', 'Browns', true, false)).toBe('Big one: a win here counts double toward the AFC North, since it’s also a Browns loss.')
+    expect(remainingGameNote({ ...road, divisionStatus: 'eliminated' }, CIN, 'BAL', 'Ravens', true)).toBeNull()
   })
   it('nothing for an ordinary game or a settled prize', () => {
-    expect(remainingGameNote(road, 'CAR', 'Panthers', false)).toBeNull()
-    expect(remainingGameNote({ ...road, divisionStatus: 'clinched', magic: { ...road.magic, division: null } }, 'CLE', 'Browns', true)).toBeNull()
+    expect(remainingGameNote(road, CIN, 'CAR', 'Panthers', false)).toBeNull()
+    expect(remainingGameNote({ ...road, divisionStatus: 'clinched', magic: { ...road.magic, division: null } }, CIN, 'CLE', 'Browns', true)).toBeNull()
   })
   it('real 2026 Week 15 data', () => {
     const r = roadToPlayoffs(input2026('CIN'))
-    const notes = r.remaining.map((g) => remainingGameNote(r, g.opponentId, g.opponentId, [teamId('BAL'), teamId('CLE')].includes(g.opponentId)))
+    const notes = r.remaining.map((g) => remainingGameNote(r, CIN, g.opponentId, g.opponentId, [teamId('BAL'), teamId('CLE')].includes(g.opponentId)))
     expect(notes[0]).toBeNull() // Panthers
     expect(notes[2]).not.toBeNull() // Ravens: a division game
-    expect(roadWhatThisMeans(r)[0]).toMatch(/^The No\. 4 seed/)
+    expect(roadWhatThisMeans(r, CIN)[0]).toMatch(/^The No\. 4 seed/)
   })
 })
 

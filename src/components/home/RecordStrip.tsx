@@ -2,7 +2,8 @@ import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
 import type { Schedule } from '@/lib/types'
 import { completed, recordFromGames } from './util'
-import { BengalsPath } from './BengalsPath'
+import { TeamPath } from './TeamPath'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 /** "W1" / "L2" / "T1" -> "Won 1" / "Lost 2" / "Tied 1" (a bare "W1" next to a schedule reads like Week 1). */
 export function streakText(streak: string): string {
@@ -12,8 +13,9 @@ export function streakText(streak: string): string {
   return `${verb} ${m[2]}`
 }
 
-/** "9-4 · 1st in AFC North · Won 1" plus the last five results as lettered pips with the opponent under each. */
+/** "9-4 · 1st in AFC North · Won 1" (ESPN's text for the followed team) plus the last five results as lettered pips with the opponent under each. */
 export function RecordStrip({ schedule }: { schedule: Schedule }) {
+  const conference = useMyTeam().conference
   const rec = schedule.record
   const last5 = completed(schedule).slice(-5)
   const summary = rec?.summary ?? recordFromGames(schedule).text
@@ -31,7 +33,7 @@ export function RecordStrip({ schedule }: { schedule: Schedule }) {
             <p className="mt-1 text-xs text-ink-2 tabular">
               {rec.divisionRecord ? `Division ${rec.divisionRecord}` : ''}
               {rec.divisionRecord && rec.playoffSeed ? ' · ' : ''}
-              {rec.playoffSeed ? `AFC seed ${rec.playoffSeed}` : ''}
+              {rec.playoffSeed ? `${conference} seed ${rec.playoffSeed}` : ''}
             </p>
           ) : null}
         </div>
@@ -66,7 +68,7 @@ export function RecordStrip({ schedule }: { schedule: Schedule }) {
           </div>
         ) : null}
       </div>
-      <BengalsPath className="mt-3 border-t border-line pt-1" />
+      <TeamPath className="mt-3 border-t border-line pt-1" />
     </Card>
   )
 }

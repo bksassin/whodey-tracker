@@ -4,12 +4,12 @@ import type { Game, Schedule } from '@/lib/types'
 export const resultVariant = (r: 'W' | 'L' | 'T' | null): ChipVariant => (r === 'W' ? 'win' : r === 'L' ? 'loss' : r === 'T' ? 'tie' : 'final')
 export const resultWord = (r: 'W' | 'L' | 'T' | null) => (r === 'W' ? 'Win' : r === 'L' ? 'Loss' : r === 'T' ? 'Tie' : 'Final')
 
-/** Bengals score first: "30-20". */
-export function bengalsScore(g: Game): string | null {
+/** The schedule team's score first: "30-20". */
+export function teamScore(g: Game): string | null {
   if (g.homeScore == null || g.awayScore == null) return null
-  const cin = g.isHome ? g.homeScore : g.awayScore
+  const us = g.isHome ? g.homeScore : g.awayScore
   const opp = g.isHome ? g.awayScore : g.homeScore
-  return `${cin}-${opp}`
+  return `${us}-${opp}`
 }
 
 export const vsAt = (g: Game) => (g.neutralSite ? 'vs' : g.isHome ? 'vs' : 'at')

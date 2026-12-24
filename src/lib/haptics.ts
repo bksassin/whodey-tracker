@@ -24,19 +24,19 @@ export function haptic(kind: HapticKind): void {
 }
 
 /**
- * Bengals points in a game, or null when they don't play or the score is missing. Used to buzz
- * once when a live update shows the Bengals scored.
+ * The followed team's points in a game, or null when it doesn't play or the score is missing. Used
+ * to buzz once when a live update shows that team scored.
  */
-export function bengalsPoints(
+export function teamPoints(
   g: { home?: { id?: string } | null; away?: { id?: string } | null; homeScore?: number | null; awayScore?: number | null } | null | undefined,
-  bengalsId: string,
+  teamId: string,
 ): number | null {
   if (!g) return null
-  const n = g.home?.id === bengalsId ? g.homeScore : g.away?.id === bengalsId ? g.awayScore : null
+  const n = g.home?.id === teamId ? g.homeScore : g.away?.id === teamId ? g.awayScore : null
   return typeof n === 'number' && Number.isFinite(n) ? n : null
 }
 
-/** True when the Bengals' score went up between two updates of the same game. */
-export function bengalsScored(prev: number | null, next: number | null): boolean {
+/** True when the team's score went up between two updates of the same game. */
+export function teamScored(prev: number | null, next: number | null): boolean {
   return prev != null && next != null && next > prev
 }

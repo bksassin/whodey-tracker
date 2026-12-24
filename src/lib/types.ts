@@ -139,7 +139,7 @@ export interface TeamFpi {
 
 export interface Standings {
   season: number
-  division: StandingRow[] // AFC North in rank order
+  division: StandingRow[] // the default team's division (AFC North) in rank order; other teams: src/lib/myStandings.ts
   conference: StandingRow[] // AFC in seed/rank order
   /** NFC in seed/rank order; [] when the NFC request failed. */
   nfc: StandingRow[]
@@ -230,9 +230,10 @@ export interface OddsHistoryGame {
   overtime: boolean
 }
 
-/** GET /api/odds-history: every Bengals regular-season and playoff game since 1999 with closing lines. */
+/** GET /api/odds-history: every regular-season and playoff game of the team since 1999 with closing lines. */
 export interface OddsHistory {
-  team: 'CIN'
+  /** The team's abbreviation ("CIN"). */
+  team: string
   seasons: { from: number; to: number }
   /** Chronological. Finals, plus the current season's games not yet played (scores null). */
   games: OddsHistoryGame[]

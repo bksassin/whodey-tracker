@@ -17,7 +17,8 @@ const word = (n: number) => WORDS[n] ?? String(n)
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const games = (n: number) => `${n} ${n === 1 ? 'game' : 'games'}`
 
-export function playoffHeadline(road: Pick<RoadToPlayoffs, 'status' | 'remaining' | 'ownWins' | 'seedIfEndedToday'>, division = 'AFC North'): PlayoffHeadline {
+/** `division`: the followed team's division label ("AFC North"), for the clinched-division line. */
+export function playoffHeadline(road: Pick<RoadToPlayoffs, 'status' | 'remaining' | 'ownWins' | 'seedIfEndedToday'>, division: string): PlayoffHeadline {
   switch (road.status) {
     case 'clinched-bye':
       return { text: 'Clinched the No. 1 seed and a first-round bye.', tone: 'good' }

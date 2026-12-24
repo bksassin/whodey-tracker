@@ -13,6 +13,9 @@ import {
   tempBucket,
   windBucket,
 } from './splits'
+import { teamById, teamProfile } from '@/lib/teams'
+
+const AFC_NORTH_RIVALS = teamProfile('4').rivalIds.map((id) => teamById(id)!.abbr)
 
 let n = 0
 function game(p: Partial<OddsHistoryGame> = {}): OddsHistoryGame {
@@ -140,6 +143,7 @@ describe('computeSplit', () => {
     const rows = computeSplit(
       [game({ home: false, spread: 2 }), game({ home: true, spread: -4 }), game({ home: true, spread: -6 }), game({ neutral: true })],
       'venue',
+      AFC_NORTH_RIVALS,
     )
     expect(rows.map((r) => r.label)).toEqual(['Home', 'Away', 'Neutral'])
     expect(rows[0]!.games).toBe(2)
@@ -157,6 +161,7 @@ describe('computeSplit', () => {
         game({ opponentAbbr: 'DEN', opponentName: 'Denver Broncos' }),
       ],
       'opponent',
+      AFC_NORTH_RIVALS,
     )
     expect(rows.map((r) => r.key)).toEqual(['BAL', 'PIT', 'KC', 'DEN'])
     expect(rows[0]!.label).toBe('Baltimore Ravens')
@@ -165,6 +170,7 @@ describe('computeSplit', () => {
     const rows = computeSplit(
       [game({ stadium: 'A' }), game({ stadium: 'A' }), game({ stadium: 'B' }), game({ stadium: 'A', result: null })],
       'stadium',
+      AFC_NORTH_RIVALS,
     )
     expect(rows).toHaveLength(1)
     expect(rows[0]!.games).toBe(2)

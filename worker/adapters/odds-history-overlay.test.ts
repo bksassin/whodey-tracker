@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Game, GameOdds, KickoffWeather, OddsHistory, OddsHistoryGame } from '../../src/lib/types'
-import { bengalsSpreadFromEspn, overlaySeason } from './odds-history-overlay'
+import { teamSpreadFromEspn, overlaySeason } from './odds-history-overlay'
 
 const row = (over: Partial<OddsHistoryGame>): OddsHistoryGame => ({
   id: 'g1', season: 2026, seasonType: 'regular', week: 15, kickoff: '2026-12-20T18:00:00Z', opponentAbbr: 'CAR', opponentName: 'Panthers',
@@ -56,10 +56,10 @@ describe('overlaySeason', () => {
   })
 })
 
-describe('bengalsSpreadFromEspn', () => {
+describe('teamSpreadFromEspn', () => {
   it('reads the closing line from the Bengals side', () => {
-    expect(bengalsSpreadFromEspn(odds({}))).toBe(-3.5)
-    expect(bengalsSpreadFromEspn(odds({ close: { favoriteTeamId: '12', spread: 1.5, total: 49 } }))).toBe(1.5)
-    expect(bengalsSpreadFromEspn(odds({ close: { favoriteTeamId: null, spread: 0, total: 40 } }))).toBe(0)
+    expect(teamSpreadFromEspn(odds({}))).toBe(-3.5)
+    expect(teamSpreadFromEspn(odds({ close: { favoriteTeamId: '12', spread: 1.5, total: 49 } }))).toBe(1.5)
+    expect(teamSpreadFromEspn(odds({ close: { favoriteTeamId: null, spread: 0, total: 40 } }))).toBe(0)
   })
 })

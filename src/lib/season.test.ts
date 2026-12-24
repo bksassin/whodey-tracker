@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import type { Game, LiveGame, Schedule, SeasonInfo } from './types'
-import { BENGALS, teamByAbbr, teamRef } from './teams'
+import { DEFAULT_TEAM_ID, teamByAbbr, teamById, teamRef } from './teams'
 import { flexLabel, isKickoffTBD, lastCompletedGame, liveIntervalMs, nextGame, resolveDashboardMode } from './season'
 import { easternToUtcIso, isEasternDst } from './eastern'
 
 const ET = 'America/New_York'
 const PT = 'America/Los_Angeles'
-const CIN = teamRef(BENGALS)
+const CIN = teamRef(teamById(DEFAULT_TEAM_ID)!)
 const opp = (abbr: string) => teamRef(teamByAbbr(abbr)!)
 
 let n = 0

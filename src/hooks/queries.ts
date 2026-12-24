@@ -5,6 +5,7 @@ import { MS } from '@/lib/time'
 import { replayTag, type ReplayState } from '@/lib/replay'
 import type { GameOdds, Schedule } from '@/lib/types'
 import { useSettings } from '@/store/settings'
+import { useMyTeamId } from './useMyTeam'
 
 const sim = () => simFixture() ?? ''
 // Query keys include the active fixture name so switching ?sim= never shows another fixture's cached data.
@@ -41,15 +42,16 @@ export function useSchedule(season: number) {
 
 export function useStandings() {
   const qc = useQueryClient()
+  const teamId = useMyTeamId()
   return useQuery({
     queryKey: qk.standings(),
     queryFn: ({ signal }) => api.standings(signal),
     staleTime: 15 * MS.minute,
-    // Right after a Bengals game ESPN's standings lag the final: re-check every minute until they count it.
+    // Right after a game of the followed team ESPN's standings lag the final: re-check every minute until they count it.
     refetchInterval: (q) => {
       const schedules = qc.getQueriesData<Schedule>({ queryKey: ['schedule'] }).map(([, d]) => d).filter((d): d is Schedule => !!d)
       const sched = schedules.find((d) => d.season === q.state.data?.season) ?? schedules[0]
-      return recentlyPlayed(sched) && standingsBehind(q.state.data, sched) ? CATCH_UP_MS : false
+      return recentlyPlayed(sched) && standingsBehind(q.state.data, sched, teamId) ? CATCH_UP_MS : false
     },
   })
 }

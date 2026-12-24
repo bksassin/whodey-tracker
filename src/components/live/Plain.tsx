@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn'
 import { liveStatusSentence, plainPlay, type PlainPlay, type PlayInput, type PlayTone } from '@/lib/plain'
 import type { LiveGame, TeamRef } from '@/lib/types'
 import { useSimpleMode } from '@/store/settings'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 
 /** Phrases in plain sentences that get a tap-to-explain term. */
 export const PLAIN_TERMS = {
@@ -20,8 +21,9 @@ export const PLAIN_TERMS = {
 /** "Bengals lead by 7 in the 3rd quarter and have the ball." under the scoreboard (in-game and final). */
 export function LiveStatusLine({ live, className }: { live: LiveGame; className?: string }) {
   const simple = useSimpleMode()
+  const teamId = useMyTeamId()
   if (!simple) return null
-  const text = liveStatusSentence(live)
+  const text = liveStatusSentence(live, teamId)
   if (!text) return null
   return (
     <p className={cn('text-base font-semibold text-ink-0', className)}>

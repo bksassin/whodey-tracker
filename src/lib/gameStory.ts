@@ -1,7 +1,6 @@
 // "Game story": a deterministic two-sentence recap of a finished game, built only from the final
 // score and ESPN's scoring plays (period, clock, text, scoring team, running score). Play text is
 // parsed conservatively; anything unrecognised falls back to "a touchdown", "a field goal", ...
-import { BENGALS_ID } from './teams'
 import type { LiveGame, ScoringPlay, TeamRef } from './types'
 
 export type StoryGame = Pick<LiveGame, 'state' | 'status' | 'home' | 'away' | 'homeScore' | 'awayScore' | 'scoringPlays' | 'overtime'>
@@ -80,14 +79,15 @@ const isLate = (p: ScoringPlay) => p.period === 4 && (secondsLeft(p) ?? Infinity
 const score = (a: number, b: number) => `${Math.max(a, b)}–${Math.min(a, b)}`
 const join = (...parts: string[]) => parts.filter(Boolean).join(' ')
 
-export function gameStory(g: StoryGame): string | null {
+/** `teamId`: the followed team; the story is told from its side when it plays. */
+export function gameStory(g: StoryGame, teamId: string): string | null {
   if (g.state !== 'post') return null
   const { home, away, homeScore: hs, awayScore: as } = g
-  const bengals = home.id === BENGALS_ID ? 'home' : away.id === BENGALS_ID ? 'away' : null
+  const mine = home.id === teamId ? 'home' : away.id === teamId ? 'away' : null
   const ot = g.overtime ? ' in overtime' : ''
 
   if (hs === as) {
-    const a = bengals === 'away' ? away : home
+    const a = mine === 'away' ? away : home
     const b = a === home ? away : home
     const first = `The ${nick(a)} and the ${nick(b)} tied ${hs}–${as}${g.overtime ? ' after overtime' : ''}.`
     const plays = consistentPlays(g)
@@ -108,10 +108,10 @@ export function gameStory(g: StoryGame): string | null {
   const loser = homeWon ? away : home
   const margin = Math.abs(hs - as)
   const final = score(hs, as)
-  const bengalsWon = bengals != null && (bengals === 'home') === homeWon
+  const mineWon = mine != null && (mine === 'home') === homeWon
   let first: string
-  if (bengals == null) first = `The ${nick(winner)} beat the ${nick(loser)} ${final}${ot}.`
-  else if (bengalsWon)
+  if (mine == null) first = `The ${nick(winner)} beat the ${nick(loser)} ${final}${ot}.`
+  else if (mineWon)
     first = ot
       ? `The Bengals beat the ${nick(loser)} ${final}${ot}.`
       : margin >= BLOWOUT
@@ -136,14 +136,14 @@ export function gameStory(g: StoryGame): string | null {
   const maxDeficit = Math.max(0, ...lead.map((l) => -l))
   const maxLead = Math.max(...lead)
   // Who the second sentence is about: "They" when the Bengals (or the neutral winner) won.
-  const they = bengals == null || bengalsWon ? 'They' : `The ${nick(winner)}`
-  const forThem = bengals == null || bengalsWon ? '' : ` for the ${nick(winner)}`
+  const they = mine == null || mineWon ? 'They' : `The ${nick(winner)}`
+  const forThem = mine == null || mineWon ? '' : ` for the ${nick(winner)}`
   let second: string
   if (dp.period >= 5) second = `${cap(play)} won it${forThem} in overtime.`
   else if (isLate(dp)) second = `${cap(join(play, at))} won it${forThem}.`
   else if (maxDeficit >= COMEBACK)
     second =
-      bengals != null && !bengalsWon
+      mine != null && !mineWon
         ? `The Bengals led by ${maxDeficit} before the ${nick(winner)} came back, taking the lead for good on ${join(play, at)}.`
         : `${they} came back from ${maxDeficit} points down and took the lead for good on ${join(play, at)}.`
   else if (maxDeficit === 0 && margin >= BLOWOUT) second = `${they} never trailed and led by as many as ${maxLead}.`
@@ -161,10 +161,10 @@ function consistentPlays(g: StoryGame): ScoringPlay[] | null {
   return last.homeScore === g.homeScore && last.awayScore === g.awayScore ? plays : null
 }
 
-/** "The Bengals lead the Chiefs 13–6 at halftime." Bengals games at halftime only. */
-export function halftimeLine(g: Pick<LiveGame, 'state' | 'status' | 'home' | 'away' | 'homeScore' | 'awayScore'>): string | null {
+/** "The Bengals lead the Chiefs 13–6 at halftime." Games of the followed team (`teamId`) at halftime only. */
+export function halftimeLine(g: Pick<LiveGame, 'state' | 'status' | 'home' | 'away' | 'homeScore' | 'awayScore'>, teamId: string): string | null {
   if (g.state !== 'in' || g.status !== 'halftime') return null
-  const side = g.home.id === BENGALS_ID ? 'home' : g.away.id === BENGALS_ID ? 'away' : null
+  const side = g.home.id === teamId ? 'home' : g.away.id === teamId ? 'away' : null
   if (!side) return null
   const cin = side === 'home' ? g.homeScore : g.awayScore
   const opp = side === 'home' ? g.awayScore : g.homeScore

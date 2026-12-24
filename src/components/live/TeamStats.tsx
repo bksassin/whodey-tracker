@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/Card'
 import { cn } from '@/lib/cn'
 import { plainStatLabel } from '@/lib/plain'
 import { useSimpleMode } from '@/store/settings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 const COMPACT = ['totalYards', 'netPassingYards', 'rushingYards', 'firstDowns', 'thirdDownEff', 'turnovers', 'possessionTime']
 const FULL = [
@@ -37,12 +38,12 @@ const num = (s: string): number | null => {
   return Number.isFinite(n) ? n : null
 }
 
-function Row({ s, live, simple }: { s: StatLine; live: LiveGame; simple: boolean }) {
+function Row({ s, live, simple, myAbbr }: { s: StatLine; live: LiveGame; simple: boolean; myAbbr: string }) {
   const a = num(s.away)
   const h = num(s.home)
   const total = (a ?? 0) + (h ?? 0)
   const aPct = a != null && h != null && total > 0 ? (a / total) * 100 : 50
-  const awayCin = live.away.abbr === 'CIN'
+  const awayMine = live.away.abbr === myAbbr
   return (
     <div className="py-2">
       <div className="flex items-baseline justify-between gap-2 text-sm tabular">
@@ -52,8 +53,8 @@ function Row({ s, live, simple }: { s: StatLine; live: LiveGame; simple: boolean
       </div>
       {a != null && h != null ? (
         <div className="mt-1.5 flex h-1.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
-          <div className={cn('rounded-l-full', awayCin ? 'bg-stripe' : 'bg-ink-2')} style={{ width: `${aPct}%` }} />
-          <div className={cn('flex-1 rounded-r-full', awayCin ? 'bg-ink-2' : 'bg-stripe')} />
+          <div className={cn('rounded-l-full', awayMine ? 'bg-stripe' : 'bg-ink-2')} style={{ width: `${aPct}%` }} />
+          <div className={cn('flex-1 rounded-r-full', awayMine ? 'bg-ink-2' : 'bg-stripe')} />
         </div>
       ) : null}
     </div>
@@ -62,6 +63,7 @@ function Row({ s, live, simple }: { s: StatLine; live: LiveGame; simple: boolean
 
 export function TeamStats({ live, compact, className }: { live: LiveGame; compact?: boolean; className?: string }) {
   const simple = useSimpleMode()
+  const myAbbr = useMyTeam().team.abbr
   const order = compact ? COMPACT : FULL
   const byName = new Map(live.teamStats.map((s) => [s.name, s]))
   let rows = order.map((n) => byName.get(n)).filter((s): s is StatLine => !!s)
@@ -79,7 +81,7 @@ export function TeamStats({ live, compact, className }: { live: LiveGame; compac
       ) : (
         <div className="mt-1 divide-y divide-line">
           {rows.map((s) => (
-            <Row key={s.name} s={s} live={live} simple={simple} />
+            <Row key={s.name} s={s} live={live} simple={simple} myAbbr={myAbbr} />
           ))}
         </div>
       )}

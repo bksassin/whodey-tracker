@@ -29,7 +29,7 @@ import {
   WinProbability,
   PregameCard,
   FinalConditions,
-  bengalsResultOf,
+  teamResultOf,
   loserSide,
   useLiveRefresh,
   useScrolledPast,
@@ -44,6 +44,7 @@ import { finalShareText, pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadg
 import { resolveWatch } from '@/lib/watch'
 import { useSettings } from '@/store/settings'
 import { useSeason } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { useScheduleFor } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
 import { isKickoffTBD, nextGame } from '@/lib/season'
@@ -137,6 +138,9 @@ export default function GameDetails() {
   const searching = seasonQ.isPending || cur.isPending || (tryPrev && prev.isPending)
 
   const q = useLiveFor(gameId, game ?? null)
+  const my = useMyTeam()
+  const teamId = my.id
+  const myAbbr = my.team.abbr
   const live = q.live
   const home = live?.home ?? game?.home
   const away = live?.away ?? game?.away
@@ -159,7 +163,7 @@ export default function GameDetails() {
 
   const homeScore = live?.homeScore ?? game?.homeScore ?? null
   const awayScore = live?.awayScore ?? game?.awayScore ?? null
-  const result = home && away ? bengalsResultOf({ state, home, away, homeScore, awayScore }) : null
+  const result = home && away ? teamResultOf({ state, home, away, homeScore, awayScore }, teamId) : null
   const loser = loserSide({ state, homeScore, awayScore })
   const ahead = aheadSide({ state, homeScore, awayScore })
   const aheadWord = state === 'post' ? 'Won' : 'Leads'
@@ -170,7 +174,7 @@ export default function GameDetails() {
   const isLive = live?.state === 'in'
   const past = useScrolledPast(heroRef, isLive, 44)
 
-  const score = home && away ? scoreTitle({ state, status: live?.status, period: live?.period, clock: live?.clock, home, away, homeScore, awayScore }) : null
+  const score = home && away ? scoreTitle({ state, status: live?.status, period: live?.period, clock: live?.clock, home, away, homeScore, awayScore }, myAbbr) : null
   useDocumentTitle(home && away ? pageTitle(score ?? `${away.abbr} at ${home.abbr}`, isLive ? null : game?.weekLabel) : null)
   useLiveAppBadge(isLive)
   const isFinal = state === 'post' && homeScore != null && awayScore != null
@@ -220,7 +224,7 @@ export default function GameDetails() {
                 <ShareButton
                   label="Share this result"
                   title={`${away.abbr} at ${home.abbr}${game ? ` · ${game.weekLabel}` : ''}`}
-                  text={finalShareText({ home, away, homeScore: homeScore!, awayScore: awayScore!, overtime: live?.overtime ?? game?.overtime })}
+                  text={finalShareText({ home, away, homeScore: homeScore!, awayScore: awayScore!, overtime: live?.overtime ?? game?.overtime }, myAbbr)}
                   url={typeof window !== 'undefined' ? window.location.href : ''}
                 />
               ) : null}

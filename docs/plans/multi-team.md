@@ -1,6 +1,6 @@
 # Plan: follow any NFL team (team picker)
 
-Status: name chosen (First Down), nothing built. Each phase needs Brandon's OK before it starts.
+Status: name chosen (First Down); Phase 1 built on `multi-team` (2026-12-23). Each phase needs Brandon's OK before it starts.
 Written 2026-12-23.
 
 ## Goal
@@ -72,6 +72,13 @@ Build in a separate worktree (like the Android app), so the live site stays as i
 - Tests keep passing with the Bengals as the default; add tests that run the same logic for another
   team (e.g. Steelers, an NFC team).
 - Done when: the app looks exactly the same and no code says `'4'` outside the team table.
+- Built: `teamId` setting (default `'4'`, unknown saved ids fall back), `teamProfile()` in
+  `src/lib/teams.ts`, `useMyTeam()` in `src/hooks/useMyTeam.ts`, division/conference slices of the
+  shared standings in `src/lib/myStandings.ts`, Standings `?view=division` (old `afc-north` links
+  still work). Server functions take `teamId` (default `DEFAULT_TEAM_ID`); routes and cache keys
+  unchanged. Left for later phases: "Bengals" screen text and the Bengals-only notes in
+  `plainStandings.ts` / `glossary.ts` (Phase 4), radio, home markets and the bengals.com feed
+  (Phase 5), API field names `bengalsScore` / `bengalsLine` / `favorite: 'bengals'` (wire format).
 
 ### Phase 2: server per team
 - Every team-specific route takes `?team=` (schedule, odds, roster, leaders, depth chart, injuries,

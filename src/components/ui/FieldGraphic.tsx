@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { BENGALS } from '@/lib/teams'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { cn } from '@/lib/cn'
 
 export interface FieldGraphicProps {
@@ -43,6 +43,7 @@ export function fieldPositionLabel(ballOn: number, leftAbbr: string, rightAbbr: 
 /** Original stylized field. Left end zone = awayAbbr, right end zone = homeAbbr. */
 export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZone, firstDownAt, possessionAbbr, endZones, className }: FieldGraphicProps) {
   const uid = useId().replace(/:/g, '')
+  const myAbbr = useMyTeam().team.abbr
   const leftAbbr = awayAbbr.toUpperCase()
   const rightAbbr = homeAbbr.toUpperCase()
   const ball = ballOn == null ? null : clamp(ballOn)
@@ -59,7 +60,7 @@ export function FieldGraphic({ ballOn, possessionDir, homeAbbr, awayAbbr, redZon
   }
   const aria = `Football field. ${desc.join(', ')}.`
 
-  const ezFill = (abbr: string) => (abbr === BENGALS.abbr ? 'var(--color-stripe-deep)' : 'var(--color-bg-2)')
+  const ezFill = (abbr: string) => (abbr === myAbbr ? 'var(--color-stripe-deep)' : 'var(--color-bg-2)')
   const ezText = endZones ? { left: endZones.left.fg, right: endZones.right.fg } : { left: 'var(--color-ink-0)', right: 'var(--color-ink-0)' }
   const ezOpacity = endZones ? 0.85 : 0.55
   const rzStart = possessionDir === 'right' ? 80 : 0

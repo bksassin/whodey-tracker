@@ -1,7 +1,8 @@
 import { roadToPlayoffs, type EngineDivision, type EngineGame, type EngineInput, type EngineTeam, type RoadToPlayoffs } from '@/lib/playoffs'
-import { BENGALS_ID, teamByAbbr } from '@/lib/teams'
+import { teamByAbbr } from '@/lib/teams'
 import type { LeagueGame, LeagueGames, SeasonInfo, Standings } from '@/lib/types'
 import { useLeagueGames, useSeason, useStandings } from './queries'
+import { useMyTeamId } from './useMyTeam'
 
 const DIVISIONS: readonly EngineDivision[] = ['East', 'North', 'South', 'West']
 
@@ -16,12 +17,13 @@ export function engineDivision(raw: string): EngineDivision | null {
  * Adapts API data to the playoff engine's input (pure, tested).
  * Teams come from the league standings rows; games are the regular-season games of /api/league-games.
  * `currentWeek`: the season's current week when it is the regular season, else the smallest week with an unplayed game.
+ * `focusTeamId`: the followed team (the engine's "us").
  */
 export function buildEngineInput(
   standings: Pick<Standings, 'season' | 'league'>,
   league: Pick<LeagueGames, 'games'>,
-  season?: Pick<SeasonInfo, 'currentType' | 'currentWeek'> | null,
-  focusTeamId = BENGALS_ID,
+  season: Pick<SeasonInfo, 'currentType' | 'currentWeek'> | null | undefined,
+  focusTeamId: string,
 ): EngineInput {
   const teams: EngineTeam[] = []
   const idByAbbr = new Map<string, string>()
@@ -48,19 +50,19 @@ export function buildEngineInput(
 }
 
 // The engine takes ~0.2 s, so it runs once per distinct data set and is shared by every caller (Home + Standings).
-let cache: { s: unknown; g: unknown; w: number | null | undefined; r: RoadToPlayoffs | null } | null = null
+let cache: { s: unknown; g: unknown; w: number | null | undefined; t: string; r: RoadToPlayoffs | null } | null = null
 
-function compute(standings: Standings, league: LeagueGames, season: SeasonInfo | undefined): RoadToPlayoffs | null {
+function compute(standings: Standings, league: LeagueGames, season: SeasonInfo | undefined, teamId: string): RoadToPlayoffs | null {
   const w = season?.currentType === 'reg' ? season.currentWeek : null
-  if (cache && cache.s === standings && cache.g === league && cache.w === w) return cache.r
+  if (cache && cache.s === standings && cache.g === league && cache.w === w && cache.t === teamId) return cache.r
   let r: RoadToPlayoffs | null = null
   try {
-    const input = buildEngineInput(standings, league, season)
+    const input = buildEngineInput(standings, league, season, teamId)
     if (input.teams.some((t) => t.id === input.focusTeamId) && input.games.length) r = roadToPlayoffs(input)
   } catch (e) {
     console.warn('road to the playoffs failed', e)
   }
-  cache = { s: standings, g: league, w, r }
+  cache = { s: standings, g: league, w, t: teamId, r }
   return r
 }
 
@@ -81,15 +83,16 @@ export interface RoadState {
 const emptyMap = new Map<string, LeagueGame>()
 let mapCache: { g: LeagueGames; m: Map<string, LeagueGame> } | null = null
 
-/** The Bengals' playoff path (magic numbers, this week's scenarios, who to root for). */
+/** The followed team's playoff path (magic numbers, this week's scenarios, who to root for). */
 export function useRoadToPlayoffs(): RoadState {
+  const teamId = useMyTeamId()
   const sq = useStandings()
   const seasonQ = useSeason()
   const standings = sq.data
   const gq = useLeagueGames(standings?.season)
   const league = gq.data
   const season = seasonQ.data
-  const road = standings && league ? compute(standings, league, season) : null
+  const road = standings && league ? compute(standings, league, season, teamId) : null
   let gamesById = emptyMap
   if (league) {
     if (mapCache?.g !== league) mapCache = { g: league, m: new Map(league.games.map((g) => [g.id, g])) }

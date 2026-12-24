@@ -214,7 +214,6 @@ export const SPLIT_COLUMN: Record<SplitKey, string> = {
 
 export const isIndoors = (g: OddsHistoryGame) => g.roof === 'dome' || g.roof === 'closed'
 
-const AFC_NORTH = ['BAL', 'CLE', 'PIT']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const SURFACE_NAMES: Record<string, string> = {
   grass: 'Grass',
@@ -303,7 +302,7 @@ interface Dim {
   /** Rows with fewer games are dropped. */
   min?: number
   /** Pinned to the top (in this order) before the games-desc sort. */
-  pin?: (label: string, g: OddsHistoryGame) => number
+  pin?: (label: string, g: OddsHistoryGame, rivalAbbrs: readonly string[]) => number
 }
 
 const DIMS: Record<SplitKey, Dim> = {
@@ -321,9 +320,9 @@ const DIMS: Record<SplitKey, Dim> = {
   },
   opponent: {
     value: (g) => g.opponentAbbr,
-    pin: (abbr) => {
-      const i = AFC_NORTH.indexOf(abbr)
-      return i < 0 ? AFC_NORTH.length : i
+    pin: (abbr, _g, rivals) => {
+      const i = rivals.indexOf(abbr)
+      return i < 0 ? rivals.length : i
     },
   },
   stadium: { value: (g) => g.stadium?.trim() || null, min: 2 },
@@ -366,9 +365,15 @@ export interface SplitRow {
 
 /**
  * One row per value of the dimension, over played games only. Bucket dimensions keep their
- * natural order; categorical ones sort by games (desc) then label; Opponent puts the AFC North first.
+ * natural order; categorical ones sort by games (desc) then label; Opponent puts the division
+ * rivals first (`rivalAbbrs`, the followed team's division rivals in table order).
  */
-export function computeSplit(games: readonly OddsHistoryGame[], key: SplitKey, names?: (abbr: string) => string | null): SplitRow[] {
+export function computeSplit(
+  games: readonly OddsHistoryGame[],
+  key: SplitKey,
+  rivalAbbrs: readonly string[],
+  names?: (abbr: string) => string | null,
+): SplitRow[] {
   const dim = DIMS[key]
   const groups = new Map<string, OddsHistoryGame[]>()
   for (const g of games) {
@@ -406,7 +411,7 @@ export function computeSplit(games: readonly OddsHistoryGame[], key: SplitKey, n
   const pin = dim.pin
   return rows.sort((a, b) => {
     if (pin) {
-      const d = pin(a.key, groups.get(a.key)![0]!) - pin(b.key, groups.get(b.key)![0]!)
+      const d = pin(a.key, groups.get(a.key)![0]!, rivalAbbrs) - pin(b.key, groups.get(b.key)![0]!, rivalAbbrs)
       if (d) return d
     }
     return b.games - a.games || a.label.localeCompare(b.label)

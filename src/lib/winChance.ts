@@ -1,13 +1,13 @@
 // Plain-English win chance from ESPN's in-game model (LiveGame.winProbabilityHome = the home
 // team's chance after the latest play in ESPN's summary `winprobability` array).
-import { BENGALS_ID } from './teams'
 import type { LiveGame, TeamRef } from './types'
 
 export interface WinChance {
-  /** The team the sentence is about: the Bengals when they play, else the favorite. */
+  /** The team the sentence is about: the followed team when it plays, else the favorite. */
   team: TeamRef
   other: TeamRef
-  isBengals: boolean
+  /** The followed team plays in this game. */
+  isMyTeam: boolean
   /** Raw model value for `team`, 0..1. */
   p: number
   /** Whole percent shown for `team` (2..98) or null at the extremes (>= 99% / <= 1%). */
@@ -15,12 +15,13 @@ export interface WinChance {
   text: string
 }
 
-export function winChance(live: Pick<LiveGame, 'state' | 'home' | 'away' | 'winProbabilityHome'>): WinChance | null {
+/** `teamId`: the followed team, whose side the sentence takes when it plays. */
+export function winChance(live: Pick<LiveGame, 'state' | 'home' | 'away' | 'winProbabilityHome'>, teamId: string): WinChance | null {
   const ph = live.winProbabilityHome
   if (live.state !== 'in' || ph == null || !Number.isFinite(ph) || ph < 0 || ph > 1) return null
-  const bengalsHome = live.home.id === BENGALS_ID
-  const bengalsAway = live.away.id === BENGALS_ID
-  const homeSide = bengalsHome || (!bengalsAway && ph >= 0.5)
+  const teamHome = live.home.id === teamId
+  const teamAway = live.away.id === teamId
+  const homeSide = teamHome || (!teamAway && ph >= 0.5)
   const team = homeSide ? live.home : live.away
   const other = homeSide ? live.away : live.home
   const p = homeSide ? ph : 1 - ph
@@ -34,5 +35,5 @@ export function winChance(live: Pick<LiveGame, 'state' | 'home' | 'away' | 'winP
     const an = pct === 8 || pct === 11 || pct === 18 || (pct >= 80 && pct <= 89)
     text = `${name} have ${an ? 'an' : 'a'} ${pct}% chance to win`
   }
-  return { team, other, isBengals: bengalsHome || bengalsAway, p, pct, text }
+  return { team, other, isMyTeam: teamHome || teamAway, p, pct, text }
 }

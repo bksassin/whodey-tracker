@@ -182,7 +182,7 @@ export function bracketSeasons(current: number, first = 2002): number[] {
   return out
 }
 
-/** The Bengals are in this game. */
-export function hasBengals(g: Pick<ViewGame, 'home' | 'away'>): boolean {
-  return g.home?.id === '4' || g.away?.id === '4'
+/** `teamId` plays in this game. */
+export function hasTeam(g: Pick<ViewGame, 'home' | 'away'>, teamId: string): boolean {
+  return g.home?.id === teamId || g.away?.id === teamId
 }

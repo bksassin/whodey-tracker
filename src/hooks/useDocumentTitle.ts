@@ -19,25 +19,23 @@ export interface ScoreTitleInput {
   awayScore: number | null
 }
 
-const isCin = (t: TeamRef) => t.abbr === 'CIN'
-
 /**
- * Short score line for titles: Bengals first ("CIN 17-13 KC · Q3 4:12", "FINAL CIN 30-20 KC").
+ * Short score line for titles: the followed team (`myAbbr`) first ("CIN 17-13 KC · Q3 4:12", "FINAL CIN 30-20 KC").
  * Returns null before kickoff or without scores.
  */
-export function scoreTitle(g: ScoreTitleInput): string | null {
+export function scoreTitle(g: ScoreTitleInput, myAbbr: string): string | null {
   if ((g.state !== 'in' && g.state !== 'post') || g.homeScore == null || g.awayScore == null) return null
-  const cinHome = isCin(g.home)
-  const [a, as, b, bs] = cinHome ? [g.home, g.homeScore, g.away, g.awayScore] as const : [g.away, g.awayScore, g.home, g.homeScore] as const
+  const mineHome = g.home.abbr === myAbbr
+  const [a, as, b, bs] = mineHome ? [g.home, g.homeScore, g.away, g.awayScore] as const : [g.away, g.awayScore, g.home, g.homeScore] as const
   const score = `${a.abbr} ${as}-${bs} ${b.abbr}`
   if (g.state === 'post') return `FINAL ${score}`
   const clock = g.period ? clockLabel(g.period, g.clock ?? '', g.status ?? '') : null
   return clock ? `${score} · ${clock}` : score
 }
 
-/** Share text for a final: "Bengals 30, Chiefs 20 · Final" (Bengals first). */
-export function finalShareText(g: { home: TeamRef; away: TeamRef; homeScore: number; awayScore: number; overtime?: boolean }): string {
-  const [a, as, b, bs] = isCin(g.home) ? [g.home, g.homeScore, g.away, g.awayScore] as const : [g.away, g.awayScore, g.home, g.homeScore] as const
+/** Share text for a final: "Bengals 30, Chiefs 20 · Final" (the followed team, `myAbbr`, first). */
+export function finalShareText(g: { home: TeamRef; away: TeamRef; homeScore: number; awayScore: number; overtime?: boolean }, myAbbr: string): string {
+  const [a, as, b, bs] = g.home.abbr === myAbbr ? [g.home, g.homeScore, g.away, g.awayScore] as const : [g.away, g.awayScore, g.home, g.homeScore] as const
   return `${a.name} ${as}, ${b.name} ${bs} · ${g.overtime ? 'Final/OT' : 'Final'}`
 }
 

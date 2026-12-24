@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { TeamMark } from '@/components/ui/TeamMark'
-import { BENGALS_ID } from '@/lib/teams'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { plainDownText, plainDriveResult } from '@/lib/plain'
 import { useSimpleMode } from '@/store/settings'
 import { periodLabel, scoringTeamByPlay, teamAbbr } from './field'
@@ -13,6 +13,7 @@ import { PlainPlayLine } from './Plain'
 /** Drives most recent first; the current drive starts open. */
 export function DriveList({ live, className }: { live: LiveGame; className?: string }) {
   const simple = useSimpleMode()
+  const teamId = useMyTeamId()
   if (live.drives.length === 0) {
     return <EmptyState className={className} title="Play-by-play not available">Drives show here once the game is under way and the source publishes them.</EmptyState>
   }
@@ -38,7 +39,7 @@ export function DriveList({ live, className }: { live: LiveGame; className?: str
                       <span>{(simple ? plainDriveResult(d.result) : d.result) ?? (d.current ? 'In progress' : 'Drive')}</span>
                       {d.current && live.state === 'in' ? <Chip variant="info">Current</Chip> : null}
                       {d.isScore ? (
-                        scoredBy === BENGALS_ID ? <Chip variant="win">{scoreLabel}</Chip> : <Chip variant="info">{scoreLabel}</Chip>
+                        scoredBy === teamId ? <Chip variant="win">{scoreLabel}</Chip> : <Chip variant="info">{scoreLabel}</Chip>
                       ) : null}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-ink-2 tabular">

@@ -19,7 +19,7 @@ describe('win chance from the summary winprobability array', () => {
     ]
     const l = liveGameFromSummary(raw, null, 'x')
     expect(l.winProbabilityHome).toBe(0.41)
-    expect(winChance(l)).toMatchObject({ pct: 41, text: 'Bengals have a 41% chance to win' })
+    expect(winChance(l, '4')).toMatchObject({ pct: 41, text: 'Bengals have a 41% chance to win' })
   })
 
   it('null (hidden) when ESPN has no win probability', () => {
@@ -28,14 +28,14 @@ describe('win chance from the summary winprobability array', () => {
     delete raw.winprobability
     const l = liveGameFromSummary(raw, null, 'x')
     expect(l.winProbabilityHome).toBeNull()
-    expect(winChance(l)).toBeNull()
+    expect(winChance(l, '4')).toBeNull()
   })
 })
 
 describe('game story from the real final', () => {
   it('KC @ CIN 20-30', () => {
     const l = liveGameFromSummary(J('espn-summary-401873119.json'), null, 'x')
-    expect(gameStory(l)).toBe(
+    expect(gameStory(l, '4')).toBe(
       "The Bengals beat the Chiefs 30–20. They never trailed, and Evan McPherson's 48-yard field goal in the 4th quarter put them ahead for good.",
     )
   })

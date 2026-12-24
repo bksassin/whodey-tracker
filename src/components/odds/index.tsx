@@ -24,7 +24,7 @@ import {
 } from '@/lib/odds'
 import { plainAtsRecord, plainOddsResult, plainOddsSentence, plainOuRecord } from '@/lib/plain'
 import type { AtsResult, Game, GameOdds, OddsLine, OddsResponse, TotalResult } from '@/lib/types'
-import { BENGALS } from '@/lib/teams'
+
 import { useSettings, useSimpleMode } from '@/store/settings'
 
 const ATS_VARIANT: Record<AtsResult, 'win' | 'loss' | 'tie'> = { cover: 'win', loss: 'loss', push: 'tie' }
@@ -229,7 +229,9 @@ export function OddsCard({ game }: { game: Game }) {
   const { ats, total, finalMargin } = odds.result
   // "New to football": what the line means in words (information only).
   const plain = simple ? plainOddsSentence(settle ?? odds.open, game.state === 'post') : null
+  // The schedule team's line (schedule games are from the followed team's side).
   const bl = odds.bengalsLine
+  const us = game.isHome ? game.home : game.away
   const awayMl = moneylineText(odds.awayMoneyline)
   const homeMl = moneylineText(odds.homeMoneyline)
   const sum = game.homeScore != null && game.awayScore != null ? game.homeScore + game.awayScore : null
@@ -248,7 +250,7 @@ export function OddsCard({ game }: { game: Game }) {
           <Row label={<Term id="ats">Vs spread</Term>}>
             <span>
               {finalMargin > 0 ? 'Won' : finalMargin < 0 ? 'Lost' : 'Tied'}
-              {finalMargin ? ` by ${Math.abs(finalMargin)}` : ''} with {BENGALS.abbr} {signedLine(bl)}
+              {finalMargin ? ` by ${Math.abs(finalMargin)}` : ''} with {us.abbr} {signedLine(bl)}
             </span>
             <AtsBadge ats={ats} />
           </Row>

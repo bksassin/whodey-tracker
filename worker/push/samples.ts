@@ -3,6 +3,7 @@
 // opponent when the schedule is at hand, and each says it's a sample so nobody mistakes it for a
 // real score (at the start of the body, so a cut-off body still shows it). Each sample has its own tag so all three stay visible (in a real game the score and
 // final cards replace each other in one notification).
+import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
 import type { Game } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
 import { defaultDeps } from './watcher'
@@ -18,7 +19,7 @@ export const sampleTiming = { gapMs: 3_000 }
 export const sampleDeps = {
   find: async (env: UpstreamEnv, now = Date.now()): Promise<Game | null> => {
     const season = await defaultDeps.season(env)
-    const games = await defaultDeps.schedule(env, season)
+    const games = await defaultDeps.schedule(env, season, DEFAULT_TEAM_ID)
     const upcoming = games.filter((g) => g.state !== 'post' && Date.parse(g.date) >= now - 6 * 3600_000)
     return upcoming[0] ?? games[games.length - 1] ?? null
   },

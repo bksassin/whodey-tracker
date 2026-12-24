@@ -28,7 +28,7 @@ export interface EngineInput {
   season: number
   teams: EngineTeam[]
   games: EngineGame[]
-  /** Bengals = '4' (ESPN id). */
+  /** The followed team (ESPN id, e.g. '4' for the Bengals). */
   focusTeamId: string
   /** The week whose unplayed games are analysed in `thisWeek`. */
   currentWeek: number

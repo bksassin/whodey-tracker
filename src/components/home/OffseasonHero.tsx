@@ -3,7 +3,7 @@ import { Chip } from '@/components/ui/Chip'
 import type { Game, Schedule } from '@/lib/types'
 import { HeroShell } from './HeroShell'
 import { KickoffLine } from './Kickoff'
-import { bengalsScore, completed, recordFromGames, resultVariant, vsAt } from './util'
+import { teamScore, completed, recordFromGames, resultVariant, vsAt } from './util'
 
 export function OffseasonHero({ previous, next }: { previous: Schedule | undefined; next: Game | null }) {
   const rec = previous ? recordFromGames(previous) : null
@@ -29,7 +29,7 @@ export function OffseasonHero({ previous, next }: { previous: Schedule | undefin
           {last ? (
             <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-1">
               Last game: <Chip variant={resultVariant(last.result)}>{last.result ?? 'F'}</Chip>
-              <span className="tabular text-ink-0">{bengalsScore(last)}</span> {vsAt(last)} {last.opponent.displayName}
+              <span className="tabular text-ink-0">{teamScore(last)}</span> {vsAt(last)} {last.opponent.displayName}
             </p>
           ) : null}
         </>

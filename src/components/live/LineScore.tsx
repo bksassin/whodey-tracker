@@ -4,9 +4,11 @@ import { cn } from '@/lib/cn'
 import { periodLabel } from './field'
 import { Term } from '@/components/ui/Term'
 import { useSimpleMode } from '@/store/settings'
+import { useMyTeam } from '@/hooks/useMyTeam'
 
 export function LineScore({ live, className }: { live: LiveGame; className?: string }) {
   const simple = useSimpleMode()
+  const myAbbr = useMyTeam().team.abbr
   const n = Math.max(4, live.homeLinescores.length, live.awayLinescores.length)
   const cols = Array.from({ length: n }, (_, i) => i + 1)
   const rows = [
@@ -36,7 +38,7 @@ export function LineScore({ live, className }: { live: LiveGame; className?: str
           </thead>
           <tbody>
             {rows.map(({ team, ls, total }) => (
-              <tr key={team.id} className={cn('border-t border-line', team.abbr === 'CIN' && 'bg-stripe/[0.06]')}>
+              <tr key={team.id} className={cn('border-t border-line', team.abbr === myAbbr && 'bg-stripe/[0.06]')}>
                 <th scope="row" className="py-2 text-left font-semibold">
                   {team.abbr}
                 </th>

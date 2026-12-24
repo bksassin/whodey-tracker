@@ -193,7 +193,7 @@ export const oddsHistoryGameSchema = z.object({
   overtime: z.boolean(),
 })
 export const oddsHistorySchema = z.object({
-  team: z.literal('CIN'),
+  team: z.string(),
   seasons: z.object({ from: z.int(), to: z.int() }),
   games: z.array(oddsHistoryGameSchema),
   fetchedAt: z.string(),

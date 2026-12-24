@@ -5,6 +5,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { cn } from '@/lib/cn'
 import { columnLegend } from '@/lib/plain'
 import { useSimpleMode } from '@/store/settings'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 
 const LABELS: Record<string, string> = {
   passing: 'Passing',
@@ -23,7 +24,8 @@ export function PlayerStats({ live, className }: { live: LiveGame; className?: s
   const simple = useSimpleMode()
   const cats = Array.from(new Set(live.playerStats.map((c) => c.name)))
   const [cat, setCat] = useState(cats[0] ?? 'passing')
-  const [team, setTeam] = useState<string>(live.home.abbr === 'CIN' ? live.home.id : live.away.abbr === 'CIN' ? live.away.id : live.home.id)
+  const teamId = useMyTeamId()
+  const [team, setTeam] = useState<string>(live.away.id === teamId ? live.away.id : live.home.id)
   if (cats.length === 0) {
     return (
       <Card className={className} aria-label="Player stats">

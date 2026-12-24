@@ -3,13 +3,15 @@ import { Card } from '@/components/ui/Card'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { useStandings } from '@/hooks/queries'
+import { useMyTeam } from '@/hooks/useMyTeam'
 import { cn } from '@/lib/cn'
-import { BENGALS_ID } from '@/lib/teams'
+import { divisionRowsFor } from '@/lib/myStandings'
 
 const pct = (n: number) => n.toFixed(3).replace(/^0/, '')
 
 export function MiniStandings({ className }: { className?: string }) {
   const q = useStandings()
+  const team = useMyTeam()
   if (q.isPending) return <SkeletonBlock shape="table" count={4} label="Loading standings" />
   if (!q.data) {
     return (
@@ -18,17 +20,19 @@ export function MiniStandings({ className }: { className?: string }) {
       </StatusBanner>
     )
   }
-  const rows = q.data.division
+  const rows = divisionRowsFor(q.data, team.id)
   return (
-    <Card className={className} aria-label="AFC North standings" padded={false}>
+    <Card className={className} aria-label={`${team.divisionLabel} standings`} padded={false}>
       <div className="flex items-center justify-between px-4 pt-4 sm:px-5">
-        <h3 className="font-display text-lg font-bold uppercase tracking-wide">AFC North</h3>
+        <h3 className="font-display text-lg font-bold uppercase tracking-wide">{team.divisionLabel}</h3>
         <Link to="/standings" className="inline-flex min-h-11 items-center text-sm font-semibold text-stripe hover:underline press-fade">
           Full standings
         </Link>
       </div>
       <table className="mt-1 w-full text-sm tabular">
-        <caption className="sr-only">AFC North standings, {q.data.season}</caption>
+        <caption className="sr-only">
+          {team.divisionLabel} standings, {q.data.season}
+        </caption>
         <thead>
           <tr className="text-xs text-ink-2">
             <th scope="col" className="py-1.5 pl-4 text-left font-medium sm:pl-5">Team</th>
@@ -39,9 +43,9 @@ export function MiniStandings({ className }: { className?: string }) {
         </thead>
         <tbody>
           {rows.map((r, i) => {
-            const cin = r.team.id === BENGALS_ID
+            const mine = r.team.id === team.id
             return (
-              <tr key={r.team.id} className={cn('border-t border-line', cin && 'bg-stripe/12')}>
+              <tr key={r.team.id} className={cn('border-t border-line', mine && 'bg-stripe/12')}>
                 <th scope="row" className="py-2.5 pl-4 text-left font-semibold sm:pl-5">
                   <span className="mr-2 inline-block w-3 text-ink-2">{i + 1}</span>
                   {r.team.abbr}

@@ -1,5 +1,4 @@
 import type { StandingRow } from '@/lib/types'
-import { BENGALS_ID } from '@/lib/teams'
 
 /** .692 style; 1.000 for a perfect record. */
 export function fmtPct(p: number): string {
@@ -12,7 +11,8 @@ export function fmtRecord(r: Pick<StandingRow, 'wins' | 'losses' | 'ties'>): str
   return `${r.wins}-${r.losses}-${r.ties}`
 }
 
-export const isBengals = (r: StandingRow) => r.team.id === BENGALS_ID
+/** The row is `teamId`'s (the followed team: get it from useMyTeam()). */
+export const isTeamRow = (r: StandingRow, teamId: string) => r.team.id === teamId
 export const isEliminated = (r: StandingRow) => r.clincher?.code === 'e'
 
 /** FPI percentage (0-100) as "87%"; "<1%" / ">99%" at the edges; "—" when unknown. */

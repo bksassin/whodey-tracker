@@ -83,14 +83,14 @@ export function teamFromEspn(t: Raw): TeamRef {
 /**
  * ESPN broadcasts, either `{type:{shortName}, market:{type}, media:{shortName}}` (schedule/summary)
  * or `{market:'national', names:[...]}` (scoreboard). Local (Home/Away) preseason listings are kept
- * only for the Bengals' own side.
+ * only for the followed team's own side (`teamSide`).
  */
-export function broadcastsFromEspn(list: unknown, bengalsSide: 'home' | 'away' | null, opponentName?: string): Broadcast[] {
+export function broadcastsFromEspn(list: unknown, teamSide: 'home' | 'away' | null, opponentName?: string): Broadcast[] {
   const out: Broadcast[] = []
   const seen = new Set<string>()
   for (const b of arr(list)) {
     const marketType = (str(b?.market?.type) ?? str(b?.market) ?? 'national').toLowerCase()
-    if ((marketType === 'home' || marketType === 'away') && bengalsSide && marketType !== bengalsSide) continue
+    if ((marketType === 'home' || marketType === 'away') && teamSide && marketType !== teamSide) continue
     const kindRaw = (str(b?.type?.shortName) ?? '').toLowerCase()
     const kind: Broadcast['kind'] =
       kindRaw === 'tv' ? 'tv' : kindRaw === 'streaming' ? 'streaming' : kindRaw === 'radio' ? 'radio' : 'unknown'

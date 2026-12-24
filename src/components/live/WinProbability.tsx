@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn'
 import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
 import { isFiniteNumber } from '@/lib/animatedNumber'
 import { winChance, type WinChance } from '@/lib/winChance'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 
 const share = (w: WinChance) => (w.pct != null ? `${w.pct}%` : w.p >= 0.99 ? 'over 99%' : 'under 1%')
 const otherShare = (w: WinChance) => (w.pct != null ? `${100 - w.pct}%` : w.p >= 0.99 ? 'under 1%' : 'over 99%')
@@ -32,7 +33,7 @@ function WinChanceBar({ w, className, colors }: { w: WinChance; className?: stri
         {/* This side: a full-width layer shifted left so its right edge sits at the share. */}
         <div
           aria-hidden="true"
-          className={cn('absolute inset-0', SLIDE, teamColor ? undefined : w.isBengals ? 'bg-stripe' : 'bg-ink-1')}
+          className={cn('absolute inset-0', SLIDE, teamColor ? undefined : w.isMyTeam ? 'bg-stripe' : 'bg-ink-1')}
           style={{ transform: `translateX(${width - 100}%)`, backgroundColor: teamColor ?? undefined }}
         />
         {otherColor ? (
@@ -67,7 +68,7 @@ const CREDIT = 'Win chance via ESPN. Not a prediction from this app.'
  * win probability for the game. `compact` drops the card (for the Home live hero).
  */
 export function WinProbability({ live, className, compact = false, colors }: { live: LiveGame; className?: string; compact?: boolean; colors?: TeamBarColors }) {
-  const w = winChance(live)
+  const w = winChance(live, useMyTeamId())
   if (!w) return null
   if (compact) {
     return (

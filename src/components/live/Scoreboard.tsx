@@ -9,7 +9,8 @@ import { inRedZone } from '@/lib/liveScore'
 import { OddsChip } from '@/components/odds'
 import { Term } from '@/components/ui/Term'
 import { resultVariant, resultWord } from '@/components/home/util'
-import { bengalsResultOf, loserSide } from './field'
+import { teamResultOf, loserSide } from './field'
+import { useMyTeamId } from '@/hooks/useMyTeam'
 import { WinMark, aheadSide } from '@/components/ui/ScorePair'
 import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
 import { useScoreHaptic } from '@/hooks/useScoreHaptic'
@@ -116,7 +117,7 @@ export function Scoreboard({ live: rawLive, className }: ScoreboardProps) {
   const s = live.situation
   const isIn = live.state === 'in'
   const pid = isIn ? s?.possessionTeamId : null
-  const result = bengalsResultOf(live)
+  const result = teamResultOf(live, useMyTeamId())
   const loser = loserSide(live)
   const ahead = aheadSide(live)
   const aheadWord = live.state === 'post' ? 'Won' : 'Leads'
