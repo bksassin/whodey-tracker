@@ -2,7 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Bell, ChevronRight, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
 import { useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
-import { APP_NAME, APP_TAGLINE, DATA_ATTRIBUTION, DEVELOPER, unofficialNotice } from '@/lib/config'
+import { APP_NAME, APP_TAGLINE, attributionFor, DEVELOPER, unofficialNotice } from '@/lib/config'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
@@ -167,7 +167,7 @@ export default function More() {
         <div id="sources" className="scroll-mt-24" />
         <Card padded={false}>
           <ul className="divide-y divide-line">
-            {DATA_ATTRIBUTION.filter((a) => !a.teamId || a.teamId === team.id).map((a) => (
+            {attributionFor(team.id).map((a) => (
               <li key={a.name} className="px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <ExternalLink href={a.url} className="font-semibold">

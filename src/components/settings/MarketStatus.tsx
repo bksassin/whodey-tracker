@@ -35,7 +35,7 @@ export const MarketStatus = forwardRef<HTMLDivElement>(function MarketStatus(_pr
       {!label ? (
         <p className="mt-0.5 text-xs text-ink-1">Set a location to see which local channel carries each game.</p>
       ) : outside ? (
-        <p className="mt-0.5 text-xs text-ink-1">Outside the {team.name} broadcast area: local channel listings are only known for {team.name}-area markets.</p>
+        <p className="mt-0.5 text-xs text-ink-1">Outside the {team.name} broadcast area: your local stations may show other games on Sunday afternoons.</p>
       ) : null}
     </div>
   )

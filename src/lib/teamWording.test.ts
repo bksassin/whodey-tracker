@@ -72,9 +72,9 @@ describe('text helpers name the followed team', () => {
   })
 })
 
-describe('where to watch without a known TV area', () => {
+describe('where to watch outside a team’s home market', () => {
   it('never says a game is local, guaranteed or out of market', () => {
-    for (const marketId of ['cincinnati', 'columbus', 'chicago', 'seattle']) {
+    for (const marketId of ['cincinnati', 'columbus', 'milwaukee', 'seattle']) {
       for (const marketConfidence of ['user', 'exact', 'approximate'] as const) {
         const w = resolveWatch(game(), { marketId, marketConfidence }, watchTables('3'))
         expect(w.kind).toBe('regional_unconfirmed')
@@ -92,12 +92,8 @@ describe('source scan', () => {
   // What may still name the Bengals or Cincinnati in code, and why.
   const ALLOWED: Record<string, string> = {
     'lib/teams.ts': 'the team list',
-    'lib/config.ts': 'Bengals.com credit, shown only for the Bengals',
-    'lib/watch.ts': 'Bengals TV area, used only for the Bengals (Phase 5)',
-    'lib/schemas.ts': 'news source id',
-    'lib/types.ts': 'news source id',
-    'components/home/NewsList.tsx': 'news source label',
-    'routes/Privacy.tsx': 'names Bengals.com as a news source',
+    'lib/watch.ts': 'Bengals TV area, used only for the Bengals',
+    'lib/clubSites.ts': 'the club website list',
   }
   const root = join(process.cwd(), 'src')
   const files = (dir: string): string[] =>

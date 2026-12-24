@@ -1,0 +1,424 @@
+{
+  "season": 2026,
+  "source": "docs/research/team-media-2026.md. The Bengals are in home-markets.json and radio.json.",
+  "teams": {
+    "1": {
+      "abbr": "ATL",
+      "homeMarkets": [
+        "atlanta"
+      ],
+      "flagships": [
+        {
+          "label": "92.9 The Game (WZGC)"
+        }
+      ],
+      "radioSource": "https://www.atlantafalcons.com/news/where-watch-atlanta-falcons-pittsburgh-steelers-stream-tv-radio"
+    },
+    "2": {
+      "abbr": "BUF",
+      "homeMarkets": [
+        "buffalo"
+      ],
+      "flagships": [
+        {
+          "label": "97 Rock (WGRF)"
+        }
+      ],
+      "radioSource": "https://www.buffalobills.com/news/buffalo-bills-announce-new-flagship-radio-station-and-broadcast-team-additions-for-2026-season"
+    },
+    "3": {
+      "abbr": "CHI",
+      "homeMarkets": [
+        "chicago"
+      ],
+      "flagships": [
+        {
+          "label": "ESPN 1000 (WMVP)"
+        }
+      ],
+      "radioSource": "https://www.chicagobears.com/news/how-to-watch-chicago-bears-atlanta-falcons-2026-week-6-listen-stream-tv-radio-football-online-nfl"
+    },
+    "5": {
+      "abbr": "CLE",
+      "homeMarkets": [
+        "cleveland"
+      ],
+      "flagships": [
+        {
+          "label": "ESPN 850 (WKNR)"
+        },
+        {
+          "label": "92.3 The Fan (WKRK)"
+        },
+        {
+          "label": "98.5 WNCX"
+        }
+      ],
+      "radioSource": "https://www.clevelandbrowns.com/news/browns-vs-falcons-how-to-watch-listen-live-stream"
+    },
+    "6": {
+      "abbr": "DAL",
+      "homeMarkets": [
+        "dallas-fort-worth"
+      ],
+      "flagships": [
+        {
+          "label": "105.3 The Fan (KRLD)"
+        }
+      ],
+      "radioSource": "https://www.dallascowboys.com/news/cowboys-titans-how-to-watch-listen-stream-in-week-11"
+    },
+    "7": {
+      "abbr": "DEN",
+      "homeMarkets": [
+        "denver"
+      ],
+      "flagships": [
+        {
+          "label": "KOA 850 AM / 94.1 FM"
+        }
+      ],
+      "radioSource": "https://www.denverbroncos.com/news/denver-broncos-vs-kansas-city-chiefs-how-to-watch-listen-and-live-stream-the-broncos-week-8-game"
+    },
+    "8": {
+      "abbr": "DET",
+      "homeMarkets": [
+        "detroit"
+      ],
+      "flagships": [
+        {
+          "label": "97.1 The Ticket (WXYT)"
+        }
+      ],
+      "radioSource": "https://www.detroitlions.com/news/97-1-the-ticket-announces-multi-year-partnership-extension-with-detroit-lions"
+    },
+    "9": {
+      "abbr": "GB",
+      "homeMarkets": [
+        "green-bay",
+        "milwaukee"
+      ],
+      "flagships": [
+        {
+          "label": "95.7 BIG FM (WRIT)"
+        },
+        {
+          "label": "101.1 WIXX (Green Bay)"
+        }
+      ],
+      "radioSource": "https://www.packers.com/news/packers-vs-lions-how-to-watch-stream-listen-week-7-2026 ; https://www.packers.com/video/radio-network"
+    },
+    "10": {
+      "abbr": "TEN",
+      "homeMarkets": [
+        "nashville"
+      ],
+      "flagships": [
+        {
+          "label": "104.5 The Zone (WGFX)"
+        }
+      ],
+      "radioSource": "https://www.tennesseetitans.com/news/tennessee-titans-at-new-york-giants-how-to-watch-listen-and-live-stream"
+    },
+    "11": {
+      "abbr": "IND",
+      "homeMarkets": [
+        "indianapolis"
+      ],
+      "flagships": [
+        {
+          "label": "93.5 / 107.5 The Fan"
+        },
+        {
+          "label": "97.1 HANK FM (WLHK)"
+        }
+      ],
+      "radioSource": "https://www.colts.com/news/where-to-watch-indianapolis-colts-vs-tennessee-titans-regular-nfl-season-week-6-2026"
+    },
+    "12": {
+      "abbr": "KC",
+      "homeMarkets": [
+        "kansas-city"
+      ],
+      "flagships": [
+        {
+          "label": "96.5 The Fan (KFNZ)"
+        }
+      ],
+      "radioSource": "https://www.chiefs.com/news/chiefs-preseason-television-crew-flagship-radio-and-spanish-radio-teams-announced-for-2026"
+    },
+    "13": {
+      "abbr": "LV",
+      "homeMarkets": [
+        "las-vegas"
+      ],
+      "flagships": [
+        {
+          "label": "92.3 KOMP"
+        },
+        {
+          "label": "Raider Nation Radio 920 AM (KRLV)"
+        }
+      ],
+      "radioSource": "https://www.raiders.com/news/how-to-watch-listen-to-and-livestream-las-vegas-raiders-vs-miami-dolphins-nfl-week-1-091326"
+    },
+    "14": {
+      "abbr": "LAR",
+      "homeMarkets": [
+        "los-angeles"
+      ],
+      "flagships": [
+        {
+          "label": "ESPN LA 710 (KSPN)"
+        }
+      ],
+      "radioSource": "https://www.therams.com/news/rams-announce-2026-tv-and-broadcast-teams"
+    },
+    "15": {
+      "abbr": "MIA",
+      "homeMarkets": [
+        "miami"
+      ],
+      "flagships": [
+        {
+          "label": "BIG 105.9 (WBGG)"
+        },
+        {
+          "label": "940 WINZ"
+        }
+      ],
+      "radioSource": "https://www.miamidolphins.com/news/how-to-watch-stream-listen-miami-dolphins-at-las-vegas-raiders"
+    },
+    "16": {
+      "abbr": "MIN",
+      "homeMarkets": [
+        "minneapolis"
+      ],
+      "flagships": [
+        {
+          "label": "KFAN 100.3"
+        },
+        {
+          "label": "KTLK 1130"
+        }
+      ],
+      "radioSource": "https://www.vikings.com/news/how-to-watch-listen-to-stream-patriots-week-14"
+    },
+    "17": {
+      "abbr": "NE",
+      "homeMarkets": [
+        "boston"
+      ],
+      "flagships": [
+        {
+          "label": "98.5 The Sports Hub (WBZ)"
+        }
+      ],
+      "radioSource": "https://www.patriots.com/news/how-to-watch-and-stream-sunday-s-patriots-game-against-the-lions-nfl-week-10"
+    },
+    "18": {
+      "abbr": "NO",
+      "homeMarkets": [
+        "new-orleans"
+      ],
+      "flagships": [
+        {
+          "label": "WWL 870 AM / 105.3 FM"
+        }
+      ],
+      "radioSource": "https://www.neworleanssaints.com/news/tampa-bay-buccaneers-vs-new-orleans-saints-watch-listen-stream-tv-channel-radio-12-20-2026"
+    },
+    "19": {
+      "abbr": "NYG",
+      "homeMarkets": [
+        "new-york"
+      ],
+      "flagships": [
+        {
+          "label": "WFAN 101.9 FM"
+        },
+        {
+          "label": "WFAN 660 AM"
+        }
+      ],
+      "radioSource": "https://www.giants.com/news/giants-vs-jaguars-how-to-watch-listen-live-stream-week-11"
+    },
+    "20": {
+      "abbr": "NYJ",
+      "homeMarkets": [
+        "new-york"
+      ],
+      "flagships": [
+        {
+          "label": "Q104.3 (WAXQ)"
+        }
+      ],
+      "radioSource": "https://www.newyorkjets.com/news/jets-at-chargers-ways-to-watch-stream-week-11-11-22-2026"
+    },
+    "21": {
+      "abbr": "PHI",
+      "homeMarkets": [
+        "philadelphia"
+      ],
+      "flagships": [
+        {
+          "label": "SportsRadio 94WIP"
+        }
+      ],
+      "radioSource": "https://www.philadelphiaeagles.com/news/how-to-watch-stream-and-listen-colts-vs-eagles-2026-week-14-joe-milton-anthony-richardson-saquon-barkley"
+    },
+    "22": {
+      "abbr": "ARI",
+      "homeMarkets": [
+        "phoenix"
+      ],
+      "flagships": [
+        {
+          "label": "Arizona Sports 98.7 (KMVP)"
+        }
+      ],
+      "radioSource": "https://www.azcardinals.com/news/how-to-watch-cardinals-at-chargers-week-1"
+    },
+    "23": {
+      "abbr": "PIT",
+      "homeMarkets": [
+        "pittsburgh"
+      ],
+      "flagships": [
+        {
+          "label": "102.5 WDVE"
+        },
+        {
+          "label": "Fox Sports Pittsburgh 970 (WBGG)"
+        }
+      ],
+      "radioSource": "https://www.steelers.com/news/steelers-at-buccaneers-how-to-watch-listen-to-the-game"
+    },
+    "24": {
+      "abbr": "LAC",
+      "homeMarkets": [
+        "los-angeles"
+      ],
+      "flagships": [
+        {
+          "label": "KFI AM 640"
+        }
+      ],
+      "radioSource": "https://www.chargers.com/news/2026-week-9-texans-where-to-watch-listen-livestream"
+    },
+    "25": {
+      "abbr": "SF",
+      "homeMarkets": [
+        "san-francisco"
+      ],
+      "flagships": [
+        {
+          "label": "KNBR 104.5 FM / 680 AM"
+        },
+        {
+          "label": "107.7 The Bone (KSAN)"
+        }
+      ],
+      "radioSource": "https://www.49ers.com/news/ways-to-watch-and-listen-rams-vs-49ers-week-14"
+    },
+    "26": {
+      "abbr": "SEA",
+      "homeMarkets": [
+        "seattle"
+      ],
+      "flagships": [
+        {
+          "label": "Seattle Sports 710 (KIRO)"
+        },
+        {
+          "label": "KIRO Newsradio 97.3 FM"
+        }
+      ],
+      "radioSource": "https://www.seahawks.com/news/how-to-watch-listen-and-follow-seahawks-vs-chiefs-in-week-7-on-sunday-october-25"
+    },
+    "27": {
+      "abbr": "TB",
+      "homeMarkets": [
+        "tampa"
+      ],
+      "flagships": [
+        {
+          "label": "98Rock (WXTB)"
+        }
+      ],
+      "radioSource": "https://www.buccaneers.com/news/how-to-watch-buccaneers-vs-steelers-week-6-2026"
+    },
+    "28": {
+      "abbr": "WSH",
+      "homeMarkets": [
+        "washington"
+      ],
+      "flagships": [
+        {
+          "label": "BIG 100 (WBIG)"
+        }
+      ],
+      "radioSource": "https://www.commanders.com/news/commanders-vs-falcons-how-to-watch-listen-stream-2026"
+    },
+    "29": {
+      "abbr": "CAR",
+      "homeMarkets": [
+        "charlotte"
+      ],
+      "flagships": [
+        {
+          "label": "99.7 The Fox (WRFX)"
+        }
+      ],
+      "radioSource": "https://www.panthers.com/news/how-to-watch-listen-and-follow-panthers-vs-bengals-in-week-15"
+    },
+    "30": {
+      "abbr": "JAX",
+      "homeMarkets": [
+        "jacksonville"
+      ],
+      "flagships": [
+        {
+          "label": "1010 XL (WJXL)"
+        },
+        {
+          "label": "92.5 FM (WJXL)"
+        },
+        {
+          "label": "99.9 Gator Country (WGNE)"
+        }
+      ],
+      "radioSource": "https://www.jaguars.com/news/where-to-watch-jaguars-vs-texans-week-15-of-2026-nfl-season"
+    },
+    "33": {
+      "abbr": "BAL",
+      "homeMarkets": [
+        "baltimore"
+      ],
+      "flagships": [
+        {
+          "label": "98 Rock (WIYY)"
+        },
+        {
+          "label": "WBAL 1090 AM"
+        }
+      ],
+      "radioSource": "https://www.baltimoreravens.com/news/how-to-watch-listen-live-stream-ravens-vs-colts-week-1"
+    },
+    "34": {
+      "abbr": "HOU",
+      "homeMarkets": [
+        "houston"
+      ],
+      "flagships": [
+        {
+          "label": "95.7 The Fan (KIKK)"
+        },
+        {
+          "label": "610 AM (KIKK)"
+        }
+      ],
+      "radioSource": "https://www.houstontexans.com/news/houston-texans-at-philadelphia-eagles-on-thursday-night-football-how-to-watch-listen-live-stream"
+    }
+  }
+}

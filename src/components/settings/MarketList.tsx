@@ -3,7 +3,7 @@ import { Check } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { MARKETS, type Market } from '@/lib/markets'
 import { useSettings } from '@/store/settings'
-import { hasLocalTv } from '@/lib/watch'
+import { teamAreaMarkets } from '@/lib/watch'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { useMarketActions } from './useMarketActions'
 
@@ -18,12 +18,10 @@ const STATE_NAMES: Record<string, string> = {
 }
 
 const BY_NAME: Market[] = [...MARKETS].sort((a, b) => a.name.localeCompare(b.name))
-/** Footprint markets first, then alphabetical. */
-const SORTED: Market[] = [...BY_NAME].sort((a, b) => Number(!!b.footprint) - Number(!!a.footprint))
 
-/** `areaFirst`: list the team's broadcast area first (only for a team whose area is known). */
-export function filterMarkets(q: string, areaFirst = true): Market[] {
-  const list = areaFirst ? SORTED : BY_NAME
+/** Alphabetical, with the markets of `area` (the team's own) first. */
+export function filterMarkets(q: string, area: readonly string[] = []): Market[] {
+  const list = [...BY_NAME].sort((a, b) => Number(area.includes(b.id)) - Number(area.includes(a.id)))
   const s = q.trim().toLowerCase()
   if (!s) return list
   return list.filter((m) => {
@@ -43,8 +41,8 @@ export function MarketList({ onChosen, autoFocus, className }: MarketListProps) 
   const id = useId()
   const [q, setQ] = useState('')
   const { id: teamId, team } = useMyTeam()
-  const hasArea = hasLocalTv(teamId)
-  const results = useMemo(() => filterMarkets(q, hasArea), [q, hasArea])
+  const area = useMemo(() => teamAreaMarkets(teamId), [teamId])
+  const results = useMemo(() => filterMarkets(q, area), [q, area])
   const currentId = useSettings((s) => s.marketId)
   const currentLabel = useSettings((s) => s.marketLabel)
   const { choose } = useMarketActions()
@@ -74,7 +72,7 @@ export function MarketList({ onChosen, autoFocus, className }: MarketListProps) 
       />
       <p id={`${id}-count`} aria-live="polite" className="mt-1 text-xs text-ink-2">
         {results.length} {results.length === 1 ? 'market' : 'markets'}
-        {q ? ` matching "${q.trim()}"` : ''}.{hasArea ? ` ${team.name}-area markets are listed first.` : ''}
+        {q ? ` matching "${q.trim()}"` : ''}.{area.length ? ` ${team.name}-area markets are listed first.` : ''}
       </p>
       <ul className="mt-2 max-h-[45dvh] space-y-0.5 overflow-y-auto rounded-card border border-line bg-bg-0 p-1" aria-label="Markets">
         {results.map((m) => {
@@ -85,7 +83,7 @@ export function MarketList({ onChosen, autoFocus, className }: MarketListProps) 
                 <span className="min-w-0 flex-1">
                   <span className="font-semibold text-ink-0">{m.name}</span>
                   <span className="text-ink-1">, {m.state}</span>
-                  {hasArea && m.footprint ? <span className="ml-2 text-[11px] font-semibold uppercase tracking-wider text-stripe">{team.name} area</span> : null}
+                  {area.includes(m.id) ? <span className="ml-2 text-[11px] font-semibold uppercase tracking-wider text-stripe">{team.name} area</span> : null}
                 </span>
                 {selected ? <Check aria-label="Current market" className="size-4 shrink-0 text-stripe" /> : null}
               </button>

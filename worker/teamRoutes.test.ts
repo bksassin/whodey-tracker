@@ -36,8 +36,10 @@ beforeEach(() => {
   vi.stubGlobal('fetch', async (input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input)
     calls.push(url)
-    if (url.includes('bengals.com')) {
-      return new Response('<rss><channel><item><title>From Bengals.com</title><link>https://www.bengals.com/news/a</link><pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>')
+    const club = /^https:\/\/www\.(\w+\.com)\/rss\/news$/.exec(url)?.[1]
+    if (club) {
+      if (club === 'chiefs.com') return new Response('', { status: 404 })
+      return new Response(`<rss><channel><item><title>From ${club}</title><link>https://www.${club}/news/a</link><pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>`)
     }
     const body = upstream(url)
     return body === null ? new Response('{}', { status: 404 }) : new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } })
@@ -82,11 +84,25 @@ describe('?team=', () => {
     }
   })
 
-  it('Bengals.com is only read for the Bengals', async () => {
-    await get('/api/news?team=23')
-    expect(calls.some((u) => u.includes('bengals.com'))).toBe(false)
-    const cin = await get('/api/news?team=4')
-    expect(JSON.stringify(cin.body)).toContain('From Bengals.com')
+  it('each team reads only its own club’s feed', async () => {
+    for (const [id, club] of [['4', 'bengals.com'], ['23', 'steelers.com'], ['3', 'chicagobears.com']] as const) {
+      calls = []
+      const { body } = await get(`/api/news?team=${id}`)
+      expect(calls.filter((u) => u.includes('/rss/news'))).toEqual([`https://www.${club}/rss/news`])
+      expect(body.find((n: { source: string }) => n.source === club).title).toBe(`From ${club}`)
+      expect(body.some((n: { source: string }) => n.source === 'espn')).toBe(true)
+    }
+  })
+
+  it('ESPN alone when the club offers no feed, or its feed is down', async () => {
+    const bills = await get('/api/news?team=2')
+    expect(calls.some((u) => u.includes('/rss/news'))).toBe(false)
+    const chiefs = await get('/api/news?team=12')
+    for (const r of [bills, chiefs]) {
+      expect(r.status).toBe(200)
+      expect(r.body.length).toBeGreaterThan(0)
+      expect(r.body.every((n: { source: string }) => n.source === 'espn')).toBe(true)
+    }
   })
 
   it('schedules are from each team’s own side', async () => {

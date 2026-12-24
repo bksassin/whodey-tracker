@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { fpiFromEspn, gamesFromSchedule, injuriesFromEspn, liveGameFromSummary, scoringPlaysFrom, recordFromEspn, seasonFromScoreboard, standingsFromEspn } from './espn'
 import { espnAbbr, leagueGamesFromNflverse, scheduleFromNflverse, parseCsv } from './nflverse'
 import { newsFromRss, mergeNews } from './rss'
+import { CLUB_SITES } from '../../src/lib/clubSites'
 import { scheduleSchema, liveGameSchema, standingsSchema, leagueGamesSchema, teamFpiSchema } from '../../src/lib/schemas'
 import { TEAMS } from '../../src/lib/teams'
 
@@ -220,7 +221,7 @@ describe('nflverse adapter', () => {
 
 describe('RSS adapter', () => {
   it('parses Bengals.com feed and merges with dedupe', () => {
-    const items = newsFromRss(T('rss-bengals-rss-news.xml'))
+    const items = newsFromRss(T('rss-bengals-rss-news.xml'), CLUB_SITES['4']!)
     expect(items.length).toBe(16) // sample file is truncated mid-item 17
     expect(items[0]!.title).toMatch(/Tee Higgins/)
     expect(items[0]!.source).toBe('bengals.com')

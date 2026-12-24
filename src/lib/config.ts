@@ -1,3 +1,5 @@
+import { clubFeed } from './clubSites'
+
 // App-wide constants. Rename the app by changing APP_NAME only.
 export const APP_NAME = 'Who Dey Tracker'
 export const APP_TAGLINE = 'Schedule, live scores, standings and where to watch. Free, no ads, no account.'
@@ -12,19 +14,24 @@ export interface Attribution {
   use: string
   license?: string
   url: string
-  /** Only used when the app follows this team (ESPN id). */
-  teamId?: string
 }
 
 export const DATA_ATTRIBUTION: Attribution[] = [
   { name: 'ESPN', use: 'Scores, schedules, standings, news', url: 'https://www.espn.com/nfl/' },
   { name: 'ESPN (DraftKings)', use: 'Betting lines', url: 'https://www.espn.com/nfl/' },
   { name: 'nflverse', use: 'Past results and lines', license: 'CC-BY 4.0', url: 'https://github.com/nflverse/nflverse-data' },
-  { name: 'Bengals.com RSS', use: 'Team news', url: 'https://www.bengals.com/', teamId: '4' },
   { name: 'Open-Meteo', use: 'Kickoff weather', license: 'CC BY 4.0', url: 'https://open-meteo.com/' },
   { name: 'Zippopotam.us / GeoNames', use: 'ZIP to TV market', license: 'ODbL / CC BY', url: 'https://www.zippopotam.us/' },
   { name: 'FCC and Wikipedia', use: 'Local TV stations', license: 'Public domain / CC BY-SA', url: 'https://www.fcc.gov/media/engineering/dtvmaps' },
 ]
+
+/** The credits for a followed team: the shared sources, plus its club's news feed when the app reads it. */
+export function attributionFor(teamId: string): Attribution[] {
+  const club = clubFeed(teamId)
+  if (!club) return DATA_ATTRIBUTION
+  const at = DATA_ATTRIBUTION.findIndex((a) => a.name === 'nflverse') + 1
+  return [...DATA_ATTRIBUTION.slice(0, at), { name: `${club.label} RSS`, use: 'Team news', url: `https://www.${club.domain}/` }, ...DATA_ATTRIBUTION.slice(at)]
+}
 
 /**
  * Where "Send feedback" goes (More page row and About card link): a form URL (https://...) or a

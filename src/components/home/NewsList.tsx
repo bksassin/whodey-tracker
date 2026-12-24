@@ -3,12 +3,11 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { useNews } from '@/hooks/queries'
+import { newsSourceLabel } from '@/lib/clubSites'
 import { fmtAgo } from '@/lib/time'
 import { useSettings } from '@/store/settings'
 import type { NewsItem } from '@/lib/types'
 import { useState } from 'react'
-
-const SOURCE: Record<string, string> = { 'bengals.com': 'Bengals.com', espn: 'ESPN' }
 
 /** Feed thumbnail, hotlinked from the publisher. Fixed 16:9 slot so the list never jumps; hidden on load error. */
 function Thumb({ item }: { item: NewsItem }) {
@@ -57,7 +56,7 @@ export function NewsList({ limit = 6, className }: { limit?: number; className?:
                   {n.title}
                 </ExternalLink>
                 <p className="mt-1 text-xs text-ink-2">
-                  {SOURCE[n.source] ?? n.source} · <time dateTime={n.publishedAt}>{fmtAgo(n.publishedAt)}</time>
+                  {newsSourceLabel(n.source)} · <time dateTime={n.publishedAt}>{fmtAgo(n.publishedAt)}</time>
                 </p>
               </div>
               {showImages ? <Thumb item={n} /> : null}

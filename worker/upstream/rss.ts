@@ -1,8 +1,10 @@
-// Bengals.com RSS (headline + short description + link only; NFL ToS "modular content").
+// Club news feeds (headline, short description, thumbnail and link only). Which clubs may be read, and
+// why, is in src/lib/clubSites.ts.
+import type { ClubSite } from '../../src/lib/clubSites'
 import { fetchText, type UpstreamEnv } from './http'
 
-export const BENGALS_RSS_URL = 'https://www.bengals.com/rss/news'
+export const clubFeedUrl = (club: ClubSite) => `https://www.${club.domain}/rss/news`
 
 export const rss = {
-  bengalsNews: (env: UpstreamEnv) => fetchText(BENGALS_RSS_URL, env, 'application/rss+xml, application/xml, text/xml'),
+  clubNews: (env: UpstreamEnv, club: ClubSite) => fetchText(clubFeedUrl(club), env, 'application/rss+xml, application/xml, text/xml'),
 }

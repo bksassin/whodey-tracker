@@ -372,7 +372,8 @@ export interface NewsItem {
   title: string
   summary: string | null
   url: string
-  source: 'bengals.com' | 'espn'
+  /** 'espn' or a club site's domain (src/lib/clubSites.ts). */
+  source: string
   publishedAt: string
   /** Feed-provided thumbnail, hotlinked from the publisher (never proxied or stored). Optional for older fixtures. */
   image?: NewsImage | null

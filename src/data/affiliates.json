@@ -1,54 +1,342 @@
 {
   "season": 2026,
-  "source": "docs/research/broadcast-and-local-markets.md section 6 (FCC LMS facility.dat cross-checked with Wikipedia, Dec 2026). Entries with verify:true are subchannel/low-power or disputed rows.",
+  "source": "docs/research/broadcast-and-local-markets.md section 6 (FCC LMS facility.dat cross-checked with Wikipedia, Dec 2026). Entries with verify:true are subchannel/low-power or disputed rows. The other markets: docs/research/team-media-2026.md (Dec 2026).",
   "markets": {
     "cincinnati": {
-      "CBS": { "callSign": "WKRC-TV", "channel": "12" },
-      "FOX": { "callSign": "WXIX-TV", "channel": "19" },
-      "NBC": { "callSign": "WLWT", "channel": "5" },
-      "ABC": { "callSign": "WCPO-TV", "channel": "9" }
+      "CBS": {"callSign":"WKRC-TV","channel":"12"},
+      "FOX": {"callSign":"WXIX-TV","channel":"19"},
+      "NBC": {"callSign":"WLWT","channel":"5"},
+      "ABC": {"callSign":"WCPO-TV","channel":"9"}
     },
     "dayton": {
-      "CBS": { "callSign": "WHIO-TV", "channel": "7" },
-      "FOX": { "callSign": "WKEF", "channel": "22.2", "verify": true },
-      "NBC": { "callSign": "WDTN", "channel": "2" },
-      "ABC": { "callSign": "WKEF", "channel": "22.1" }
+      "CBS": {"callSign":"WHIO-TV","channel":"7"},
+      "FOX": {"callSign":"WKEF","channel":"22.2","verify":true},
+      "NBC": {"callSign":"WDTN","channel":"2"},
+      "ABC": {"callSign":"WKEF","channel":"22.1"}
     },
     "columbus": {
-      "CBS": { "callSign": "WBNS-TV", "channel": "10" },
-      "FOX": { "callSign": "WSYX", "channel": "6.3", "verify": true },
-      "NBC": { "callSign": "WCMH-TV", "channel": "4" },
-      "ABC": { "callSign": "WSYX", "channel": "6" }
+      "CBS": {"callSign":"WBNS-TV","channel":"10"},
+      "FOX": {"callSign":"WSYX","channel":"6.3","verify":true},
+      "NBC": {"callSign":"WCMH-TV","channel":"4"},
+      "ABC": {"callSign":"WSYX","channel":"6"}
     },
     "lexington": {
-      "CBS": { "callSign": "WKYT-TV", "channel": "27" },
-      "FOX": { "callSign": "WDKY-TV", "channel": "56" },
-      "NBC": { "callSign": "WLEX-TV", "channel": "18" },
-      "ABC": { "callSign": "WTVQ-DT", "channel": "36" }
+      "CBS": {"callSign":"WKYT-TV","channel":"27"},
+      "FOX": {"callSign":"WDKY-TV","channel":"56"},
+      "NBC": {"callSign":"WLEX-TV","channel":"18"},
+      "ABC": {"callSign":"WTVQ-DT","channel":"36"}
     },
     "louisville": {
-      "CBS": { "callSign": "WLKY", "channel": "32" },
-      "FOX": { "callSign": "WDRB", "channel": "41" },
-      "NBC": { "callSign": "WAVE", "channel": "3" },
-      "ABC": { "callSign": "WHAS-TV", "channel": "11" }
+      "CBS": {"callSign":"WLKY","channel":"32"},
+      "FOX": {"callSign":"WDRB","channel":"41"},
+      "NBC": {"callSign":"WAVE","channel":"3"},
+      "ABC": {"callSign":"WHAS-TV","channel":"11"}
     },
     "charleston-huntington": {
-      "CBS": { "callSign": "WOWK-TV", "channel": "13" },
-      "FOX": { "callSign": "WCHS-TV", "channel": "8.2", "verify": true },
-      "NBC": { "callSign": "WSAZ-TV", "channel": "3" },
-      "ABC": { "callSign": "WCHS-TV", "channel": "8" }
+      "CBS": {"callSign":"WOWK-TV","channel":"13"},
+      "FOX": {"callSign":"WCHS-TV","channel":"8.2","verify":true},
+      "NBC": {"callSign":"WSAZ-TV","channel":"3"},
+      "ABC": {"callSign":"WCHS-TV","channel":"8"}
     },
     "indianapolis": {
-      "CBS": { "callSign": "WTTV", "channel": "4" },
-      "FOX": { "callSign": "WXIN", "channel": "59" },
-      "NBC": { "callSign": "WTHR", "channel": "13" },
-      "ABC": { "callSign": "WRTV", "channel": "6" }
+      "CBS": {"callSign":"WTTV","channel":"4"},
+      "FOX": {"callSign":"WXIN","channel":"59"},
+      "NBC": {"callSign":"WTHR","channel":"13"},
+      "ABC": {"callSign":"WRTV","channel":"6"}
     },
     "lima": {
-      "CBS": { "callSign": "WOHL-CD", "channel": "35.x", "verify": true },
-      "FOX": { "callSign": "WLIO", "channel": "35.2", "verify": true },
-      "NBC": { "callSign": "WLIO", "channel": "35" },
-      "ABC": { "callSign": "WOHL-CD", "channel": null, "verify": true }
+      "CBS": {"callSign":"WOHL-CD","channel":"35.x","verify":true},
+      "FOX": {"callSign":"WLIO","channel":"35.2","verify":true},
+      "NBC": {"callSign":"WLIO","channel":"35"},
+      "ABC": {"callSign":"WOHL-CD","channel":null,"verify":true}
+    },
+    "new-york": {
+      "CBS": {"callSign":"WCBS-TV","channel":"2"},
+      "FOX": {"callSign":"WNYW","channel":"5"},
+      "NBC": {"callSign":"WNBC","channel":"4"},
+      "ABC": {"callSign":"WABC-TV","channel":"7"}
+    },
+    "los-angeles": {
+      "CBS": {"callSign":"KCBS-TV","channel":"2"},
+      "FOX": {"callSign":"KTTV","channel":"11"},
+      "NBC": {"callSign":"KNBC","channel":"4"},
+      "ABC": {"callSign":"KABC-TV","channel":"7"}
+    },
+    "chicago": {
+      "CBS": {"callSign":"WBBM-TV","channel":"2"},
+      "FOX": {"callSign":"WFLD","channel":"32"},
+      "NBC": {"callSign":"WMAQ-TV","channel":"5"},
+      "ABC": {"callSign":"WLS-TV","channel":"7"}
+    },
+    "philadelphia": {
+      "CBS": {"callSign":"KYW-TV","channel":"3"},
+      "FOX": {"callSign":"WTXF-TV","channel":"29"},
+      "NBC": {"callSign":"WCAU","channel":"10"},
+      "ABC": {"callSign":"WPVI-TV","channel":"6"}
+    },
+    "dallas-fort-worth": {
+      "CBS": {"callSign":"KTVT","channel":"11"},
+      "FOX": {"callSign":"KDFW","channel":"4"},
+      "NBC": {"callSign":"KXAS-TV","channel":"5"},
+      "ABC": {"callSign":"WFAA","channel":"8"}
+    },
+    "houston": {
+      "CBS": {"callSign":"KHOU","channel":"11"},
+      "FOX": {"callSign":"KRIV","channel":"26"},
+      "NBC": {"callSign":"KPRC-TV","channel":"2"},
+      "ABC": {"callSign":"KTRK-TV","channel":"13"}
+    },
+    "atlanta": {
+      "CBS": {"callSign":"WUPA","channel":"69"},
+      "FOX": {"callSign":"WAGA-TV","channel":"5"},
+      "NBC": {"callSign":"WXIA-TV","channel":"11"},
+      "ABC": {"callSign":"WSB-TV","channel":"2"}
+    },
+    "washington": {
+      "CBS": {"callSign":"WUSA","channel":"9"},
+      "FOX": {"callSign":"WTTG","channel":"5"},
+      "NBC": {"callSign":"WRC-TV","channel":"4"},
+      "ABC": {"callSign":"WJLA-TV","channel":"7"}
+    },
+    "boston": {
+      "CBS": {"callSign":"WBZ-TV","channel":"4"},
+      "FOX": {"callSign":"WFXT","channel":"25"},
+      "NBC": {"callSign":"WBTS-CD","channel":"15","verify":true},
+      "ABC": {"callSign":"WCVB-TV","channel":"5"}
+    },
+    "san-francisco": {
+      "CBS": {"callSign":"KPIX-TV","channel":"5"},
+      "FOX": {"callSign":"KTVU","channel":"2"},
+      "NBC": {"callSign":"KNTV","channel":"11"},
+      "ABC": {"callSign":"KGO-TV","channel":"7"}
+    },
+    "phoenix": {
+      "CBS": {"callSign":"KPHO-TV","channel":"5"},
+      "FOX": {"callSign":"KSAZ-TV","channel":"10"},
+      "NBC": {"callSign":"KPNX","channel":"12"},
+      "ABC": {"callSign":"KNXV-TV","channel":"15"}
+    },
+    "seattle": {
+      "CBS": {"callSign":"KIRO-TV","channel":"7"},
+      "FOX": {"callSign":"KCPQ","channel":"13"},
+      "NBC": {"callSign":"KING-TV","channel":"5"},
+      "ABC": {"callSign":"KOMO-TV","channel":"4"}
+    },
+    "tampa": {
+      "CBS": {"callSign":"WTSP","channel":"10"},
+      "FOX": {"callSign":"WTVT","channel":"13"},
+      "NBC": {"callSign":"WFLA-TV","channel":"8"},
+      "ABC": {"callSign":"WFTS-TV","channel":"28"}
+    },
+    "detroit": {
+      "CBS": {"callSign":"WWJ-TV","channel":"62"},
+      "FOX": {"callSign":"WJBK","channel":"2"},
+      "NBC": {"callSign":"WDIV-TV","channel":"4"},
+      "ABC": {"callSign":"WXYZ-TV","channel":"7"}
+    },
+    "minneapolis": {
+      "CBS": {"callSign":"WCCO-TV","channel":"4"},
+      "FOX": {"callSign":"KMSP-TV","channel":"9"},
+      "NBC": {"callSign":"KARE","channel":"11"},
+      "ABC": {"callSign":"KSTP-TV","channel":"5"}
+    },
+    "denver": {
+      "CBS": {"callSign":"KCNC-TV","channel":"4"},
+      "FOX": {"callSign":"KDVR","channel":"31"},
+      "NBC": {"callSign":"KUSA","channel":"9"},
+      "ABC": {"callSign":"KMGH-TV","channel":"7"}
+    },
+    "orlando": {
+      "CBS": {"callSign":"WKMG-TV","channel":"6"},
+      "FOX": {"callSign":"WOFL","channel":"35"},
+      "NBC": {"callSign":"WESH","channel":"2"},
+      "ABC": {"callSign":"WFTV","channel":"9"}
+    },
+    "miami": {
+      "CBS": {"callSign":"WFOR-TV","channel":"4"},
+      "FOX": {"callSign":"WSVN","channel":"7"},
+      "NBC": {"callSign":"WTVJ","channel":"6"},
+      "ABC": {"callSign":"WSVN","channel":"7.2","verify":true}
+    },
+    "cleveland": {
+      "CBS": {"callSign":"WOIO","channel":"19"},
+      "FOX": {"callSign":"WJW","channel":"8"},
+      "NBC": {"callSign":"WKYC","channel":"3"},
+      "ABC": {"callSign":"WEWS-TV","channel":"5"}
+    },
+    "sacramento": {
+      "CBS": {"callSign":"KOVR","channel":"13"},
+      "FOX": {"callSign":"KTXL","channel":"40"},
+      "NBC": {"callSign":"KCRA-TV","channel":"3"},
+      "ABC": {"callSign":"KXTV","channel":"10"}
+    },
+    "charlotte": {
+      "CBS": {"callSign":"WBTV","channel":"3"},
+      "FOX": {"callSign":"WJZY","channel":"46"},
+      "NBC": {"callSign":"WCNC-TV","channel":"36"},
+      "ABC": {"callSign":"WSOC-TV","channel":"9"}
+    },
+    "portland": {
+      "CBS": {"callSign":"KOIN","channel":"6"},
+      "FOX": {"callSign":"KPTV","channel":"12"},
+      "NBC": {"callSign":"KGW","channel":"8"},
+      "ABC": {"callSign":"KATU","channel":"2"}
+    },
+    "raleigh-durham": {
+      "CBS": {"callSign":"WNCN","channel":"17"},
+      "FOX": {"callSign":"WRAZ","channel":"50"},
+      "NBC": {"callSign":"WRAL-TV","channel":"5"},
+      "ABC": {"callSign":"WTVD","channel":"11"}
+    },
+    "st-louis": {
+      "CBS": {"callSign":"KMOV","channel":"4"},
+      "FOX": {"callSign":"KTVI","channel":"2"},
+      "NBC": {"callSign":"KSDK","channel":"5"},
+      "ABC": {"callSign":"KMOV","channel":"32.1","verify":true}
+    },
+    "pittsburgh": {
+      "CBS": {"callSign":"KDKA-TV","channel":"2"},
+      "FOX": {"callSign":"WPGH-TV","channel":"53"},
+      "NBC": {"callSign":"WPXI","channel":"11"},
+      "ABC": {"callSign":"WTAE-TV","channel":"4"}
+    },
+    "nashville": {
+      "CBS": {"callSign":"WTVF","channel":"5"},
+      "FOX": {"callSign":"WZTV","channel":"17"},
+      "NBC": {"callSign":"WSMV-TV","channel":"4"},
+      "ABC": {"callSign":"WKRN-TV","channel":"2"}
+    },
+    "baltimore": {
+      "CBS": {"callSign":"WJZ-TV","channel":"13"},
+      "FOX": {"callSign":"WBFF","channel":"45"},
+      "NBC": {"callSign":"WBAL-TV","channel":"11"},
+      "ABC": {"callSign":"WMAR-TV","channel":"2"}
+    },
+    "salt-lake-city": {
+      "CBS": {"callSign":"KUTV","channel":"2"},
+      "FOX": {"callSign":"KSTU","channel":"13"},
+      "NBC": {"callSign":"KSL-TV","channel":"5"},
+      "ABC": {"callSign":"KTVX","channel":"4"}
+    },
+    "san-diego": {
+      "CBS": {"callSign":"KFMB-TV","channel":"8"},
+      "FOX": {"callSign":"KSWB-TV","channel":"69"},
+      "NBC": {"callSign":"KNSD","channel":"39"},
+      "ABC": {"callSign":"KGTV","channel":"10"}
+    },
+    "san-antonio": {
+      "CBS": {"callSign":"KENS","channel":"5"},
+      "FOX": {"callSign":"KABB","channel":"29"},
+      "NBC": {"callSign":"WOAI-TV","channel":"4"},
+      "ABC": {"callSign":"KSAT-TV","channel":"12"}
+    },
+    "hartford": {
+      "CBS": {"callSign":"WFSB","channel":"3"},
+      "FOX": {"callSign":"WTIC-TV","channel":"61"},
+      "NBC": {"callSign":"WVIT","channel":"30"},
+      "ABC": {"callSign":"WTNH","channel":"8"}
+    },
+    "kansas-city": {
+      "CBS": {"callSign":"KCTV","channel":"5"},
+      "FOX": {"callSign":"WDAF-TV","channel":"4"},
+      "NBC": {"callSign":"KSHB-TV","channel":"41"},
+      "ABC": {"callSign":"KMBC-TV","channel":"9"}
+    },
+    "austin": {
+      "CBS": {"callSign":"KEYE-TV","channel":"42"},
+      "FOX": {"callSign":"KTBC","channel":"7"},
+      "NBC": {"callSign":"KXAN-TV","channel":"36"},
+      "ABC": {"callSign":"KVUE","channel":"24"}
+    },
+    "greenville-spartanburg": {
+      "CBS": {"callSign":"WYFF","channel":"4.3","verify":true},
+      "FOX": {"callSign":"WHNS","channel":"21"},
+      "NBC": {"callSign":"WYFF","channel":"4"},
+      "ABC": {"callSign":"WLOS","channel":"13"}
+    },
+    "milwaukee": {
+      "CBS": {"callSign":"WDJT-TV","channel":"58"},
+      "FOX": {"callSign":"WITI","channel":"6"},
+      "NBC": {"callSign":"WTMJ-TV","channel":"4"},
+      "ABC": {"callSign":"WISN-TV","channel":"12"}
+    },
+    "las-vegas": {
+      "CBS": {"callSign":"KLAS-TV","channel":"8"},
+      "FOX": {"callSign":"KVVU-TV","channel":"5"},
+      "NBC": {"callSign":"KSNV","channel":"3"},
+      "ABC": {"callSign":"KTNV-TV","channel":"13"}
+    },
+    "jacksonville": {
+      "CBS": {"callSign":"WJAX-TV","channel":"47"},
+      "FOX": {"callSign":"WFOX-TV","channel":"30"},
+      "NBC": {"callSign":"WTLV","channel":"12"},
+      "ABC": {"callSign":"WJXX","channel":"25"}
+    },
+    "grand-rapids": {
+      "CBS": {"callSign":"WWMT","channel":"3"},
+      "FOX": {"callSign":"WXMI","channel":"17"},
+      "NBC": {"callSign":"WOOD-TV","channel":"8"},
+      "ABC": {"callSign":"WZZM","channel":"13"}
+    },
+    "oklahoma-city": {
+      "CBS": {"callSign":"KWTV-DT","channel":"9"},
+      "FOX": {"callSign":"KOKH-TV","channel":"25"},
+      "NBC": {"callSign":"KFOR-TV","channel":"4"},
+      "ABC": {"callSign":"KOCO-TV","channel":"5"}
+    },
+    "birmingham": {
+      "CBS": {"callSign":"WVTM-TV","channel":"13.4","verify":true},
+      "FOX": {"callSign":"WBRC","channel":"6"},
+      "NBC": {"callSign":"WVTM-TV","channel":"13"},
+      "ABC": {"callSign":"WBMA-LD","channel":"58","verify":true}
+    },
+    "albuquerque": {
+      "CBS": {"callSign":"KOAT-TV","channel":"7.4","verify":true},
+      "FOX": {"callSign":"KRQE","channel":"13"},
+      "NBC": {"callSign":"KOB","channel":"4"},
+      "ABC": {"callSign":"KOAT-TV","channel":"7"}
+    },
+    "new-orleans": {
+      "CBS": {"callSign":"WWL-TV","channel":"4"},
+      "FOX": {"callSign":"WVUE-DT","channel":"8"},
+      "NBC": {"callSign":"WDSU","channel":"6"},
+      "ABC": {"callSign":"WGNO","channel":"26"}
+    },
+    "memphis": {
+      "CBS": {"callSign":"WREG-TV","channel":"3"},
+      "FOX": {"callSign":"WHBQ-TV","channel":"13"},
+      "NBC": {"callSign":"WMC-TV","channel":"5"},
+      "ABC": {"callSign":"WATN-TV","channel":"24"}
+    },
+    "buffalo": {
+      "CBS": {"callSign":"WIVB-TV","channel":"4"},
+      "FOX": {"callSign":"WUTV","channel":"29"},
+      "NBC": {"callSign":"WGRZ","channel":"2"},
+      "ABC": {"callSign":"WKBW-TV","channel":"7"}
+    },
+    "knoxville": {
+      "CBS": {"callSign":"WVLT-TV","channel":"8"},
+      "FOX": {"callSign":"WTNZ","channel":"43"},
+      "NBC": {"callSign":"WBIR-TV","channel":"10"},
+      "ABC": {"callSign":"WATE-TV","channel":"6"}
+    },
+    "honolulu": {
+      "CBS": {"callSign":"KGMB","channel":"5"},
+      "FOX": {"callSign":"KHON-TV","channel":"2"},
+      "NBC": {"callSign":"KHNL","channel":"13"},
+      "ABC": {"callSign":"KITV","channel":"4"}
+    },
+    "anchorage": {
+      "CBS": {"callSign":"KTUU-TV","channel":"5.11","verify":true},
+      "FOX": {"callSign":"KTBY","channel":"4"},
+      "NBC": {"callSign":"KTUU-TV","channel":"2"},
+      "ABC": {"callSign":"KYUR","channel":"13"}
+    },
+    "green-bay": {
+      "CBS": {"callSign":"WFRV-TV","channel":"5"},
+      "FOX": {"callSign":"WLUK-TV","channel":"11"},
+      "NBC": {"callSign":"WGBA-TV","channel":"26"},
+      "ABC": {"callSign":"WBAY-TV","channel":"2"}
     }
   }
 }

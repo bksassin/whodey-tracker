@@ -43,6 +43,7 @@ import { leagueGamesFromNflverse, oddsHistoryFromNflverse, scheduleFromNflverse 
 import { overlaySeason } from './adapters/odds-history-overlay'
 import { buildOddsResponse, oddsFromEspn } from './adapters/odds'
 import { mergeNews, newsFromRss } from './adapters/rss'
+import { clubFeed } from '../src/lib/clubSites'
 import { buildPregame, planWeather, predictorFromEspn, venueForGame, weatherFromOpenMeteo } from './adapters/pregame'
 import { openMeteo } from './upstream/openmeteo'
 import { bracketComplete, bracketFromEspn } from './adapters/bracket'
@@ -334,19 +335,19 @@ export async function getLive(env: UpstreamEnv, eventId: string, teamId: string 
 }
 
 /**
- * The team's news: ESPN for every team, plus Bengals.com for the Bengals (other clubs' sites are
- * added in Phase 5, once each source is checked).
+ * The team's news: ESPN for every team, plus the club's own feed where its terms offer one
+ * (src/lib/clubSites.ts).
  */
 export function getNews(env: UpstreamEnv, teamId: string = DEFAULT_TEAM_ID): Promise<CacheResult<Sourced<NewsItem[]>>> {
   return cached(`news:${teamId}`, TTL.news, async () => {
-    const clubSite = teamId === DEFAULT_TEAM_ID ? rss.bengalsNews(env) : Promise.resolve(null)
-    const [club, espnNews] = await Promise.allSettled([clubSite, espn.news(env, teamId)])
+    const site = clubFeed(teamId)
+    const [club, espnNews] = await Promise.allSettled([site ? rss.clubNews(env, site) : Promise.resolve(null), espn.news(env, teamId)])
     if (espnNews.status === 'rejected' && (club.status === 'rejected' || club.value === null)) throw espnNews.reason
     const lists: NewsItem[][] = []
     const sources: string[] = []
-    if (club.status === 'fulfilled' && club.value !== null) {
-      lists.push(newsFromRss(club.value))
-      sources.push('bengals.com')
+    if (site && club.status === 'fulfilled' && club.value !== null) {
+      lists.push(newsFromRss(club.value, site))
+      sources.push(site.domain)
     }
     if (espnNews.status === 'fulfilled') {
       lists.push(newsFromEspn(espnNews.value))

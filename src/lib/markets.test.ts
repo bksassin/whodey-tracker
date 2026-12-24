@@ -16,9 +16,10 @@ describe('markets', () => {
     expect(MARKETS.filter((m) => m.footprint)).toHaveLength(8)
     for (const id of HOME_MARKETS) expect(marketById(id)?.footprint).toBe(true)
   })
-  it('affiliates only exist for footprint markets', () => {
+  it('every listed market has its stations', () => {
     expect(affiliatesFor('cincinnati')?.CBS?.callSign).toBe('WKRC-TV')
-    expect(affiliatesFor('denver')).toBeUndefined()
+    expect(affiliatesFor('denver')?.CBS?.callSign).toBe('KCNC-TV')
+    for (const m of MARKETS) expect(affiliatesFor(m.id), m.id).toBeDefined()
     expect(affiliatesFor(null)).toBeUndefined()
   })
 })

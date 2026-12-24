@@ -1,4 +1,6 @@
-{"source":"Hand-maintained. Footprint markets and Nielsen 2025-26 ranks from docs/research/broadcast-and-local-markets.md (ranks only where the research states them). Other entries: large US TV markets with approximate principal-city coordinates for nearest-market fallback; no affiliates. Market names approximate, not Nielsen data.","markets":[
+{
+  "source": "Hand-maintained. Footprint markets and Nielsen 2025-26 ranks from docs/research/broadcast-and-local-markets.md (ranks only where the research states them). Other entries: large US TV markets with approximate principal-city coordinates for nearest-market fallback. Market names approximate, not Nielsen data.",
+  "markets": [
     {"id":"cincinnati","name":"Cincinnati","state":"OH","lat":39.1,"lon":-84.51,"rank":37,"footprint":true},
     {"id":"dayton","name":"Dayton","state":"OH","lat":39.76,"lon":-84.19,"rank":64,"footprint":true},
     {"id":"columbus","name":"Columbus","state":"OH","lat":39.96,"lon":-83,"rank":35,"footprint":true},

@@ -1,5 +1,6 @@
-// Bengals.com RSS → NewsItem[]. DOM-free: a small regex parser is enough for this flat feed.
+// A club's RSS feed → NewsItem[] (every club site uses the same feed format). DOM-free: a small regex parser is enough for this flat feed.
 // We keep title, link, pubDate, short description (HTML stripped), guid and the enclosure thumbnail. No body.
+import type { ClubSite } from '../../src/lib/clubSites'
 import type { NewsImage, NewsItem } from '../../src/lib/types'
 
 function tag(block: string, name: string): string | null {
@@ -9,13 +10,13 @@ function tag(block: string, name: string): string | null {
 }
 
 /** <enclosure url="…" type="image/…"> or <media:content url="…">: the feed's own thumbnail. */
-function imageOf(block: string): NewsImage | null {
+function imageOf(block: string, credit: string): NewsImage | null {
   const enc = /<enclosure\s[^>]*url="([^"]+)"[^>]*>/i.exec(block)
   const encType = enc ? /type="([^"]+)"/i.exec(enc[0])?.[1] : null
   const media = /<media:(?:content|thumbnail)\s[^>]*url="([^"]+)"/i.exec(block)
   const url = enc && (!encType || encType.startsWith('image/')) ? enc[1] : media?.[1]
   if (!url || !/^https:\/\//.test(url)) return null
-  return { url: decodeEntities(url), width: null, height: null, credit: 'Bengals.com' }
+  return { url: decodeEntities(url), width: null, height: null, credit }
 }
 
 function unwrapCdata(s: string): string {
@@ -40,7 +41,7 @@ export function stripHtml(s: string): string {
     .trim()
 }
 
-export function newsFromRss(xml: string): NewsItem[] {
+export function newsFromRss(xml: string, club: Pick<ClubSite, 'domain' | 'label'>): NewsItem[] {
   const out: NewsItem[] = []
   const items = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? []
   for (const it of items) {
@@ -54,13 +55,13 @@ export function newsFromRss(xml: string): NewsItem[] {
     const guid = tag(it, 'guid')
     const summary = desc ? stripHtml(desc) : ''
     out.push({
-      id: `bengals-${guid ?? link}`,
+      id: `${club.domain}-${guid ?? link}`,
       title: stripHtml(title),
       summary: summary || null,
       url: decodeEntities(link),
-      source: 'bengals.com',
+      source: club.domain,
       publishedAt: new Date(t).toISOString(),
-      image: imageOf(it),
+      image: imageOf(it, club.label),
     })
   }
   return out

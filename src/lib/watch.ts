@@ -5,7 +5,8 @@
 import type { Broadcast, Game } from './types'
 import streamingData from '../data/streaming.json'
 import radioData from '../data/radio.json'
-import { DEFAULT_TEAM_ID } from './teams'
+import teamMediaData from '../data/team-media.json'
+import { DEFAULT_TEAM_ID, teamProfile } from './teams'
 import {
   AFFILIATES,
   haversineKm,
@@ -69,9 +70,12 @@ export interface RadioTable {
 }
 
 export interface WatchTables {
+  /** "Bengals": the followed team's name, for the notes. */
+  team: string
   /**
-   * The team's broadcast area (home markets, stations known to carry it) is in the tables. False: no
-   * market is called home, local or out of market, only "your local station may carry it".
+   * How far the team's CBS/FOX games reach beyond its home markets is known, so a far market can be
+   * called out of market. False: outside the home markets the card only says the local station may
+   * carry the game.
    */
   localTv: boolean
   streaming: StreamingTable
@@ -82,6 +86,7 @@ export interface WatchTables {
 }
 
 export const defaultTables: WatchTables = {
+  team: 'Bengals',
   localTv: true,
   streaming: streamingData as StreamingTable,
   affiliates: AFFILIATES,
@@ -93,18 +98,42 @@ export const defaultTables: WatchTables = {
 /** National radio options that carry every team's games. */
 const NATIONAL_RADIO = ['NFL+ audio', 'SiriusXM']
 
-const generalTables: WatchTables = {
-  ...defaultTables,
-  localTv: false,
-  homeMarkets: [],
-  radio: { ...defaultTables.radio, flagships: NATIONAL_RADIO.map((label) => ({ label })) },
+/** One team's researched local data (src/data/team-media.json, sources in docs/research/team-media-2026.md). */
+interface TeamMedia {
+  homeMarkets: string[]
+  flagships: { label: string }[]
+}
+const TEAM_MEDIA = teamMediaData.teams as Record<string, TeamMedia>
+
+const built = new Map<string, WatchTables>()
+
+function tablesFor(teamId: string): WatchTables {
+  const hit = built.get(teamId)
+  if (hit) return hit
+  const media = TEAM_MEDIA[teamId]
+  const flagships = media?.flagships.length ? media.flagships : NATIONAL_RADIO.map((label) => ({ label }))
+  const t: WatchTables = {
+    ...defaultTables,
+    team: teamProfile(teamId).team.name,
+    localTv: false,
+    // The usual over-the-air station for cable and streaming games is only known for the Bengals.
+    streaming: { ...defaultTables.streaming, homeMarketOta: {} },
+    homeMarkets: media?.homeMarkets ?? [],
+    radio: { ...defaultTables.radio, flagships },
+  }
+  built.set(teamId, t)
+  return t
 }
 
-/** True when the app knows this team's TV area. Only the Bengals' has been researched so far. */
+/** True when the app knows how far this team's regional games reach. Only the Bengals' has been researched. */
 export const hasLocalTv = (teamId: string) => teamId === DEFAULT_TEAM_ID
 
 /** The tables to resolve "where to watch" with for a followed team. */
-export const watchTables = (teamId: string): WatchTables => (hasLocalTv(teamId) ? defaultTables : generalTables)
+export const watchTables = (teamId: string): WatchTables => (hasLocalTv(teamId) ? defaultTables : tablesFor(teamId))
+
+/** Markets to list first for a team: its broadcast area when known, else its home markets. */
+export const teamAreaMarkets = (teamId: string): string[] =>
+  hasLocalTv(teamId) ? MARKETS.filter((m) => m.footprint).map((m) => m.id) : [...watchTables(teamId).homeMarkets]
 
 const PRESEASON_NETWORK = 'Bengals Preseason TV Network'
 const REGIONAL = new Set(['CBS', 'FOX'])
@@ -139,13 +168,13 @@ export function primaryNetwork(broadcasts: Broadcast[], tables: WatchTables = de
 export const FOOTPRINT_RADIUS_KM = 402
 
 /**
- * A market is clearly outside the Bengals' broadcast footprint when it is not a home market, has
- * no curated affiliates, is not flagged footprint, and its principal city is more than ~250 miles
+ * A market is clearly outside the Bengals' broadcast footprint when it is not a home market, is not
+ * flagged footprint, and its principal city is more than ~250 miles
  * from Cincinnati. Used to give ZIP/location-based (approximate) markets out-of-market guidance.
  */
 export function isOutsideFootprint(marketId: string, tables: WatchTables = defaultTables): boolean {
   const market = tables.markets.find((m) => m.id === marketId)
-  if (!market || market.footprint || tables.homeMarkets.includes(marketId) || tables.affiliates[marketId]) return false
+  if (!market || market.footprint || tables.homeMarkets.includes(marketId)) return false
   const cin = tables.markets.find((m) => m.id === 'cincinnati')
   if (!cin) return false
   return haversineKm(cin.lat, cin.lon, market.lat, market.lon) > FOOTPRINT_RADIUS_KM
@@ -249,7 +278,7 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
     if (isHome && ['Prime Video', 'ESPN', 'NFL Network', 'Netflix'].includes(network)) {
       const usual = tables.streaming.homeMarketOta[network]
       notes.push(
-        `${network} games also air free over the air in the Bengals' home markets; the station is announced per game.` +
+        `${network} games also air free over the air in the ${tables.team}' home markets; the station is announced per game.` +
           (usual ? ` ${network} games have typically aired on ${usual}; confirm per game.` : ''),
       )
     }
@@ -268,7 +297,7 @@ export function resolveWatch(game: Game, settings: WatchSettings, tables: WatchT
       network,
       station,
       inMarketStreaming: inMarket,
-      notes: [...verifyNote(station), 'Bengals home market: local carriage is guaranteed.'],
+      notes: [...verifyNote(station), `${tables.team} home market: local carriage is guaranteed.`],
     })
   }
   const regionalNotes = [
@@ -328,7 +357,7 @@ export function cardNotes(info: Pick<WatchInfo, 'notes'>): string[] {
     /^Likely not on local TV/,
     /^Based on the nearest market/,
     /^National broadcast:/,
-    /^Bengals home market:/,
+    /home market: local carriage/,
     /^Network not announced yet\.$/,
     /^Pick your TV market/,
   ]

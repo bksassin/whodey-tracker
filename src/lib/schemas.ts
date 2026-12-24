@@ -323,7 +323,7 @@ export const newsItemSchema = z.object({
   title: z.string(),
   summary: nstr,
   url: z.string(),
-  source: z.enum(['bengals.com', 'espn']),
+  source: z.string(),
   publishedAt: z.string(),
   image: z.optional(z.nullable(z.object({ url: z.string(), width: z.nullable(z.number()), height: z.nullable(z.number()), credit: nstr }))),
 })
