@@ -137,7 +137,7 @@ Done for the website:
 - Replayed Packers v Dolphins (Week 15) as a Packers fan: /?replay=401873133 with the Packers picked.
 - Real Chrome: installable, team manifest and icons load, Home, Schedule, Standings, Roster and Odds open offline.
 - Fixed: the playoff magic number could be far too low, or a live team shown as out of reach, when rivals
-  who still play each other can't all reach a win total (magic.test.ts). Who Dey Tracker (main) still has it.
+  who still play each other can't all reach a win total (magic.test.ts). Also ported to Who Dey Tracker (2a6531c).
 
 Later, when they ask:
 - Android app for First Down: own app id, sends `teamId`, icon switching per team, new APK.
