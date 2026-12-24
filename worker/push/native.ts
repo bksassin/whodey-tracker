@@ -5,13 +5,16 @@
 //   - Firebase Functions: Firestore collection `fcmTokens` + firebase-admin messaging (./fcm.ts)
 //   - Vite dev: memoryNativeStore() below + a logging fake sender (no credentials locally)
 //   - Cloudflare fallback: absent, so the /api/push/native/* routes answer 503
-// Privacy: a token doc stores only the token, the alert prefs and three timestamps.
+// Privacy: a token doc stores only the token, the picked team, the alert prefs and three timestamps.
+import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
 import type { PushPrefs } from '../../src/lib/types'
 import type { PushPayload, SendOpts, SendResult } from './sender'
-import { normalizePrefs, subscriptionId, wantsAlert } from './store'
+import { followedTeam, normalizePrefs, subscriptionId, wantsAlert } from './store'
 
 export interface StoredToken {
   token: string
+  /** ESPN id of the team this device follows (absent on older docs = Bengals). */
+  teamId?: string
   prefs: PushPrefs
   createdAt: string
   updatedAt: string
@@ -19,12 +22,12 @@ export interface StoredToken {
 }
 
 export interface NativeStore {
-  upsert(token: string, prefs: PushPrefs, now?: Date): Promise<StoredToken>
+  upsert(token: string, prefs: PushPrefs, teamId?: string, now?: Date): Promise<StoredToken>
   /** True when something was removed. */
   remove(token: string): Promise<boolean>
   get(token: string): Promise<StoredToken | null>
-  /** Tokens that want this alert (`wantsAlert`: a missing pref counts as on). */
-  listFor(kind: keyof PushPrefs): Promise<StoredToken[]>
+  /** `teamId`'s tokens that want this alert (`wantsAlert`: a missing pref counts as on). */
+  listFor(kind: keyof PushPrefs, teamId: string): Promise<StoredToken[]>
   markTested(token: string, at: string): Promise<void>
 }
 
@@ -61,12 +64,13 @@ export function memoryNativeStore(): NativeStore & { size(): number } {
   const clone = <T>(v: T): T => structuredClone(v)
   return {
     size: () => tokens.size,
-    async upsert(token, prefs, now = new Date()) {
+    async upsert(token, prefs, teamId = DEFAULT_TEAM_ID, now = new Date()) {
       const id = await tokenId(token)
       const prev = tokens.get(id)
       const at = now.toISOString()
       const next: StoredToken = {
         token,
+        teamId,
         prefs: normalizePrefs(prefs),
         createdAt: prev?.createdAt ?? at,
         updatedAt: at,
@@ -82,8 +86,8 @@ export function memoryNativeStore(): NativeStore & { size(): number } {
       const t = tokens.get(await tokenId(token))
       return t ? clone(t) : null
     },
-    async listFor(kind) {
-      return [...tokens.values()].filter((t) => wantsAlert(t.prefs, kind)).map(clone)
+    async listFor(kind, teamId) {
+      return [...tokens.values()].filter((t) => followedTeam(t) === teamId && wantsAlert(t.prefs, kind)).map(clone)
     },
     async markTested(token, at) {
       const t = tokens.get(await tokenId(token))

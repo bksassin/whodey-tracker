@@ -51,8 +51,7 @@ async function setup(subs: Sub[] = [{ endpoint: 'https://fcm.googleapis.com/fcm/
   let l: LiveGame | null = null
   let liveCalls = 0
   const deps: WatcherDeps = {
-    season: async () => 2026,
-    schedule: async () => [game({ id: '1', date: '2026-12-13T18:00:00.000Z', state: 'post', status: 'final' }), g],
+    games: async () => [game({ id: '1', date: '2026-12-13T18:00:00.000Z', state: 'post', status: 'final' }), g],
     live: async () => {
       liveCalls++
       if (!l) throw new Error('no live')
@@ -61,8 +60,10 @@ async function setup(subs: Sub[] = [{ endpoint: 'https://fcm.googleapis.com/fcm/
   }
   const tick = (now: number) => runAlertsTick({}, push, now, deps)
   const tickWith = (now: number, native: NativePushEnv) => runAlertsTick({}, push, now, deps, native)
+  /** The one followed game's saved state. */
+  const state = async () => (await store.getStates())['401873129'] ?? null
   return {
-    store, sent, tick, tickWith,
+    state, store, sent, tick, tickWith,
     setGame: (over: Partial<Game>) => (g = game(over)),
     setLive: (v: LiveGame | null) => (l = v),
     liveCalls: () => liveCalls,
@@ -73,9 +74,9 @@ describe('alerts watcher', () => {
   it('does nothing (and calls nothing live) far from a game', async () => {
     const t = await setup()
     const r = await t.tick(KICK - 3 * 3600_000)
-    expect(r).toEqual({ eventId: null, active: false, sent: [] })
+    expect(r).toEqual({ eventIds: [], active: false, sent: [] })
     expect(t.liveCalls()).toBe(0)
-    expect(await t.store.getState()).toBeNull()
+    expect(await t.state()).toBeNull()
   })
 
   it('pregame: once, inside 30 min of kickoff, not before', async () => {
@@ -143,7 +144,7 @@ describe('alerts watcher', () => {
     await t.tick(KICK + 60 * MIN)
     expect(t.sent).toHaveLength(1)
     expect(t.sent[0]?.payload).toMatchObject({ title: 'Bengals 14, Panthers 3', body: 'Touchdown Bengals! Chase 12 yd pass · 2nd quarter, 5:55' })
-    expect((await t.store.getState())?.scoringIds).toEqual(['a', 'b', 'c'])
+    expect((await t.state())?.scoringIds).toEqual(['a', 'b', 'c'])
     await t.tick(KICK + 61 * MIN)
     expect(t.sent).toHaveLength(1)
   })
@@ -172,7 +173,7 @@ describe('alerts watcher', () => {
     const t = await setup()
     t.setGame({ state: 'post', status: 'final' })
     t.setLive(live({ state: 'post', status: 'final' }))
-    expect((await t.tick(KICK + 11 * 3600_000)).eventId).toBeNull()
+    expect((await t.tick(KICK + 11 * 3600_000)).eventIds).toEqual([])
     expect(t.sent).toHaveLength(0)
   })
 
@@ -194,7 +195,7 @@ describe('alerts watcher', () => {
     )
     const r = await t.tick(KICK - 15 * MIN)
     expect(t.sent.map((s) => s.endpoint).sort()).toEqual(['https://fcm.googleapis.com/fcm/send/all', 'https://fcm.googleapis.com/fcm/send/gone'])
-    expect(r.sent).toEqual([{ kind: 'pregame', ok: 1, gone: 1, error: 0 }])
+    expect(r.sent).toEqual([{ eventId: '401873129', teamId: '4', kind: 'pregame', ok: 1, gone: 1, error: 0 }])
     expect(t.store.size()).toBe(2)
     expect(await t.store.get('https://fcm.googleapis.com/fcm/send/gone')).toBeNull()
   })
@@ -203,15 +204,15 @@ describe('alerts watcher', () => {
     const t = await setup()
     const store = t.store
     const order: string[] = []
-    const origSet = store.setState.bind(store)
-    store.setState = async (s) => {
+    const origSet = store.setStates.bind(store)
+    store.setStates = async (s) => {
       order.push('state')
       return origSet(s)
     }
     const origList = store.listFor.bind(store)
-    store.listFor = async (k) => {
+    store.listFor = async (k, team) => {
       order.push('list')
-      return origList(k)
+      return origList(k, team)
     }
     await t.tick(KICK - 10 * MIN)
     expect(order).toEqual(['state', 'list'])
@@ -246,7 +247,7 @@ describe('alerts watcher', () => {
     expect(nsent[0]?.payload).toEqual(t.sent[0]?.payload)
     expect(nsent[0]?.ttl).toBe(30 * 60)
     expect(nsent[0]?.topic).toBe('g401873129')
-    expect(r.sent).toEqual([{ kind: 'pregame', ok: 2, gone: 1, error: 1, native: { ok: 1, gone: 1, error: 1 } }])
+    expect(r.sent).toEqual([{ eventId: '401873129', teamId: '4', kind: 'pregame', ok: 2, gone: 1, error: 1, native: { ok: 1, gone: 1, error: 1 } }])
     expect(nstore.size()).toBe(3)
     expect(await nstore.get('tok-gone-ccccccccccccccc')).toBeNull()
 
@@ -267,7 +268,7 @@ describe('alerts watcher', () => {
     }
     const r = await t.tickWith(KICK - 15 * MIN, native)
     expect(t.sent).toHaveLength(1)
-    expect(r.sent).toEqual([{ kind: 'pregame', ok: 1, gone: 0, error: 0, native: { ok: 0, gone: 0, error: 0 } }])
+    expect(r.sent).toEqual([{ eventId: '401873129', teamId: '4', kind: 'pregame', ok: 1, gone: 0, error: 0, native: { ok: 0, gone: 0, error: 0 } }])
     expect(warn).toHaveBeenCalled()
     warn.mockRestore()
   })
@@ -282,8 +283,8 @@ describe('alerts watcher', () => {
     const t = await setup()
     t.setGame({ state: 'in', status: 'in_progress' })
     const r = await t.tick(KICK + 10 * MIN)
-    expect(r).toMatchObject({ eventId: '401873129', active: true, sent: [] })
-    expect(await t.store.getState()).toBeNull()
+    expect(r).toMatchObject({ eventIds: ['401873129'], active: true, sent: [] })
+    expect(await t.state()).toBeNull()
   })
 })
 
@@ -392,12 +393,12 @@ describe('halftime and close-game alerts', () => {
     expect(r.state).toMatchObject({ halftimeSent: true, closeSent: false })
 
     const t = await setup()
-    await t.store.setState(old)
+    await t.store.setStates({ [g.id]: old })
     t.setGame({ state: 'in', status: 'in_progress' })
     t.setLive(late())
     await t.tick(NOW)
     expect(t.sent.map((s) => s.payload.kind)).toEqual(['close'])
-    const saved = await t.store.getState()
+    const saved = await t.state()
     expect(saved).toMatchObject({ halftimeSent: false, closeSent: true })
   })
 
@@ -411,7 +412,7 @@ describe('halftime and close-game alerts', () => {
     ])
     expect((await t.store.get('https://fcm.googleapis.com/fcm/send/old'))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
     t.setGame({ state: 'in', status: 'in_progress' })
-    await t.store.setState(seen())
+    await t.store.setStates({ [g.id]: seen() })
     t.setLive(late())
     await t.tick(NOW)
     expect(t.sent.map((s) => `${s.endpoint.split('/').pop()} ${s.payload.kind}`)).toEqual(['old close'])
@@ -432,24 +433,5 @@ describe('alerts for another team (the schedule game’s side is "us")', () => {
     const s = decide(g, scored, { ...seen, halftimeSent: true }, NOW)
     expect(s.out[0]!.payload.title).toBe('Panthers 17, Bengals 14')
     expect(s.out[0]!.payload.body).toMatch(/^Touchdown Panthers!/)
-  })
-
-  it('the tick asks for the team’s schedule and live game', async () => {
-    const asked: string[] = []
-    const deps: WatcherDeps = {
-      season: async () => 2026,
-      schedule: async (_e, _s, teamId) => {
-        asked.push(`schedule ${teamId}`)
-        return []
-      },
-      live: async (_e, _id, teamId) => {
-        asked.push(`live ${teamId}`)
-        throw new Error('no live')
-      },
-    }
-    const push = { store: memoryStore(), publicKey: 'k', sender: { send: async () => 'ok' as const } } as PushEnv
-    await runAlertsTick({}, push, KICK, deps, null, '29')
-    await runAlertsTick({}, push, KICK, deps)
-    expect(asked).toEqual(['schedule 29', 'schedule 4'])
   })
 })

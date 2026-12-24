@@ -27,6 +27,7 @@ import { nflverse } from './upstream/nflverse'
 import { rss } from './upstream/rss'
 import { UpstreamError, type UpstreamEnv } from './upstream/http'
 import {
+  bothSidesFromScoreboard,
   gamesFromSchedule,
   injuriesFromEspn,
   leagueJustPlayed,
@@ -106,6 +107,18 @@ const nowIso = () => new Date().toISOString()
 
 /** The whole-league nflverse games file, shared by every team's schedule fallback and odds history. */
 const gamesCsv = (env: UpstreamEnv): Promise<string> => cached('nflverse:games-csv', TTL.gamesCsv, () => nflverse.gamesCsv(env)).then((r) => r.value)
+
+/**
+ * This week's NFL games from both sides, for the alert watcher. One small request covers the whole
+ * league; re-read every minute around a game, else every 5.
+ */
+export function getNflGames(env: UpstreamEnv): Promise<CacheResult<Game[]>> {
+  const ttl = (games: Game[]) => {
+    const now = Date.now()
+    return games.some((g) => g.state === 'in' || (g.state === 'pre' && Date.parse(g.date) - now <= 45 * 60_000)) ? 60 : 300
+  }
+  return cached('nfl-games', ttl, async () => bothSidesFromScoreboard(await espn.scoreboard(env)))
+}
 
 export function getSeason(env: UpstreamEnv): Promise<CacheResult<Sourced<SeasonInfo>>> {
   return cached('season', TTL.season, async () => {

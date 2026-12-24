@@ -57,8 +57,8 @@ describe('push routes', () => {
     expect((await store.get(sub.endpoint))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
     expect((await post('subscribe', { subscription: sub, prefs: { ...prefs, halftime: false, close: true } })).status).toBe(200)
     expect((await store.get(sub.endpoint))?.prefs).toEqual({ pregame: true, scores: true, halftime: false, close: true, final: true })
-    expect((await store.listFor('halftime')).length).toBe(0)
-    expect((await store.listFor('close')).length).toBe(1)
+    expect((await store.listFor('halftime', '4')).length).toBe(0)
+    expect((await store.listFor('close', '4')).length).toBe(1)
     expect((await post('subscribe', { subscription: sub, prefs: { ...prefs, halftime: 'yes' } })).status).toBe(400)
     expect((await post('subscribe', { subscription: sub, prefs: { pregame: true, scores: true, halftime: true, close: true } })).status).toBe(400)
   })
@@ -78,7 +78,7 @@ describe('push routes', () => {
     const saved = await store.get(sub.endpoint)
     expect(saved?.prefs.scores).toBe(false)
     // Only endpoint, keys, prefs and timestamps are kept.
-    expect(Object.keys(saved!).sort()).toEqual(['createdAt', 'endpoint', 'keys', 'lastTestAt', 'prefs', 'updatedAt'])
+    expect(Object.keys(saved!).sort()).toEqual(['createdAt', 'endpoint', 'keys', 'lastTestAt', 'prefs', 'teamId', 'updatedAt'])
     expect((await post('unsubscribe', { endpoint: sub.endpoint })).status).toBe(200)
     expect(store.size()).toBe(0)
     expect((await post('unsubscribe', { endpoint: sub.endpoint })).status).toBe(200) // idempotent

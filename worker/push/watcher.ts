@@ -1,18 +1,18 @@
-// Game-alert watcher: one tick decides what (if anything) to push for the followed team's current
-// game (`teamId`, default the Bengals; "us" in the alerts is the team the schedule game belongs to).
+// Game-alert watcher: one tick looks at every NFL game that is on (or close to it), decides what (if
+// anything) to push, and sends each side's wording only to that team's fans ("us" in an alert is the
+// team the Game belongs to: every game is listed twice, once from each side).
 // Called every minute by the Firebase scheduled function `gameAlerts` (3 ticks a minute while a
 // game is live). State per game lives in the store so each alert goes out at most once; it is
-// written BEFORE sending (at-most-once beats duplicate spam if a send or the function dies).
+// written BEFORE sending, and all games share one document, so a tick is one read (at-most-once beats duplicate spam if a send or the function dies).
 // Each alert goes to both channels: Web Push subscriptions (env PUSH) and, when the host injects
 // it, the Android app's FCM tokens (env NATIVE_PUSH). The alert state lives in the web store.
 // Alerts: pregame, kickoff, each score, halftime, close game (last 2:00 of the 4th/OT within one
 // score), final. Wording (plain English, for fans who don't follow every detail) is in ./text.ts.
-import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
-import { getLive, getSchedule, getSeason, mapLimit } from '../services'
+import { getLive, getNflGames, mapLimit } from '../services'
 import type { PushEnv, PushKind, PushPayload, SendOpts } from './sender'
-import type { AlertState } from './store'
+import type { AlertState, AlertStates } from './store'
 import type { NativePushEnv } from './native'
 import { closeBody, describeScoringPlay, finalTitle, halftimeBody, leadNote, parseClock, scoreBody, scoreLine, whenText, type Score } from './text'
 
@@ -27,24 +27,24 @@ const LIVE_CHECK_BEFORE_MS = 5 * MIN
 /** A finished game is still eligible for its final alert this long after kickoff (~6 h after it ends). */
 export const FINAL_WINDOW_MS = 10 * HOUR
 const SEND_CONCURRENCY = 10
+/** Games looked up at once, and teams sent to at once (a Sunday has up to nine games on together). */
+const GAME_CONCURRENCY = 5
+/** One game's slow lookup must not hold up the others' alerts; it is tried again next tick. */
+export const watcherTiming = { liveTimeoutMs: 8_000 }
+/** Forget a game's state this long after it last changed. */
+const STATE_KEEP_MS = 3 * 24 * HOUR
 const SKIP_STATUSES = new Set(['postponed', 'canceled', 'suspended'])
 
 export interface WatcherDeps {
-  season: (env: UpstreamEnv) => Promise<number>
-  schedule: (env: UpstreamEnv, season: number, teamId: string) => Promise<Game[]>
-  live: (env: UpstreamEnv, eventId: string, teamId: string) => Promise<LiveGame>
-}
-
-function seasonGuess(now: number): number {
-  const d = new Date(now)
-  return d.getUTCMonth() < 7 ? d.getUTCFullYear() - 1 : d.getUTCFullYear()
+  /** This week's NFL games, each listed twice: from the home side and from the away side. */
+  games: (env: UpstreamEnv) => Promise<Game[]>
+  live: (env: UpstreamEnv, eventId: string) => Promise<LiveGame>
 }
 
 export const defaultDeps: WatcherDeps = {
-  season: (env) => getSeason(env).then((r) => r.value.data.year),
-  schedule: (env, season, teamId) => getSchedule(env, season, teamId).then((r) => r.value.data.games),
+  games: (env) => getNflGames(env).then((r) => r.value),
   // Live TTL is 15 s while in progress, so 20-s ticks always see a fresh summary.
-  live: (env, id, teamId) => getLive(env, id, teamId).then((r) => r.value.data),
+  live: (env, id) => getLive(env, id).then((r) => r.value.data),
 }
 
 export interface Outgoing {
@@ -54,15 +54,22 @@ export interface Outgoing {
 }
 
 export interface TickResult {
-  /** Event id the watcher is following, or null when there is nothing to do. */
-  eventId: string | null
-  /** True while the game is in progress or kickoff is minutes away: run more ticks this minute. */
+  /** Event ids the watcher is following (empty when there is nothing to do). */
+  eventIds: string[]
+  /** True while a game is in progress or kickoff is minutes away: run more ticks this minute. */
   active: boolean
   /**
-   * One entry per alert sent. ok/gone/error count both channels together; `native` (present only
+   * One entry per alert and team. ok/gone/error count both channels together; `native` (present only
    * when a native channel was given) is the Android app's share of those counts.
    */
-  sent: { kind: PushPayload['kind']; ok: number; gone: number; error: number; native?: Tally }[]
+  sent: SentAlert[]
+}
+
+export interface SentAlert extends Tally {
+  eventId: string
+  teamId: string
+  kind: PushPayload['kind']
+  native?: Tally
 }
 
 export interface Tally {
@@ -71,23 +78,17 @@ export interface Tally {
   error: number
 }
 
-const IDLE: TickResult = { eventId: null, active: false, sent: [] }
+const IDLE: TickResult = { eventIds: [], active: false, sent: [] }
 
-/** The Bengals game worth watching right now, if any. */
-export function relevantGame(games: Game[], state: AlertState | null, now: number): Game | null {
-  let best: { g: Game; rank: number } | null = null
-  for (const g of games) {
-    if (SKIP_STATUSES.has(g.status)) continue
-    const k = Date.parse(g.date)
-    if (!Number.isFinite(k)) continue
-    let rank = 0
-    if (g.state === 'in') rank = 3
-    // 'pre' past kickoff: the cached schedule can lag the real state, so keep checking for a while.
-    else if (g.state === 'pre' && g.timeValid && k - now <= PREGAME_LOOKAHEAD_MS && now - k <= FINAL_WINDOW_MS) rank = 2
-    else if (g.state === 'post' && now - k >= 0 && now - k <= FINAL_WINDOW_MS && !(state?.eventId === g.id && state.finalSent)) rank = 1
-    if (rank && (!best || rank > best.rank)) best = { g, rank }
-  }
-  return best?.g ?? null
+/** Is this game worth watching right now? */
+export function isRelevant(g: Game, state: AlertState | null | undefined, now: number): boolean {
+  if (SKIP_STATUSES.has(g.status)) return false
+  const k = Date.parse(g.date)
+  if (!Number.isFinite(k)) return false
+  if (g.state === 'in') return true
+  // 'pre' past kickoff: the cached game list can lag the real state, so keep checking for a while.
+  if (g.state === 'pre') return g.timeValid && k - now <= PREGAME_LOOKAHEAD_MS && now - k <= FINAL_WINDOW_MS
+  return now - k >= 0 && now - k <= FINAL_WINDOW_MS && !state?.finalSent
 }
 
 function network(g: Game): string | null {
@@ -95,8 +96,10 @@ function network(g: Game): string | null {
   return b?.network || null
 }
 
-/** The team a schedule game belongs to (schedule games are from that team's side). */
+/** The team a Game belongs to (every Game is from one team's side). */
 const teamOf = (g: Pick<Game, 'isHome' | 'home' | 'away'>): string => (g.isHome ? g.home.id : g.away.id)
+/** That team's nickname ("Bengals"). */
+const nameOf = (g: Pick<Game, 'isHome' | 'home' | 'away'>): string => (g.isHome ? g.home.name : g.away.name)
 
 /** The followed team ("us") and the opponent from the live game, with their scores. */
 function sides(live: LiveGame, teamId: string): { us: LiveGame['home']; them: LiveGame['home']; score: Score } {
@@ -125,7 +128,7 @@ export function pregameAlert(g: Game): Outgoing {
     pref: 'pregame',
     payload: {
       kind: 'pregame',
-      title: `Bengals ${vsAt(g)} ${g.opponent.name}`,
+      title: `${nameOf(g)} ${vsAt(g)} ${g.opponent.name}`,
       body: `Kickoff in 30 minutes${net ? ` · ${net}` : ''}`,
       tag: gameTag(g.id),
       url: gameUrl(g.id),
@@ -142,7 +145,7 @@ export function pregameAlert(g: Game): Outgoing {
 export function kickoffAlert(g: Game, live: LiveGame): Outgoing {
   const early = (live.period || 1) <= 1
   const when = whenText(live.period, live.clock)
-  const title = early ? `Bengals ${vsAt(g)} ${g.opponent.name} is underway` : liveScoreLine(live, teamOf(g))
+  const title = early ? `${nameOf(g)} ${vsAt(g)} ${g.opponent.name} is underway` : liveScoreLine(live, teamOf(g))
   const body = early ? 'Kickoff! Follow along in the app.' : `No score yet${when ? ` · ${when}` : ''}`
   return {
     pref: 'scores',
@@ -215,7 +218,7 @@ export function finalAlert(g: Game, live: LiveGame | null): Outgoing {
   const score = teamHome ? { us: hs, them: as } : { us: as, them: hs }
   return {
     pref: 'final',
-    payload: { kind: 'final', title: finalTitle('Bengals', score), body: `${vsAt(g)} ${g.opponent.name} · Tap for the game story`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
+    payload: { kind: 'final', title: finalTitle(nameOf(g), score), body: `${vsAt(g)} ${g.opponent.name} · Tap for the game story`, tag: gameTag(g.id), url: gameUrl(g.id), renotify: true },
     opts: { ttl: 6 * 3600, urgency: 'normal', topic: gameTopic(g.id) },
   }
 }
@@ -344,10 +347,10 @@ function sameState(a: AlertState | null, b: AlertState): boolean {
   )
 }
 
-/** Send one alert to every subscription that wants it; delete subscriptions the push service says are gone. */
-export async function fanOut(push: PushEnv, o: Outgoing): Promise<TickResult['sent'][number]> {
-  const subs = await push.store.listFor(o.pref)
-  const tally = { kind: o.payload.kind, ok: 0, gone: 0, error: 0 }
+/** Send one alert to every subscription of `teamId` that wants it; delete subscriptions the push service says are gone. */
+export async function fanOut(push: PushEnv, o: Outgoing, teamId: string): Promise<Tally> {
+  const subs = await push.store.listFor(o.pref, teamId)
+  const tally: Tally = { ok: 0, gone: 0, error: 0 }
   await mapLimit(subs, SEND_CONCURRENCY, async (s) => {
     const r = await push.sender.send(s, o.payload, o.opts).catch(() => 'error' as const)
     tally[r]++
@@ -356,9 +359,9 @@ export async function fanOut(push: PushEnv, o: Outgoing): Promise<TickResult['se
   return tally
 }
 
-/** Send one alert to every Android app token that wants it; delete tokens FCM says are gone. */
-export async function fanOutNative(native: NativePushEnv, o: Outgoing): Promise<Tally> {
-  const tokens = await native.store.listFor(o.pref)
+/** Send one alert to every Android app token of `teamId` that wants it; delete tokens FCM says are gone. */
+export async function fanOutNative(native: NativePushEnv, o: Outgoing, teamId: string): Promise<Tally> {
+  const tokens = await native.store.listFor(o.pref, teamId)
   const tally: Tally = { ok: 0, gone: 0, error: 0 }
   await mapLimit(tokens, SEND_CONCURRENCY, async (t) => {
     const r = await native.sender.send(t.token, o.payload, o.opts).catch(() => 'error' as const)
@@ -373,61 +376,103 @@ export async function fanOutNative(native: NativePushEnv, o: Outgoing): Promise<
  * listing fails) is logged and never stops the web send; a web failure still throws as before,
  * after the native send has finished.
  */
-export async function fanOutAll(push: PushEnv, native: NativePushEnv | null, o: Outgoing): Promise<TickResult['sent'][number]> {
+export async function fanOutAll(push: PushEnv, native: NativePushEnv | null, o: Outgoing, teamId: string): Promise<Tally & { native?: Tally }> {
   const nativeRun = native
-    ? fanOutNative(native, o).catch((e) => {
+    ? fanOutNative(native, o, teamId).catch((e) => {
         console.warn('[alerts] native fan-out failed', e instanceof Error ? e.message : e)
         return null
       })
     : Promise.resolve(null)
-  const [web, nat] = await Promise.allSettled([fanOut(push, o), nativeRun])
+  const [web, nat] = await Promise.allSettled([fanOut(push, o, teamId), nativeRun])
   const n = nat.status === 'fulfilled' ? nat.value : null
   if (web.status === 'rejected') throw web.reason
   if (!native) return web.value
   const t: Tally = n ?? { ok: 0, gone: 0, error: 0 }
-  return { kind: web.value.kind, ok: web.value.ok + t.ok, gone: web.value.gone + t.gone, error: web.value.error + t.error, native: t }
+  return { ok: web.value.ok + t.ok, gone: web.value.gone + t.gone, error: web.value.error + t.error, native: t }
 }
 
-/** One watcher pass. Never throws for upstream trouble (logs and returns idle). */
+/** Live data within the time limit, or null (logged). */
+async function liveOrNull(deps: WatcherDeps, env: UpstreamEnv, eventId: string): Promise<LiveGame | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('live lookup too slow')), watcherTiming.liveTimeoutMs)
+  })
+  try {
+    return await Promise.race([deps.live(env, eventId), timeout])
+  } catch (e) {
+    console.warn(`[alerts] ${eventId} live unavailable`, e instanceof Error ? e.message : e)
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** One watcher pass over the league. Never throws for upstream trouble (logs and carries on). */
 export async function runAlertsTick(
   env: UpstreamEnv,
   push: PushEnv,
   now = Date.now(),
   deps: WatcherDeps = defaultDeps,
   native: NativePushEnv | null = null,
-  teamId: string = DEFAULT_TEAM_ID,
 ): Promise<TickResult> {
-  const season = await deps.season(env).catch(() => seasonGuess(now))
   let games: Game[]
   try {
-    games = await deps.schedule(env, season, teamId)
+    games = await deps.games(env)
   } catch (e) {
-    console.warn('[alerts] schedule unavailable', e instanceof Error ? e.message : e)
+    console.warn('[alerts] games unavailable', e instanceof Error ? e.message : e)
     return IDLE
   }
-  // Cheap check first: no store read (Firestore) on the ~99% of minutes with no game nearby.
-  if (!relevantGame(games, null, now)) return IDLE
-  const prev = await push.store.getState()
-  const g = relevantGame(games, prev, now)
-  if (!g) return IDLE
+  // Cheap check first: no store read (Firestore) on the ~95% of minutes with no game nearby.
+  if (!games.some((g) => isRelevant(g, null, now))) return IDLE
+  const states = await push.store.getStates()
+  const sidesById = new Map<string, Game[]>()
+  for (const g of games) if (isRelevant(g, states[g.id], now)) sidesById.set(g.id, [...(sidesById.get(g.id) ?? []), g])
+  if (!sidesById.size) return IDLE
 
-  const k = Date.parse(g.date)
-  let live: LiveGame | null = null
-  if (g.state !== 'pre' || now >= k - LIVE_CHECK_BEFORE_MS) {
-    live = await deps.live(env, g.id, teamId).catch((e) => {
-      console.warn('[alerts] live unavailable', e instanceof Error ? e.message : e)
-      return null
-    })
-    // Without live data only the schedule-based pregame alert can be decided safely.
-    if (!live && g.state !== 'pre') return { eventId: g.id, active: g.state === 'in', sent: [] }
+  // 1. Look and decide, every game on its own: one game's trouble never touches another's.
+  let active = false
+  const next: AlertStates = {}
+  const toSend: { g: Game; out: Outgoing[] }[] = []
+  await mapLimit([...sidesById.values()], GAME_CONCURRENCY, async (sideGames) => {
+    const g = sideGames[0]!
+    const k = Date.parse(g.date)
+    const prev = states[g.id] ?? null
+    let live: LiveGame | null = null
+    if (g.state !== 'pre' || now >= k - LIVE_CHECK_BEFORE_MS) {
+      live = await liveOrNull(deps, env, g.id)
+      // Without live data only the schedule-based pregame alert can be decided safely.
+      if (!live && g.state !== 'pre') {
+        if (g.state === 'in') active = true
+        return
+      }
+    }
+    const phase = live?.state ?? g.state
+    if (phase === 'in' || (phase === 'pre' && k - now <= LIVE_CHECK_BEFORE_MS)) active = true
+    // Both sides decide from the same live data and the same state, so they agree on the moments.
+    for (const side of sideGames) {
+      const { state, out } = decide(side, live, prev, now)
+      if (!sameState(prev, state)) next[g.id] = { ...state, updatedAt: new Date(now).toISOString() }
+      if (out.length) toSend.push({ g: side, out })
+    }
+  })
+
+  // 2. Remember, in one write, before anything goes out.
+  if (Object.keys(next).length) {
+    const kept = Object.entries(states).filter(([, s]) => !(now - Date.parse(s.updatedAt) > STATE_KEEP_MS))
+    await push.store.setStates({ ...Object.fromEntries(kept), ...next })
   }
 
-  const { state, out } = decide(g, live, prev, now)
-  if (!sameState(prev, state)) await push.store.setState({ ...state, updatedAt: new Date(now).toISOString() })
-
-  const sent: TickResult['sent'] = []
-  for (const o of out) sent.push(await fanOutAll(push, native, o))
-  const phase = live?.state ?? g.state
-  const active = phase === 'in' || (phase === 'pre' && k - now <= LIVE_CHECK_BEFORE_MS)
-  return { eventId: g.id, active, sent }
+  // 3. Send. A team's alerts go out in order; a failure for one team does not stop the others.
+  const sent: SentAlert[] = []
+  let failure: unknown = null
+  await mapLimit(toSend, GAME_CONCURRENCY, async ({ g, out }) => {
+    const teamId = teamOf(g)
+    try {
+      for (const o of out) sent.push({ eventId: g.id, teamId, kind: o.payload.kind, ...(await fanOutAll(push, native, o, teamId)) })
+    } catch (e) {
+      failure ??= e
+    }
+  })
+  if (failure) throw failure
+  return { eventIds: [...sidesById.keys()], active, sent }
 }

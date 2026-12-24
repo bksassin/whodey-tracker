@@ -4,9 +4,10 @@
 // /api/push/native/* is the same for the Android app's FCM tokens (`env.NATIVE_PUSH`, ./native.ts).
 import { Hono, type Context } from 'hono'
 import { pushPrefsSchema } from '../../src/lib/schemas'
+import { DEFAULT_TEAM_ID, teamById } from '../../src/lib/teams'
 import type { PushConfig, PushPrefs } from '../../src/lib/types'
 import { pushEnvOf, type PushPayload } from './sender'
-import { normalizePrefs, type PushSubscriptionInput } from './store'
+import { followedTeam, normalizePrefs, type PushSubscriptionInput } from './store'
 import type { UpstreamEnv } from '../upstream/http'
 import { SAMPLE_OPTS, sampleGame, samplePayloads, sendSamples } from './samples'
 import { nativePushEnvOf, validToken } from './native'
@@ -65,6 +66,12 @@ export function validPrefs(v: unknown): PushPrefs | null {
   const r = pushPrefsSchema.safeParse(v)
   // Older apps send only the three base prefs: the missing ones are saved as on.
   return r.success ? normalizePrefs(r.data) : null
+}
+
+/** The team to alert about: absent (apps before teams could be picked) = Bengals; unknown = null. */
+export function validTeam(v: unknown): string | null {
+  if (v === undefined) return DEFAULT_TEAM_ID
+  return typeof v === 'string' && teamById(v) ? v : null
 }
 
 const NO_STORE = { 'cache-control': 'no-store' }
@@ -134,12 +141,14 @@ pushRoutes.post('/subscribe', async (c) => {
   if (!push) return fail(c, 503, 'push disabled')
   const r = await readJson(c)
   if (!r.ok) return r.res
-  const b = r.body as { subscription?: unknown; prefs?: unknown } | null
+  const b = r.body as { subscription?: unknown; prefs?: unknown; teamId?: unknown } | null
   const sub = validSubscription(b?.subscription)
   if (!sub) return fail(c, 400, 'bad subscription')
   const prefs = validPrefs(b?.prefs)
   if (!prefs) return fail(c, 400, 'bad prefs')
-  await push.store.upsert(sub, prefs)
+  const teamId = validTeam(b?.teamId)
+  if (!teamId) return fail(c, 400, 'bad team')
+  await push.store.upsert(sub, prefs, teamId)
   return c.json({ ok: true }, 200, NO_STORE)
 })
 
@@ -172,8 +181,8 @@ pushRoutes.post('/test', async (c) => {
   // Count the attempt before sending, so failures are rate limited too.
   await push.store.markTested(endpoint, new Date(now).toISOString())
   // Hold the request open while waiting: work after the response may be throttled on Cloud Functions.
-  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
-  const result = await sendSamples((p) => push.sender.send(sub, p, SAMPLE_OPTS), samplePayloads(game))
+  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv, followedTeam(sub)), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
+  const result = await sendSamples((p) => push.sender.send(sub, p, SAMPLE_OPTS), samplePayloads(game, followedTeam(sub)))
   if (result === 'gone') {
     await push.store.remove(endpoint)
     return fail(c, 404, 'subscription expired')
@@ -191,12 +200,14 @@ pushRoutes.post('/native/subscribe', async (c) => {
   if (!native) return fail(c, 503, 'native push disabled')
   const r = await readJson(c)
   if (!r.ok) return r.res
-  const b = r.body as { token?: unknown; prefs?: unknown } | null
+  const b = r.body as { token?: unknown; prefs?: unknown; teamId?: unknown } | null
   const token = validToken(b?.token)
   if (!token) return fail(c, 400, 'bad token')
   const prefs = validPrefs(b?.prefs)
   if (!prefs) return fail(c, 400, 'bad prefs')
-  await native.store.upsert(token, prefs)
+  const teamId = validTeam(b?.teamId)
+  if (!teamId) return fail(c, 400, 'bad team')
+  await native.store.upsert(token, prefs, teamId)
   return c.json({ ok: true }, 200, NO_STORE)
 })
 
@@ -227,8 +238,8 @@ pushRoutes.post('/native/test', async (c) => {
     return fail(c, 429, 'test sent recently', { 'retry-after': String(wait) })
   }
   await native.store.markTested(token, new Date(now).toISOString())
-  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
-  const result = await sendSamples((p) => native.sender.send(token, p, SAMPLE_OPTS), samplePayloads(game))
+  const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv, followedTeam(saved)), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
+  const result = await sendSamples((p) => native.sender.send(token, p, SAMPLE_OPTS), samplePayloads(game, followedTeam(saved)))
   if (result === 'gone') {
     await native.store.remove(token)
     return fail(c, 404, 'subscription expired')

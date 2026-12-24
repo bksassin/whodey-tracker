@@ -53,7 +53,7 @@ describe('alert prefs compatibility', () => {
   it('memory store: three-field prefs are saved complete and listed for halftime/close', async () => {
     const store = memoryStore()
     await store.upsert({ endpoint: 'https://fcm.googleapis.com/fcm/send/x', keys: { p256dh: 'p', auth: 'a' } }, { pregame: true, scores: false, final: true })
-    expect((await store.listFor('halftime')).length).toBe(1)
-    expect((await store.listFor('scores')).length).toBe(0)
+    expect((await store.listFor('halftime', '4')).length).toBe(1)
+    expect((await store.listFor('scores', '4')).length).toBe(0)
   })
 })

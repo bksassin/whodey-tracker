@@ -71,7 +71,7 @@ export default function Privacy() {
               <B>In the Android app:</B> the Firebase Cloud Messaging token for the app on your phone.
             </li>
             <li>
-              <B>Both:</B> which alerts you picked (kickoff reminder, scores, final) and three dates: when the record was
+              <B>Both:</B> the team you follow, which alerts you picked (kickoff reminder, scores, final) and three dates: when the record was
               created, last updated and last sent a test alert.
             </li>
           </List>

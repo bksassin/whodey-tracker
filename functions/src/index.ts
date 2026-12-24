@@ -11,7 +11,8 @@ import { getMessaging } from 'firebase-admin/messaging'
 import { getRequestListener } from '@hono/node-server'
 import app from '../../worker/index'
 import { DEFAULT_UA } from '../../worker/upstream/http'
-import { listWanting, normalizePrefs, subscriptionId, type AlertState, type PushStore, type StoredSubscription } from '../../worker/push/store'
+import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
+import { listWanting, normalizePrefs, subscriptionId, type AlertState, type AlertStates, type PushStore, type StoredSubscription } from '../../worker/push/store'
 import type { PushEnv } from '../../worker/push/sender'
 import { runAlertsTick } from '../../worker/push/watcher'
 import { vapidFrom, webPushSender } from '../../worker/push/webpush'
@@ -38,14 +39,15 @@ function firestore(): Firestore {
 }
 
 /**
- * Collection `pushSubs` (doc id = sha256(endpoint)) and doc `alerts/state`. listFor: listWanting
- * (an equality query for the base prefs, a full read filtered in memory for halftime/close).
+ * Collection `pushSubs` (doc id = sha256(endpoint)) and doc `alerts/games` (`games`: alert state by
+ * event id). `alerts/state` is the single-team version's doc: read once if `alerts/games` isn't
+ * there yet, so switching over never repeats an alert.
  */
 export function firestoreStore(): PushStore {
   const subs = () => firestore().collection('pushSubs')
-  const stateDoc = () => firestore().doc('alerts/state')
+  const statesDoc = () => firestore().doc('alerts/games')
   return {
-    async upsert(sub, prefs, now = new Date()) {
+    async upsert(sub, prefs, teamId = DEFAULT_TEAM_ID, now = new Date()) {
       const ref = subs().doc(await subscriptionId(sub.endpoint))
       const at = now.toISOString()
       return firestore().runTransaction(async (tx) => {
@@ -53,6 +55,7 @@ export function firestoreStore(): PushStore {
         const next: StoredSubscription = {
           endpoint: sub.endpoint,
           keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
+          teamId,
           prefs: normalizePrefs(prefs),
           createdAt: prev?.createdAt ?? at,
           updatedAt: at,
@@ -72,18 +75,20 @@ export function firestoreStore(): PushStore {
       const snap = await subs().doc(await subscriptionId(endpoint)).get()
       return snap.exists ? (snap.data() as StoredSubscription) : null
     },
-    async listFor(kind) {
-      return listWanting<StoredSubscription>(subs(), kind)
+    async listFor(kind, teamId) {
+      return listWanting<StoredSubscription>(subs(), kind, teamId)
     },
     async markTested(endpoint, at) {
       await subs().doc(await subscriptionId(endpoint)).set({ lastTestAt: at }, { merge: true })
     },
-    async getState() {
-      const snap = await stateDoc().get()
-      return snap.exists ? (snap.data() as AlertState) : null
+    async getStates() {
+      const snap = await statesDoc().get()
+      if (snap.exists) return (snap.data() as { games?: AlertStates }).games ?? {}
+      const old = (await firestore().doc('alerts/state').get()).data() as AlertState | undefined
+      return old?.eventId ? { [old.eventId]: old } : {}
     },
-    async setState(s) {
-      await stateDoc().set(s)
+    async setStates(games) {
+      await statesDoc().set({ games })
     },
   }
 }
@@ -92,13 +97,14 @@ export function firestoreStore(): PushStore {
 export function firestoreNativeStore(): NativeStore {
   const tokens = () => firestore().collection('fcmTokens')
   return {
-    async upsert(token, prefs, now = new Date()) {
+    async upsert(token, prefs, teamId = DEFAULT_TEAM_ID, now = new Date()) {
       const ref = tokens().doc(await tokenId(token))
       const at = now.toISOString()
       return firestore().runTransaction(async (tx) => {
         const prev = (await tx.get(ref)).data() as StoredToken | undefined
         const next: StoredToken = {
           token,
+          teamId,
           prefs: normalizePrefs(prefs),
           createdAt: prev?.createdAt ?? at,
           updatedAt: at,
@@ -118,8 +124,8 @@ export function firestoreNativeStore(): NativeStore {
       const snap = await tokens().doc(await tokenId(token)).get()
       return snap.exists ? (snap.data() as StoredToken) : null
     },
-    async listFor(kind) {
-      return listWanting<StoredToken>(tokens(), kind)
+    async listFor(kind, teamId) {
+      return listWanting<StoredToken>(tokens(), kind, teamId)
     },
     async markTested(token, at) {
       await tokens().doc(await tokenId(token)).set({ lastTestAt: at }, { merge: true })
@@ -180,8 +186,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const LIVE_TICKS_MS = [0, 20_000, 40_000]
 
 /**
- * Game alerts watcher. Every minute: if no Bengals game is near (the usual case) it returns after
- * reading the cached season + schedule. Around a game it ticks at ~0 s, 20 s and 40 s.
+ * Game alerts watcher. Every minute: if no NFL game is near (the usual case) it returns after
+ * reading the cached league scoreboard. Around any game it ticks at ~0 s, 20 s and 40 s.
  */
 export const gameAlerts = onSchedule(
   { schedule: 'every 1 minutes', region: 'us-central1', timeoutSeconds: 60, memory: '256MiB', maxInstances: 1, retryCount: 0 },
@@ -202,8 +208,9 @@ export const gameAlerts = onSchedule(
         return
       }
       for (const s of r.sent) {
+        if (!s.ok && !s.gone && !s.error) continue // nobody follows that team
         const app = s.native ? ` (app: ok ${s.native.ok}, gone ${s.native.gone}, error ${s.native.error})` : ''
-        console.log(`[alerts] ${r.eventId} ${s.kind}: ok ${s.ok}, gone ${s.gone}, error ${s.error}${app}`)
+        console.log(`[alerts] ${s.eventId} team ${s.teamId} ${s.kind}: ok ${s.ok}, gone ${s.gone}, error ${s.error}${app}`)
       }
       if (!r.active) return
     }

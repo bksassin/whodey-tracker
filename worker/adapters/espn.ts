@@ -146,6 +146,15 @@ export function gamesFromSchedule(raw: Raw, fallbackType: SeasonType, teamId: st
     .filter((g): g is Game => g !== null)
 }
 
+/** Scoreboard events as Games, each listed twice: from the home side and from the away side. NFL teams only (no Pro Bowl squads). */
+export function bothSidesFromScoreboard(raw: Raw): Game[] {
+  return arr(raw?.events).flatMap((ev) => {
+    const ids = arr(arr(ev?.competitions)[0]?.competitors).map((c) => str(c?.team?.id) ?? str(c?.id) ?? '')
+    if (ids.length !== 2 || !ids.every((id) => teamById(id))) return []
+    return ids.map((id) => gameFromScheduleEvent(ev, 'reg', id)).filter((g): g is Game => g !== null)
+  })
+}
+
 /** Record from schedule `team.recordSummary`/`standingSummary` + team endpoint `record.items`. */
 export function recordFromEspn(scheduleRaw: Raw, teamRaw: Raw | null): RecordSummary | null {
   const summary = str(scheduleRaw?.team?.recordSummary)

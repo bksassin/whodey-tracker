@@ -58,8 +58,8 @@ describe('native push routes (Android app, FCM)', () => {
     expect((await post('subscribe', { token, prefs })).status).toBe(200)
     expect((await store.get(token))?.prefs).toEqual({ pregame: true, scores: true, halftime: true, close: true, final: true })
     expect((await post('subscribe', { token, prefs: { ...prefs, close: false } })).status).toBe(200)
-    expect((await store.listFor('close')).length).toBe(0)
-    expect((await store.listFor('halftime')).length).toBe(1)
+    expect((await store.listFor('close', '4')).length).toBe(0)
+    expect((await store.listFor('halftime', '4')).length).toBe(1)
     expect((await post('subscribe', { token, prefs: { ...prefs, close: 1 } })).status).toBe(400)
   })
 
@@ -74,7 +74,7 @@ describe('native push routes (Android app, FCM)', () => {
     expect(store.size()).toBe(1)
     const saved = await store.get(token)
     expect(saved?.prefs.scores).toBe(false)
-    expect(Object.keys(saved!).sort()).toEqual(['createdAt', 'lastTestAt', 'prefs', 'token', 'updatedAt'])
+    expect(Object.keys(saved!).sort()).toEqual(['createdAt', 'lastTestAt', 'prefs', 'teamId', 'token', 'updatedAt'])
     expect((await post('unsubscribe', { token })).status).toBe(200)
     expect(store.size()).toBe(0)
     expect((await post('unsubscribe', { token })).status).toBe(200) // idempotent

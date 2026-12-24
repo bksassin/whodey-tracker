@@ -65,15 +65,21 @@ describe('deriveAlertsStatus', () => {
 describe('needsRestore', () => {
   const now = Date.parse('2026-12-20T12:00:00Z')
   it('does nothing when alerts are off', () => {
-    expect(needsRestore({ endpoint: null, syncedAt: null, current: null, now })).toBe(false)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: null, syncedAt: null, current: null, now })).toBe(false)
   })
   it('restores when the browser lost or changed the subscription', () => {
-    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: null, now })).toBe(true)
-    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: 'https://fcm.googleapis.com/b', now })).toBe(true)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: null, now })).toBe(true)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: 'https://fcm.googleapis.com/b', now })).toBe(true)
   })
   it('refreshes the server copy weekly, not every launch', () => {
-    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-19T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(false)
-    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-10T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(true)
-    expect(needsRestore({ endpoint: 'https://fcm.googleapis.com/a', syncedAt: null, current: 'https://fcm.googleapis.com/a', now })).toBe(true)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-19T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(false)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-10T00:00:00Z', current: 'https://fcm.googleapis.com/a', now })).toBe(true)
+    expect(needsRestore({ teamId: '4', syncedTeamId: '4', endpoint: 'https://fcm.googleapis.com/a', syncedAt: null, current: 'https://fcm.googleapis.com/a', now })).toBe(true)
+  })
+  it('tells the server right away when the fan picked another team', () => {
+    const same = { endpoint: 'https://fcm.googleapis.com/a', syncedAt: '2026-12-20T00:00:00Z', current: 'https://fcm.googleapis.com/a', now }
+    expect(needsRestore({ ...same, teamId: '3', syncedTeamId: '4' })).toBe(true)
+    expect(needsRestore({ ...same, teamId: '3', syncedTeamId: '3' })).toBe(false)
+    expect(needsRestore({ ...same, endpoint: null, teamId: '3', syncedTeamId: '4' })).toBe(false) // alerts off
   })
 })

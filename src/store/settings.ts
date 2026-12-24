@@ -35,6 +35,8 @@ export interface SettingsState {
   alertsEndpoint: string | null
   /** When the server last got this device's subscription (ISO), for a weekly refresh. */
   alertsSyncedAt: string | null
+  /** The team the server sends this device alerts for (differs from `teamId` until a switch has been saved there). */
+  alertsTeamId: string
   /** "New to football": explains football terms and plays in plain English (src/lib/plain.ts, <Term>). */
   simpleMode: boolean
   /** The first-open welcome sheet was shown and answered (or this device used the app before it existed). */
@@ -65,6 +67,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   alerts: { pregame: true, scores: true, halftime: true, close: true, final: true },
   alertsEndpoint: null,
   alertsSyncedAt: null,
+  alertsTeamId: DEFAULT_TEAM_ID,
   simpleMode: false,
   welcomed: false,
 }

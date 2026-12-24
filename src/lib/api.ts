@@ -145,8 +145,8 @@ export const api = {
   /** Whether the server can send alerts, and its VAPID public key (applicationServerKey). */
   pushConfig: (signal?: AbortSignal) => getJson<PushConfig>('/api/push/config', pushConfigSchema, signal),
   /** Save (or update the prefs of) this browser's subscription. */
-  pushSubscribe: (subscription: PushSubscriptionJSON, prefs: PushPrefs) =>
-    postJson('/api/push/subscribe', { subscription, prefs }, pushOkSchema),
+  pushSubscribe: (subscription: PushSubscriptionJSON, prefs: PushPrefs, teamId: string) =>
+    postJson('/api/push/subscribe', { subscription, prefs, teamId }, pushOkSchema),
   /** Forget a subscription (idempotent). */
   pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
 }

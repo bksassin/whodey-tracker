@@ -82,7 +82,9 @@ export function AlertsCard() {
       const { alertsEndpoint } = useSettings.getState()
       // Turned on here before but the browser lost the subscription: put it back without a tap.
       if (!s && alertsEndpoint && publicKey && currentPermission() === 'granted') {
-        s = await restoreSubscription(publicKey, useSettings.getState().alerts).catch(() => null)
+        const { alerts, teamId } = useSettings.getState()
+        s = await restoreSubscription(publicKey, alerts, teamId).catch(() => null)
+        if (s) set({ alertsTeamId: teamId })
       }
       if (!alive) return
       if (s) set({ alertsEndpoint: s.endpoint, ...(s.endpoint !== alertsEndpoint ? { alertsSyncedAt: new Date().toISOString() } : {}) })
@@ -109,8 +111,9 @@ export function AlertsCard() {
     setBusy('on')
     setError(null)
     try {
-      const s = await subscribe(key, prefs)
-      set({ alertsEndpoint: s.endpoint, alertsSyncedAt: new Date().toISOString() })
+      const { teamId } = useSettings.getState()
+      const s = await subscribe(key, prefs, teamId)
+      set({ alertsEndpoint: s.endpoint, alertsSyncedAt: new Date().toISOString(), alertsTeamId: teamId })
       setSub(s)
     } catch (err) {
       if (err instanceof PermissionNotGrantedError) {
@@ -143,7 +146,9 @@ export function AlertsCard() {
     setError(null)
     if (!sub) return
     try {
-      await updatePrefs(sub, next)
+      const { teamId } = useSettings.getState()
+      await updatePrefs(sub, next, teamId)
+      set({ alertsTeamId: teamId })
     } catch {
       set({ alerts: before })
       setError("Couldn't save that. Try again.")

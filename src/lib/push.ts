@@ -1,6 +1,6 @@
 // Web Push game alerts, client side. The service worker handlers live in public/push-sw.js
 // (pulled into the Workbox worker with importScripts); the server keeps one anonymous
-// subscription per device (endpoint + keys + PushPrefs) and nothing else.
+// subscription per device (endpoint + keys + picked team + PushPrefs) and nothing else.
 import { api, ApiRequestError } from './api'
 import { platformOf, runningInstalled, type Platform } from './install'
 import type { PushPrefs } from './types'
@@ -113,7 +113,7 @@ export async function getSubscription(waitMs = 5000): Promise<PushSubscription |
  * Ask for permission (call straight from a click), subscribe with the server's VAPID key and
  * register the subscription with the server.
  */
-export async function subscribe(publicKey: string, prefs: PushPrefs): Promise<PushSubscription> {
+export async function subscribe(publicKey: string, prefs: PushPrefs, teamId: string): Promise<PushSubscription> {
   // First thing in the click handler: browsers only show the prompt with a user gesture.
   const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
   if (permission !== 'granted') throw new PermissionNotGrantedError(permission)
@@ -130,7 +130,7 @@ export async function subscribe(publicKey: string, prefs: PushPrefs): Promise<Pu
   sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
 
   try {
-    await api.pushSubscribe(sub.toJSON(), prefs)
+    await api.pushSubscribe(sub.toJSON(), prefs, teamId)
   } catch (err) {
     // Keep device and server in step: no server record means no alerts, so don't look subscribed.
     await sub.unsubscribe().catch(() => false)
@@ -144,7 +144,7 @@ export async function subscribe(publicKey: string, prefs: PushPrefs): Promise<Pu
  * make sure this device has a subscription and the server has it. Re-subscribes without a tap
  * (allowed once permission is granted) if the browser dropped it. Returns null if it can't.
  */
-export async function restoreSubscription(publicKey: string, prefs: PushPrefs): Promise<PushSubscription | null> {
+export async function restoreSubscription(publicKey: string, prefs: PushPrefs, teamId: string): Promise<PushSubscription | null> {
   if (!pushSupported() || Notification.permission !== 'granted') return null
   const reg = await activeRegistration()
   if (!reg) return null
@@ -155,24 +155,27 @@ export async function restoreSubscription(publicKey: string, prefs: PushPrefs): 
     sub = null
   }
   sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
-  await api.pushSubscribe(sub.toJSON(), prefs)
+  await api.pushSubscribe(sub.toJSON(), prefs, teamId)
   return sub
 }
 
 /** Refresh the server's copy this often, so a lost server record heals on its own. */
 export const RESYNC_MS = 7 * 24 * 3600_000
 
-/** Pure: should app start re-check this device's alerts subscription? */
-export function needsRestore(i: { endpoint: string | null; syncedAt: string | null; current: string | null; now: number }): boolean {
+/**
+ * Pure: does the server need this device's subscription again? Yes when the browser lost or changed
+ * it, when the fan picked another team (or the alerts would stay on the old one), or weekly.
+ */
+export function needsRestore(i: { endpoint: string | null; syncedAt: string | null; current: string | null; teamId: string; syncedTeamId: string; now: number }): boolean {
   if (!i.endpoint) return false
-  if (i.current !== i.endpoint) return true
+  if (i.current !== i.endpoint || i.teamId !== i.syncedTeamId) return true
   const t = i.syncedAt ? Date.parse(i.syncedAt) : NaN
   return !Number.isFinite(t) || i.now - t > RESYNC_MS
 }
 
 /** Save new prefs: re-sending the subscription replaces the server's record for this endpoint. */
-export async function updatePrefs(sub: PushSubscription, prefs: PushPrefs): Promise<void> {
-  await api.pushSubscribe(sub.toJSON(), prefs)
+export async function updatePrefs(sub: PushSubscription, prefs: PushPrefs, teamId: string): Promise<void> {
+  await api.pushSubscribe(sub.toJSON(), prefs, teamId)
 }
 
 /** Remove the server record, then the browser subscription. The local unsubscribe always happens. */
