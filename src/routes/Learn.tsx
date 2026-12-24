@@ -6,7 +6,7 @@ import { Section } from '@/components/layout/Section'
 import { Card } from '@/components/ui/Card'
 import { SimpleModeToggle } from '@/components/settings/SimpleModeCard'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
-import { glossaryEntry, PENALTIES, POSITIONS, type GlossaryId, type PositionEntry } from '@/lib/glossary'
+import { glossaryEntry, LINE_SPOTS, PENALTIES, POSITIONS, type GlossaryId, type PositionEntry } from '@/lib/glossary'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { ODDS_DISCLAIMER } from '@/lib/odds'
 
@@ -69,6 +69,68 @@ function Bullets({ children }: { children: ReactNode }) {
   return <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-1 marker:text-stripe">{children}</ul>
 }
 
+/** The offensive or defensive line, spot by spot; nothing for other positions. */
+function LineSpots({ of }: { of: string }) {
+  const line = LINE_SPOTS[of]
+  if (!line) return null
+  return (
+    <div className="mt-2 rounded-card border border-line bg-bg-2/50 p-3">
+      <ul className="space-y-2">
+        {line.spots.map((s) => (
+          <li key={s.abbr}>
+            <span className="font-semibold text-ink-0">
+              {s.name} ({s.abbr}).
+            </span>{' '}
+            {s.line}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 border-t border-line pt-2">{line.note}</p>
+    </div>
+  )
+}
+
+function Spot({ children, tone }: { children: string; tone: 'offense' | 'defense' | 'blind' }) {
+  const look = { offense: 'border-ink-1 text-ink-0', defense: 'border-dashed border-ink-2 text-ink-1', blind: 'border-stripe bg-stripe text-bg-0' }[tone]
+  return <span className={`flex size-10 items-center justify-center rounded-full border-2 font-display text-base leading-none font-bold ${look}`}>{children}</span>
+}
+
+/** Where the two lines stand before the snap, seen from behind the offense. */
+function LinesPicture() {
+  return (
+    <figure className="rounded-card border border-line bg-bg-2/50 p-3">
+      <div
+        role="img"
+        aria-label="The two lines facing each other, seen from behind the offense. Defense, left to right: end, tackle, nose tackle, end. Offense, left to right: left tackle, left guard, center, right guard, right tackle, with the quarterback behind the center."
+        className="flex flex-col items-center gap-2"
+      >
+        <p aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">Defense</p>
+        <div aria-hidden="true" className="flex gap-3">
+          <Spot tone="defense">DE</Spot>
+          <Spot tone="defense">DT</Spot>
+          <Spot tone="defense">NT</Spot>
+          <Spot tone="defense">DE</Spot>
+        </div>
+        <div aria-hidden="true" className="h-px w-full max-w-72 bg-ink-2/50" />
+        <div aria-hidden="true" className="flex gap-2">
+          <Spot tone="blind">LT</Spot>
+          <Spot tone="blind">LG</Spot>
+          <Spot tone="offense">C</Spot>
+          <Spot tone="offense">RG</Spot>
+          <Spot tone="offense">RT</Spot>
+        </div>
+        <div aria-hidden="true">
+          <Spot tone="offense">QB</Spot>
+        </div>
+        <p aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-2">Offense</p>
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-ink-2">
+        Colored: who protects a right-handed quarterback’s <span className="whitespace-nowrap">blind side</span>.
+      </figcaption>
+    </figure>
+  )
+}
+
 function PositionGroup({ title, side }: { title: string; side: PositionEntry['side'] }) {
   return (
     <div>
@@ -79,6 +141,7 @@ function PositionGroup({ title, side }: { title: string; side: PositionEntry['si
             <dt className="w-9 shrink-0 font-display text-lg leading-tight font-bold text-ink-0">{p.abbr}</dt>
             <dd className="min-w-0 text-sm text-ink-1">
               <span className="font-semibold text-ink-0">{p.name}.</span> {p.line}
+              <LineSpots of={p.abbr} />
             </dd>
           </div>
         ))}
@@ -151,6 +214,7 @@ export default function Learn() {
       <Part id="positions" title="Positions you’ll hear about">
         <Card className="space-y-5">
           <PositionGroup title="Offense (has the ball)" side="offense" />
+          <LinesPicture />
           <PositionGroup title="Defense (stops the ball)" side="defense" />
           <PositionGroup title="Special teams (kicking)" side="special teams" />
         </Card>

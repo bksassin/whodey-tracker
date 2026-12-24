@@ -11,7 +11,8 @@ import { StatusBanner } from '@/components/ui/StatusBanner'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { FreshnessIndicator } from '@/components/ui/FreshnessIndicator'
 import { StripeTexture } from '@/components/ui/StripeTexture'
-import { InjuryList, KickoffLine, NetworkChips } from '@/components/home'
+import { KickoffLine, NetworkChips } from '@/components/home'
+import { GameInjuries } from '@/components/live/GameInjuries'
 import {
   DriveList,
   FieldPanel,
@@ -331,6 +332,7 @@ export default function GameDetails() {
               <ScoringPlays live={live} />
               <Leaders live={live} />
               <TeamStats live={live} compact />
+              {isNext && game && live.state === 'in' ? <GameInjuries opponent={game.opponent} /> : null}
               {game && live.state === 'post' ? <OddsCard game={game} /> : null}
             </>
           ) : showScore && q.isLoading ? (
@@ -362,7 +364,7 @@ export default function GameDetails() {
               </Card>
               <OddsCard game={game} />
               {game.state === 'pre' && game.status !== 'canceled' ? <WatchCard game={game} compact /> : null}
-              {isNext && game.state === 'pre' ? <InjuryList /> : null}
+              {isNext && game.state === 'pre' ? <GameInjuries opponent={game.opponent} /> : null}
             </>
           ) : null
         ) : null}

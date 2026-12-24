@@ -115,8 +115,12 @@ export function useRoster() {
 }
 
 export function useInjuries(enabled = true) {
-  const teamId = useMyTeamId()
-  return useQuery({ queryKey: qk.injuries(teamId), queryFn: ({ signal }) => api.injuries(teamId, signal), staleTime: MS.hour, enabled })
+  return useInjuriesFor(useMyTeamId(), enabled)
+}
+
+/** Any team's injury report (the opponent's, on game pages). Reports change until about 90 minutes before kickoff. */
+export function useInjuriesFor(teamId: string, enabled = true) {
+  return useQuery({ queryKey: qk.injuries(teamId), queryFn: ({ signal }) => api.injuries(teamId, signal), staleTime: MS.hour / 6, enabled })
 }
 
 /**

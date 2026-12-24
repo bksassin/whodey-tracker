@@ -68,7 +68,7 @@ export const TTL = {
   /** Browser/CDN max-age for /api/odds-history. */
   oddsHistoryHttp: 900,
   news: 900,
-  injuries: 3600,
+  injuries: 900, // who sits out is announced about 90 minutes before kickoff
   /** Roster and team leaders (ESPN); rosters move a few times a week. */
   roster: 6 * 3600,
   /** Roster served without leaders (leaders call failed): retry sooner. */

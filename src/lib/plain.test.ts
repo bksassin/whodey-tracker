@@ -24,7 +24,7 @@ import {
   scoringPoints,
   yardsToScore,
 } from './plain'
-import { GLOSSARY, PENALTIES, POSITIONS, penaltyByName } from './glossary'
+import { GLOSSARY, LINE_SPOTS, PENALTIES, POSITIONS, penaltyByName } from './glossary'
 import redzone from '../../fixtures/gameday-live-q2-redzone/live.json'
 import finalOt from '../../fixtures/gameday-final-ot/live.json'
 import halftime from '../../fixtures/gameday-live-halftime/live.json'
@@ -502,6 +502,9 @@ describe('glossary data', () => {
   })
   it('positions and penalties', () => {
     expect(POSITIONS.map((p) => p.abbr)).toEqual(['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'CB', 'S', 'K', 'P', 'LS'])
+    expect(Object.keys(LINE_SPOTS).every((k) => POSITIONS.some((p) => p.abbr === k))).toBe(true)
+    expect(LINE_SPOTS.OL!.spots.map((s) => s.abbr).join(', ').split(', ').sort()).toEqual(['C', 'LG', 'LT', 'RG', 'RT'])
+    expect(LINE_SPOTS.DL!.spots.map((s) => s.abbr)).toEqual(['NT', 'DT', 'DE'])
     expect(PENALTIES.filter((p) => p.common).map((p) => p.name)).toEqual([
       'False start',
       'Offside',

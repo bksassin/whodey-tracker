@@ -250,6 +250,26 @@ export const POSITIONS: readonly PositionEntry[] = [
   { abbr: 'LS', name: 'Long snapper', side: 'special teams', line: 'Snaps the ball back to the punter or the holder on kicks.' },
 ]
 
+/** The spots on each line, inside out, for Football 101. Keyed by the POSITIONS entry they belong to. */
+export const LINE_SPOTS: Readonly<Record<string, { spots: readonly { abbr: string; name: string; line: string }[]; note: string }>> = {
+  OL: {
+    spots: [
+      { abbr: 'C', name: 'Center', line: 'The middle. Snaps the ball to the quarterback to start the play, then blocks.' },
+      { abbr: 'LG, RG', name: 'Left and right guards', line: 'On each side of the center. They block the middle and open lanes for runs.' },
+      { abbr: 'LT, RT', name: 'Left and right tackles', line: 'On the outside. They block the fast pass rushers coming around the edge.' },
+    ],
+    note: 'A right-handed quarterback turns away from the left side to throw, so they can’t see hits coming from there. The left tackle and left guard protect that “blind side”. For a left-handed quarterback it flips to the right tackle and right guard.',
+  },
+  DL: {
+    spots: [
+      { abbr: 'NT', name: 'Nose tackle', line: 'Lines up across from the center. Usually the biggest player, and often takes on two blockers at once.' },
+      { abbr: 'DT', name: 'Defensive tackles', line: 'On the inside. They clog the middle to stop runs and push toward the quarterback.' },
+      { abbr: 'DE', name: 'Defensive ends', line: 'On the outside. They chase the quarterback and keep runs from getting around the edge.' },
+    ],
+    note: 'Teams usually line up three or four of them, and not every defense uses a nose tackle.',
+  },
+}
+
 // ---------------------------------------------------------------- penalties (plays + Football 101)
 
 export interface PenaltyEntry {

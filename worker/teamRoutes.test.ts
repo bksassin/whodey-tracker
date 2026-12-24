@@ -145,8 +145,8 @@ describe('HTTP max-age', () => {
   it('never outlives our own copy (a stale browser copy would defeat the after-game re-checks)', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-12-23T12:00:00Z') })
     try {
-      expect((await get('/api/injuries?team=23')).headers.get('cache-control')).toBe('public, max-age=3600')
-      vi.setSystemTime(Date.parse('2026-12-23T12:50:00Z'))
+      expect((await get('/api/injuries?team=23')).headers.get('cache-control')).toBe('public, max-age=900')
+      vi.setSystemTime(Date.parse('2026-12-23T12:05:00Z'))
       expect((await get('/api/injuries?team=23')).headers.get('cache-control')).toBe('public, max-age=600')
     } finally {
       vi.useRealTimers()
