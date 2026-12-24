@@ -1,6 +1,6 @@
 # Plan: follow any NFL team (team picker)
 
-Status: name chosen (First Down); Phases 1 and 2 built on `multi-team` and on the preview (2026-12-23). Each phase needs Brandon's OK before it starts.
+Status: name chosen (First Down); Phases 1 to 3 built on `multi-team` and on the preview (2026-12-23). Each phase needs Brandon's OK before it starts.
 Written 2026-12-23.
 
 ## Goal
@@ -59,6 +59,21 @@ no change.
   a Chiefs fan sees "OAK" and "LV" apart. Field names bengalsLine/bengalsScore mean "the team's".
 - Seen once, not reproduced: Schedule was blank 4 s after opening it with the Bears set; the next seven
   loads took about 0.5 s.
+
+## Phase 3 notes (2026-12-23)
+
+- Each web subscription and Android token stores `teamId` (missing = Bengals, unknown = 400). The app
+  re-sends it when the fan picks another team, and retries when back online if that failed.
+- `gameAlerts` reads the league scoreboard once per tick, looks up each game that is on, and words
+  every alert from both sides. State for all games is one Firestore doc (`alerts/games`), so a tick is
+  one read; a doc per team could have passed the free 50,000 reads a day on a Sunday. The old
+  `alerts/state` doc is read once if the new one is missing, so merging won't repeat an alert.
+- Replayed all 16 Week 15 games at once: 32 of 32 teams correct, and the Bengals' 15 alerts are
+  identical to Who Dey Tracker's sender.
+- firstdown-app has its own database, VAPID keys (functions/.env, gitignored) and alert sender.
+- When merging into Who Dey Tracker: run it outside game time. The Android app must send `teamId`
+  (branch `android-app` has its own token code) before its users can follow another team.
+- Not yet seen: a real alert on a real phone from this copy, and a full Sunday's running time.
 
 ## Decide first
 

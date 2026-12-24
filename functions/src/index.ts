@@ -14,6 +14,7 @@ import { DEFAULT_UA } from '../../worker/upstream/http'
 import { DEFAULT_TEAM_ID } from '../../src/lib/teams'
 import { listWanting, normalizePrefs, subscriptionId, type AlertState, type AlertStates, type PushStore, type StoredSubscription } from '../../worker/push/store'
 import type { PushEnv } from '../../worker/push/sender'
+import { getNflGames } from '../../worker/services'
 import { runAlertsTick } from '../../worker/push/watcher'
 import { vapidFrom, webPushSender } from '../../worker/push/webpush'
 import { tokenId, type NativePushEnv, type NativeStore, type StoredToken } from '../../worker/push/native'
@@ -185,6 +186,20 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 /** Tick offsets within one invocation while a game is live (Cloud Scheduler's minimum period is 1 min). */
 const LIVE_TICKS_MS = [0, 20_000, 40_000]
 
+let saidHello = false
+/** Once per server start: proof in the logs that the watcher runs, since quiet minutes log nothing. */
+async function logWatching(env: ReturnType<typeof envFromProcess>): Promise<void> {
+  if (saidHello) return
+  saidHello = true
+  try {
+    const games = (await getNflGames(env)).value.filter((g) => g.isHome)
+    const next = games.filter((g) => g.state === 'pre').sort((a, b) => a.date.localeCompare(b.date))[0]
+    console.log(`[alerts] watching ${games.length} games this week; next: ${next ? `${next.away.abbr} at ${next.home.abbr} ${next.date}` : 'none'}`)
+  } catch (e) {
+    console.warn('[alerts] scoreboard unavailable at start', e instanceof Error ? e.message : e)
+  }
+}
+
 /**
  * Game alerts watcher. Every minute: if no NFL game is near (the usual case) it returns after
  * reading the cached league scoreboard. Around any game it ticks at ~0 s, 20 s and 40 s.
@@ -196,6 +211,7 @@ export const gameAlerts = onSchedule(
     if (!p) return
     const env = envFromProcess()
     const start = Date.now()
+    await logWatching(env)
     for (const offset of LIVE_TICKS_MS) {
       const wait = start + offset - Date.now()
       if (offset > 0 && wait < 0) break // previous tick ran long; the next invocation takes over
