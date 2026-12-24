@@ -1,0 +1,1902 @@
+{
+ "season": 2026,
+ "weeks": {
+  "1": {
+   "events": [
+    {
+     "id": "401872910",
+     "date": "2027-01-16T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/16 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872911",
+     "date": "2027-01-16T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/16 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872912",
+     "date": "2027-01-17T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/17 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872913",
+     "date": "2027-01-17T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/17 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872914",
+     "date": "2027-01-17T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/17 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872915",
+     "date": "2027-01-18T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 1
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/18 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Wild Card Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2": {
+   "events": [
+    {
+     "id": "401872916",
+     "date": "2027-01-23T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/23 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Divisional Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872917",
+     "date": "2027-01-23T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/23 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Divisional Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872918",
+     "date": "2027-01-24T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/24 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Divisional Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872919",
+     "date": "2027-01-24T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 2
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/24 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Divisional Playoffs"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "3": {
+   "events": [
+    {
+     "id": "401872920",
+     "date": "2027-01-31T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 3
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/31 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "NFC Championship"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401872921",
+     "date": "2027-01-31T05:00Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 3
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "1/31 - TBD",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "AFC Championship"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "4": {
+   "events": [
+    {
+     "id": "401873270",
+     "date": "2027-02-14T23:30Z",
+     "name": "TBD at TBD",
+     "season": {
+      "year": 2026,
+      "type": 3,
+      "slug": "post-season"
+     },
+     "week": {
+      "number": 4
+     },
+     "status": {
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sun, February 14th at 6:30 PM EST",
+       "shortDetail": "2/14 - 6:30 PM EST"
+      }
+     },
+     "competitions": [
+      {
+       "notes": [
+        {
+         "type": "event",
+         "headline": "Super Bowl LXI"
+        }
+       ],
+       "competitors": [
+        {
+         "id": "-1",
+         "homeAway": "home",
+         "score": "0",
+         "team": {
+          "id": "-1",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        },
+        {
+         "id": "-2",
+         "homeAway": "away",
+         "score": "0",
+         "team": {
+          "id": "-2",
+          "abbreviation": "TBD",
+          "displayName": "TBD",
+          "shortDisplayName": "TBD",
+          "name": "TBD",
+          "location": "TBD"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "5": {
+   "events": []
+  }
+ },
+ "afc": {
+  "children": [
+   {
+    "id": "4",
+    "name": "AFC East",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "2",
+        "abbreviation": "BUF",
+        "displayName": "Buffalo Bills",
+        "name": "Bills",
+        "location": "Buffalo"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 2
+        },
+        {
+         "name": "playoffSeed",
+         "value": 1
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.85714287
+        },
+        {
+         "name": "wins",
+         "value": 12
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "20",
+        "abbreviation": "NYJ",
+        "displayName": "New York Jets",
+        "name": "Jets",
+        "location": "New York"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 11
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.35714287
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "15",
+        "abbreviation": "MIA",
+        "displayName": "Miami Dolphins",
+        "name": "Dolphins",
+        "location": "Miami"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 13
+        },
+        {
+         "name": "playoffSeed",
+         "value": 16
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.071428575
+        },
+        {
+         "name": "wins",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "17",
+        "abbreviation": "NE",
+        "displayName": "New England Patriots",
+        "name": "Patriots",
+        "location": "New England"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 7
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5714286
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "12",
+    "name": "AFC North",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "33",
+        "abbreviation": "BAL",
+        "displayName": "Baltimore Ravens",
+        "name": "Ravens",
+        "location": "Baltimore"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 12
+        },
+        {
+         "name": "ties",
+         "value": 1
+        },
+        {
+         "name": "winPercent",
+         "value": 0.32142857
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "4",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bengals",
+        "name": "Bengals",
+        "location": "Cincinnati"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 4
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.64285713
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "23",
+        "abbreviation": "PIT",
+        "displayName": "Pittsburgh Steelers",
+        "name": "Steelers",
+        "location": "Pittsburgh"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 6
+        },
+        {
+         "name": "ties",
+         "value": 1
+        },
+        {
+         "name": "winPercent",
+         "value": 0.60714287
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "5",
+        "abbreviation": "CLE",
+        "displayName": "Cleveland Browns",
+        "name": "Browns",
+        "location": "Cleveland"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 8
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5714286
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "13",
+    "name": "AFC South",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "30",
+        "abbreviation": "JAX",
+        "displayName": "Jacksonville Jaguars",
+        "name": "Jaguars",
+        "location": "Jacksonville"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 4
+        },
+        {
+         "name": "playoffSeed",
+         "value": 3
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.71428573
+        },
+        {
+         "name": "wins",
+         "value": 10
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "34",
+        "abbreviation": "HOU",
+        "displayName": "Houston Texans",
+        "name": "Texans",
+        "location": "Houston"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 9
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.35714287
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "11",
+        "abbreviation": "IND",
+        "displayName": "Indianapolis Colts",
+        "name": "Colts",
+        "location": "Indianapolis"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 13
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.2857143
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "10",
+        "abbreviation": "TEN",
+        "displayName": "Tennessee Titans",
+        "name": "Titans",
+        "location": "Tennessee"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 11
+        },
+        {
+         "name": "playoffSeed",
+         "value": 14
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.21428572
+        },
+        {
+         "name": "wins",
+         "value": 3
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "6",
+    "name": "AFC West",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "13",
+        "abbreviation": "LV",
+        "displayName": "Las Vegas Raiders",
+        "name": "Raiders",
+        "location": "Las Vegas"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 10
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.35714287
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "24",
+        "abbreviation": "LAC",
+        "displayName": "Los Angeles Chargers",
+        "name": "Chargers",
+        "location": "Los Angeles"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 12
+        },
+        {
+         "name": "playoffSeed",
+         "value": 15
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.14285715
+        },
+        {
+         "name": "wins",
+         "value": 2
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "7",
+        "abbreviation": "DEN",
+        "displayName": "Denver Broncos",
+        "name": "Broncos",
+        "location": "Denver"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 3
+        },
+        {
+         "name": "playoffSeed",
+         "value": 2
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.78571427
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "12",
+        "abbreviation": "KC",
+        "displayName": "Kansas City Chiefs",
+        "name": "Chiefs",
+        "location": "Kansas City"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 5
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.64285713
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "nfc": {
+  "children": [
+   {
+    "id": "1",
+    "name": "NFC East",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "6",
+        "abbreviation": "DAL",
+        "displayName": "Dallas Cowboys",
+        "name": "Cowboys",
+        "location": "Dallas"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 12
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.35714287
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "21",
+        "abbreviation": "PHI",
+        "displayName": "Philadelphia Eagles",
+        "name": "Eagles",
+        "location": "Philadelphia"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 16
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.2857143
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "19",
+        "abbreviation": "NYG",
+        "displayName": "New York Giants",
+        "name": "Giants",
+        "location": "New York"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 3
+        },
+        {
+         "name": "ties",
+         "value": 1
+        },
+        {
+         "name": "winPercent",
+         "value": 0.60714287
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "28",
+        "abbreviation": "WSH",
+        "displayName": "Washington Commanders",
+        "name": "Commanders",
+        "location": "Washington"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 7
+        },
+        {
+         "name": "playoffSeed",
+         "value": 10
+        },
+        {
+         "name": "ties",
+         "value": 1
+        },
+        {
+         "name": "winPercent",
+         "value": 0.4642857
+        },
+        {
+         "name": "wins",
+         "value": 6
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "10",
+    "name": "NFC North",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "3",
+        "abbreviation": "CHI",
+        "displayName": "Chicago Bears",
+        "name": "Bears",
+        "location": "Chicago"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 3
+        },
+        {
+         "name": "playoffSeed",
+         "value": 2
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.78571427
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "8",
+        "abbreviation": "DET",
+        "displayName": "Detroit Lions",
+        "name": "Lions",
+        "location": "Detroit"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 3
+        },
+        {
+         "name": "playoffSeed",
+         "value": 5
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.78571427
+        },
+        {
+         "name": "wins",
+         "value": 11
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "16",
+        "abbreviation": "MIN",
+        "displayName": "Minnesota Vikings",
+        "name": "Vikings",
+        "location": "Minnesota"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 4
+        },
+        {
+         "name": "playoffSeed",
+         "value": 6
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.71428573
+        },
+        {
+         "name": "wins",
+         "value": 10
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "9",
+        "abbreviation": "GB",
+        "displayName": "Green Bay Packers",
+        "name": "Packers",
+        "location": "Green Bay"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 9
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5714286
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "11",
+    "name": "NFC South",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "29",
+        "abbreviation": "CAR",
+        "displayName": "Carolina Panthers",
+        "name": "Panthers",
+        "location": "Carolina"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 4
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5714286
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "27",
+        "abbreviation": "TB",
+        "displayName": "Tampa Bay Buccaneers",
+        "name": "Buccaneers",
+        "location": "Tampa Bay"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 9
+        },
+        {
+         "name": "playoffSeed",
+         "value": 11
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.35714287
+        },
+        {
+         "name": "wins",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "1",
+        "abbreviation": "ATL",
+        "displayName": "Atlanta Falcons",
+        "name": "Falcons",
+        "location": "Atlanta"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 13
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.2857143
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "18",
+        "abbreviation": "NO",
+        "displayName": "New Orleans Saints",
+        "name": "Saints",
+        "location": "New Orleans"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 15
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.2857143
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "3",
+    "name": "NFC West",
+    "standings": {
+     "season": 2026,
+     "entries": [
+      {
+       "team": {
+        "id": "25",
+        "abbreviation": "SF",
+        "displayName": "San Francisco 49ers",
+        "name": "49ers",
+        "location": "San Francisco"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 1
+        },
+        {
+         "name": "playoffSeed",
+         "value": 1
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.9285714
+        },
+        {
+         "name": "wins",
+         "value": 13
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "22",
+        "abbreviation": "ARI",
+        "displayName": "Arizona Cardinals",
+        "name": "Cardinals",
+        "location": "Arizona"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 10
+        },
+        {
+         "name": "playoffSeed",
+         "value": 14
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.2857143
+        },
+        {
+         "name": "wins",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "26",
+        "abbreviation": "SEA",
+        "displayName": "Seattle Seahawks",
+        "name": "Seahawks",
+        "location": "Seattle"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 5
+        },
+        {
+         "name": "playoffSeed",
+         "value": 7
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.64285713
+        },
+        {
+         "name": "wins",
+         "value": 9
+        }
+       ]
+      },
+      {
+       "team": {
+        "id": "14",
+        "abbreviation": "LAR",
+        "displayName": "Los Angeles Rams",
+        "name": "Rams",
+        "location": "Los Angeles"
+       },
+       "stats": [
+        {
+         "name": "losses",
+         "value": 6
+        },
+        {
+         "name": "playoffSeed",
+         "value": 8
+        },
+        {
+         "name": "ties",
+         "value": 0
+        },
+        {
+         "name": "winPercent",
+         "value": 0.5714286
+        },
+        {
+         "name": "wins",
+         "value": 8
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

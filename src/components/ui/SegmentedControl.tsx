@@ -5,6 +5,8 @@ import { haptic } from '@/lib/haptics'
 export interface SegmentOption<T extends string | number> {
   value: T
   label: string
+  /** Shorter label for phones (under 640 px); screen readers always get `label`. */
+  shortLabel?: string
 }
 
 export interface SegmentedControlProps<T extends string | number> {
@@ -54,7 +56,14 @@ export function SegmentedControl<T extends string | number>({ label, options, va
               selected ? 'bg-bg-2 text-ink-0 shadow-card ring-1 ring-stripe/40' : 'text-ink-1 hover:text-ink-0',
             )}
           >
-            {o.label}
+            {o.shortLabel ? (
+              <>
+                <span aria-hidden="true" className="sm:hidden">{o.shortLabel}</span>
+                <span className="max-sm:sr-only">{o.label}</span>
+              </>
+            ) : (
+              o.label
+            )}
           </button>
         )
       })}

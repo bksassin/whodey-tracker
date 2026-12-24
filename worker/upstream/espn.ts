@@ -7,6 +7,11 @@ const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl'
 
 export const espn = {
   scoreboard: (env: UpstreamEnv) => fetchJson(`${SITE}/scoreboard`, env),
+  /** Postseason week (1 Wild Card, 2 Divisional, 3 Conference, 4 Pro Bowl, 5 Super Bowl) of a season. */
+  postseasonWeek: (env: UpstreamEnv, season: number, week: number) =>
+    fetchJson(`${SITE}/scoreboard?seasontype=3&week=${week}&dates=${season}`, env),
+  /** A past (or this) season's conference standings: group 8 AFC, 7 NFC. Final seeds after Week 18. */
+  standingsFor: (env: UpstreamEnv, season: number, group: 7 | 8) => fetchJson(`${SITE_V2}/standings?season=${season}&group=${group}`, env),
   /** seasontype 1 = pre, 2 = reg, 3 = post */
   teamSchedule: (env: UpstreamEnv, season: number, seasontype: 1 | 2 | 3) =>
     fetchJson(`${SITE}/teams/cin/schedule?season=${season}&seasontype=${seasontype}`, env),

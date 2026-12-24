@@ -22,3 +22,6 @@ Every fixture serves `/api/odds-history` from ONE shared file, `regular-week/odd
 
 ## Roster
 Every fixture serves `/api/roster` from ONE shared file, `regular-week/roster.json`: the real ESPN Bengals roster (`docs/research/samples/espn-roster-team4-2026-12-20.json`, 73 players incl. injured reserve and practice squad) and the real 2026 regular-season team leaders (`espn-core-team-leaders-2026-12-20.json`), both captured Dec 20, 2026 and trimmed (no headshots, contracts or logos).
+
+## Playoff bracket
+Every fixture serves `/api/bracket` from ONE shared file, `regular-week/bracket.json`: the real 2025 playoffs (`docs/research/samples/espn-postseason-2025.json`: ESPN postseason weeks 1-5 and that season's AFC/NFC standings for the seeds, captured Dec 23, 2026). Kickoffs are day-shifted like every fixture timestamp.

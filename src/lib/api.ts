@@ -4,7 +4,7 @@
 // response becomes a query error (last good data is kept) instead of a render crash.
 /** Structural: works with the zod/mini schemas without importing zod's types here. */
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
-import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsHistory, OddsResponse, PregameInfo, PushConfig, PushPrefs, Roster, Schedule, SeasonInfo, Standings } from './types'
+import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsHistory, OddsResponse, PregameInfo, PushConfig, PushPrefs, Bracket, Roster, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
 import { API_BASE } from './native'
 import {
@@ -17,6 +17,7 @@ import {
   pregameInfoSchema,
   pushConfigSchema,
   pushOkSchema,
+  bracketSchema,
   rosterSchema,
   scheduleSchema,
   seasonInfoSchema,
@@ -129,6 +130,8 @@ export const api = {
   injuries: (signal?: AbortSignal) => getJson<InjuryItem[]>(withSim('/api/injuries'), injuryListSchema, signal),
   /** Bengals roster (ESPN) with regular-season team leaders. */
   roster: (signal?: AbortSignal) => getJson<Roster>(withSim('/api/roster'), rosterSchema, signal),
+  /** Playoff bracket (ESPN) for a season since 2002, with that season's seeds. */
+  bracket: (season: number, signal?: AbortSignal) => getJson<Bracket>(withSim(`/api/bracket?season=${season}`), bracketSchema, signal),
   /** Betting lines for the season (information only). */
   odds: (season: number, signal?: AbortSignal) => getJson<OddsResponse>(withSim(`/api/odds?season=${season}`), oddsResponseSchema, signal),
   /** Every Bengals game since 1999 with nflverse closing lines (information only). */

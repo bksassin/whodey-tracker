@@ -92,3 +92,9 @@ Every response the Worker produces is checked against the zod schemas in `src/li
 ## Test data
 
 `?sim=<name>` returns labelled fixtures from `fixtures/` instead of calling any upstream. Responses carry `x-fixture: TEST FIXTURE` and `no-store`, and the client uses a separate persisted cache for each fixture so test data never appears as real data later. Fixtures are generated from real captured responses by `scripts/make-fixtures.mjs`; some states (live red zone, halftime, overtime, postponed, TBD) are simulated by editing those captures. They are **test data only**.
+
+## Playoff bracket (`GET /api/bracket?season=YYYY`, 2002 on)
+- ESPN site scoreboard, postseason weeks: `site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3&week={1..5}&dates={season}` (week 4 is the Pro Bowl and is dropped; round comes from the game note).
+- Seeds: that season's conference standings, `site.api.espn.com/apis/v2/sports/football/nfl/standings?season={season}&group={8 AFC|7 NFC}` (`playoffSeed`). Scoreboards carry no seeds.
+- Cache: 30 days once the Super Bowl is final, 1 min while a playoff game is on, else 15 min. Before ESPN has teams in this season's bracket the app shows "If the season ended today" from current standings instead.
+- Samples: `docs/research/samples/espn-postseason-2025.json`, `espn-postseason-2026-tbd-2026-12-23.json`.
