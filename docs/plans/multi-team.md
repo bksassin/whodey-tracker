@@ -107,6 +107,15 @@ no change.
 - Hosting: /roster, /odds, /learn, /privacy, /tip and /thanks were cached for an hour, so an update showed
   late there. Also ported to Who Dey Tracker.
 
+## Phase 5 notes (2026-12-23)
+
+- Local TV, radio and club news for every team; sources, rules and gaps in docs/research/team-media-2026.md.
+- Only primary home markets are called "Confirmed local". Secondary markets are guaranteed road games only.
+- Club news feeds are read only where the club's terms offer them (21 clubs, src/lib/clubSites.ts), and
+  those terms forbid showing them with ads: turn the feeds off before ever turning ads on.
+- Open for the owner: Bengals.com's own terms don't offer its feed (also used by Who Dey Tracker).
+- Stations and radio change most summers: re-check every August.
+
 ## Decide first
 
 1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.
