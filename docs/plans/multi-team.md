@@ -1,6 +1,6 @@
 # Plan: follow any NFL team (team picker)
 
-Status: name chosen (First Down); Phases 1 to 3 built on `multi-team` and on the preview (2026-12-23). Each phase needs Brandon's OK before it starts.
+Status: Phases 1 to 6 and the website part of Phase 7 are built on `multi-team` and on the preview (2026-12-23). Each phase needs Brandon's OK before it starts.
 Written 2026-12-23.
 
 ## Goal
@@ -126,6 +126,24 @@ no change.
   (src/lib/teamIcon.ts). A home-screen icon keeps the colors it was added with; Chrome may update it later.
   The Android app's icon switch is Phase 7.
 - Open: the tip links are shared with Who Dey Tracker, and Stripe returns people to its /thanks page.
+
+## Phase 7 notes (2026-12-23)
+
+The owner wants to use the Chrome version for now: no Android app or store work until they ask.
+
+Done for the website:
+- Nine screens for all 32 teams at 360 px, live data: nothing broken, blank or too wide; every mention of
+  the Bengals on another team's screens is an opponent, a division rival, playoff math or a player's college.
+- Replayed Packers v Dolphins (Week 15) as a Packers fan: /?replay=401873133 with the Packers picked.
+- Real Chrome: installable, team manifest and icons load, Home, Schedule, Standings, Roster and Odds open offline.
+- Fixed: the playoff magic number could be far too low, or a live team shown as out of reach, when rivals
+  who still play each other can't all reach a win total (magic.test.ts). Who Dey Tracker (main) still has it.
+
+Later, when they ask:
+- Android app for First Down: own app id, sends `teamId`, icon switching per team, new APK.
+- USPTO class 9 search, store listing and the $25 fee.
+- Merge or keep apart from Who Dey Tracker; separate tip links.
+- Still unseen: a real alert on a real phone (first chance Packers at Bears, Fri Dec 25, 1:00 PM EST).
 
 ## Decide first
 

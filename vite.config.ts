@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 import { readFileSync } from 'node:fs'
-import { TEAMS } from './src/lib/teams'
+import { TEAMS } from './src/lib/teams.ts'
 
 /** KEY=VALUE lines of `.dev.vars` (gitignored; `node scripts/vapid-keys.mjs` writes the VAPID keys). */
 function readDevVars(): Record<string, string> {

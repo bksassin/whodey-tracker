@@ -266,11 +266,14 @@ export function playoffMagic(c: Ctx): Magic {
   let s = floor + 0.5
   const ceiling = Math.max(...others.map((id) => c.b.max.get(id)!)) + 0.5
   while (s < ceiling && !playoffClinched(c, 'strict', s)) s += 0.5
-  // the key rival is the best team still able to reach just below that floor
+  // The wins still missing to that floor. Usually one team stands just below it: its losses count too.
+  // Not always: rivals who still play each other can't all reach the floor, so it can be low enough
+  // while each of them alone could still get there. Then no single rival's loss counts down, so none is
+  // named (naming the best team below the floor once turned a 3 into a 1).
+  const value = Math.ceil(s - floor - 1e-9)
   const below = others.filter((id) => c.b.max.get(id)! < s && c.b.max.get(id)! >= floor)
-  if (below.length === 0) return { value: null, rival: null, exact: false }
-  const key = strongest(c, below)
-  return { value: classic(c.b.max.get(key)!, floor), rival: key, exact: false }
+  const key = below.length ? strongest(c, below) : null
+  return { value, rival: key && classic(c.b.max.get(key)!, floor) === value ? key : null, exact: false }
 }
 
 export function byeMagic(c: Ctx): Magic {

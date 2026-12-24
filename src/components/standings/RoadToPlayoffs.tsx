@@ -78,7 +78,7 @@ export function goalSentence({ n, rival, left, wins, headToHead = 0, exact, team
   else if (wins != null) path = wins >= left ? 'Win out and it is done.' : `${asWord(wins)[0]!.toUpperCase()}${asWord(wins).slice(1)} more ${team} ${wins === 1 ? 'win does' : 'wins do'} it on their own.`
   else {
     const help = n - left - headToHead
-    path = !rival ? `Out of the ${team}' hands.` : help > 0 ? `Even winning out still needs ${plural(help, `${headToHead ? 'other ' : ''}${rival} loss`)}.` : 'Even winning out still needs some help.'
+    path = rival && help > 0 ? `Even winning out still needs ${plural(help, `${headToHead ? 'other ' : ''}${rival} loss`)}.` : 'Even winning out still needs some help.'
   }
   const tb = exact ? '' : ' Tiebreakers could make it sooner.'
   return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
