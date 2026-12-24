@@ -34,7 +34,8 @@ The Bengals' own research is in broadcast-and-local-markets.md. This file covers
 - ATL, BUF, CLE, IND, JAX, MIA, NE, NYJ, TB, TEN, WSH: no such clause was found (for ATL and JAX no website
   terms page was found at all), so ESPN's team news only. BUF, NE and TEN rule out automated reading.
 - **Bengals.com** has no such clause either: its terms bar robots and allow text-only links. The feed was
-  added earlier on the strength of NFL.com's terms. Keeping it is the owner's decision.
+  added earlier on the strength of NFL.com's terms. The owner
+  asked the team and reports they said it's fine (Dec 23, 2026; nothing in writing on file), so it stays.
 
 ## Radio (src/data/team-media.json `flagships`, one source per team in `radioSource`)
 

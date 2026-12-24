@@ -113,7 +113,8 @@ no change.
 - Only primary home markets are called "Confirmed local". Secondary markets are guaranteed road games only.
 - Club news feeds are read only where the club's terms offer them (20 clubs, src/lib/clubSites.ts), and
   those terms forbid showing them with ads: turn the feeds off before ever turning ads on.
-- Open for the owner: Bengals.com's own terms don't offer its feed (also used by Who Dey Tracker).
+- Bengals.com's own terms don't offer its feed (also used by Who Dey Tracker). It stays, with photos: the
+  owner reports the team said it's fine (Dec 23, 2026).
 - Stations and radio change most summers: re-check every August.
 
 ## Decide first

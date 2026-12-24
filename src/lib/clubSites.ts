@@ -8,8 +8,9 @@
 // (clubSites.test.ts checks this).
 //
 // The other clubs' terms don't offer it, and some (Bills, Titans, Patriots) rule out automated reading,
-// so their fans get ESPN's team news. The Bengals feed was in the app before this check; Bengals.com's
-// terms don't have the clause either, so whether to keep it is an open question for the owner.
+// so their fans get ESPN's team news. Bengals.com's terms don't have the
+// clause either; its feed and photos stay because the owner reports the team said it's fine (Dec 23, 2026,
+// told to the owner, nothing in writing here).
 
 export interface ClubSite {
   /** "packers.com": also the news item's `source`. */
