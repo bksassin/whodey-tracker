@@ -17,7 +17,7 @@ export function TipTiers({ onPick }: { onPick?: () => void }) {
               <span className="text-xs text-ink-2">{live ? t.blurb : 'Link not set yet'}</span>
             </>
           )
-          const box = 'flex min-h-11 flex-col items-center gap-0.5 rounded-card border px-3 py-3 text-center'
+          const box = 'flex h-full min-h-11 flex-col items-center gap-0.5 rounded-card border px-3 py-3 text-center'
           return (
             <li key={t.amount}>
               {live ? (

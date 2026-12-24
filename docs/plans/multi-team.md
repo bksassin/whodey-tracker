@@ -125,7 +125,7 @@ no change.
   It follows the team in the header, tab, web alerts, the iPhone touch icon and a manifest per team
   (src/lib/teamIcon.ts). A home-screen icon keeps the colors it was added with; Chrome may update it later.
   The Android app's icon switch is Phase 7.
-- Open: the tip links are shared with Who Dey Tracker, and Stripe returns people to its /thanks page.
+- The tip links are shared with Who Dey Tracker on purpose (the owner); since 2026-12-24 they should return to First Down's /thanks page.
 
 ## Phase 7 notes (2026-12-23)
 
@@ -151,7 +151,7 @@ First Down is the main app since 2026-12-24 (the owner). Who Dey Tracker stays l
 Later, when they ask:
 - Android app for First Down: own app id, sends `teamId`, icon switching per team, new APK.
 - USPTO class 9 search, store listing and the $25 fee.
-- Merge or keep apart from Who Dey Tracker; separate tip links.
+- Merge or keep apart from Who Dey Tracker.
 - Still unseen: a real alert on a real phone (first chance Packers at Bears, Fri Dec 25, 1:00 PM EST).
 
 ## Decide first

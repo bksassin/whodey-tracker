@@ -62,7 +62,7 @@ export const LINKS = {
  * Optional tips through Stripe Payment Links (one-time, no account). Paste each link's
  * https://buy.stripe.com/... URL here. A tier with no URL is shown as not set; with none set
  * the tip button is hidden everywhere except local development. Set each link's
- * after-payment redirect to a /thanks page (today they are shared with, and return to, Who Dey Tracker).
+ * after-payment redirect to a /thanks page (the same links are used by Who Dey Tracker; they return to First Down's).
  */
 export interface TipTier {
   amount: number
@@ -72,7 +72,7 @@ export interface TipTier {
 }
 
 export const TIP_TIERS: TipTier[] = [
-  { amount: 5, name: 'First Down', blurb: 'A quick thank-you', url: 'https://buy.stripe.com/7sYaEX0NG7R03tzgPv2kw03' },
-  { amount: 10, name: 'Red Zone', blurb: 'A bigger thank-you', url: 'https://buy.stripe.com/dRmbJ153Wdbk9RXfLr2kw04' },
-  { amount: 20, name: 'Touchdown', blurb: 'The biggest thank-you', url: 'https://buy.stripe.com/14A4gz7c43AKc057eV2kw05' },
+  { amount: 5, name: 'First Down', blurb: 'Thanks for moving the chains', url: 'https://buy.stripe.com/7sYaEX0NG7R03tzgPv2kw03' },
+  { amount: 10, name: 'Red Zone', blurb: 'Thanks for getting us in the red zone', url: 'https://buy.stripe.com/dRmbJ153Wdbk9RXfLr2kw04' },
+  { amount: 20, name: 'Touchdown', blurb: 'Thank you, you made my Sunday', url: 'https://buy.stripe.com/14A4gz7c43AKc057eV2kw05' },
 ]
