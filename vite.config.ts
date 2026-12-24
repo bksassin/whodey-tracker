@@ -152,7 +152,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['icons/*.svg', 'icons/*.png', 'icons/*.webp'],
+      includeAssets: ['icons/*.svg', 'icons/*.png', 'icons/*.webp', 'logos/*.webp'],
       manifest: installManifest('icons/icon-'),
       workbox: {
         navigateFallback: '/index.html',

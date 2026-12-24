@@ -14,6 +14,7 @@ import { UpdatePrompt } from './components/layout/UpdatePrompt'
 import { prefetchRoutes } from './lib/prefetchRoutes'
 import { installAccent } from './lib/accent'
 import { startOpening } from './lib/opening'
+import { preloadLogos } from './lib/teamLogo'
 import { Opening } from './components/layout/Opening'
 
 const queryClient = new QueryClient({
@@ -76,6 +77,8 @@ createRoot(document.getElementById('root')!).render(
     </PersistQueryClientProvider>
   </StrictMode>,
 )
+
+preloadLogos()
 
 // The bottom-tab pages (same chunks router.tsx lazy-loads).
 prefetchRoutes([

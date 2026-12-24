@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { teamLogoUrl } from '@/lib/teamLogo'
-import { useSettings } from '@/store/settings'
+import { readyLogos, teamLogoUrl } from '@/lib/teamLogo'
 
-/** The team's logo to load, and whether it did. `src` is null when logos are off, unknown, failed or in Reduced data mode. */
+/** The team's logo to load, and whether it did. `src` is null when logos are off, unknown or failed. */
 export function useTeamLogo(abbr: string) {
-  const reducedData = useSettings((s) => s.reducedData)
-  const url = reducedData ? null : teamLogoUrl(abbr)
+  const url = teamLogoUrl(abbr)
   const [failed, setFailed] = useState<string | null>(null)
   const [loaded, setLoaded] = useState<string | null>(null)
-  return { src: url && failed !== url ? url : null, loaded: loaded === url, onLoad: () => setLoaded(url), onError: () => setFailed(url) }
+  const onLoad = () => {
+    if (url) readyLogos.add(url)
+    setLoaded(url)
+  }
+  return { src: url && failed !== url ? url : null, loaded: loaded === url || (!!url && readyLogos.has(url)), onLoad, onError: () => setFailed(url) }
 }
 
 /** Just the logo, in a dark circle, next to a big team abbreviation. Decorative; nothing when there is no logo. */
@@ -17,7 +19,7 @@ export function TeamLogo({ abbr, size, className = '' }: { abbr: string; size: n
   if (!src) return null
   return (
     <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-bg-0 ring-1 ring-white/10 ${className}`} style={{ width: size, height: size }}>
-      <img src={src} alt="" width={120} height={120} decoding="async" draggable={false} referrerPolicy="no-referrer" onLoad={onLoad} onError={onError} className="size-[72%] object-contain" />
+      <img src={src} alt="" width={168} height={168} decoding="sync" draggable={false} onLoad={onLoad} onError={onError} className="size-[72%] object-contain" />
     </span>
   )
 }

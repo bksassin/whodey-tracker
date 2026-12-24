@@ -111,8 +111,7 @@ export default function Privacy() {
           <List>
             <li>Our server on Firebase, to load the website and the app's game data.</li>
             <li>
-              ESPN, to load team logos, and ESPN and the NFL clubs' image server, to load news photos. Turn on <B>Reduced data mode</B> in
-              Settings to stop both, or turn off <B>Show article images</B> to stop just the photos.
+              ESPN and the NFL clubs' image server, to load news photos. Turn off <B>Show article images</B> in Settings to stop this.
             </li>
             <li>Zippopotam.us, only when you look up a ZIP code.</li>
             <li>Your push service, only if alerts are on.</li>

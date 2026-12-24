@@ -32,11 +32,10 @@ export function TeamMark({ abbr, size = 'md', label, className }: TeamMarkProps)
       <img
         src={logo.src}
         alt=""
-        width={120}
-        height={120}
-        decoding="async"
+        width={168}
+        height={168}
+        decoding="sync"
         draggable={false}
-        referrerPolicy="no-referrer"
         onLoad={logo.onLoad}
         onError={logo.onError}
         className={cn('relative size-full object-contain', !logo.loaded && 'opacity-0')}

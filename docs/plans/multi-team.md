@@ -146,9 +146,9 @@ Done for the website:
   later opens show only the team's ball (1.7 s), nothing within an hour of last use, on direct links or with
   reduced motion. Tap skips; switch in Settings. Replay it with /?intro=full or /?intro=short.
 
-- Real team logos (the owner decided, 2026-12-24, after a Bengals contact said a small app without ads should be fine;
-  no written permission on file). Shown from ESPN's image server, no copies; our badges when one fails, offline or in
-  Reduced data mode. Off switch: TEAM_LOGOS in src/lib/config.ts. The app icon and alerts stay our own footballs.
+- Real team logos in place of our badges, built into the app (public/logos, scripts/fetch-team-logos.mjs). The owner
+  reports an OK from an NFL representative (2026-12-24); keep it in writing, Google Play may ask. Off switch:
+  TEAM_LOGOS in src/lib/config.ts. The app icon and alerts stay our own footballs.
 
 First Down is the main app since 2026-12-24 (the owner). Who Dey Tracker stays live as it is.
 

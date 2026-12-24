@@ -21,7 +21,7 @@ export interface Attribution {
 }
 
 export const DATA_ATTRIBUTION: Attribution[] = [
-  { name: 'ESPN', use: 'Scores, schedules, standings, news, team logos', url: 'https://www.espn.com/nfl/' },
+  { name: 'ESPN', use: 'Scores, schedules, standings, news', url: 'https://www.espn.com/nfl/' },
   { name: 'ESPN (DraftKings)', use: 'Betting lines', url: 'https://www.espn.com/nfl/' },
   { name: 'nflverse', use: 'Past results and lines', license: 'CC-BY 4.0', url: 'https://github.com/nflverse/nflverse-data' },
   { name: 'Open-Meteo', use: 'Kickoff weather', license: 'CC BY 4.0', url: 'https://open-meteo.com/' },
@@ -44,7 +44,7 @@ export function attributionFor(teamId: string): Attribution[] {
 export const FEEDBACK_URL = ''
 
 /** The privacy policy's effective date (also the Google Play privacy policy URL: /privacy). */
-export const PRIVACY_EFFECTIVE = 'December 24, 2026'
+export const PRIVACY_EFFECTIVE = 'December 20, 2026'
 
 export const SITE_URL = 'https://firstdown-app.web.app'
 /** The website's tip page. The Android app links here (opened in the phone's browser), never to Stripe. */
