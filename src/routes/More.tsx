@@ -8,7 +8,6 @@ import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
 import { feedbackHref } from '@/lib/feedback'
 import { Card } from '@/components/ui/Card'
-import { Chip } from '@/components/ui/Chip'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Section } from '@/components/layout/Section'
@@ -180,17 +179,15 @@ export default function More() {
 
       <Section title="Sources">
         <div id="sources" className="scroll-mt-24" />
-        <Card padded={false}>
-          <ul className="divide-y divide-line">
+        <Card>
+          <ul className="space-y-1.5 text-xs leading-relaxed text-ink-2">
             {attributionFor(team.id).map((a) => (
-              <li key={a.name} className="px-4 py-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <ExternalLink href={a.url} className="font-semibold">
-                    {a.name}
-                  </ExternalLink>
-                  {a.license ? <Chip variant="info">{a.license}</Chip> : null}
-                </div>
-                <p className="mt-0.5 text-sm text-ink-1">{a.use}</p>
+              <li key={a.name}>
+                <span className="text-ink-1">{a.use}:</span>{' '}
+                <ExternalLink href={a.url} className="text-xs font-semibold">
+                  {a.name}
+                </ExternalLink>
+                {a.license ? ` (${a.license})` : null}
               </li>
             ))}
           </ul>

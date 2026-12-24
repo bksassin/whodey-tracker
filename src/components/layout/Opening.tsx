@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { APP_NAME } from '@/lib/config'
-import { openingLogo, REEL, REEL_EXTRA, REEL_STRIP, useOpening, type OpeningKind } from '@/lib/opening'
+import { openingLogo, useOpening, WALL, type OpeningKind } from '@/lib/opening'
 import { iconPaths } from '@/lib/teamIcon'
 import { teamById } from '@/lib/teams'
 
 /** How long each one stays before it fades out (app.css has the steps inside). */
-const PLAY_MS: Record<OpeningKind, number> = { full: 5200, short: 1850 }
+const PLAY_MS: Record<OpeningKind, number> = { full: 5400, short: 1850 }
 const LEAVE_MS = 260
 /** On a slow connection, don't hold the app for the pictures. */
 const PICTURES_MS = 1500
@@ -31,7 +31,7 @@ export function Opening() {
 function Play({ kind, teamId, onDone }: { kind: OpeningKind; teamId: string | null; onDone: () => void }) {
   const ball = iconPaths(teamId).large
   /** What the football starts as: every team's logo, or the followed team's. */
-  const logos = useMemo(() => (kind === 'full' ? REEL : teamId ? [openingLogo(teamId)] : []), [kind, teamId])
+  const logos = useMemo(() => (kind === 'full' ? WALL : teamId ? [openingLogo(teamId)] : []), [kind, teamId])
   /** null until the pictures are in; if they are too slow, the short one with only the football. */
   const [play, setPlay] = useState<{ kind: OpeningKind; logos: boolean } | null>(null)
   const show = play?.kind
@@ -78,20 +78,18 @@ function Play({ kind, teamId, onDone }: { kind: OpeningKind; teamId: string | nu
       data-logos={play?.logos || undefined}
       data-leaving={leaving || undefined}
       className="opening fixed inset-0 z-[100] flex touch-none flex-col items-center justify-center overflow-hidden bg-bg-0 select-none"
-      style={{ '--reel-from': REEL_EXTRA, '--reel-to': REEL_EXTRA + REEL.length } as CSSProperties}
     >
       {show ? (
         <>
+          {show === 'full' ? (
+            <div className="opening-wall">
+              {WALL.map((src, i) => (
+                <img key={src} src={src} alt="" decoding="sync" draggable={false} style={{ '--i': i } as CSSProperties} />
+              ))}
+            </div>
+          ) : null}
           <div className="opening-stage relative h-36 w-full max-w-2xl">
-            {show === 'full' ? (
-              <div className="opening-reel">
-                {REEL_STRIP.map((src, i) => (
-                  <span key={i}>
-                    <img src={src ?? ball} alt="" decoding="sync" draggable={false} className={src ? 'size-[88px] object-contain' : 'size-24'} />
-                  </span>
-                ))}
-              </div>
-            ) : play?.logos ? (
+            {show === 'short' && play?.logos ? (
               <img src={logos[0]} alt="" width={128} height={128} decoding="sync" draggable={false} className="opening-logo absolute top-1/2 left-1/2 size-32 object-contain" />
             ) : null}
             <img src={ball} alt="" width={136} height={136} draggable={false} className="opening-ball absolute top-1/2 left-1/2 size-[136px]" />

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { OPENING_REST_MS, openingFor, openingLogo, REEL, REEL_EXTRA, REEL_STRIP, type OpeningInput } from './opening'
+import { OPENING_REST_MS, openingFor, openingLogo, WALL, type OpeningInput } from './opening'
 import { TEAMS } from './teams'
 
 const now = 1_800_000_000_000
@@ -27,11 +27,10 @@ describe('opening animation', () => {
     expect(at({ search: '?intro=full', reducedMotion: true })).toBeNull()
   })
 
-  it('rolls every team logo by once and stops on the football', () => {
-    expect(new Set(REEL).size).toBe(TEAMS.length)
-    for (const src of REEL) expect(existsSync(join(process.cwd(), 'public', src)), src).toBe(true)
-    expect(REEL_STRIP.indexOf(null)).toBe(REEL_EXTRA + REEL.length)
-    expect(REEL_STRIP).toHaveLength(REEL.length + 1 + REEL_EXTRA * 2)
+  it('shows every team once, a division in each row', () => {
+    expect(new Set(WALL).size).toBe(TEAMS.length)
+    for (const src of WALL) for (const f of [src, src.replace('/logos/', '/logos/large/')]) expect(existsSync(join(process.cwd(), 'public', f)), f).toBe(true)
+    for (let i = 0; i < TEAMS.length; i += 4) expect(new Set(TEAMS.slice(i, i + 4).map((t) => t.conference + t.division)).size).toBe(1)
     expect(openingLogo('4')).toBe('/logos/cin.webp')
   })
 })

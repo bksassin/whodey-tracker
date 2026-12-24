@@ -13,6 +13,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { useLiveDot } from '@/hooks/useDashboard'
 import { useMyTeamId } from '@/hooks/useMyTeam'
 import { PRIMARY_NAV } from '@/components/layout/nav'
+import { ScoreMoment } from '@/components/live/ScoreMoment'
 import { prefersReducedMotion, routeTransition, supportsViewTransitionTypes } from '@/lib/motion'
 import { parseReplaySearch, type ReplaySearch } from '@/lib/replay'
 import { needsTeam } from '@/lib/welcome'
@@ -97,6 +98,7 @@ function AppLayout() {
   const pageKey = pathname === '/settings' ? 'settings' : teamId
   return (
     <AppShell liveDot={liveDot}>
+      <ScoreMoment />
       <RouteErrorBoundary key={pathname}>
         <Suspense fallback={<PageFallback />}>
           <PageIn key={pageKey}>

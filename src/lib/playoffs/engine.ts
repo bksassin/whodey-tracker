@@ -231,7 +231,7 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     )
 
   // ---- root for -----------------------------------------------------------
-  const rootFor: RootFor[] = []
+  const ranked: { rank: number; row: RootFor }[] = []
   for (const gi of gameIdx) {
     const g = m.games[gi]!
     if (g.homeId === F || g.awayId === F) continue
@@ -251,8 +251,11 @@ export function roadToPlayoffs(input: EngineInput): RoadToPlayoffs {
     const tieAlsoHelps = prefer !== 'tie-ok' && cmpVec(vt.v, best.v) <= 0
     const loserId = prefer === 'home' ? g.awayId : prefer === 'away' ? g.homeId : null
     const what = loserId ? `A ${label(m, loserId)} loss` : 'A tie'
-    rootFor.push({ gameId: g.id, prefer, tieAlsoHelps, reason: reasonText(m, F, what, best, worst, loserId, branchMax(m, res, gi, loserId)) })
+    // What the game moves: the playoff number, then the division, then the bye, then rivals' chances.
+    const moves = best.v.findIndex((x, i) => x !== worst.v[i])
+    ranked.push({ rank: moves < 0 ? best.v.length : moves, row: { gameId: g.id, prefer, tieAlsoHelps, reason: reasonText(m, F, what, best, worst, loserId, branchMax(m, res, gi, loserId)) } })
   }
+  const rootFor = ranked.sort((a, b) => a.rank - b.rank).map((x) => x.row)
 
   // ---- remaining -----------------------------------------------------------
   const remaining: RemainingGame[] = (m.gamesOf.get(F) ?? [])

@@ -4,6 +4,7 @@ import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { useStandings } from '@/hooks/queries'
 import { useMyTeam } from '@/hooks/useMyTeam'
+import { TeamMark } from '@/components/ui/TeamMark'
 import { cn } from '@/lib/cn'
 import { divisionRowsFor } from '@/lib/myStandings'
 
@@ -47,9 +48,11 @@ export function MiniStandings({ className }: { className?: string }) {
             return (
               <tr key={r.team.id} className={cn('border-t border-line', mine && 'bg-stripe/12')}>
                 <th scope="row" className="py-2.5 pl-4 text-left font-semibold sm:pl-5">
-                  <span className="mr-2 inline-block w-3 text-ink-2">{i + 1}</span>
-                  {r.team.abbr}
-                  <span className="ml-1.5 hidden font-normal text-ink-1 min-[380px]:inline">{r.team.name}</span>
+                  <span className="inline-flex items-center gap-2 align-middle">
+                    <span className="w-3 text-ink-2">{i + 1}</span>
+                    <TeamMark abbr={r.team.abbr} size="sm" />
+                    {r.team.name}
+                  </span>
                   {r.clincher ? <span className="ml-1 text-xs text-ink-2" title={r.clincher.description}>{r.clincher.code}</span> : null}
                 </th>
                 <td className="py-2.5 text-right">{r.wins}-{r.losses}{rows.some((x) => x.ties) ? `-${r.ties}` : ''}</td>

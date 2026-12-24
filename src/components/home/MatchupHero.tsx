@@ -107,6 +107,29 @@ function KickoffPlate({ game, gameday }: { game: Game; gameday: boolean }) {
   )
 }
 
+/** The split panel before kickoff: both teams, records, and the countdown (game day) or date. */
+export function MatchupPanel({ game, gameday, pill, record, live }: { game: Game; gameday: boolean; pill: string; record: RecordSummary | null; live?: LiveGame }) {
+  const fills = matchupFills(game.away.abbr, game.home.abbr, useMyTeam().team.abbr)
+  const records = useRecords(game, record?.summary ?? null, live)
+  const neutral = game.neutralSite
+  return (
+    <div className="relative isolate flex flex-col items-center px-3 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
+      <SplitBackdrop away={fills.away} home={fills.home} />
+      <p className="inline-flex h-6 items-center gap-1.5 rounded-chip bg-bg-0 px-3 text-[11px] font-semibold tracking-[0.14em] text-ink-0 uppercase ring-1 ring-white/10">
+        {gameday ? <span aria-hidden="true" className="size-1.5 rounded-full bg-stripe" /> : null}
+        {pill}
+      </p>
+      <div className="mt-2 grid w-full grid-cols-2 gap-6 sm:mt-3">
+        <Side team={game.away} fill={fills.away} record={records.away} tag={neutral ? null : 'Away'} />
+        <Side team={game.home} fill={fills.home} record={records.home} tag={neutral ? null : 'Home'} />
+      </div>
+      <div className="mt-2.5 flex w-full justify-center sm:mt-3">
+        <KickoffPlate game={game} gameday={gameday} />
+      </div>
+    </div>
+  )
+}
+
 export interface MatchupHeroProps {
   game: Game
   /** 'gameday': kickoff countdown, weather and win chance. 'next': date and time. */
@@ -127,8 +150,6 @@ export interface MatchupHeroProps {
 export function MatchupHero({ game, mode, pill, record, live, action }: MatchupHeroProps) {
   const headingId = useId()
   const gameday = mode === 'gameday'
-  const fills = matchupFills(game.away.abbr, game.home.abbr, useMyTeam().team.abbr)
-  const records = useRecords(game, record?.summary ?? null, live)
   const k = useKickoffText(game)
   const kLong = useKickoffText(game, true)
   const neutral = game.neutralSite
@@ -143,20 +164,7 @@ export function MatchupHero({ game, mode, pill, record, live, action }: MatchupH
       <h2 id={headingId} className="sr-only">
         {heading}
       </h2>
-      <div className="relative isolate flex flex-col items-center px-3 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4">
-        <SplitBackdrop away={fills.away} home={fills.home} />
-        <p className="inline-flex h-6 items-center gap-1.5 rounded-chip bg-bg-0 px-3 text-[11px] font-semibold tracking-[0.14em] text-ink-0 uppercase ring-1 ring-white/10">
-          {gameday ? <span aria-hidden="true" className="size-1.5 rounded-full bg-stripe" /> : null}
-          {pill}
-        </p>
-        <div className="mt-2 grid w-full grid-cols-2 gap-6 sm:mt-3">
-          <Side team={game.away} fill={fills.away} record={records.away} tag={neutral ? null : 'Away'} />
-          <Side team={game.home} fill={fills.home} record={records.home} tag={neutral ? null : 'Home'} />
-        </div>
-        <div className="mt-2.5 flex w-full justify-center sm:mt-3">
-          <KickoffPlate game={game} gameday={gameday} />
-        </div>
-      </div>
+      <MatchupPanel game={game} gameday={gameday} pill={pill} record={record} live={live} />
 
       <div className="space-y-2 px-4 pt-3 pb-1.5 sm:px-5">
         <div className="flex flex-wrap items-center gap-1.5">

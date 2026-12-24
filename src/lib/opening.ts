@@ -1,4 +1,4 @@
-// The opening animation (src/components/layout/Opening.tsx): when it plays, and the reel of team logos.
+// The opening animation (src/components/layout/Opening.tsx): when it plays, and the wall of team logos.
 import { create } from 'zustand'
 import { useSettings } from '@/store/settings'
 import { prefersReducedMotion } from './motion'
@@ -6,7 +6,7 @@ import { iconPaths, pickedTeamId } from './teamIcon'
 import { teamLogoUrl } from './teamLogo'
 import { TEAMS, teamById } from './teams'
 
-/** `full`: every team's logo rolls past, then the football (the first time only). `short`: the followed team's logo turns into its football, under two seconds. */
+/** `full`: every team's logo fills the screen, then they become the football (the first time only). `short`: the followed team's logo turns into its football, under two seconds. */
 export type OpeningKind = 'full' | 'short'
 
 /** When the app was last used (ms); there once the opening has played on this device. */
@@ -46,12 +46,8 @@ export function openingLogo(teamId: string): string {
   return (team && teamLogoUrl(team.abbr)) ?? iconPaths(teamId).small
 }
 
-/** Every team's logo, alphabetical by abbreviation, in the order they roll by. */
-export const REEL = [...TEAMS].sort((a, b) => a.abbr.localeCompare(b.abbr)).map((t) => openingLogo(t.id))
-/** Extra logos at each end, so the edges are never empty while it starts and stops. */
-export const REEL_EXTRA = 3
-/** What the reel draws: null is the football it stops on, after all the teams. */
-export const REEL_STRIP: (string | null)[] = [...REEL.slice(-REEL_EXTRA), ...REEL, null, ...REEL.slice(0, REEL_EXTRA)]
+/** Every team's logo, a division at a time (four each): the opening's wall. */
+export const WALL = TEAMS.map((t) => openingLogo(t.id))
 
 interface OpeningState {
   kind: OpeningKind | null

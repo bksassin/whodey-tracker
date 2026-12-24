@@ -3,9 +3,35 @@
 // before kickoff); they only add guards for missing fields so a partial feed never crashes.
 import { periodWords } from './plain'
 import { clockLabel } from './time'
-import type { LiveGame, TeamRef } from './types'
+import type { Game, LiveGame, TeamRef } from './types'
 
 type ScoreInput = Pick<LiveGame, 'state' | 'status' | 'statusDetail' | 'period' | 'clock' | 'overtime' | 'home' | 'away' | 'homeScore' | 'awayScore' | 'situation'>
+
+/** What the score panel draws; a schedule game (no live feed) can fill it too. */
+export type PanelGame = ScoreInput & Pick<LiveGame, 'gameId' | 'homeRecord' | 'awayRecord' | 'homeLinescores' | 'awayLinescores'> & Partial<Pick<LiveGame, 'scoringPlays' | 'fetchedAt'>>
+
+/** The live feed when it is there, else the schedule's own score. */
+export function panelGame(game: Game, live?: LiveGame): PanelGame {
+  if (live?.home?.abbr && live.away?.abbr) return live
+  return {
+    gameId: game.id,
+    state: game.state,
+    status: game.status,
+    statusDetail: game.statusDetail,
+    period: 0,
+    clock: '',
+    overtime: game.overtime,
+    home: game.home,
+    away: game.away,
+    homeScore: game.homeScore as number,
+    awayScore: game.awayScore as number,
+    homeRecord: null,
+    awayRecord: null,
+    homeLinescores: [],
+    awayLinescores: [],
+    situation: null,
+  }
+}
 
 const validPeriod = (p: unknown): p is number => typeof p === 'number' && Number.isFinite(p) && p >= 1
 const validScore = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n)

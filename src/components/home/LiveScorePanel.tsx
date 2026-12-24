@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useAnimatedNumber } from '@/hooks/useAnimatedNumber'
-import { useScoreHaptic } from '@/hooks/useScoreHaptic'
+import { useScoreMoment } from '@/hooks/useScoreMoment'
+import { TeamLogo } from '@/components/ui/TeamLogo'
 import { isFiniteNumber } from '@/lib/animatedNumber'
-import { leaderSide, liveClockText, possessionSide } from '@/lib/liveScore'
+import { leaderSide, liveClockText, possessionSide, type PanelGame } from '@/lib/liveScore'
 import type { TeamFill } from '@/lib/teamColors'
-import type { LiveGame, TeamRef } from '@/lib/types'
+import type { TeamRef } from '@/lib/types'
 import { PLATE, PLATE_BIG, SplitBackdrop } from './MatchupHero'
 
 /** Small football in the side's text color (decorative; the sr-only text says who has the ball). */
@@ -65,6 +66,7 @@ function ScoreSide({
   const t = typeof timeouts === 'number' && Number.isFinite(timeouts) ? Math.max(0, Math.min(3, timeouts)) : null
   return (
     <div className="flex min-w-0 flex-col items-center text-center" style={style}>
+      <TeamLogo abbr={team.abbr} size={64} className="mb-2 sm:mb-3" />
       <span aria-hidden="true" className="inline-flex items-center gap-1.5 font-display text-2xl leading-none font-black tracking-tight uppercase sm:text-3xl">
         {team.abbr}
         {hasBall ? <BallMark fill={fill} /> : null}
@@ -99,20 +101,20 @@ function ScoreSide({
 }
 
 /**
- * Home live score panel in the matchup hero's style: away left, home right, each side in its
+ * The score panel (Home, Game Center and the game page, live or final) in the matchup hero's style: away left, home right, each side in its
  * team color, very large scores, possession and timeouts, the clock on a dark plate. Expects
- * teams already filled in (withTeams). Game Center keeps the classic Scoreboard.
+ * teams already filled in (withTeams).
  */
-export function LiveScorePanel({ live, fills, neutral = false }: { live: LiveGame; fills: { away: TeamFill; home: TeamFill }; neutral?: boolean }) {
+export function LiveScorePanel({ live, fills, neutral = false }: { live: PanelGame; fills: { away: TeamFill; home: TeamFill }; neutral?: boolean }) {
   const isIn = live.state === 'in'
   const ball = possessionSide(live)
   const s = live.situation
   const clock = liveClockText(live)
   const lead = leaderSide(live)
-  useScoreHaptic(live)
+  useScoreMoment(live, live.fetchedAt)
   const sub = (record: string | null, tag: string) => [record, neutral ? null : tag].filter(Boolean).join(' · ')
 
-  // Announce score changes only (same as Scoreboard).
+  // Announce score changes only .
   const [announce, setAnnounce] = useState('')
   const prev = useRef<string | null>(null)
   useEffect(() => {

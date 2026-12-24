@@ -142,13 +142,17 @@ Done for the website:
 - Everyone has to pick a team (the owner's call): `teamPicked` in settings; until then only TeamGate shows and no team
   data loads. Then a how-to (tabs, how to change teams), football help and alerts. The how-to is also under More.
   Installs that still held the old Bengals default are asked once. Before a pick the app is grass green.
-- Opening animation (the owner's idea; src/lib/opening.ts, Opening.tsx): first open rolls all 32 real logos and stops on the football (5.2 s),
+- Opening animation (the owner's idea; src/lib/opening.ts, Opening.tsx): first open fills the screen with all 32 logos, which become the football (5.4 s),
   later opens flip the team's logo into its football (1.9 s), nothing within an hour of last use, on direct links or with
   reduced motion. Tap skips; switch in Settings. Replay it with /?intro=full or /?intro=short.
 
 - Real team logos in place of our badges, built into the app (public/logos, scripts/fetch-team-logos.mjs). The owner
   reports an OK from an NFL representative (2026-12-24); keep it in writing, Google Play may ask. Off switch:
   TEAM_LOGOS in src/lib/config.ts. The app icon and alerts stay our own footballs.
+- Polish round (2026-12-24): full-screen moment when the followed team scores or wins (src/lib/moment.ts, preview with
+  /?moment=touchdown or win), one split-color score panel on Home, Game Center and the game page, green field with
+  team end zones, a story-size share picture for finals (src/lib/shareImage.ts, drawn on the phone), a team band on
+  every page header.
 
 First Down is the main app since 2026-12-24 (the owner). Who Dey Tracker stays live as it is.
 

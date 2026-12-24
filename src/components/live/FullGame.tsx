@@ -1,5 +1,5 @@
 import { RightRail } from '@/components/layout/RightRail'
-import { LiveHero } from '@/components/home/LiveHero'
+import { HomeLiveHero } from '@/components/home/HomeLiveHero'
 import type { FreshnessStatus } from '@/components/ui/FreshnessIndicator'
 import { useRef } from 'react'
 import type { LiveGame } from '@/lib/types'
@@ -27,7 +27,7 @@ export function FullGame({ live, fetchedAt, freshness, staleAfterSec }: { live: 
         </div>
       ) : null}
       <div ref={heroRef} className="scroll-mt-[calc(56px+env(safe-area-inset-top)+16px)]">
-        <LiveHero live={live} fetchedAt={fetchedAt} freshness={freshness} staleAfterSec={staleAfterSec} showLink={false} />
+        <HomeLiveHero live={live} fetchedAt={fetchedAt} freshness={freshness} staleAfterSec={staleAfterSec} showLink={false} />
       </div>
       <GameStory live={live} />
       {isIn ? <WinProbability live={live} /> : null}

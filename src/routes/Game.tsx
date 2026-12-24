@@ -1,17 +1,13 @@
-import { TeamLogo } from '@/components/ui/TeamLogo'
-import { WinMark, aheadSide } from '@/components/ui/ScorePair'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useCanGoBack, useParams, useRouter, useSearch } from '@tanstack/react-router'
 import { ArrowLeft, CalendarPlus, MapPin, Tv } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Chip } from '@/components/ui/Chip'
-import { TeamMark } from '@/components/ui/TeamMark'
 import { SkeletonBlock } from '@/components/ui/Skeleton'
 import { StatusBanner } from '@/components/ui/StatusBanner'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { FreshnessIndicator } from '@/components/ui/FreshnessIndicator'
-import { StripeTexture } from '@/components/ui/StripeTexture'
-import { KickoffLine, NetworkChips } from '@/components/home'
+import { KickoffLine, LiveScorePanel, MatchupPanel, NetworkChips } from '@/components/home'
 import { GameInjuries } from '@/components/live/GameInjuries'
 import {
   DriveList,
@@ -23,16 +19,15 @@ import {
   LineScore,
   MiniScoreBar,
   PlayerStats,
-  ScoreNumber,
   ScoringPlays,
-  ShareButton,
+  ShareFinal,
   SituationLine,
   TeamStats,
   WinProbability,
   PregameCard,
   FinalConditions,
   teamResultOf,
-  loserSide,
+  withTeams,
   useLiveRefresh,
   useScrolledPast,
 } from '@/components/live'
@@ -42,17 +37,19 @@ import { OddsCard } from '@/components/odds'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { buttonStyles } from '@/components/ui/Button'
 import { countdownLabel } from '@/components/ui/Countdown'
-import { finalShareText, pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
+import { pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
 import { resolveWatch, watchTables } from '@/lib/watch'
 import { useSettings } from '@/store/settings'
 import { useSeason } from '@/hooks/queries'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { useScheduleFor } from '@/hooks/useDashboard'
 import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
+import { panelGame } from '@/lib/liveScore'
 import { isKickoffTBD, nextGame } from '@/lib/season'
+import { matchupFills } from '@/lib/teamColors'
 import { clockLabel, countdownTo, fmtCountdown, MS } from '@/lib/time'
 import { cn } from '@/lib/cn'
-import type { Game, LiveGame, TeamRef } from '@/lib/types'
+import type { Game, LiveGame } from '@/lib/types'
 
 // No separate Watch tab: the Summary already shows where to watch before and during the game.
 type Tab = 'summary' | 'box' | 'plays'
@@ -100,32 +97,15 @@ function TvLine({ game }: { game: Game }) {
   )
 }
 
+/** Only what the panel doesn't already say: postponed, delayed, no kickoff time yet. */
 function StatusChip({ game, live }: { game: Game | undefined; live: LiveGame | undefined }) {
-  const state = live?.state ?? game?.state
   const status = live?.status ?? game?.status
   if (status === 'postponed') return <Chip variant="postponed" />
   if (status === 'canceled') return <Chip variant="canceled" />
   if (status === 'suspended') return <Chip variant="tbd">Suspended</Chip>
-  if (state === 'in') return <Chip variant="live" />
-  if (state === 'post') return <Chip variant="final">{(live?.overtime ?? game?.overtime) ? 'Final/OT' : 'Final'}</Chip>
-  if (game && isKickoffTBD(game)) return <Chip variant="tbd">Time TBD</Chip>
   if (status === 'delayed') return <Chip variant="tbd">Delayed</Chip>
-  return <Chip variant="info">Scheduled</Chip>
-}
-
-function Side({ team, score, align, show, dim = false, ahead = null }: { team: TeamRef; score: number | null; align: 'left' | 'right'; show: boolean; dim?: boolean; ahead?: 'Won' | 'Leads' | null }) {
-  return (
-    <div className={cn('flex min-w-0 flex-1 items-center gap-3', align === 'right' && 'flex-row-reverse text-right')}>
-      <TeamMark abbr={team.abbr} size="lg" className="max-sm:hidden" />
-      <div className="min-w-0">
-        <TeamLogo abbr={team.abbr} size={44} className="mb-1.5 sm:hidden" />
-        <p className="font-display text-xl leading-none font-bold uppercase">{team.abbr}</p>
-        <p className="mt-1 truncate text-xs text-ink-2">{team.name}</p>
-      </div>
-      {show ? <ScoreNumber value={score} className={cn('text-5xl', align === 'left' ? 'ml-auto' : 'mr-auto', dim && 'text-ink-2')} /> : null}
-      {show && ahead ? <WinMark side={align} label={`${team.abbr} ${ahead === 'Won' ? 'won' : 'leads'}`} /> : null}
-    </div>
-  )
+  if (game?.state === 'pre' && isKickoffTBD(game)) return <Chip variant="tbd">Time TBD</Chip>
+  return null
 }
 
 export default function GameDetails() {
@@ -168,9 +148,7 @@ export default function GameDetails() {
   const homeScore = live?.homeScore ?? game?.homeScore ?? null
   const awayScore = live?.awayScore ?? game?.awayScore ?? null
   const result = home && away ? teamResultOf({ state, home, away, homeScore, awayScore }, teamId) : null
-  const loser = loserSide({ state, homeScore, awayScore })
-  const ahead = aheadSide({ state, homeScore, awayScore })
-  const aheadWord = state === 'post' ? 'Won' : 'Leads'
+  const panel = live ? withTeams(live) : game ? panelGame(game) : null
   const refresh = useLiveRefresh(q.rateLimited ? null : gameId)
 
   // Mini scoreboard under the sticky section nav once the hero scrolls away (live only).
@@ -216,34 +194,25 @@ export default function GameDetails() {
     <>
       {back}
       <div ref={heroRef} className="scroll-mt-[calc(56px+env(safe-area-inset-top)+60px)]">
-        <Card variant="hero" aria-labelledby="game-title">
-          <StripeTexture seed={17} opacity={0.04} />
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">{game?.weekLabel ?? 'Game'}{game ? ` · ${game.season}` : ''}</p>
-            <div className="flex items-center gap-2">
-              {live?.state === 'in' ? <span className="font-display text-lg font-bold tabular uppercase">{clockLabel(live.period, live.clock, live.status)}</span> : null}
-              <StatusChip game={game} live={live} />
-              {result ? <Chip variant={resultVariant(result)}>{`${result} · ${resultWord(result)}`}</Chip> : null}
-              {isFinal && home && away ? (
-                <ShareButton
-                  label="Share this result"
-                  title={`${away.abbr} at ${home.abbr}${game ? ` · ${game.weekLabel}` : ''}`}
-                  text={finalShareText({ home, away, homeScore: homeScore!, awayScore: awayScore!, overtime: live?.overtime ?? game?.overtime }, myAbbr)}
-                  url={typeof window !== 'undefined' ? window.location.href : ''}
-                />
-              ) : null}
-            </div>
-          </div>
+        <Card variant="hero" padded={false} aria-labelledby="game-title">
           <h1 id="game-title" className="sr-only">
             {away.displayName} at {home.displayName}
           </h1>
-          <div className="mt-4 flex items-center gap-3 sm:gap-6">
-            <Side team={away} score={awayScore} align="left" show={showScore} dim={loser === 'away'} ahead={ahead === 'away' ? aheadWord : null} />
-            <span aria-hidden="true" className="font-display text-2xl text-ink-2">{showScore ? '–' : '@'}</span>
-            <Side team={home} score={homeScore} align="right" show={showScore} dim={loser === 'home'} ahead={ahead === 'home' ? aheadWord : null} />
+          {panel && showScore ? (
+            <LiveScorePanel live={panel} fills={matchupFills(away.abbr, home.abbr, myAbbr)} neutral={game?.neutralSite} />
+          ) : game ? (
+            <MatchupPanel game={game} gameday={false} pill={game.weekLabel} record={inCur ? (cur.data?.record ?? null) : null} live={live} />
+          ) : null}
+          <div className="px-4 pt-3 pb-3 sm:px-5">
+          <div className="flex items-center justify-between gap-2">
+            {showScore ? <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">{game ? `${game.weekLabel} · ${game.season}` : 'Game'}</p> : null}
+            <div className="flex items-center gap-2">
+              <StatusChip game={game} live={live} />
+              {result ? <Chip variant={resultVariant(result)}>{`${result} · ${resultWord(result)}`}</Chip> : null}
+              {isFinal && panel ? <ShareFinal game={panel} label={game?.weekLabel ?? null} gameId={gameId} /> : null}
+            </div>
           </div>
           {live && showScore ? <LiveStatusLine live={live} className="mt-3" /> : null}
-          {game && !showScore ? <KickoffLine game={game} long className="mt-4" /> : null}
           {game && state === 'pre' ? (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <div className="space-y-1">
@@ -272,6 +241,7 @@ export default function GameDetails() {
           {live || q.isError ? (
             <FreshnessIndicator className="mt-2" fetchedAt={q.fetchedAt} status={q.freshness} staleAfterSec={q.staleAfterSec} final={state === 'post'} onRefresh={refresh} />
           ) : null}
+          </div>
         </Card>
       </div>
       {/* PREGAME_CARD_SLOT */}

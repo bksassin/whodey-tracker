@@ -7,7 +7,7 @@ import { LiveScorePanel } from '@/components/home/LiveScorePanel'
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { matchupFills } from '@/lib/teamColors'
 import type { LiveGame, TeamRef } from '@/lib/types'
-import { ScoreNumber, withTeams } from './Scoreboard'
+import { withTeams } from './withTeams'
 import { WinProbability } from './WinProbability'
 
 const CIN: TeamRef = { id: '4', abbr: 'CIN', name: 'Bengals', location: 'Cincinnati', displayName: 'Cincinnati Bengals' }
@@ -67,15 +67,6 @@ describe('LiveScorePanel with rolling scores', () => {
   })
   it('survives missing team refs', () => {
     expect(() => panel(game({ home: undefined, away: null }))).not.toThrow()
-  })
-})
-
-describe('ScoreNumber', () => {
-  it('renders the value, or a dash', () => {
-    expect(renderToStaticMarkup(createElement(ScoreNumber, { value: 24 }))).toContain('>24<')
-    expect(renderToStaticMarkup(createElement(ScoreNumber, { value: 0 }))).toContain('>0<')
-    expect(renderToStaticMarkup(createElement(ScoreNumber, { value: null }))).toContain('–')
-    expect(renderToStaticMarkup(createElement(ScoreNumber, { value: Number.NaN }))).toContain('–')
   })
 })
 

@@ -16,24 +16,3 @@ export function ScorePair({ us, them, className }: { us: number | null; them: nu
     </span>
   )
 }
-
-/**
- * Small orange arrow beside a big score, pointing at the team that won (or leads). `side` is the
- * side of the scoreboard the score sits on, so the arrow sits inside and points outward at it.
- */
-export function WinMark({ side, label }: { side: 'left' | 'right'; label: string }) {
-  return (
-    <span className="inline-flex shrink-0 items-center text-stripe">
-      <span aria-hidden="true" className="text-sm leading-none">
-        {side === 'left' ? '◀' : '▶'}
-      </span>
-      <span className="sr-only">{label}</span>
-    </span>
-  )
-}
-
-/** Which side is ahead: live games lead, finished games won. Null before kickoff, when tied or unknown. */
-export function aheadSide(g: { state?: string; homeScore: number | null; awayScore: number | null }): 'home' | 'away' | null {
-  if ((g.state !== 'in' && g.state !== 'post') || g.homeScore == null || g.awayScore == null || g.homeScore === g.awayScore) return null
-  return g.homeScore > g.awayScore ? 'home' : 'away'
-}

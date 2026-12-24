@@ -13,6 +13,32 @@ export function teamLogoUrl(abbr: string, on: boolean = TEAM_LOGOS): string | nu
   return team ? `/logos/${team.abbr.toLowerCase()}.webp` : null
 }
 
+/** The same logo at 440 px, for the score moment and the share picture. Not in the offline files: load it first. */
+const largeUrl = (abbr: string) => teamLogoUrl(abbr)?.replace('/logos/', '/logos/large/') ?? null
+const readyLarge = new Set<string>()
+
+export async function loadLargeLogo(abbr: string): Promise<HTMLImageElement | null> {
+  for (const url of [largeUrl(abbr), teamLogoUrl(abbr)]) {
+    if (!url) continue
+    const img = new Image()
+    img.src = url
+    try {
+      await img.decode()
+      readyLarge.add(url)
+      return img
+    } catch {
+      /* offline: the small one is in the app */
+    }
+  }
+  return null
+}
+
+/** The large logo when it is already loaded, else the small one, which always is. */
+export function bestLogoUrl(abbr: string): string | null {
+  const large = largeUrl(abbr)
+  return large && readyLarge.has(large) ? large : teamLogoUrl(abbr)
+}
+
 /** Logos this page already has, so they draw at once instead of waiting for another load event. */
 export const readyLogos = new Set<string>()
 

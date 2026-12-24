@@ -66,12 +66,11 @@ export interface GoalInput {
   wins: number | null
   /** Games left against that rival: winning one is also a rival loss. */
   headToHead?: number
-  exact: boolean
   team: string
 }
 
 /** Plain-English explanation of a magic number. Exported for tests. */
-export function goalSentence({ n, rival, left, wins, headToHead = 0, exact, team }: GoalInput): string {
+export function goalSentence({ n, rival, left, wins, headToHead = 0, team }: GoalInput): string {
   const counts = rival ? `Every ${team} win or ${rival} loss counts one.` : `Every ${team} win counts one.`
   let path: string
   if (n <= 0) path = ''
@@ -80,8 +79,7 @@ export function goalSentence({ n, rival, left, wins, headToHead = 0, exact, team
     const help = n - left - headToHead
     path = rival && help > 0 ? `Even winning out still needs ${plural(help, `${headToHead ? 'other ' : ''}${rival} loss`)}.` : 'Even winning out still needs some help.'
   }
-  const tb = exact ? '' : ' Tiebreakers could make it sooner.'
-  return `${counts} ${path}${tb}`.replace(/\s+/g, ' ').trim()
+  return `${counts} ${path}`.replace(/\s+/g, ' ').trim()
 }
 
 function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Prize; road: Road; simple: boolean }) {
@@ -89,7 +87,6 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
   const status: PrizeStatus = prize === 'playoffs' ? road.playoffStatus : prize === 'division' ? road.divisionStatus : road.byeStatus
   const n = road.magic[prize]
   const rival = nick(road.magicRival[prize])
-  const exact = road.magicExact[prize]
   const left = road.remaining.length
   const headToHead = road.remaining.filter((g) => g.opponentId === road.magicRival[prize]).length
   const gone = status === 'eliminated' || (status !== 'clinched' && n === null)
@@ -99,7 +96,7 @@ function GoalRow({ label, prize, road, simple }: { label: ReactNode; prize: Priz
         <p className={cn('text-sm font-semibold', gone ? 'text-ink-2' : 'text-ink-0')}>{label}</p>
         {simple && status !== 'clinched' ? <p className="mt-0.5 text-xs leading-snug text-ink-1">{prizePlain(team)[prize]}</p> : null}
         <p className="mt-0.5 text-xs leading-snug text-ink-2">
-          {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence({ n: n!, rival, left, wins: road.winsToClinch[prize], headToHead, exact, team: team.team.name })}
+          {status === 'clinched' ? 'Locked in.' : gone ? 'Cannot happen this season.' : goalSentence({ n: n!, rival, left, wins: road.winsToClinch[prize], headToHead, team: team.team.name })}
         </p>
       </div>
       <div className="shrink-0 text-right">
@@ -203,6 +200,9 @@ function ThisWeek({ road, simple }: { road: Road; simple: boolean }) {
   )
 }
 
+/** The engine puts the games that matter most first; the rest are a tap away. */
+const ROOT_FOR_SHOWN = 3
+
 function RootForList({ road, games, simple }: { road: Road; games: Map<string, LeagueGame>; simple: boolean }) {
   const team = useMyTeam().team.name
   const [all, setAll] = useState(false)
@@ -217,7 +217,7 @@ function RootForList({ road, games, simple }: { road: Road; games: Map<string, L
     })
     .filter((x) => x !== null)
   if (!rows.length) return null
-  const shown = all ? rows : rows.slice(0, 6)
+  const shown = all ? rows : rows.slice(0, ROOT_FOR_SHOWN)
   return (
     <div>
       <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-2">Root for</h3>
@@ -233,7 +233,7 @@ function RootForList({ road, games, simple }: { road: Road; games: Map<string, L
           </li>
         ))}
       </ul>
-      {rows.length > 6 ? (
+      {rows.length > ROOT_FOR_SHOWN ? (
         <button type="button" onClick={() => setAll((v) => !v)} className="mt-1 min-h-11 text-sm font-semibold text-stripe hover:underline press-fade" aria-expanded={all}>
           {all ? 'Show fewer' : `Show all ${rows.length}`}
         </button>
@@ -321,6 +321,8 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
                   <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
                 <ul className="list-disc space-y-1 pb-3 pl-4">
+                  {!road.magicExact.playoffs || !road.magicExact.division || !road.magicExact.bye ? <li>Tiebreakers could settle some of these sooner than the number says.</li> : null}
+                  <li>This app works the scenarios out from the NFL tiebreaker rules through strength of schedule; where a tie would go deeper it says so.</li>
                   {road.notes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
@@ -376,11 +378,6 @@ export function RoadToPlayoffs({ state }: { state: RoadState }) {
         ) : null}
         <FpiLine fpi={fpi} />
       </div>
-
-      <p className="mt-4 text-xs text-ink-2">
-        Scenarios are computed by this app from the NFL tiebreaker rules through strength of schedule; where a tie would go deeper it says so. Odds by
-        ESPN FPI.
-      </p>
     </section>
   )
 }

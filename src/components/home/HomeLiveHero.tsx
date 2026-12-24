@@ -10,7 +10,7 @@ import { teamResultOf } from '@/components/live/field'
 import { FieldPanel } from '@/components/live/FieldPanel'
 import { LastPlay } from '@/components/live/LastPlay'
 import { LiveStatusLine } from '@/components/live/Plain'
-import { withTeams } from '@/components/live/Scoreboard'
+import { withTeams } from '@/components/live/withTeams'
 import { SituationLine } from '@/components/live/SituationLine'
 import { useLiveRefresh } from '@/components/live/useLiveRefresh'
 import { WinProbability } from '@/components/live/WinProbability'
@@ -23,9 +23,8 @@ import { LiveScorePanel } from './LiveScorePanel'
 import { resultVariant, resultWord } from './util'
 
 /**
- * Home's live game card: the split team-color score panel (same look as the matchup hero), then
- * the situation, field, last play, win chance, freshness and the Game Center link. Same data as
- * the classic LiveHero, which Game Center still uses.
+ * The live game card (Home and Game Center): the split team-color score panel (same look as the matchup hero), then
+ * the situation, field, last play, win chance, freshness and the Game Center link.
  */
 export function HomeLiveHero({
   live: rawLive,
@@ -33,6 +32,7 @@ export function HomeLiveHero({
   freshness,
   staleAfterSec = 90,
   neutral = false,
+  showLink = true,
 }: {
   live: LiveGame
   fetchedAt: string | null
@@ -40,6 +40,8 @@ export function HomeLiveHero({
   staleAfterSec?: number
   /** Neutral-site game (from the schedule; the live feed does not carry it). */
   neutral?: boolean
+  /** Game Center link and the small win-chance bar; Game Center itself shows the full card instead. */
+  showLink?: boolean
 }) {
   const live = withTeams(rawLive)
   const refresh = useLiveRefresh(live.gameId)
@@ -84,20 +86,19 @@ export function HomeLiveHero({
           {isIn ? (
             <>
               <SituationLine live={live} />
-              <FieldPanel
-                live={live}
-                endZones={{ left: { bg: fills.away.bg, fg: fills.away.fg }, right: { bg: fills.home.bg, fg: fills.home.fg } }}
-              />
+              <FieldPanel live={live} />
               <LastPlay live={live} accent />
-              <WinProbability live={live} compact colors={{ homeId: live.home.id, home: fills.home.bg, away: fills.away.bg }} />
+              {showLink ? <WinProbability live={live} compact colors={{ homeId: live.home.id, home: fills.home.bg, away: fills.away.bg }} /> : null}
             </>
           ) : null}
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <FreshnessIndicator fetchedAt={fetchedAt} status={freshness} staleAfterSec={staleAfterSec} final={live.state === 'post'} onRefresh={refresh} />
-          <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
-            Open Game Center <ChevronRight aria-hidden="true" className="size-4" />
-          </Link>
+          {showLink ? (
+            <Link to="/game-center" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-stripe hover:underline press-fade">
+              Open Game Center <ChevronRight aria-hidden="true" className="size-4" />
+            </Link>
+          ) : null}
         </div>
       </div>
     </Card>

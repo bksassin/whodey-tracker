@@ -29,8 +29,8 @@ function textFor(id: string): string[] {
   return [
     ...(Object.keys(GLOSSARY) as GlossaryId[]).map((g) => glossaryEntry(g, p).definition),
     ...standingsHowTo({ example: null, odds: true, team: p }).map((i) => i.meaning),
-    goalSentence({ n: 3, rival: 'Rivals', left: 4, wins: 3, exact: false, team: t.name }),
-    goalSentence({ n: 6, rival: null, left: 4, wins: null, exact: false, team: t.name }),
+    goalSentence({ n: 3, rival: 'Rivals', left: 4, wins: 3, team: t.name }),
+    goalSentence({ n: 6, rival: null, left: 4, wins: null, team: t.name }),
     plainHomeAway({ isHome: true, neutralSite: false, opponent, venue: null }, t),
     plainHomeAway({ isHome: false, neutralSite: false, opponent, venue: { city: 'Elsewhere' } }, t),
     unofficialNotice(t.displayName),

@@ -44,7 +44,7 @@ export function ReplayBanner() {
     void navigate({ to: '.', search: (prev) => ({ ...prev, ...search }), replace: true })
 
   return (
-    <div role="status" className="mb-4 rounded-card border border-tie/60 bg-bg-1 px-3 py-2 text-sm text-ink-0">
+    <div role="status" className="mb-6 rounded-card border border-tie/60 bg-bg-1 px-3 py-2 text-sm text-ink-0">
       <div className="flex items-start gap-3">
         <History aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-tie" />
         <p className="min-w-0 flex-1">

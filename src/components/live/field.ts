@@ -83,12 +83,6 @@ export function teamResultOf(
   return us > opp ? 'W' : us < opp ? 'L' : 'T'
 }
 
-/** On a final, the side whose score should be dimmed (the loser), or null for ties / not final. */
-export function loserSide(g: { state?: string; homeScore: number | null; awayScore: number | null }): 'home' | 'away' | null {
-  if (g.state !== 'post' || g.homeScore == null || g.awayScore == null || g.homeScore === g.awayScore) return null
-  return g.homeScore < g.awayScore ? 'home' : 'away'
-}
-
 /**
  * Team that scored on each scoring play, keyed by play id. Uses the game's scoring-play list
  * (credited to the scoring team by the Worker), falling back to which side's score went up, so a

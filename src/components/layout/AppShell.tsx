@@ -267,7 +267,7 @@ function SimBanner() {
   const sim = simFixture()
   if (!sim) return null
   return (
-    <StatusBanner variant="info" className="mb-4 border-tie/60">
+    <StatusBanner variant="info" className="mb-6 border-tie/60">
       <strong className="font-semibold text-tie">TEST DATA:</strong> fixture <code className="break-all">{sim}</code>. Not real game data.
     </StatusBanner>
   )
@@ -310,7 +310,7 @@ export function AppShell({ children, liveDot = false, rightRail }: AppShellProps
         <main id="main" tabIndex={-1} className="min-w-0 px-4 pt-4 pb-tabbar outline-none lg:px-0 lg:pb-10">
           <SimBanner />
           <ReplayBanner />
-          <OfflineBanner className="mb-4" />
+          <OfflineBanner className="mb-6" />
           {children}
           <AdSlot placement="mobile-bottom" className="mt-10 lg:hidden" />
           <UnofficialFooter className="mt-10 lg:hidden" />
