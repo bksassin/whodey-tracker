@@ -1,0 +1,118 @@
+# Plan: follow any NFL team (team picker)
+
+Status: proposal, nothing built. Each phase needs Brandon's OK before it starts.
+Written 2026-12-23.
+
+## Goal
+
+Someone who isn't a Bengals fan can pick their team and get the same app: same screens, design and
+free setup, with their team's name, colors, division, games, alerts, radio and news. Bengals fans see
+no change.
+
+## Decide first
+
+1. **Name.** "Who Dey" only fits the Bengals, and the team rep's OK only covers the Bengals.
+   - A. One app with a neutral name and a team picker (recommended if other fans will use it).
+   - B. "Who Dey Tracker" stays the Bengals edition; other teams are separate editions built from the
+     same code (each needs its own name, icon and store listing).
+   The code work below is the same for A and B; only Phase 6 differs.
+2. **When.** Off-season (after the Super Bowl) is safest: the alert sender and live pages change.
+3. **Which teams first.** All 32 at once, or a few to start (radio and news data are per team).
+
+## Where the Bengals are assumed today
+
+- Team id `4` / `BENGALS_ID`: 26 source files, including the server's alert sender
+  (`worker/push/watcher.ts`), roster, leaders and depth chart URLs (`worker/upstream/espn.ts`), odds
+  and odds history adapters, playoff math (`src/lib/playoffs`), win chance, the field graphic and
+  haptics.
+- AFC North: 16 files (standings tab, Home record card, path line, mini standings).
+- About 78 places in screen text say "Bengals".
+- Cincinnati-only data: `src/data/radio.json` (700 WLW etc.), `src/data/home-markets.json`
+  (Cincinnati, Dayton, Lexington), the in-market streaming note, and the news feed
+  (`worker/upstream/rss.ts`, bengals.com).
+- One accent color: `--color-stripe: #FB4F14` in `src/app.css`.
+- App name, icon and install text in `vite.config.ts` (manifest) and the Android project.
+
+Already team-neutral: ESPN scores, play-by-play, standings, schedule, rosters, odds; nflverse odds
+history; weather and stadiums (all 32 in `worker/data/stadiums.ts`); TV market stations
+(`affiliates.json` covers markets, not teams); the 32-team table with colors (`src/lib/teams.ts`,
+`src/lib/teamColors.ts`); the bracket and league views.
+
+## Phases
+
+Build in a separate worktree (like the Android app), so the live site stays as it is until the end.
+
+### Phase 1: one "my team" setting, still the Bengals (no visible change)
+- Add `teamId` to settings (default `'4'`) and a `useMyTeam()` hook returning the team, its
+  division and its colors.
+- Replace every `BENGALS_ID` / `'4'` / AFC North use with the hook (client) or a `team` value
+  (server). Rename `BengalsPath` etc. to neutral names.
+- Tests keep passing with the Bengals as the default; add tests that run the same logic for another
+  team (e.g. Steelers, an NFC team).
+- Done when: the app looks exactly the same and no code says `'4'` outside the team table.
+
+### Phase 2: server per team
+- Every team-specific route takes `?team=` (schedule, odds, roster, leaders, depth chart, injuries,
+  news, odds history, pregame). Saved copies are kept per team (`schedule:4`, `schedule:8`, ...).
+  League-wide data (standings, league games, bracket, live games) stays shared.
+- Reject unknown team ids before any upstream call.
+- Free-tier check: worst case is 32x the saved copies for team routes; at current traffic that is
+  still far under the limits. Re-check the Firebase usage page after launch.
+- Done when: `/api/schedule?team=23` returns the Steelers' schedule, and no team means the Bengals
+  (so old installed apps keep working).
+
+### Phase 3: alerts per team
+- Each push subscription stores its team. The alert sender (`gameAlerts`, every minute) checks every
+  team with a game in progress and sends each team's alerts only to its fans. "Us" and "them" in
+  alert text come from the subscriber's team.
+- Two teams playing each other: each side gets its own wording.
+- Existing subscriptions get team `4`.
+- Done when: a test subscription for another team gets kickoff, score and final alerts in a replayed
+  game, and Bengals subscribers get the same alerts as today.
+
+### Phase 4: team colors and wording
+- Accent color per team: a checked table of readable versions on the dark background (some teams'
+  main color fails contrast, e.g. Raiders, Jets, Titans, Saints). Swap `--color-stripe` and its
+  deep and glow variants at runtime. The orange-band icon stays the app icon.
+- Screen text: "Bengals" becomes the team's name; Cincinnati-specific lines are reworded or moved
+  into team data. Plain-English (New to football) text checked for each.
+- Done when: every screen reads right for 3 test teams, and contrast checks pass for all 32.
+
+### Phase 5: local data per team
+- Radio: flagship stations for all 32 (from each team's own published radio network page; source
+  noted per team, like `radio.json` today). Fall back to "Team radio network" + a link when unknown.
+- Home markets: each team's home TV markets, so "Confirmed local" works for its fans.
+- News: per-team feed. Check each source allows this use before adding it (the club sites share one
+  platform with `/rss/news`; ESPN team news is the fallback). Thumbnails as today.
+- Done when: every team has radio, home markets and news, or a clearly labelled fallback.
+
+### Phase 6: picking a team and the name
+- First open: a "Who do you follow?" step in the welcome sheet; Settings gets a team row.
+  Switching team clears that team's saved data and re-syncs alerts.
+- Option A: new neutral name, icon and store text; bengals-specific wording in About removed.
+  Option B: build-time team setting producing a Bengals edition (unchanged) and other editions.
+- Done when: a new install can pick any team, and an existing install opens on the Bengals with
+  nothing to do.
+
+### Phase 7: release
+- Full test run, phone-size checks for several teams, replay a recorded game for a non-Bengals team.
+- Deploy server first (old apps keep working because no team means Bengals), then the site, then a
+  new APK.
+
+## Rough size
+
+Phases 1-2 are the biggest code change but mechanical. Phase 3 is the riskiest (live alerts).
+Phases 4-5 are mostly data gathering and checking. Overall about the roster and bracket features
+combined, plus the 32-team data work.
+
+## Costs
+
+No paid services. More saved copies on the server and more alert checks per minute on game days; both
+stay in the free tier at this size. A Play Store listing for a renamed app or a second edition needs
+the $25 developer account (one fee covers all apps) and your OK.
+
+## Risks
+
+- Alerts: a mistake sends the wrong team's alerts; mitigated by replay tests and doing it off-season.
+- Data rights: confirm each team's news and radio source allows this use before adding it.
+- Naming and trademarks: other teams' slogans are as protected as "Who Dey"; a neutral name avoids it.
