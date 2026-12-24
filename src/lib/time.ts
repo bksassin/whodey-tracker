@@ -71,12 +71,6 @@ export function countdownTo(iso: string, now: number = Date.now()): Countdown {
   }
 }
 
-export function fmtCountdown(c: Countdown): string {
-  if (c.days > 0) return `${c.days}d ${c.hours}h ${c.minutes}m`
-  if (c.hours > 0) return `${c.hours}h ${c.minutes}m ${c.seconds.toString().padStart(2, '0')}s`
-  return `${c.minutes}m ${c.seconds.toString().padStart(2, '0')}s`
-}
-
 export function fmtAgo(iso: string, now: number = Date.now()): string {
   const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000))
   if (s < 5) return 'just now'

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Link, useCanGoBack, useParams, useRouter, useSearch } from '@tanstack/react-router'
 import { ArrowLeft, CalendarPlus, MapPin, Tv } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
@@ -36,7 +36,7 @@ import { WatchCard } from '@/components/watch/WatchCard'
 import { OddsCard } from '@/components/odds'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
 import { buttonStyles } from '@/components/ui/Button'
-import { countdownLabel } from '@/components/ui/Countdown'
+import { Countdown } from '@/components/ui/Countdown'
 import { pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
 import { resolveWatch, watchTables } from '@/lib/watch'
 import { useSettings } from '@/store/settings'
@@ -47,7 +47,7 @@ import { RATE_LIMIT_TEXT, useLiveFor } from '@/hooks/useLiveFor'
 import { panelGame } from '@/lib/liveScore'
 import { isKickoffTBD, nextGame } from '@/lib/season'
 import { matchupFills } from '@/lib/teamColors'
-import { clockLabel, countdownTo, fmtCountdown, MS } from '@/lib/time'
+import { clockLabel } from '@/lib/time'
 import { cn } from '@/lib/cn'
 import type { Game, LiveGame } from '@/lib/types'
 
@@ -59,24 +59,18 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'plays', label: 'Plays' },
 ]
 
-/** "Kickoff in 2d 3h 14m": ticks once a minute, every second only in the final hour. */
+/** Days, hours, minutes and seconds to kickoff, ticking every second. */
 function PregameCountdown({ game }: { game: Game }) {
-  const [now, setNow] = useState(() => Date.now())
-  const hidden = !game.timeValid || isKickoffTBD(game) || game.status === 'postponed' || game.status === 'canceled'
-  const c = countdownTo(game.date, now)
-  const underHour = c.totalMs < MS.hour
-  const elapsed = c.totalMs <= 0
-  useEffect(() => {
-    if (hidden || elapsed) return
-    const id = window.setInterval(() => setNow(Date.now()), underHour ? 1000 : MS.minute)
-    return () => window.clearInterval(id)
-  }, [hidden, underHour, elapsed])
-  if (hidden || elapsed) return null
-  const text = underHour ? fmtCountdown(c) : `${c.days ? `${c.days}d ` : ''}${c.hours}h ${c.minutes}m`
+  const [elapsed, setElapsed] = useState(() => Date.parse(game.date) <= Date.now())
+  const onElapsed = useCallback(() => setElapsed(true), [])
+  if (elapsed || isKickoffTBD(game) || game.status === 'postponed' || game.status === 'canceled') return null
   return (
-    <p role="timer" aria-live="off" aria-label={countdownLabel(c)} className="text-sm text-ink-1">
-      Kickoff in <span className="font-display text-xl font-bold tabular text-ink-0">{text}</span>
-    </p>
+    <div className="mb-3 flex flex-col items-center border-b border-line pt-1 pb-4 text-center">
+      <p aria-hidden="true" className="text-[11px] font-semibold tracking-[0.14em] text-ink-1 uppercase">
+        Kickoff in
+      </p>
+      <Countdown to={game.date} timeValid={game.timeValid} onElapsed={onElapsed} className="mt-2" />
+    </div>
   )
 }
 
@@ -204,6 +198,7 @@ export default function GameDetails() {
             <MatchupPanel game={game} gameday={false} pill={game.weekLabel} record={inCur ? (cur.data?.record ?? null) : null} live={live} />
           ) : null}
           <div className="px-4 pt-3 pb-3 sm:px-5">
+          {game && state === 'pre' ? <PregameCountdown key={game.date} game={game} /> : null}
           <div className="flex items-center justify-between gap-2">
             {showScore ? <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stripe">{game ? `${game.weekLabel} · ${game.season}` : 'Game'}</p> : null}
             <div className="flex items-center gap-2">
@@ -215,10 +210,7 @@ export default function GameDetails() {
           {live && showScore ? <LiveStatusLine live={live} className="mt-3" /> : null}
           {game && state === 'pre' ? (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <div className="space-y-1">
-                <PregameCountdown game={game} />
-                <TvLine game={game} />
-              </div>
+              <TvLine game={game} />
               {game.status !== 'canceled' ? (
                 <button
                   type="button"
