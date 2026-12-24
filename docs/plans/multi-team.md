@@ -121,7 +121,8 @@ no change.
 
 - The app is First Down everywhere (config.ts APP_NAME and SITE_URL; appName.test.ts guards the rest).
 - Kept on purpose, never shown: calendar event ids and two saved-setting keys with the old name.
-- Icon: four options shown to the owner; the old orange band stays until one is picked.
+- Icon: the owner wants a football or helmet that recolors per team. Drawings and team palettes are in
+  docs/plans/icon-ideas.mjs (icon-options.json has the first, rejected set). The old band stays until one is picked.
 - Open: the tip links are shared with Who Dey Tracker, and Stripe returns people to its /thanks page.
 
 ## Decide first
