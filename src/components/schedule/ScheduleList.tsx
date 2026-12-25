@@ -8,6 +8,7 @@ import { Term } from '@/components/ui/Term'
 import { cn } from '@/lib/cn'
 import { useSimpleMode } from '@/store/settings'
 import { AddToCalendarButton } from './AddToCalendarButton'
+import { canDownloadFiles } from '@/lib/native'
 import { GameStatus, isDeadGame, kickoffParts } from './gameStatus'
 import { NetworkChips } from './NetworkChips'
 import { BYE_PLAIN, type ScheduleItem } from './items'
@@ -86,9 +87,11 @@ function MobileGameRow({
         </div>
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-ink-2" />
       </Link>
-      <div className="flex items-center border-l border-line px-1">
-        <AddToCalendarButton game={g} />
-      </div>
+      {canDownloadFiles() ? (
+        <div className="flex items-center border-l border-line px-1">
+          <AddToCalendarButton game={g} />
+        </div>
+      ) : null}
     </div>
   )
 }

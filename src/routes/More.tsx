@@ -2,7 +2,8 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { Bell, ChevronRight, CircleHelp, ExternalLink as ExternalIcon, FlaskConical, GraduationCap, Heart, History, Info, LineChart, MessageSquare, Settings as SettingsIcon, Users } from 'lucide-react'
 import { useHowToSheet, useTipSheet } from '@/store/ui'
 import { tipsVisible } from '@/components/tips/tips'
-import { APP_NAME, APP_TAGLINE, attributionFor, DEVELOPER, unofficialNotice } from '@/lib/config'
+import { APP_NAME, APP_TAGLINE, attributionFor, DEVELOPER, TIP_NOTE, TIP_PAGE_URL, unofficialNotice } from '@/lib/config'
+import { APP_TIP_ROW } from '@/lib/appTips'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { pageTitle, useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { simFixture } from '@/lib/api'
@@ -13,6 +14,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Section } from '@/components/layout/Section'
 import { isFixtureHost } from '@/components/settings/TestDataCard'
 import { InstallCard } from '@/components/settings/InstallCard'
+import { isNative } from '@/lib/native'
 
 export const SIM_FIXTURES = [
   'regular-week',
@@ -85,6 +87,27 @@ function HowToRow() {
   )
 }
 
+/** Android app only, and only once APP_TIP_ROW is on: opens the website's tip page in the phone's browser. */
+function AppTipRow() {
+  if (!isNative() || !APP_TIP_ROW) return null
+  return (
+    <a
+      href={TIP_PAGE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-h-14 items-center gap-3 px-4 py-2 text-sm font-medium text-ink-0 hover:bg-bg-2"
+    >
+      <Heart aria-hidden="true" className="size-5 shrink-0 text-ink-1" />
+      <span className="flex-1">
+        Tip the developer
+        <span className="block text-xs font-normal text-ink-2">{TIP_NOTE}</span>
+      </span>
+      <ExternalIcon aria-hidden="true" className="size-4 shrink-0 text-ink-2" />
+      <span className="sr-only"> (opens in your browser)</span>
+    </a>
+  )
+}
+
 function SupportRow() {
   const show = useTipSheet((s) => s.show)
   if (!tipsVisible()) return null
@@ -133,6 +156,7 @@ export default function More() {
         <NavRow to="/more" hash="about" label="About this app" Icon={Info} />
         <FeedbackRow />
         <SupportRow />
+        <AppTipRow />
       </Card>
 
       {isFixtureHost(typeof window !== 'undefined' ? window.location.hostname : '') ? (
@@ -168,12 +192,15 @@ export default function More() {
               </ExternalLink>
             ) : null}
           </p>
-          <div id="install" className="mt-4 scroll-mt-24 border-t border-line pt-4">
-            <h4 className="font-display text-lg font-bold uppercase tracking-wide">Get the app</h4>
-            <div className="mt-1">
-              <InstallCard />
+          {/* The Android app is already installed: no "Get the app" there. */}
+          {isNative() ? null : (
+            <div id="install" className="mt-4 scroll-mt-24 border-t border-line pt-4">
+              <h4 className="font-display text-lg font-bold uppercase tracking-wide">Get the app</h4>
+              <div className="mt-1">
+                <InstallCard />
+              </div>
             </div>
-          </div>
+          )}
         </Card>
       </Section>
 

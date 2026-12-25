@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Share2 } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { isNative } from '@/lib/native'
 
 /** Clipboard API can be refused (unfocused page, older WebViews): fall back to execCommand. */
 function legacyCopy(text: string): boolean {
@@ -36,6 +37,7 @@ export function ShareButton({ title, text, url, label = 'Share', className }: { 
   const share = async () => {
     const data = { title, text, url }
     try {
+      if (isNative()) return await (await import('@/lib/nativeShare')).shareLink(data)
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
         await navigator.share(data)
         return

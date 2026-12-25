@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/Card'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { cn } from '@/lib/cn'
 import { useMyTeam } from '@/hooks/useMyTeam'
+import { isNative } from '@/lib/native'
 import { useSettings } from '@/store/settings'
 import { ADS_CONFIG, activeProvider, forTeam, type PlacementId } from './config'
 import { useAdConsent } from './consent'
@@ -110,6 +111,7 @@ function ShareCard() {
   const share = async () => {
     const data = { title: APP_NAME, text: forTeam(shareText, name), url: shareUrl }
     try {
+      if (isNative()) return await (await import('../lib/nativeShare')).shareLink(data)
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
         await navigator.share(data)
         return

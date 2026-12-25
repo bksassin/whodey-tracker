@@ -6,6 +6,7 @@
 type Schema<T> = { safeParse: (x: unknown) => { success: true; data: T } | { success: false } }
 import type { InjuryItem, LeagueGames, LiveGame, NewsItem, OddsHistory, OddsResponse, PregameInfo, PushConfig, PushPrefs, Bracket, Roster, Schedule, SeasonInfo, Standings } from './types'
 import { replayQuery, type ReplayState } from './replay'
+import { API_BASE } from './native'
 import {
   injuryListSchema,
   leagueGamesSchema,
@@ -58,7 +59,7 @@ async function getJson<T>(path: string, schema: Schema<T>, signal?: AbortSignal)
   let res: Response
   let body: unknown
   try {
-    res = await fetch(path, { signal: combineSignals(signal, timeout.signal), headers: { accept: 'application/json' } })
+    res = await fetch(API_BASE + path, { signal: combineSignals(signal, timeout.signal), headers: { accept: 'application/json' } })
     if (!res.ok) throw new ApiRequestError(`${res.status} ${res.statusText}`, res.status, path)
     body = await res.json()
   } catch (err) {
@@ -80,7 +81,7 @@ async function postJson<T>(path: string, payload: unknown, schema: Schema<T>, si
   let res: Response
   let body: unknown
   try {
-    res = await fetch(path, {
+    res = await fetch(API_BASE + path, {
       method: 'POST',
       signal: combineSignals(signal, timeout.signal),
       headers: { accept: 'application/json', 'content-type': 'application/json' },
@@ -149,4 +150,9 @@ export const api = {
     postJson('/api/push/subscribe', { subscription, prefs, teamId }, pushOkSchema),
   /** Forget a subscription (idempotent). */
   pushUnsubscribe: (endpoint: string) => postJson('/api/push/unsubscribe', { endpoint }, pushOkSchema),
+  // Game alerts in the Android app (FCM token instead of a Web Push subscription; same prefs and rules).
+  /** Save (or update the prefs of) this phone's FCM token. */
+  nativePushSubscribe: (token: string, prefs: PushPrefs, teamId: string) => postJson('/api/push/native/subscribe', { token, prefs, teamId }, pushOkSchema),
+  /** Forget a token (idempotent). */
+  nativePushUnsubscribe: (token: string) => postJson('/api/push/native/unsubscribe', { token }, pushOkSchema),
 }

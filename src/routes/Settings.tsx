@@ -8,6 +8,7 @@ import { TimeZoneCard } from '@/components/settings/TimeZoneCard'
 import { DataPrivacyCard } from '@/components/settings/DataPrivacyCard'
 import { TestDataCard, isFixtureHost } from '@/components/settings/TestDataCard'
 import { TeamCard } from '@/components/settings/TeamCard'
+import { isNative } from '@/lib/native'
 import { SimpleModeCard } from '@/components/settings/SimpleModeCard'
 
 export default function Settings() {
@@ -15,7 +16,7 @@ export default function Settings() {
   const region = useRegion()
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader eyebrow="Your preferences" title="Settings" description="Everything here is saved only in this browser." />
+      <PageHeader eyebrow="Your preferences" title="Settings" description={isNative() ? 'Everything here is saved only on this phone.' : 'Everything here is saved only in this browser.'} />
       <div className="space-y-4">
         <TeamCard />
         <SimpleModeCard />

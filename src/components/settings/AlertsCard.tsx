@@ -1,11 +1,12 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { Bell, BellOff, Loader2 } from 'lucide-react'
 import { APP_NAME } from '@/lib/config'
-import { Button, Card, Chip } from '@/components/ui'
+import { Button } from '@/components/ui'
 import { api } from '@/lib/api'
 import { useInstall } from '@/lib/install'
+import { isNative } from '@/lib/native'
 import {
   NoServiceWorkerError,
   PermissionNotGrantedError,
@@ -20,15 +21,10 @@ import {
 } from '@/lib/push'
 import type { PushPrefs } from '@/lib/types'
 import { useSettings } from '@/store/settings'
-import { Toggle } from './Toggle'
+import { AlertsFrame, AlertsOnControls, loadingBody, note, useScrollToAlerts } from './alertsUi'
 
-const PREF_ROWS: { key: keyof PushPrefs; label: string; description?: string }[] = [
-  { key: 'pregame', label: 'Kickoff reminder', description: '30 minutes before' },
-  { key: 'scores', label: 'Every score', description: 'Kickoff, then each score in one updating notification' },
-  { key: 'halftime', label: 'Halftime score' },
-  { key: 'close', label: 'Close game', description: 'Last 2 minutes, one score apart' },
-  { key: 'final', label: 'Final score' },
-]
+// The Android app's card (FCM). Loaded only in the app, so the website never downloads Capacitor.
+const NativeAlertsCard = lazy(() => import('./NativeAlertsCard'))
 
 /** Live notification permission (updates if the fan changes it in browser settings). */
 function usePermission(): [NotificationPermission | null, () => void] {
@@ -48,8 +44,18 @@ function usePermission(): [NotificationPermission | null, () => void] {
   return [permission, () => setPermission(currentPermission())]
 }
 
-/** Game alerts (Web Push): opt in per device, pick which alerts, turn off. */
+/** Game alerts: Web Push on the website, Firebase Cloud Messaging in the Android app. */
 export function AlertsCard() {
+  if (!isNative()) return <WebAlertsCard />
+  return (
+    <Suspense fallback={<AlertsFrame id="alerts-loading" on={false} body={loadingBody} error={null} />}>
+      <NativeAlertsCard />
+    </Suspense>
+  )
+}
+
+/** Game alerts (Web Push): opt in per device, pick which alerts, turn off. */
+function WebAlertsCard() {
   const id = useId()
   const prefs = useSettings((s) => s.alerts)
   const set = useSettings((s) => s.set)
@@ -69,10 +75,7 @@ export function AlertsCard() {
   })
   const configEnabled = config.isPending ? null : config.isError ? false : config.data.enabled && !!config.data.publicKey
 
-  // Settings is a lazy route, so the router's hash scroll runs before this card exists.
-  useEffect(() => {
-    if (window.location.hash === '#alerts') document.getElementById('alerts')?.scrollIntoView({ block: 'start' })
-  }, [])
+  useScrollToAlerts()
 
   const publicKey = config.data?.publicKey ?? null
   useEffect(() => {
@@ -161,12 +164,10 @@ export function AlertsCard() {
     }
   }
 
-  const note = (text: ReactNode) => <p className="text-sm text-ink-1">{text}</p>
-
   let body: ReactNode
   switch (status) {
     case 'loading':
-      body = <div aria-busy="true" aria-label="Checking alerts" className="skeleton-shimmer h-11 w-48 max-w-full rounded-card" />
+      body = loadingBody
       break
     case 'unavailable':
       body = note("Alerts aren't available right now.")
@@ -210,40 +211,15 @@ export function AlertsCard() {
       break
     case 'on':
       body = (
-        <>
-          <div className="space-y-1">
-            {PREF_ROWS.map((r) => (
-              <Toggle key={r.key} label={r.label} description={r.description} checked={prefs[r.key] !== false} onChange={(v) => void setPref(r.key, v)} />
-            ))}
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-            <Button variant="ghost" size="sm" onClick={() => void turnOff()} disabled={busy != null} aria-busy={busy === 'off'}>
-              {busy === 'off' ? 'Turning off…' : 'Turn off alerts'}
-            </Button>
-          </div>
-        </>
+        <AlertsOnControls
+          prefs={prefs}
+          onPref={(k, v) => void setPref(k, v)}
+          onOff={() => void turnOff()}
+          busy={busy}
+        />
       )
       break
   }
 
-  const message = error ?? ''
-  const showMessage = !!message
-
-  return (
-    <Card aria-labelledby={`${id}-h`} id="alerts" className="scroll-mt-24">
-      <div className="flex items-center gap-2">
-        <h2 id={`${id}-h`} className="font-display text-xl font-bold uppercase tracking-wide text-ink-0">
-          Game alerts
-        </h2>
-        {status === 'on' ? (
-          <Chip variant="win">On</Chip>
-        ) : null}
-      </div>
-      <p className="mt-0.5 text-sm text-ink-1">Kickoff reminder, live score updates and the final, on your lock screen. No account needed.</p>
-      <div className="mt-3 min-h-11">{body}</div>
-      <p role="status" aria-live="polite" className={showMessage ? 'mt-2 text-sm text-ink-1' : 'sr-only'}>
-        {message}
-      </p>
-    </Card>
-  )
+  return <AlertsFrame id={id} on={status === 'on'} body={body} error={error} />
 }

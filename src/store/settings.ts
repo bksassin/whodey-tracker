@@ -37,6 +37,8 @@ export interface SettingsState {
   alerts: PushPrefs
   /** This device's push endpoint while alerts are on (null when off): lets the app restore a lost subscription. */
   alertsEndpoint: string | null
+  /** Android app only: this phone's FCM token while alerts are on (null when off), the app's alertsEndpoint. */
+  alertsToken: string | null
   /** When the server last got this device's subscription (ISO), for a weekly refresh. */
   alertsSyncedAt: string | null
   /** The team the server sends this device alerts for (differs from `teamId` until a switch has been saved there). */
@@ -72,6 +74,7 @@ export const DEFAULT_SETTINGS: SettingsState = {
   units: 'auto',
   alerts: { pregame: true, scores: true, halftime: true, close: true, final: true },
   alertsEndpoint: null,
+  alertsToken: null,
   alertsSyncedAt: null,
   alertsTeamId: DEFAULT_TEAM_ID,
   simpleMode: false,

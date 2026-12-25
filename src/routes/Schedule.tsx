@@ -19,6 +19,7 @@ import { lastCompletedGame, nextGame } from '@/lib/season'
 import { weekAt } from '@/lib/scheduleSearch'
 import { useMyTeam } from '@/hooks/useMyTeam'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
+import { canDownloadFiles } from '@/lib/native'
 import { useResolvedTimeZone, useSettings } from '@/store/settings'
 import { Term } from '@/components/ui/Term'
 import type { Schedule as ScheduleData, SeasonType } from '@/lib/types'
@@ -224,7 +225,7 @@ export default function Schedule() {
         </div>
       )}
 
-      {data && allGames.length > 0 ? (
+      {data && allGames.length > 0 && canDownloadFiles() ? (
         <div className="mt-6 rounded-card border border-line bg-bg-1 p-4">
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={() => downloadGamesIcs(allGames, season)}>

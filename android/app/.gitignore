@@ -1,0 +1,5 @@
+/build/*
+!/build/.npmkeep
+
+# Firebase settings with the app key; get it again with: npx firebase apps:sdkconfig ANDROID --project firstdown-app
+google-services.json

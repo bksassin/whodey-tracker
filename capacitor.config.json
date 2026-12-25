@@ -1,0 +1,21 @@
+{
+  "appId": "com.sassinsolutions.firstdown",
+  "appName": "First Down",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0B0B0C"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -35,6 +35,7 @@ import { resultVariant, resultWord } from '@/components/home/util'
 import { WatchCard } from '@/components/watch/WatchCard'
 import { OddsCard } from '@/components/odds'
 import { downloadGamesIcs } from '@/components/schedule/AddToCalendarButton'
+import { canDownloadFiles } from '@/lib/native'
 import { buttonStyles } from '@/components/ui/Button'
 import { Countdown } from '@/components/ui/Countdown'
 import { pageTitle, scoreTitle, useDocumentTitle, useLiveAppBadge } from '@/hooks/useDocumentTitle'
@@ -211,7 +212,7 @@ export default function GameDetails() {
           {game && state === 'pre' ? (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <TvLine game={game} />
-              {game.status !== 'canceled' ? (
+              {game.status !== 'canceled' && canDownloadFiles() ? (
                 <button
                   type="button"
                   onClick={() => downloadGamesIcs([game])}

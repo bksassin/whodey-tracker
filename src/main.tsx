@@ -11,6 +11,7 @@ import { router } from './router'
 import './lib/install'
 import { simFixture } from './lib/api'
 import { UpdatePrompt } from './components/layout/UpdatePrompt'
+import { isNative } from './lib/native'
 import { prefetchRoutes } from './lib/prefetchRoutes'
 import { installAccent } from './lib/accent'
 import { startOpening } from './lib/opening'
@@ -51,6 +52,8 @@ const sim = simFixture()
 
 installAccent()
 startOpening()
+// Android app (Capacitor): back button, notification taps, alerts channel. Never loaded on the website.
+if (isNative()) void import('./lib/nativeApp').then((m) => m.startNative(router))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

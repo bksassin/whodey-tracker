@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Full name: Android settings, notifications, Google Play. -->
+    <string name="app_name">First Down</string>
+    <!-- Launcher label (the activity's): same as the website's install name. -->
+    <string name="title_activity_main">First Down</string>
+    <string name="package_name">com.sassinsolutions.firstdown</string>
+    <string name="custom_url_scheme">com.sassinsolutions.firstdown</string>
+</resources>

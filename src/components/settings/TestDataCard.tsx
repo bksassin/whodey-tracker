@@ -11,14 +11,19 @@ import { useSeason } from '@/hooks/queries'
 import { useScheduleFor } from '@/hooks/useDashboard'
 import { useReplay } from '@/hooks/useReplay'
 import { useResolvedTimeZone } from '@/store/settings'
+import { isNative } from '@/lib/native'
 
 // Only the small meta.json files are bundled (not the fixture data, which the Worker serves).
 const FIXTURE_METAS = Object.values(
   import.meta.glob<FixtureMeta>('../../../fixtures/*/meta.json', { eager: true, import: 'default' }),
 )
 
-/** Same rule as the Worker's fixturesAllowed() (worker/index.ts) for the request host. */
+/**
+ * Same rule as the Worker's fixturesAllowed() (worker/index.ts) for the request host. Never in the
+ * Android app: it is served from https://localhost but its data comes from the public site.
+ */
 export function isFixtureHost(hostname: string): boolean {
+  if (isNative()) return false
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname.endsWith('.local')
 }
 

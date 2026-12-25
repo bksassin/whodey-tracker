@@ -6,10 +6,12 @@ import { useMyTeam } from '@/hooks/useMyTeam'
 import { finalShareText } from '@/hooks/useDocumentTitle'
 import { SITE_URL } from '@/lib/config'
 import type { PanelGame } from '@/lib/liveScore'
+import { isNative } from '@/lib/native'
 import { drawFinal, SHARE_H, SHARE_W } from '@/lib/shareImage'
 import { ShareButton } from './ShareButton'
 
 const canShareFiles = (file: File) => {
+  if (isNative()) return true
   try {
     return typeof navigator.share === 'function' && !!navigator.canShare?.({ files: [file] })
   } catch {
@@ -60,7 +62,8 @@ function Picture({ game, label, gameId }: { game: PanelGame; label: string | nul
   const share = async () => {
     if (!ready) return
     try {
-      await navigator.share({ files: [ready.file], title: text })
+      if (isNative()) await (await import('@/lib/nativeShare')).shareFile(ready.file, text)
+      else await navigator.share({ files: [ready.file], title: text })
     } catch {
       /* closed without sharing */
     }
@@ -82,7 +85,8 @@ function Picture({ game, label, gameId }: { game: PanelGame; label: string | nul
             <Share2 aria-hidden="true" className="size-4" /> Share picture
           </button>
         ) : null}
-        {ready ? (
+        {/* The Android app can't save a download; its share sheet covers it. */}
+        {ready && !isNative() ? (
           <a href={ready.url} download={ready.file.name} className={buttonStyles(canShareFiles(ready.file) ? 'secondary' : 'primary')}>
             <Download aria-hidden="true" className="size-4" /> Save picture
           </a>
