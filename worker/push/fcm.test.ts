@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { classifyFcmError, fcmMessage, fcmSender, type FcmMessage, type MessagingLike } from './fcm'
+import { classifyFcmError, fcmMessage, fcmSender, tinted, type FcmMessage, type MessagingLike } from './fcm'
+import { teamAccent } from '../../src/lib/teamColors'
 import { samplePayloads } from './samples'
 import type { PushPayload } from './sender'
 
@@ -21,11 +22,17 @@ describe('FCM sender', () => {
         priority: 'high',
         ttl: 600_000,
         collapseKey: 'g401873129',
-        notification: { channelId: 'game_alerts', tag: 'game-401873129', icon: 'ic_stat_alert', color: '#FB4F14', sound: 'default', defaultVibrateTimings: true },
+        notification: { channelId: 'game_alerts', tag: 'game-401873129', icon: 'ic_stat_alert', color: '#57B45A', sound: 'default', defaultVibrateTimings: true },
       },
     })
     // No topic (the test alert): no collapse key.
     expect(fcmMessage(TOKEN, samplePayloads(null)[0]!, { ttl: 60, urgency: 'normal' }).android).not.toHaveProperty('collapseKey')
+  })
+
+  it("uses the followed team's color", () => {
+    const color = (id: string) => fcmMessage(TOKEN, tinted(score, id), { ttl: 60, urgency: 'high' }).android.notification.color
+    expect(color('4')).toBe(teamAccent('CIN').base)
+    expect(color('33')).toBe(teamAccent('BAL').base)
   })
 
   it('maps errors: unregistered / invalid token are gone, everything else is an error', () => {

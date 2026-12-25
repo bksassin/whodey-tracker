@@ -11,6 +11,7 @@
 import type { Game, LiveGame } from '../../src/lib/types'
 import type { UpstreamEnv } from '../upstream/http'
 import { alertIcon } from '../../src/lib/teamIcon'
+import { tinted } from './fcm'
 import { getLive, getNflGames, mapLimit } from '../services'
 import type { PushEnv, PushKind, PushPayload, SendOpts } from './sender'
 import type { AlertState, AlertStates } from './store'
@@ -364,9 +365,10 @@ export async function fanOut(push: PushEnv, o: Outgoing, teamId: string): Promis
 /** Send one alert to every Android app token of `teamId` that wants it; delete tokens FCM says are gone. */
 export async function fanOutNative(native: NativePushEnv, o: Outgoing, teamId: string): Promise<Tally> {
   const tokens = await native.store.listFor(o.pref, teamId)
+  const payload = tinted(o.payload, teamId)
   const tally: Tally = { ok: 0, gone: 0, error: 0 }
   await mapLimit(tokens, SEND_CONCURRENCY, async (t) => {
-    const r = await native.sender.send(t.token, o.payload, o.opts).catch(() => 'error' as const)
+    const r = await native.sender.send(t.token, payload, o.opts).catch(() => 'error' as const)
     tally[r]++
     if (r === 'gone') await native.store.remove(t.token).catch((e) => console.warn('[push] native remove failed', e))
   })

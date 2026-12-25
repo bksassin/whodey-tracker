@@ -244,8 +244,10 @@ describe('alerts watcher', () => {
     const r = await t.tickWith(KICK - 15 * MIN, native)
     expect(t.sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/all'])
     expect(nsent.map((s) => s.token).sort()).toEqual(['tok-error-ddddddddddddddd', 'tok-gone-ccccccccccccccc', 'tok-pregame-aaaaaaaaaaaa'])
-    // Same payload and options on both channels; only web push names the picture.
-    expect({ ...nsent[0]?.payload, icon: '/icons/teams/cin-192.png' }).toEqual(t.sent[0]?.payload)
+    // Same payload and options on both channels; web push names the picture, the app gets the team's color.
+    const { color, ...rest } = nsent[0]!.payload
+    expect(color).toMatch(/^#[0-9A-F]{6}$/i)
+    expect({ ...rest, icon: '/icons/teams/cin-192.png' }).toEqual(t.sent[0]?.payload)
     expect(nsent[0]?.ttl).toBe(30 * 60)
     expect(nsent[0]?.topic).toBe('g401873129')
     expect(r.sent).toEqual([{ eventId: '401873129', teamId: '4', kind: 'pregame', ok: 2, gone: 1, error: 1, native: { ok: 1, gone: 1, error: 1 } }])

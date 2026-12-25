@@ -1,6 +1,8 @@
 // NativeSender over Firebase Cloud Messaging (HTTP v1 via firebase-admin). The host passes in
 // `getMessaging()` (functions/src/index.ts); this file only describes the small slice it uses, so
 // nothing under worker/ imports firebase-admin and the Cloudflare Worker bundle stays free of it.
+import { NEUTRAL_ACCENT, teamAccent } from '../../src/lib/teamColors'
+import { teamById } from '../../src/lib/teams'
 import type { PushPayload, SendOpts, SendResult } from './sender'
 import type { NativeSender } from './native'
 
@@ -8,7 +10,11 @@ import type { NativeSender } from './native'
 export const ANDROID_CHANNEL_ID = 'game_alerts'
 /** Status-bar icon drawable in the Android app (res/drawable/ic_stat_alert). */
 export const ANDROID_SMALL_ICON = 'ic_stat_alert'
-export const ANDROID_ACCENT = '#FB4F14'
+/** Used when a payload names no team color. */
+export const ANDROID_ACCENT = NEUTRAL_ACCENT.base
+
+/** The payload for a phone following `teamId`: tinted in that team's accent. */
+export const tinted = (payload: PushPayload, teamId: string): PushPayload => ({ ...payload, color: teamAccent(teamById(teamId)?.abbr).base })
 
 /** The subset of firebase-admin's `TokenMessage` we send (structurally assignable to it). */
 export interface FcmMessage {
@@ -50,7 +56,7 @@ export function fcmMessage(token: string, payload: PushPayload, opts: SendOpts):
         // Same tag as the web card: a newer game alert replaces the previous one in the shade.
         tag: payload.tag,
         icon: ANDROID_SMALL_ICON,
-        color: ANDROID_ACCENT,
+        color: payload.color ?? ANDROID_ACCENT,
         sound: 'default',
         defaultVibrateTimings: true,
       },

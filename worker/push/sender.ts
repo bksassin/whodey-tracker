@@ -16,6 +16,8 @@ export interface PushPayload {
   renotify: boolean
   /** Picture on the card: the app icon in the followed team's colors (web push; the Android app uses its own). */
   icon?: string
+  /** The followed team's accent, for the Android app's status-bar icon and app name. */
+  color?: string
 }
 
 export interface SendOpts {

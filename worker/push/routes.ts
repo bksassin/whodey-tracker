@@ -11,6 +11,7 @@ import { pushEnvOf, type PushPayload } from './sender'
 import { followedTeam, normalizePrefs, type PushSubscriptionInput } from './store'
 import type { UpstreamEnv } from '../upstream/http'
 import { SAMPLE_OPTS, sampleGame, samplePayloads, sendSamples } from './samples'
+import { tinted } from './fcm'
 import { nativePushEnvOf, validToken } from './native'
 
 export const MAX_BODY_BYTES = 4096
@@ -240,7 +241,7 @@ pushRoutes.post('/native/test', async (c) => {
   }
   await native.store.markTested(token, new Date(now).toISOString())
   const [game] = await Promise.all([sampleGame(c.env as UpstreamEnv, followedTeam(saved)), testTiming.delayMs > 0 ? new Promise((r) => setTimeout(r, testTiming.delayMs)) : null])
-  const result = await sendSamples((p) => native.sender.send(token, p, SAMPLE_OPTS), samplePayloads(game, followedTeam(saved)))
+  const result = await sendSamples((p) => native.sender.send(token, tinted(p, followedTeam(saved)), SAMPLE_OPTS), samplePayloads(game, followedTeam(saved)))
   if (result === 'gone') {
     await native.store.remove(token)
     return fail(c, 404, 'subscription expired')
