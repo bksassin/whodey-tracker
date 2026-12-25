@@ -276,3 +276,15 @@ the $25 developer account (one fee covers all apps) and your OK.
 - Alerts: a mistake sends the wrong team's alerts; mitigated by replay tests and doing it off-season.
 - Data rights: confirm each team's news and radio source allows this use before adding it.
 - Naming and trademarks: other teams' slogans are as protected as "Who Dey"; a neutral name avoids it.
+
+## Android app (2026-12-24)
+
+- Branch `first-down-android`, worktree `first-down-android`. App id `com.sassinsolutions.firstdown`. Website work goes to
+  `multi-team` and is merged into this branch; never the other way unless the website should get it.
+- Build: `npx vite build && npx cap sync android`, then `gradlew assembleDebug` in `android/` with JAVA_HOME set to Android
+  Studio's `jbr` folder and ANDROID_HOME to the SDK. The APK is in `android/app/build/outputs/apk/debug/`.
+- `android/app/google-services.json` is not in git: `npx firebase apps:sdkconfig ANDROID --project firstdown-app`.
+- On Node 22.11 npm skips `@rolldown/binding-win32-x64-msvc` (it wants 22.12+): copy it from the whodey-tracker-teams
+  worktree's node_modules after each install, or update Node.
+- Icons: `node scripts/make-android-icons.mjs`. Sharing uses Android's share sheet (src/lib/nativeShare.ts).
+- Not done: release signing key, Play listing, a launcher icon per team.
