@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { tinted } from './fcm'
 import { Hono } from 'hono'
 import { randomBytes } from 'node:crypto'
 import { pushRoutes, testTiming } from './routes'
@@ -115,7 +116,7 @@ describe('native push routes (Android app, FCM)', () => {
     const ok = await post('test', { token })
     expect(ok.status).toBe(200)
     expect(await ok.json()).toEqual({ ok: true })
-    expect(sent).toEqual(samplePayloads(null).map((payload) => ({ token, payload, opts: SAMPLE_OPTS })))
+    expect(sent).toEqual(samplePayloads(null).map((payload) => ({ token, payload: tinted(payload, '4'), opts: SAMPLE_OPTS })))
     expect((await store.get(token))?.lastTestAt).toBeTruthy()
     const again = await post('test', { token })
     expect(again.status).toBe(429)
